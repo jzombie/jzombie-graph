@@ -70,7 +70,12 @@ fn transport_out(b64: &str) -> anyhow::Result<String> {
 /// Plugin function: the shared style block out. Every chart template
 /// calls this and appends the result — one FUNC, four callers.
 #[oxdock_func(pure, name = "CHART_STYLE")]
-fn chart_style_fn() -> anyhow::Result<Value> {
+fn chart_style_fn() -> oxdock::DiagnosticResult<Value> {
+    chart_style_fn_impl()
+        .map_err(|e| oxdock::Diagnostic::new("charts", e.to_string(), Default::default()))
+}
+
+fn chart_style_fn_impl() -> anyhow::Result<Value> {
     Ok(Value::string(chart_style()?))
 }
 
@@ -473,7 +478,12 @@ fn focus_rows(graph_json: &str, n_top: usize, n_bottom: usize) -> anyhow::Result
 
 /// Plugin function: validated graph JSON in, focus-bars document out.
 #[oxdock_func(pure, name = "FOCUS_BARS")]
-fn focus_bars(graph_json: String, n_top: i64, n_bottom: i64) -> anyhow::Result<Value> {
+fn focus_bars(graph_json: String, n_top: i64, n_bottom: i64) -> oxdock::DiagnosticResult<Value> {
+    focus_bars_impl(graph_json, n_top, n_bottom)
+        .map_err(|e| oxdock::Diagnostic::new("charts", e.to_string(), Default::default()))
+}
+
+fn focus_bars_impl(graph_json: String, n_top: i64, n_bottom: i64) -> anyhow::Result<Value> {
     let graph_json = transport_out(&graph_json)?;
     let rows = focus_rows(&graph_json, n_top.max(1) as usize, n_bottom.max(0) as usize)?;
     let h = 44.0 + rows.len() as f64 * 26.0 + 16.0;
@@ -543,7 +553,12 @@ pub fn render_focus_svg(graph_json: &str) -> anyhow::Result<String> {
 /// Pure data shaping (no IO) — the binary reads the file once, from the
 /// `paths::` constant; the script never names a data path.
 #[oxdock_func(pure, name = "PIE_SLICES")]
-fn pie_slices(graph_json: String, n: i64) -> anyhow::Result<Value> {
+fn pie_slices(graph_json: String, n: i64) -> oxdock::DiagnosticResult<Value> {
+    pie_slices_impl(graph_json, n)
+        .map_err(|e| oxdock::Diagnostic::new("charts", e.to_string(), Default::default()))
+}
+
+fn pie_slices_impl(graph_json: String, n: i64) -> anyhow::Result<Value> {
     let graph_json = transport_out(&graph_json)?;
     let rows = share_rows(&graph_json, n.max(1) as usize)?;
     let lay = layout(rows.len());
@@ -973,7 +988,12 @@ fn flame_legend(note: &str) -> String {
 
 /// Plugin function: validated graph JSON in, flame document out.
 #[oxdock_func(pure, name = "FLAME")]
-fn flame(graph_json: String) -> anyhow::Result<Value> {
+fn flame(graph_json: String) -> oxdock::DiagnosticResult<Value> {
+    flame_impl(graph_json)
+        .map_err(|e| oxdock::Diagnostic::new("charts", e.to_string(), Default::default()))
+}
+
+fn flame_impl(graph_json: String) -> anyhow::Result<Value> {
     let graph_json = transport_out(&graph_json)?;
     Ok(Value::string(serde_json::to_string(&flame_rows(
         &graph_json,
@@ -2154,7 +2174,12 @@ fn radar_doc(
 /// out. Pure data shaping (no IO); base64 transport on entry, like the
 /// other chart funcs — the script never sees raw JSON.
 #[oxdock_func(pure, name = "RADAR")]
-fn radar(graph_json: String, repo_id: String) -> anyhow::Result<Value> {
+fn radar(graph_json: String, repo_id: String) -> oxdock::DiagnosticResult<Value> {
+    radar_impl(graph_json, repo_id)
+        .map_err(|e| oxdock::Diagnostic::new("charts", e.to_string(), Default::default()))
+}
+
+fn radar_impl(graph_json: String, repo_id: String) -> anyhow::Result<Value> {
     let graph_json = transport_out(&graph_json)?;
     let repo_id = transport_out(&repo_id)?;
     let graph = jzombie_graph::graph::Graph::from_json(&graph_json)?;
@@ -2635,7 +2660,12 @@ fn indicator_rows() -> Vec<IndicatorRow> {
 /// Plugin function: indicator document out. Bands are static by design —
 /// the graph arg only keeps the call shape uniform with the other charts.
 #[oxdock_func(pure, name = "INDICATORS")]
-fn indicators(graph_json: String, only: String) -> anyhow::Result<Value> {
+fn indicators(graph_json: String, only: String) -> oxdock::DiagnosticResult<Value> {
+    indicators_impl(graph_json, only)
+        .map_err(|e| oxdock::Diagnostic::new("charts", e.to_string(), Default::default()))
+}
+
+fn indicators_impl(graph_json: String, only: String) -> anyhow::Result<Value> {
     let _ = graph_json;
     let rows: Vec<IndicatorRow> = indicator_rows()
         .into_iter()
@@ -2978,7 +3008,12 @@ fn data_rows(graph_json: &str) -> anyhow::Result<DataDoc> {
 
 /// Plugin function: validated graph JSON in, data-table document out.
 #[oxdock_func(pure, name = "DATA_TABLE")]
-fn data_table(graph_json: String) -> anyhow::Result<Value> {
+fn data_table(graph_json: String) -> oxdock::DiagnosticResult<Value> {
+    data_table_impl(graph_json)
+        .map_err(|e| oxdock::Diagnostic::new("charts", e.to_string(), Default::default()))
+}
+
+fn data_table_impl(graph_json: String) -> anyhow::Result<Value> {
     let graph_json = transport_out(&graph_json)?;
     Ok(Value::string(serde_json::to_string(&data_rows(
         &graph_json,
