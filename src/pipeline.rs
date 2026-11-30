@@ -457,6 +457,8 @@ pub async fn collect_live(
                 number: ri.number,
                 title: ri.title.clone(),
                 state: ri.state.clone(),
+                status: ri.status.clone(),
+                status_category: ri.status_category.clone(),
                 labels: ri.labels.clone(),
                 comments: ri.comments.len().min(u32::MAX as usize) as u32,
             })
@@ -1146,6 +1148,8 @@ mod tests {
             number,
             title: format!("issue {number}"),
             state: state.to_string(),
+            status: None,
+            status_category: None,
             labels: labels.iter().map(|s| s.to_string()).collect(),
             comments: vec![],
         };

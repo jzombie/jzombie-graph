@@ -592,6 +592,14 @@ pub struct RecentIssue {
     pub number: u64,
     pub title: String,
     pub state: String,
+    /// GitHub issue status (public preview): display name, e.g. "Backlog",
+    /// "In progress". `None` when the repo has no status set or the
+    /// feature isn't available there.
+    pub status: Option<String>,
+    /// Stable category key behind `status`: `backlog`, `planned`,
+    /// `started`, `completed`, `not_planned`, `duplicate` (new keys may
+    /// be added). `None` when `status` is.
+    pub status_category: Option<String>,
     pub labels: Vec<String>,
     pub comments: Vec<IssueComment>,
 }
@@ -677,6 +685,7 @@ const VELOCITY_QUERY_TEMPLATE: &str = r#"query($owner: String!, $name: String!__
         number
         title
         state
+        status { name category { key } }
         labels(first: 10) { nodes { name color } }
         comments(first: 20, orderBy: {field: UPDATED_AT, direction: DESC}) {
           nodes { createdAt author { login } }
@@ -1066,6 +1075,16 @@ fn parse_recent_issues(value: &serde_json::Value) -> Vec<RecentIssue> {
         if title.is_empty() && labels.is_empty() && comments.is_empty() {
             continue;
         }
+        let status = n
+            .pointer("/status/name")
+            .and_then(|s| s.as_str())
+            .filter(|s| !s.is_empty())
+            .map(|s| s.to_string());
+        let status_category = n
+            .pointer("/status/category/key")
+            .and_then(|s| s.as_str())
+            .filter(|s| !s.is_empty())
+            .map(|s| s.to_string());
         out.push(RecentIssue {
             number: n.get("number").and_then(|v| v.as_u64()).unwrap_or(0),
             title,
@@ -1074,6 +1093,8 @@ fn parse_recent_issues(value: &serde_json::Value) -> Vec<RecentIssue> {
                 .and_then(|s| s.as_str())
                 .unwrap_or_default()
                 .to_string(),
+            status,
+            status_category,
             labels,
             comments,
         });
@@ -1249,6 +1270,7 @@ mod tests {
                 "c15": {"totalCount": 1}, "c30": {"totalCount": 2},
                 "recentIssues": {"nodes": [
                     {"number": 7, "title": "Ship labels", "state": "OPEN",
+                     "status": {"name": "Backlog", "category": {"key": "backlog"}},
                      "labels": {"nodes": [{"name": "enhancement"}, {"name": ""}, {}]},
                      "comments": {"nodes": [
                          {"createdAt": "2026-11-07T10:00:00Z", "author": {"login": "JZOMBIE"}},
@@ -1266,6 +1288,8 @@ mod tests {
         assert_eq!(got[0].number, 7);
         assert_eq!(got[0].title, "Ship labels");
         assert_eq!(got[0].labels, vec!["enhancement"]);
+        assert_eq!(got[0].status.as_deref(), Some("Backlog"));
+        assert_eq!(got[0].status_category.as_deref(), Some("backlog"));
         assert_eq!(got[0].comments.len(), 3);
         assert_eq!(got[0].comments[0].author.as_deref(), Some("JZOMBIE"));
         assert!(
