@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Stable schema version. Bump only with a documented migration.
-pub const SCHEMA_VERSION: u32 = 10;
+pub const SCHEMA_VERSION: u32 = 11;
 
 fn is_false(b: &bool) -> bool {
     !*b
@@ -129,6 +129,10 @@ pub struct RecentIssue {
     pub number: u64,
     pub title: String,
     pub state: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub status_category: Option<String>,
     #[serde(default)]
     pub labels: Vec<String>,
     #[serde(default)]

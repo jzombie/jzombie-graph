@@ -539,6 +539,18 @@
         "state": {
           "type": "string"
         },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status_category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "title": {
           "type": "string"
         }
