@@ -1,6 +1,6 @@
 {
   "schema_version": 11,
-  "generated_at": "2026-11-30T22:29:09.025696771Z",
+  "generated_at": "2026-12-01T01:52:31.128896044Z",
   "velocity_scope": "all",
   "velocity_owner": "jzombie",
   "nodes": [
@@ -293,7 +293,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -67.066666,
+      "focus": -67.1,
       "last_commit_at": "2021-05-28T00:44:18Z",
       "branch_heat": [
         {
@@ -395,7 +395,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -64.333336,
+      "focus": -64.36667,
       "last_commit_at": "2021-08-17T23:44:16Z",
       "branch_heat": [
         {
@@ -538,7 +538,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -5.1,
+      "focus": -5.133333,
       "branch_heat": [
         {
           "branch": "main",
@@ -774,7 +774,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -13.966666,
+      "focus": -14.0,
       "last_commit_at": "2025-10-07T01:07:53Z",
       "branch_heat": [
         {
@@ -1684,7 +1684,7 @@
       "commits_1d": 0,
       "commits_5d": 0,
       "commits_15d": 0,
-      "commits_30d": 1,
+      "commits_30d": 0,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
@@ -1703,21 +1703,20 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "commit_heat": 0.0,
-      "focus": -0.96666664,
+      "focus": -1.0,
       "last_commit_at": "2026-11-01T01:12:24Z",
       "branch_heat": [
         {
-          "branch": "main",
-          "is_default": true,
+          "branch": "feature-acl-encrypted-retain-plugin",
+          "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
           "commits_15d": 0,
-          "commits_30d": 1
+          "commits_30d": 0
         },
         {
-          "branch": "feature-acl-encrypted-retain-plugin",
-          "is_default": false,
+          "branch": "main",
+          "is_default": true,
           "commits_1d": 0,
           "commits_5d": 0,
           "commits_15d": 0,
@@ -1855,10 +1854,10 @@
         }
       ],
       "ci_usage_30d": {
-        "runs_sampled": 10,
-        "jobs": 16,
+        "runs_sampled": 5,
+        "jobs": 9,
         "minutes_by_label": {
-          "ubuntu-latest": 13.8
+          "ubuntu-latest": 9.7
         }
       },
       "recent_issues": [
@@ -2164,7 +2163,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -35.466667,
+      "focus": -35.5,
       "last_commit_at": "2024-01-01T01:13:12Z",
       "branch_heat": [
         {
@@ -2244,7 +2243,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -28.8,
+      "focus": -28.833334,
       "last_commit_at": "2024-07-19T01:31:34Z",
       "branch_heat": [
         {
@@ -2408,7 +2407,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -83.333336,
+      "focus": -83.36667,
       "last_commit_at": "2020-01-26T01:21:27Z",
       "branch_heat": [
         {
@@ -2442,13 +2441,13 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-11-30T05:24:12Z",
+      "pushed_at": "2026-11-30T22:44:08Z",
       "topics": [],
       "language": "Go Template",
       "stars": 0,
       "forks_count": 0,
       "open_issues": 2,
-      "size_kb": 121,
+      "size_kb": 134,
       "has_readme": true,
       "commits_1d": 0,
       "commits_5d": 0,
@@ -2502,7 +2501,7 @@
         "runs_sampled": 10,
         "jobs": 10,
         "minutes_by_label": {
-          "ubuntu-latest": 1.8
+          "ubuntu-latest": 1.9
         }
       },
       "recent_issues": [
@@ -2536,7 +2535,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-11-30T22:10:29Z",
+      "pushed_at": "2026-11-30T22:41:02Z",
       "description": "Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.",
       "topics": [
         "automation",
@@ -2555,15 +2554,15 @@
       "language": "Rust",
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 5,
+      "open_issues": 4,
       "license": "Apache-2.0",
-      "size_kb": 1033,
+      "size_kb": 984,
       "has_readme": true,
       "has_license_file": true,
-      "commits_1d": 3,
-      "commits_5d": 9,
-      "commits_15d": 19,
-      "commits_30d": 103,
+      "commits_1d": 1,
+      "commits_5d": 7,
+      "commits_15d": 17,
+      "commits_30d": 100,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 1,
@@ -2583,24 +2582,16 @@
         "enhancement": "a2eeef"
       },
       "issue_heat": 0.0,
-      "commit_heat": 0.5889967,
-      "focus": 0.29449835,
-      "last_commit_at": "2026-11-30T22:10:27Z",
+      "commit_heat": 0.35333335,
+      "focus": 0.17666668,
+      "last_commit_at": "2026-11-30T22:40:59Z",
       "branch_heat": [
-        {
-          "branch": "backlog",
-          "is_default": false,
-          "commits_1d": 3,
-          "commits_5d": 9,
-          "commits_15d": 19,
-          "commits_30d": 100
-        },
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 0,
-          "commits_5d": 6,
-          "commits_15d": 16,
+          "commits_1d": 1,
+          "commits_5d": 7,
+          "commits_15d": 17,
           "commits_30d": 100
         }
       ],
@@ -2609,7 +2600,7 @@
           "title": "Add granular status and status category to graph data",
           "branch": "backlog",
           "base": "main",
-          "state": "OPEN"
+          "state": "MERGED"
         },
         {
           "title": "Bump anyhow from 1.0.104 to 1.0.105",
@@ -2728,9 +2719,9 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 18,
+        "jobs": 19,
         "minutes_by_label": {
-          "ubuntu-latest": 33.8
+          "ubuntu-latest": 59.8
         }
       },
       "recent_issues": [
@@ -3515,7 +3506,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -34.266666,
+      "focus": -34.3,
       "branch_heat": [
         {
           "branch": "main",
@@ -5192,7 +5183,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.033333,
+      "focus": -22.066668,
       "last_commit_at": "2025-02-06T22:31:47Z",
       "branch_heat": [
         {
@@ -5813,7 +5804,7 @@
       "commits_1d": 2,
       "commits_5d": 2,
       "commits_15d": 5,
-      "commits_30d": 6,
+      "commits_30d": 5,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 1,
@@ -5834,8 +5825,8 @@
         "enhancement": "a2eeef",
         "needs research": "fbca04"
       },
-      "commit_heat": 4.555556,
-      "focus": 4.555556,
+      "commit_heat": 5.4666667,
+      "focus": 5.4666667,
       "last_commit_at": "2026-11-30T16:25:52Z",
       "branch_heat": [
         {
@@ -5844,7 +5835,7 @@
           "commits_1d": 2,
           "commits_5d": 2,
           "commits_15d": 5,
-          "commits_30d": 6
+          "commits_30d": 5
         },
         {
           "branch": "dependabot/cargo/interprocess-2.4.8",
@@ -5852,7 +5843,7 @@
           "commits_1d": 0,
           "commits_5d": 0,
           "commits_15d": 0,
-          "commits_30d": 1
+          "commits_30d": 0
         }
       ],
       "recent_prs": [
@@ -6091,7 +6082,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-11-30T21:53:45Z",
+      "pushed_at": "2026-12-01T01:30:28Z",
       "description": "An experimental DSL used for building embeddable artifacts and orchestrating pipelines.",
       "topics": [
         "build-tools",
@@ -6106,18 +6097,18 @@
       "homepage": "https://crates.io/crates/oxdock",
       "stars": 1,
       "forks_count": 0,
-      "open_issues": 88,
+      "open_issues": 89,
       "license": "Apache-2.0",
-      "size_kb": 5153,
+      "size_kb": 5014,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 2,
-      "commits_5d": 3,
-      "commits_15d": 15,
-      "commits_30d": 27,
+      "commits_1d": 9,
+      "commits_5d": 10,
+      "commits_15d": 22,
+      "commits_30d": 34,
       "issues_open_1d": 5,
-      "issues_open_5d": 12,
+      "issues_open_5d": 9,
       "issues_open_15d": 26,
       "issues_open_30d": 39,
       "issues_closed_1d": 2,
@@ -6139,10 +6130,18 @@
         "needs research": "fbca04"
       },
       "issue_heat": 3.3333333,
-      "commit_heat": 1.3333334,
-      "focus": 2.3333333,
-      "last_commit_at": "2026-11-30T21:18:33Z",
+      "commit_heat": 3.6666667,
+      "focus": 3.5,
+      "last_commit_at": "2026-12-01T01:30:25Z",
       "branch_heat": [
+        {
+          "branch": "341-340-338-334-rollup",
+          "is_default": false,
+          "commits_1d": 9,
+          "commits_5d": 10,
+          "commits_15d": 19,
+          "commits_30d": 26
+        },
         {
           "branch": "main",
           "is_default": true,
@@ -6169,6 +6168,12 @@
         }
       ],
       "recent_prs": [
+        {
+          "title": "341 340 338 334 rollup",
+          "branch": "341-340-338-334-rollup",
+          "base": "main",
+          "state": "OPEN"
+        },
         {
           "title": "feat: Migrate #[oxdock_func] codegen and bodies to DiagnosticResult ",
           "branch": "356-finish-350-migrate-func-macro-codegen-and-oxdock_func-bodies-to-diagnosticresult",
@@ -6282,23 +6287,17 @@
           "branch": "303-bug-script-scope-let-visible-to-echo-template-but-not-to-run-args-inside-func",
           "base": "main",
           "state": "MERGED"
-        },
-        {
-          "title": "feat: Unify root setup action with authenticated stub fetch",
-          "branch": "301-setup-oxdock-render-authenticate-stub-fetch-anonymous-rawgithubusercontent-403s-from-shared-runner-ips",
-          "base": "main",
-          "state": "MERGED"
         }
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 268,
+        "jobs": 255,
         "minutes_by_label": {
-          "macos-latest": 326.0,
-          "ubuntu-26.04-arm": 172.8,
-          "ubuntu-latest": 333.4,
-          "windows-11-arm": 215.0,
-          "windows-latest": 373.8
+          "macos-latest": 239.3,
+          "ubuntu-26.04-arm": 138.4,
+          "ubuntu-latest": 264.2,
+          "windows-11-arm": 204.2,
+          "windows-latest": 305.5
         }
       },
       "recent_issues": [
@@ -6643,7 +6642,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-11-30T21:13:05Z",
+      "pushed_at": "2026-11-30T23:52:15Z",
       "description": "Async Rust client for SEC EDGAR: fetch filings, fund holdings, XBRL data, and IPO registrations with compliant rate limiting.",
       "topics": [
         "api-bindings",
@@ -6657,14 +6656,14 @@
       "homepage": "https://crates.io/crates/sec-fetcher",
       "stars": 1,
       "forks_count": 0,
-      "open_issues": 3,
-      "size_kb": 11259,
+      "open_issues": 2,
+      "size_kb": 11067,
       "has_readme": true,
       "has_license_file": true,
-      "commits_1d": 12,
-      "commits_5d": 12,
-      "commits_15d": 13,
-      "commits_30d": 13,
+      "commits_1d": 1,
+      "commits_5d": 1,
+      "commits_15d": 2,
+      "commits_30d": 2,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 1,
@@ -6679,25 +6678,17 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "commit_heat": 11.743588,
-      "focus": 11.743588,
-      "last_commit_at": "2026-11-30T22:22:39Z",
+      "commit_heat": 6.6666665,
+      "focus": 6.6666665,
+      "last_commit_at": "2026-11-30T23:52:10Z",
       "branch_heat": [
-        {
-          "branch": "bump-deps",
-          "is_default": false,
-          "commits_1d": 12,
-          "commits_5d": 12,
-          "commits_15d": 13,
-          "commits_30d": 13
-        },
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 1,
-          "commits_30d": 1
+          "commits_1d": 1,
+          "commits_5d": 1,
+          "commits_15d": 2,
+          "commits_30d": 2
         }
       ],
       "recent_prs": [
@@ -6705,7 +6696,7 @@
           "title": "feat!: Replace chrono with jiff for EDGAR timestamps",
           "branch": "bump-deps",
           "base": "main",
-          "state": "OPEN"
+          "state": "MERGED"
         },
         {
           "title": "Bump clap from 4.6.8 to 4.6.9",
@@ -6824,11 +6815,11 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 40,
+        "jobs": 42,
         "minutes_by_label": {
-          "macos-latest": 33.5,
-          "ubuntu-latest": 72.1,
-          "windows-latest": 98.8
+          "macos-latest": 46.6,
+          "ubuntu-latest": 93.5,
+          "windows-latest": 171.8
         }
       },
       "recent_issues": [
@@ -6887,7 +6878,7 @@
       "commits_1d": 1,
       "commits_5d": 1,
       "commits_15d": 1,
-      "commits_30d": 4,
+      "commits_30d": 2,
       "issues_open_1d": 1,
       "issues_open_5d": 1,
       "issues_open_15d": 2,
@@ -6895,7 +6886,7 @@
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 0,
-      "issues_closed_30d": 1,
+      "issues_closed_30d": 0,
       "issue_comments_1d": 1,
       "issue_comments_5d": 1,
       "issue_comments_15d": 2,
@@ -6910,8 +6901,8 @@
         "needs research": "fbca04"
       },
       "issue_heat": 6.6666665,
-      "commit_heat": 3.1666667,
-      "focus": 4.9166665,
+      "commit_heat": 6.3333335,
+      "focus": 6.5,
       "last_commit_at": "2026-11-30T17:21:43Z",
       "branch_heat": [
         {
@@ -6920,7 +6911,7 @@
           "commits_1d": 1,
           "commits_5d": 1,
           "commits_15d": 1,
-          "commits_30d": 4
+          "commits_30d": 2
         },
         {
           "branch": "feature/bytes",
@@ -7724,7 +7715,7 @@
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 1,
+      "commits_1d": 0,
       "commits_5d": 1,
       "commits_15d": 2,
       "commits_30d": 4,
@@ -7749,14 +7740,14 @@
         "enhancement": "a2eeef",
         "needs research": "fbca04"
       },
-      "commit_heat": 3.3333333,
-      "focus": 3.3333333,
+      "commit_heat": 0.8333333,
+      "focus": 0.79999995,
       "last_commit_at": "2026-11-30T01:15:19Z",
       "branch_heat": [
         {
           "branch": "dependabot/cargo/clap-4.6.10",
           "is_default": false,
-          "commits_1d": 1,
+          "commits_1d": 0,
           "commits_5d": 1,
           "commits_15d": 2,
           "commits_30d": 4
@@ -7764,7 +7755,7 @@
         {
           "branch": "dependabot/cargo/jiff-1.0.3",
           "is_default": false,
-          "commits_1d": 1,
+          "commits_1d": 0,
           "commits_5d": 1,
           "commits_15d": 2,
           "commits_30d": 4
@@ -7772,7 +7763,7 @@
         {
           "branch": "dependabot/cargo/parquet-60.2.0",
           "is_default": false,
-          "commits_1d": 1,
+          "commits_1d": 0,
           "commits_5d": 1,
           "commits_15d": 2,
           "commits_30d": 4
@@ -7780,7 +7771,7 @@
         {
           "branch": "dependabot/cargo/walkdir-2.5.1",
           "is_default": false,
-          "commits_1d": 1,
+          "commits_1d": 0,
           "commits_5d": 1,
           "commits_15d": 2,
           "commits_30d": 4
@@ -7788,7 +7779,7 @@
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 1,
+          "commits_1d": 0,
           "commits_5d": 1,
           "commits_15d": 2,
           "commits_30d": 4
@@ -9159,7 +9150,7 @@
       },
       "issue_heat": 0.0,
       "commit_heat": 0.06666667,
-      "focus": -0.23333335,
+      "focus": -0.26666668,
       "last_commit_at": "2026-11-21T23:43:19Z",
       "branch_heat": [
         {
@@ -9537,7 +9528,7 @@
       "issue_label_colors": {},
       "issue_heat": 0.0,
       "commit_heat": 0.0,
-      "focus": -0.5,
+      "focus": -0.53333336,
       "last_commit_at": "2026-11-14T23:50:51Z",
       "branch_heat": [
         {
@@ -10932,16 +10923,6 @@
     },
     {
       "source": "jzombie/jzombie",
-      "target": "jzombie/sshfs-mac-docker",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
       "target": "jzombie/term-wm",
       "kind": "docs",
       "declaring_branches": [
@@ -10997,8 +10978,8 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-11-30T22:10:29Z",
-      "version": "0.45.0-alpha"
+      "recency": "2026-11-30T22:41:02Z",
+      "version": "0.47.0-alpha"
     },
     {
       "source": "jzombie/jzombie-graph",
@@ -11027,7 +11008,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-11-30T22:10:29Z",
+      "recency": "2026-11-30T22:41:02Z",
       "version": "0.13.5-alpha.1"
     },
     {
@@ -11117,7 +11098,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-11-30T21:53:45Z",
+      "recency": "2026-12-01T01:30:28Z",
       "version": "1.6.0"
     },
     {
@@ -11127,7 +11108,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-11-30T21:53:45Z",
+      "recency": "2026-12-01T01:30:28Z",
       "version": "0.17.0-alpha"
     },
     {
@@ -11167,8 +11148,8 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-11-30T21:13:05Z",
-      "version": "0.13.5-alpha.1"
+      "recency": "2026-11-30T23:52:15Z",
+      "version": "0.13.5-alpha.2"
     },
     {
       "source": "jzombie/rust-sec-fetcher",
@@ -11177,8 +11158,8 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-11-30T21:13:05Z",
-      "version": "0.17.3-alpha"
+      "recency": "2026-11-30T23:52:15Z",
+      "version": "0.17.7-alpha"
     },
     {
       "source": "jzombie/rust-simd-r-drive",
