@@ -1,6 +1,6 @@
 {
   "schema_version": 11,
-  "generated_at": "2026-12-01T01:52:31.128896044Z",
+  "generated_at": "2026-12-01T04:44:21.098831652Z",
   "velocity_scope": "all",
   "velocity_owner": "jzombie",
   "nodes": [
@@ -866,7 +866,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -57.966667,
+      "focus": -58.0,
       "branch_heat": [
         {
           "branch": "BrianMouncer-CG-fix",
@@ -1466,7 +1466,7 @@
         "enhancement": "a2eeef"
       },
       "commit_heat": 0.0,
-      "focus": -0.6333333,
+      "focus": -0.6666667,
       "last_commit_at": "2026-11-11T01:48:58Z",
       "branch_heat": [
         {
@@ -1569,7 +1569,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -28.5,
+      "focus": -28.533333,
       "last_commit_at": "2024-07-28T02:34:31Z",
       "branch_heat": [
         {
@@ -2041,7 +2041,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -28.566668,
+      "focus": -28.6,
       "last_commit_at": "2024-07-26T02:17:55Z",
       "branch_heat": [
         {
@@ -2535,7 +2535,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-11-30T22:41:02Z",
+      "pushed_at": "2026-12-01T01:53:46Z",
       "description": "Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.",
       "topics": [
         "automation",
@@ -2556,7 +2556,7 @@
       "forks_count": 0,
       "open_issues": 4,
       "license": "Apache-2.0",
-      "size_kb": 984,
+      "size_kb": 1033,
       "has_readme": true,
       "has_license_file": true,
       "commits_1d": 1,
@@ -2719,9 +2719,9 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 19,
+        "jobs": 18,
         "minutes_by_label": {
-          "ubuntu-latest": 59.8
+          "ubuntu-latest": 75.2
         }
       },
       "recent_issues": [
@@ -3916,7 +3916,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -52.233334,
+      "focus": -52.266666,
       "branch_heat": [
         {
           "branch": "master",
@@ -4932,7 +4932,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -21.633333,
+      "focus": -21.666666,
       "last_commit_at": "2025-02-19T04:19:11Z",
       "branch_heat": [
         {
@@ -5082,7 +5082,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -21.5,
+      "focus": -21.533333,
       "last_commit_at": "2025-02-23T03:58:04Z",
       "branch_heat": [
         {
@@ -6082,7 +6082,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-01T01:30:28Z",
+      "pushed_at": "2026-12-01T03:02:26Z",
       "description": "An experimental DSL used for building embeddable artifacts and orchestrating pipelines.",
       "topics": [
         "build-tools",
@@ -6099,15 +6099,15 @@
       "forks_count": 0,
       "open_issues": 89,
       "license": "Apache-2.0",
-      "size_kb": 5014,
+      "size_kb": 4723,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 9,
-      "commits_5d": 10,
-      "commits_15d": 22,
-      "commits_30d": 34,
-      "issues_open_1d": 5,
+      "commits_1d": 14,
+      "commits_5d": 15,
+      "commits_15d": 27,
+      "commits_30d": 39,
+      "issues_open_1d": 4,
       "issues_open_5d": 9,
       "issues_open_15d": 26,
       "issues_open_30d": 39,
@@ -6115,7 +6115,7 @@
       "issues_closed_5d": 3,
       "issues_closed_15d": 13,
       "issues_closed_30d": 20,
-      "issue_comments_1d": 1,
+      "issue_comments_1d": 0,
       "issue_comments_5d": 1,
       "issue_comments_15d": 2,
       "issue_comments_30d": 4,
@@ -6129,18 +6129,18 @@
         "enhancement": "a2eeef",
         "needs research": "fbca04"
       },
-      "issue_heat": 3.3333333,
-      "commit_heat": 3.6666667,
-      "focus": 3.5,
-      "last_commit_at": "2026-12-01T01:30:25Z",
+      "issue_heat": 0.8333333,
+      "commit_heat": 4.820513,
+      "focus": 2.8269231,
+      "last_commit_at": "2026-12-01T03:02:23Z",
       "branch_heat": [
         {
           "branch": "341-340-338-334-rollup",
           "is_default": false,
-          "commits_1d": 9,
-          "commits_5d": 10,
-          "commits_15d": 19,
-          "commits_30d": 26
+          "commits_1d": 14,
+          "commits_5d": 15,
+          "commits_15d": 24,
+          "commits_30d": 31
         },
         {
           "branch": "main",
@@ -6169,7 +6169,7 @@
       ],
       "recent_prs": [
         {
-          "title": "341 340 338 334 rollup",
+          "title": "fix: Per-unit qualified type resolution and static scope isolation (#341, #340, #338, #334)",
           "branch": "341-340-338-334-rollup",
           "base": "main",
           "state": "OPEN"
@@ -6291,13 +6291,13 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 255,
+        "jobs": 321,
         "minutes_by_label": {
-          "macos-latest": 239.3,
-          "ubuntu-26.04-arm": 138.4,
-          "ubuntu-latest": 264.2,
-          "windows-11-arm": 204.2,
-          "windows-latest": 305.5
+          "macos-latest": 280.9,
+          "ubuntu-26.04-arm": 183.2,
+          "ubuntu-latest": 311.6,
+          "windows-11-arm": 250.4,
+          "windows-latest": 386.2
         }
       },
       "recent_issues": [
@@ -8195,7 +8195,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -68.13333,
+      "focus": -68.166664,
       "last_commit_at": "2021-04-26T02:54:59Z",
       "branch_heat": [
         {
@@ -9374,11 +9374,11 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 32,
+        "jobs": 31,
         "minutes_by_label": {
-          "macos-latest": 38.1,
-          "ubuntu-latest": 77.5,
-          "windows-latest": 29.6
+          "macos-latest": 45.7,
+          "ubuntu-latest": 76.4,
+          "windows-latest": 26.7
         }
       },
       "recent_issues": [
@@ -9738,7 +9738,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -11.266666,
+      "focus": -11.3,
       "last_commit_at": "2025-12-27T03:57:25Z",
       "branch_heat": [
         {
@@ -9890,7 +9890,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -109.53333,
+      "focus": -109.566666,
       "last_commit_at": "2017-12-01T03:01:14Z",
       "branch_heat": [
         {
@@ -10978,7 +10978,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-11-30T22:41:02Z",
+      "recency": "2026-12-01T01:53:46Z",
       "version": "0.47.0-alpha"
     },
     {
@@ -11008,7 +11008,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-11-30T22:41:02Z",
+      "recency": "2026-12-01T01:53:46Z",
       "version": "0.13.5-alpha.1"
     },
     {
@@ -11098,7 +11098,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-01T01:30:28Z",
+      "recency": "2026-12-01T03:02:26Z",
       "version": "1.6.0"
     },
     {
@@ -11108,7 +11108,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-01T01:30:28Z",
+      "recency": "2026-12-01T03:02:26Z",
       "version": "0.17.0-alpha"
     },
     {
