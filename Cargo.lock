@@ -878,7 +878,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1611,8 +1611,8 @@ dependencies = [
  "insta",
  "jzombie-graph",
  "oxdock",
- "oxdock-core",
- "oxdock-markdown-plugin",
+ "oxdock-core 0.47.0-alpha",
+ "oxdock-markdown-plugin 0.49.0-alpha",
  "serde",
  "serde_json",
  "toml",
@@ -1992,11 +1992,11 @@ checksum = "d5dbc5c8fdcd3c5224ecce6ee8869dcc24ea94c038e45fd9597831f1b73b17ca"
 dependencies = [
  "oxdock-build",
  "oxdock-cli",
- "oxdock-core",
- "oxdock-fs",
- "oxdock-func-macro",
+ "oxdock-core 0.47.0-alpha",
+ "oxdock-fs 0.47.0-alpha",
+ "oxdock-func-macro 0.47.0-alpha",
  "oxdock-macros",
- "oxdock-parser",
+ "oxdock-parser 0.47.0-alpha",
 ]
 
 [[package]]
@@ -2005,13 +2005,13 @@ version = "0.47.0-alpha"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e6d596ea11e7d88a8e3484902a583b3118fe13b50bb3b88def1d5a352c6726ee"
 dependencies = [
- "oxdock-core",
- "oxdock-diagnostics",
+ "oxdock-core 0.47.0-alpha",
+ "oxdock-diagnostics 0.47.0-alpha",
  "oxdock-embed",
- "oxdock-fs",
- "oxdock-parser",
- "oxdock-process",
- "oxdock-utils",
+ "oxdock-fs 0.47.0-alpha",
+ "oxdock-parser 0.47.0-alpha",
+ "oxdock-process 0.47.0-alpha",
+ "oxdock-utils 0.47.0-alpha",
  "proc-macro2",
  "sha2",
  "syn 3.0.10",
@@ -2030,19 +2030,19 @@ dependencies = [
  "muxio-core",
  "muxio-rpc-service-endpoint",
  "muxio-sync-rpc-server",
- "oxdock-core",
- "oxdock-diagnostics",
- "oxdock-fs",
+ "oxdock-core 0.47.0-alpha",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-fs 0.47.0-alpha",
  "oxdock-macros",
- "oxdock-markdown-plugin",
+ "oxdock-markdown-plugin 0.47.0-alpha",
  "oxdock-mcp",
  "oxdock-net-plugin",
- "oxdock-parser",
- "oxdock-pipe",
- "oxdock-process",
+ "oxdock-parser 0.47.0-alpha",
+ "oxdock-pipe 0.47.0-alpha",
+ "oxdock-process 0.47.0-alpha",
  "oxdock-remote-proto",
  "oxdock-ssh-plugin",
- "oxdock-utils",
+ "oxdock-utils 0.47.0-alpha",
  "serde_json",
  "sha2",
  "tempfile",
@@ -2060,14 +2060,43 @@ dependencies = [
  "indoc",
  "lexopt",
  "line-ending",
- "oxdock-diagnostics",
- "oxdock-fs",
- "oxdock-func-macro",
- "oxdock-parser",
- "oxdock-pipe",
- "oxdock-process",
- "oxdock-pty",
- "oxdock-utils",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-fs 0.47.0-alpha",
+ "oxdock-func-macro 0.47.0-alpha",
+ "oxdock-parser 0.47.0-alpha",
+ "oxdock-pipe 0.47.0-alpha",
+ "oxdock-process 0.47.0-alpha",
+ "oxdock-pty 0.47.0-alpha",
+ "oxdock-utils 0.47.0-alpha",
+ "rand",
+ "regex",
+ "serde_json",
+ "sha2",
+ "shell-words",
+ "tar",
+ "toml",
+]
+
+[[package]]
+name = "oxdock-core"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "436031202b4e183e330d3ccfba22ee79371a1c2a2da28d4a8c36bd62e846f9aa"
+dependencies = [
+ "anyhow",
+ "base64",
+ "flate2",
+ "indoc",
+ "lexopt",
+ "line-ending",
+ "oxdock-diagnostics 0.49.0-alpha",
+ "oxdock-fs 0.49.0-alpha",
+ "oxdock-func-macro 0.49.0-alpha",
+ "oxdock-parser 0.49.0-alpha",
+ "oxdock-pipe 0.49.0-alpha",
+ "oxdock-process 0.49.0-alpha",
+ "oxdock-pty 0.49.0-alpha",
+ "oxdock-utils 0.49.0-alpha",
  "rand",
  "regex",
  "serde_json",
@@ -2084,13 +2113,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e6647c395513eb50b59dd356a6fa16688b64b3b0a9ec932032f2a1699d3c7a87"
 
 [[package]]
+name = "oxdock-diagnostics"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "59b13a40ec36e8dd1ea0ba225ce51ee09a7d5768f15a8e4790d0455608f8aed4"
+
+[[package]]
 name = "oxdock-embed"
 version = "0.47.0-alpha"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d69f1ca4517436182b898cb72f256df96bbccf5ae0487175ec58a744c0fcde28"
 dependencies = [
- "oxdock-diagnostics",
- "oxdock-fs",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-fs 0.47.0-alpha",
  "proc-macro2",
  "quote",
  "sha2",
@@ -2108,7 +2143,24 @@ dependencies = [
  "glob",
  "indoc",
  "libc",
- "oxdock-diagnostics",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "tempfile",
+ "tracing",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "oxdock-fs"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0dc9a8a17c2f0cc74c7d87955279229df1ca2594cc7766cc80f6edc3e5104660"
+dependencies = [
+ "anyhow",
+ "cache-manager",
+ "glob",
+ "indoc",
+ "libc",
+ "oxdock-diagnostics 0.49.0-alpha",
  "tempfile",
  "tracing",
  "windows-sys 0.61.2",
@@ -2127,17 +2179,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "oxdock-func-macro"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "805faa48df6aae8eb5a460c7ab44dfab7de5e12ae1d2fc6e68a2833e5d87aa3c"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "rand",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "oxdock-macros"
 version = "0.47.0-alpha"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b0770c4914e04b4aaa6f65855098e58f73d142e0258907e0cc99e4f3257fb40a"
 dependencies = [
  "oxdock-build",
- "oxdock-core",
+ "oxdock-core 0.47.0-alpha",
  "oxdock-embed",
- "oxdock-fs",
- "oxdock-parser",
- "oxdock-process",
+ "oxdock-fs 0.47.0-alpha",
+ "oxdock-parser 0.47.0-alpha",
+ "oxdock-process 0.47.0-alpha",
  "proc-macro2",
  "quote",
  "syn 3.0.10",
@@ -2149,11 +2213,26 @@ version = "0.47.0-alpha"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4da9cabaccaa5ab4885cfdcb90198ba33814870efa9cebcfafc01874eb829f68"
 dependencies = [
- "oxdock-core",
- "oxdock-diagnostics",
- "oxdock-func-macro",
- "oxdock-parser",
- "oxdock-process",
+ "oxdock-core 0.47.0-alpha",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-func-macro 0.47.0-alpha",
+ "oxdock-parser 0.47.0-alpha",
+ "oxdock-process 0.47.0-alpha",
+ "pulldown-cmark",
+ "serde_json",
+]
+
+[[package]]
+name = "oxdock-markdown-plugin"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "52b7e072f0b818e2e7a354ea42a70684ffe83d75e5f43b8ad4a24911f9324ae0"
+dependencies = [
+ "oxdock-core 0.49.0-alpha",
+ "oxdock-diagnostics 0.49.0-alpha",
+ "oxdock-func-macro 0.49.0-alpha",
+ "oxdock-parser 0.49.0-alpha",
+ "oxdock-process 0.49.0-alpha",
  "pulldown-cmark",
  "serde_json",
 ]
@@ -2165,12 +2244,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f01fc25d393ecd11b3cdd2ec66299c9bff21cf6344100f6306837f5ae26a45b6"
 dependencies = [
  "anyhow",
- "oxdock-core",
- "oxdock-diagnostics",
- "oxdock-fs",
- "oxdock-parser",
- "oxdock-process",
- "oxdock-utils",
+ "oxdock-core 0.47.0-alpha",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-fs 0.47.0-alpha",
+ "oxdock-parser 0.47.0-alpha",
+ "oxdock-process 0.47.0-alpha",
+ "oxdock-utils 0.47.0-alpha",
  "rmcp",
  "serde",
  "serde_json",
@@ -2193,15 +2272,15 @@ dependencies = [
  "muxio-rpc-service",
  "muxio-rpc-service-caller",
  "muxio-sync-rpc-client",
- "oxdock-core",
- "oxdock-diagnostics",
- "oxdock-fs",
- "oxdock-func-macro",
- "oxdock-parser",
- "oxdock-pipe",
- "oxdock-process",
+ "oxdock-core 0.47.0-alpha",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-fs 0.47.0-alpha",
+ "oxdock-func-macro 0.47.0-alpha",
+ "oxdock-parser 0.47.0-alpha",
+ "oxdock-pipe 0.47.0-alpha",
+ "oxdock-process 0.47.0-alpha",
  "oxdock-remote-proto",
- "oxdock-utils",
+ "oxdock-utils 0.47.0-alpha",
  "serde_json",
  "sha2",
  "shell-words",
@@ -2217,13 +2296,27 @@ checksum = "26c90f2641017eb80b63d9d815de1fc56d9ac9ea2e53ab94ac94226245442057"
 dependencies = [
  "indoc",
  "line-ending",
- "oxdock-diagnostics",
- "oxdock-func-macro",
- "oxdock-pipe",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-func-macro 0.47.0-alpha",
+ "oxdock-pipe 0.47.0-alpha",
  "proc-macro2",
  "pulldown-cmark",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "oxdock-parser"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "55db229f45b9080da0ae58040d934aba644d2d5d03ae99af22071beebb2d1aac"
+dependencies = [
+ "indoc",
+ "line-ending",
+ "oxdock-diagnostics 0.49.0-alpha",
+ "oxdock-func-macro 0.49.0-alpha",
+ "oxdock-pipe 0.49.0-alpha",
+ "pulldown-cmark",
 ]
 
 [[package]]
@@ -2232,8 +2325,18 @@ version = "0.47.0-alpha"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4eb7053217bd2354792ae3542b8a1b96ada19eb99656d55a164b517c895eebe0"
 dependencies = [
- "oxdock-diagnostics",
- "oxdock-fs",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-fs 0.47.0-alpha",
+]
+
+[[package]]
+name = "oxdock-pipe"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "20dabc76cf421c5a561aa496702420325e29c1b142f317f1f1e97a0b28e55a38"
+dependencies = [
+ "oxdock-diagnostics 0.49.0-alpha",
+ "oxdock-fs 0.49.0-alpha",
 ]
 
 [[package]]
@@ -2244,11 +2347,27 @@ checksum = "59ffc96d18d0d7547083e5026dfdbb6661f6137c34607f54a1e6566933636f8d"
 dependencies = [
  "indoc",
  "libc",
- "oxdock-diagnostics",
- "oxdock-fs",
- "oxdock-parser",
- "oxdock-pipe",
- "oxdock-sys-test-utils",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-fs 0.47.0-alpha",
+ "oxdock-parser 0.47.0-alpha",
+ "oxdock-pipe 0.47.0-alpha",
+ "oxdock-sys-test-utils 0.47.0-alpha",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "oxdock-process"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "543c98ae12062be045e16d8bc4c1ab4f38bdf814e3fdbb9413fc481ba60bc7c5"
+dependencies = [
+ "indoc",
+ "libc",
+ "oxdock-diagnostics 0.49.0-alpha",
+ "oxdock-fs 0.49.0-alpha",
+ "oxdock-parser 0.49.0-alpha",
+ "oxdock-pipe 0.49.0-alpha",
+ "oxdock-sys-test-utils 0.49.0-alpha",
  "windows-sys 0.61.2",
 ]
 
@@ -2260,7 +2379,21 @@ checksum = "4a76984fc133e548e6f6d2f3d5dfd7fb7d44a746820f9bf7b4f7f7e2d8793e46"
 dependencies = [
  "anyhow",
  "libc",
- "oxdock-diagnostics",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "portable-pty",
+ "signal-hook",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "oxdock-pty"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2f15056bf1059283ab6f59204124fdb26f3e7d50fc17215acaa34f039c2e4744"
+dependencies = [
+ "anyhow",
+ "libc",
+ "oxdock-diagnostics 0.49.0-alpha",
  "portable-pty",
  "signal-hook",
  "windows-sys 0.61.2",
@@ -2273,7 +2406,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1126f5f1a16477bba2037e988c00c7282daa09a1884810e134c609e1e14a7884"
 dependencies = [
  "muxio-rpc-service",
- "oxdock-utils",
+ "oxdock-utils 0.47.0-alpha",
  "serde",
  "sha2",
 ]
@@ -2288,15 +2421,15 @@ dependencies = [
  "anyhow",
  "bytes",
  "hex",
- "oxdock-core",
- "oxdock-diagnostics",
- "oxdock-fs",
- "oxdock-func-macro",
+ "oxdock-core 0.47.0-alpha",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "oxdock-fs 0.47.0-alpha",
+ "oxdock-func-macro 0.47.0-alpha",
  "oxdock-net-plugin",
- "oxdock-parser",
- "oxdock-pipe",
- "oxdock-process",
- "oxdock-pty",
+ "oxdock-parser 0.47.0-alpha",
+ "oxdock-pipe 0.47.0-alpha",
+ "oxdock-process 0.47.0-alpha",
+ "oxdock-pty 0.47.0-alpha",
  "portable-pty",
  "rand",
  "russh",
@@ -2311,6 +2444,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ac1c74a18f544960d2c07d2f5bb3f08a5e9fcb76acee9436bd4a51b81b6bf522"
 
 [[package]]
+name = "oxdock-sys-test-utils"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2762b4ab446478ea1a5625cdecb1a821abaebe73be578cbdb8b31c1886926474"
+
+[[package]]
 name = "oxdock-utils"
 version = "0.47.0-alpha"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2318,7 +2457,20 @@ checksum = "1beeaa4fdd4ada3fc453b3a679c5a470424c399692ee8091a07db4abfb0d4ccb"
 dependencies = [
  "anyhow",
  "flate2",
- "oxdock-diagnostics",
+ "oxdock-diagnostics 0.47.0-alpha",
+ "sha2",
+ "tar",
+]
+
+[[package]]
+name = "oxdock-utils"
+version = "0.49.0-alpha"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cf3df9b271644b33a5cd7d801ea16fd74513a542aac6cadfd080d223ddab9a1c"
+dependencies = [
+ "anyhow",
+ "flate2",
+ "oxdock-diagnostics 0.49.0-alpha",
  "sha2",
  "tar",
 ]
@@ -2651,7 +2803,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3017,7 +3169,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3076,7 +3228,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3660,7 +3812,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4199,7 +4351,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
