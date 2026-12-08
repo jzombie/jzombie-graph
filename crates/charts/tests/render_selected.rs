@@ -412,15 +412,27 @@ fn selected_fragment_ranks_by_score_not_stars() {
     );
     // The badge itself: 1px stroke in the strip color, rounded.
     let badge = charts::render_language_badge_svg("Rust");
-    assert!(badge.contains("stroke=\"#dea584\""), "strip color:\n{badge}");
+    assert!(
+        badge.contains("stroke=\"#dea584\""),
+        "strip color:\n{badge}"
+    );
     assert!(badge.contains("stroke-width=\"1\""), "1px border:\n{badge}");
     assert!(badge.contains("rx=\"6\""), "rounded:\n{badge}");
     // Readable text: light stops keep the exact hex, dark stops lighten
     // to 4.5:1 against the black pill while the border stays exact.
-    assert!(badge.contains("fill=\"#dea584\">Rust</text>"), "light text exact:\n{badge}");
+    assert!(
+        badge.contains("fill=\"#dea584\">Rust</text>"),
+        "light text exact:\n{badge}"
+    );
     let docker = charts::render_language_badge_svg("Dockerfile");
-    assert!(docker.contains("stroke=\"#384d54\""), "dark border exact:\n{docker}");
-    assert!(!docker.contains("fill=\"#384d54\">Dockerfile</text>"), "dark text lightened:\n{docker}");
+    assert!(
+        docker.contains("stroke=\"#384d54\""),
+        "dark border exact:\n{docker}"
+    );
+    assert!(
+        !docker.contains("fill=\"#384d54\">Dockerfile</text>"),
+        "dark text lightened:\n{docker}"
+    );
     // The whole head line is bold — name and description read as one
     // title — and every row ends with a clearing break that contains
     // its floated radar (a short row would otherwise spill its float

@@ -2452,7 +2452,12 @@ pub fn lang_text_color(lang: &str) -> String {
             base_rgb.2 + t * (255.0 - base_rgb.2),
         );
         if (luminance(mixed) + 0.05) / 0.05 >= 4.5 {
-            return format!("#{:02X}{:02X}{:02X}", mixed.0.round() as u8, mixed.1.round() as u8, mixed.2.round() as u8);
+            return format!(
+                "#{:02X}{:02X}{:02X}",
+                mixed.0.round() as u8,
+                mixed.1.round() as u8,
+                mixed.2.round() as u8
+            );
         }
     }
     "#FFFFFF".to_string()
@@ -2474,7 +2479,8 @@ pub fn render_language_badge_svg(lang: &str) -> String {
     let mut text_w: f64 = 0.0;
     for c in lang.chars() {
         text_w += match c {
-            'i' | 'l' | 'I' | '.' | ',' | '\'' | '`' | ':' | ';' | '!' | '|' | '(' | ')' | '[' | ']' | '{' | '}' | '-' | '_' | '/' | '\\' | '"' => 3.9,
+            'i' | 'l' | 'I' | '.' | ',' | '\'' | '`' | ':' | ';' | '!' | '|' | '(' | ')' | '['
+            | ']' | '{' | '}' | '-' | '_' | '/' | '\\' | '"' => 3.9,
             'f' | 'r' | 't' | 'j' => 4.4,
             'm' | 'w' | 'M' | 'W' => 8.4,
             c if c.is_ascii_uppercase() => 7.0,
