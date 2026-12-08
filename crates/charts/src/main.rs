@@ -154,6 +154,27 @@ fn main() {
             eprintln!("writing {dest}: {e:#}");
             std::process::exit(1);
         }
+        // Language pills the fragment embeds: one badge per distinct
+        // primary language in the selection. Same lane so the fragment
+        // can never point at a file the lane didn't write.
+        match charts::render_language_badges(&text) {
+            Ok(badges) => {
+                for (stem, svg) in &badges {
+                    let dest = jzombie_graph::paths::language_badge(stem);
+                    if let Err(e) =
+                        jzombie_graph::output::write_file(std::path::Path::new(&dest), svg)
+                    {
+                        eprintln!("writing {dest}: {e:#}");
+                        std::process::exit(1);
+                    }
+                }
+                eprintln!("language pills: {} files", badges.len());
+            }
+            Err(e) => {
+                eprintln!("render error: {e:#}");
+                std::process::exit(1);
+            }
+        }
         return;
     }
     // Radar writes a family of SVGs — one per selected repo — and

@@ -1723,6 +1723,19 @@ pub fn render_selected_md(graph_json: &str) -> anyhow::Result<String> {
             ));
         }
 
+        // Bottom of the row: the language pill. One pill per row today
+        // (the graph carries the primary language only — a full
+        // per-repo breakdown would need the GitHub languages endpoint
+        // plus a schema change). Same hex the top-languages strip uses,
+        // 1px rounded border baked into the SVG (GitHub strips `style`,
+        // so CSS borders never survive), linked to the user-scoped
+        // language search — the common place showing every portfolio
+        // repo under that language. No `Unknown` pill, same rule as
+        // the strip.
+        if let Some(lang) = &row.language {
+            lines.push(format!("<sub>{}</sub>", language_pill(&row.owner, lang)));
+        }
+
         // Join with literal `<br>`: markdown needs a hard break inside a
         // list item, and GitHub keeps raw HTML tags. The row closes with
         // `<br clear="both">`: the radar floats right at ~165px tall, so
@@ -2372,9 +2385,156 @@ fn radar_img(
     ))
 }
 
+/// Common place for a language: every repo under it, user-scoped —
+/// same shape as the topic pills (`user:owner + topic:x`), so a pill
+/// click lands on the portfolio slice that speaks that language.
+/// `C++`/`C#`/spaced names are percent-encoded; spaced names ride
+/// quoted, which is what GitHub search expects.
+pub fn language_search_url(owner: &str, lang: &str) -> String {
+    let quoted = if lang
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '+' | '#' | '.' | '_'))
+    {
+        lang.to_string()
+    } else {
+        format!("\"{lang}\"")
+    };
+    let mut enc = String::with_capacity(quoted.len());
+    for b in quoted.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
+            enc.push(b as char);
+        } else {
+            enc.push_str(&format!("%{b:02X}"));
+        }
+    }
+    format!("https://github.com/search?q=user%3A{owner}+language%3A{enc}&type=repositories")
+}
+
+/// Readable text variant of a language color on the black pill.
+/// Border keeps the exact strip hex (identity); text lightens toward
+/// white only as far as needed for 4.5:1 against black, so dark stops
+/// like Dockerfile `#384d54` don't vanish. Light stops return
+/// unchanged.
+pub fn lang_text_color(lang: &str) -> String {
+    let base = lang_color(lang);
+    fn parse(hex: &str) -> Option<(f64, f64, f64)> {
+        let h = hex.strip_prefix('#')?;
+        if h.len() != 6 {
+            return None;
+        }
+        let r = u8::from_str_radix(&h[0..2], 16).ok()? as f64;
+        let g = u8::from_str_radix(&h[2..4], 16).ok()? as f64;
+        let b = u8::from_str_radix(&h[4..6], 16).ok()? as f64;
+        Some((r, g, b))
+    }
+    fn luminance(rgb: (f64, f64, f64)) -> f64 {
+        let lin = |c: f64| {
+            let s = c / 255.0;
+            if s <= 0.03928 {
+                s / 12.92
+            } else {
+                ((s + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        0.2126 * lin(rgb.0) + 0.7152 * lin(rgb.1) + 0.0722 * lin(rgb.2)
+    }
+    let Some(base_rgb) = parse(base) else {
+        return base.to_string();
+    };
+    if (luminance(base_rgb) + 0.05) / 0.05 >= 4.5 {
+        return base.to_string();
+    }
+    for i in 1..=20 {
+        let t = i as f64 / 20.0;
+        let mixed = (
+            base_rgb.0 + t * (255.0 - base_rgb.0),
+            base_rgb.1 + t * (255.0 - base_rgb.1),
+            base_rgb.2 + t * (255.0 - base_rgb.2),
+        );
+        if (luminance(mixed) + 0.05) / 0.05 >= 4.5 {
+            return format!("#{:02X}{:02X}{:02X}", mixed.0.round() as u8, mixed.1.round() as u8, mixed.2.round() as u8);
+        }
+    }
+    "#FFFFFF".to_string()
+}
+
+/// One language pill: name on black, 1px border in the same
+/// hex the top-languages strip uses, rounded (`rx`), text in that same
+/// hex. A committed SVG file (not inline `style` — GitHub strips
+/// `style`, and a bare `<img>` keeps no border) so the outline
+/// survives the sanitizer.
+pub fn render_language_badge_svg(lang: &str) -> String {
+    let color = lang_color(lang);
+    let text = lang_text_color(lang);
+    let label = xml_escape(lang);
+    // Per-char advance at 11px Helvetica/Arial: flat averages leave
+    // narrow-heavy names like Dockerfile with a fat right pad. Narrow
+    // glyphs bill less, wide ones more — still an estimate, but the
+    // remainder splits evenly via centered text so no side looks off.
+    let mut text_w: f64 = 0.0;
+    for c in lang.chars() {
+        text_w += match c {
+            'i' | 'l' | 'I' | '.' | ',' | '\'' | '`' | ':' | ';' | '!' | '|' | '(' | ')' | '[' | ']' | '{' | '}' | '-' | '_' | '/' | '\\' | '"' => 3.9,
+            'f' | 'r' | 't' | 'j' => 4.4,
+            'm' | 'w' | 'M' | 'W' => 8.4,
+            c if c.is_ascii_uppercase() => 7.0,
+            c if c.is_ascii_digit() => 6.1,
+            ' ' => 3.5,
+            _ => 5.6,
+        };
+    }
+    let w = (10.0 + text_w + 10.0).ceil();
+    let h = 20.0;
+    let cx = f1(w / 2.0);
+    format!(
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}\" height=\"{h}\" viewBox=\"0 0 {w} {h}\" role=\"img\" font-family=\"{family}\"><title>{label}</title><rect x=\"0.5\" y=\"0.5\" width=\"{inner_w}\" height=\"19\" rx=\"6\" fill=\"#000\" stroke=\"{color}\" stroke-width=\"1\"/><text x=\"{cx}\" y=\"14\" font-size=\"11\" text-anchor=\"middle\" fill=\"{text}\">{label}</text></svg>",
+        w = f1(w),
+        h = f1(h),
+        inner_w = f1(w - 1.0),
+        family = palette::family(),
+    )
+}
+
+/// Pill family for the selected rows: one badge per distinct primary
+/// language in the selection. Same rows the fragment lists, so an
+/// embedded pill can never point at a file the lane didn't write.
+pub fn render_language_badges(graph_json: &str) -> anyhow::Result<Vec<(String, String)>> {
+    let graph = jzombie_graph::graph::Graph::from_json(graph_json)?;
+    let rows = selected_rows(&graph);
+    let mut seen = std::collections::BTreeSet::new();
+    let mut out = vec![];
+    for row in &rows {
+        if let Some(lang) = &row.language
+            && seen.insert(lang.clone())
+        {
+            let stem = jzombie_graph::paths::language_badge_stem(lang);
+            out.push((stem, render_language_badge_svg(lang)));
+        }
+    }
+    Ok(out)
+}
+
+/// Bottom-of-row language pill: name on black, 1px rounded border in
+/// the strip color with text in a readable variant of it (exact hex
+/// when it already contrasts, otherwise lightened to 4.5:1 — dark
+/// stops like Dockerfile would vanish at exact hex on black), linked to the
+/// user-scoped language search so a click shows every portfolio repo
+/// under that language. Skipped when the repo reports no language —
+/// no `Unknown` pill, same rule as the strip.
+fn language_pill(owner: &str, lang: &str) -> String {
+    let stem = jzombie_graph::paths::language_badge_stem(lang);
+    format!(
+        "<a href=\"{search}\"><img src=\"{src}\" height=\"20\" align=\"absmiddle\" alt=\"{label} language\"></a>",
+        search = language_search_url(owner, lang),
+        src = jzombie_graph::paths::language_badge_url(&stem),
+        label = xml_escape(lang),
+    )
+}
+
 /// Linguist language colors for a language dot; unknown maps to the
-/// same `#333` fallback the reference uses.
-fn lang_color(lang: &str) -> &'static str {
+/// same `#333` fallback the reference uses. Public so language pills
+/// wear exactly the colors the top-languages strip uses — one source.
+pub fn lang_color(lang: &str) -> &'static str {
     match lang {
         "Rust" => "#dea584",
         // Lightened from linguist #3178c6: Python's #3572A5 sits next to

@@ -384,6 +384,43 @@ fn selected_fragment_ranks_by_score_not_stars() {
         "topic linked to a user-scoped search"
     );
     assert!(md.contains("+2 more"), "topics cap at four");
+    // Bottom-of-row language pills: same hex the top-languages strip
+    // uses, 1px rounded border baked into the SVG (GitHub strips
+    // `style`), linked to the user-scoped language search — the common
+    // place showing every repo under that language. Pill only, no label.
+    assert!(
+        md.contains("<sub><a href=\"https://github.com/search?q=user%3Ame+language%3ARust&type=repositories\"><img src=\"dashboard/indicators/lang-rust.svg\""),
+        "Rust pill links to the language search:\n{md}"
+    );
+    assert!(
+        md.contains("height=\"20\" align=\"absmiddle\" alt=\"Rust language\""),
+        "pill sized and centered like the heat badge:\n{md}"
+    );
+    // `r5` reports no language: no pill, no `Unknown` slot — same rule
+    // as the strip.
+    let r5_item = &md[pos("me/r5")..pos("me/r8")];
+    assert!(!r5_item.contains("lang-"), "no pill without a language");
+    assert!(!md.contains("Unknown"), "unknown languages stay out");
+    // Encoding: `C++`/`C#` keep their symbols, spaced names ride quoted.
+    assert_eq!(
+        charts::language_search_url("me", "C++"),
+        "https://github.com/search?q=user%3Ame+language%3AC%2B%2B&type=repositories"
+    );
+    assert_eq!(
+        charts::language_search_url("me", "Vim script"),
+        "https://github.com/search?q=user%3Ame+language%3A%22Vim%20script%22&type=repositories"
+    );
+    // The badge itself: 1px stroke in the strip color, rounded.
+    let badge = charts::render_language_badge_svg("Rust");
+    assert!(badge.contains("stroke=\"#dea584\""), "strip color:\n{badge}");
+    assert!(badge.contains("stroke-width=\"1\""), "1px border:\n{badge}");
+    assert!(badge.contains("rx=\"6\""), "rounded:\n{badge}");
+    // Readable text: light stops keep the exact hex, dark stops lighten
+    // to 4.5:1 against the black pill while the border stays exact.
+    assert!(badge.contains("fill=\"#dea584\">Rust</text>"), "light text exact:\n{badge}");
+    let docker = charts::render_language_badge_svg("Dockerfile");
+    assert!(docker.contains("stroke=\"#384d54\""), "dark border exact:\n{docker}");
+    assert!(!docker.contains("fill=\"#384d54\">Dockerfile</text>"), "dark text lightened:\n{docker}");
     // The whole head line is bold — name and description read as one
     // title — and every row ends with a clearing break that contains
     // its floated radar (a short row would otherwise spill its float
