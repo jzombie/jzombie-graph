@@ -466,6 +466,21 @@
             "$ref": "#/$defs/RecentPr"
           }
         },
+        "recent_releases": {
+          "description": "Sampled releases (GraphQL, created-desc, capped at 10) with\ntheir attached artifacts (capped at 20 each). What shipped and\nas what downloads — display plus agent distribution signal,\nnever scored.",
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RecentRelease"
+          }
+        },
+        "releases_total": {
+          "description": "Total releases on the repo (GraphQL `releases.totalCount`).\nDisplay only, never scored.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
         "size_kb": {
           "type": "integer",
           "format": "uint32",
@@ -583,6 +598,95 @@
         "branch",
         "base",
         "state"
+      ]
+    },
+    "RecentRelease": {
+      "description": "A sampled release: what shipped, when, and as what artifacts.\nDisplay plus agent release signal — the distribution outside the\ncode, minable straight from the JSON. Never scored.",
+      "type": "object",
+      "properties": {
+        "assets": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ReleaseAsset"
+          }
+        },
+        "assets_total": {
+          "description": "Total assets on the release (the query caps `assets`, so this\nrecords truncation — same shape as `open_issues` vs sampled lists).",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "is_draft": {
+          "type": "boolean"
+        },
+        "is_prerelease": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "tag_name": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "tag_name"
+      ]
+    },
+    "ReleaseAsset": {
+      "description": "One file attached to a GitHub release (binary tarball, installer,\nchecksum, …). Display plus distribution signal — what ships as a\ndownloadable artifact, minable straight from the JSON. Never scored.",
+      "type": "object",
+      "properties": {
+        "content_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "download_count": {
+          "description": "Times this asset was downloaded (GitHub `downloadCount`).",
+          "type": "integer",
+          "format": "uint32",
+          "default": 0,
+          "minimum": 0
+        },
+        "download_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "size": {
+          "description": "File size in bytes (GitHub `size`).",
+          "type": "integer",
+          "format": "uint64",
+          "default": 0,
+          "minimum": 0
+        }
+      },
+      "required": [
+        "name"
       ]
     },
     "VelocityScope": {

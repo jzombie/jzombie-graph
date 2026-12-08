@@ -1065,6 +1065,27 @@ const SELECTED_TOPN: usize = 9;
 /// One list row: everything the fragment prints, shaped in Rust so the
 /// renderer below carries no graph access.
 #[derive(Debug, Clone, PartialEq)]
+struct ReleaseLink {
+    /// Newest sampled tag in this title series.
+    tag: String,
+    /// Release page; `None` falls back to `{repo}/releases` at render.
+    url: Option<String>,
+    /// Attached files on that tag (the query caps assets, same as
+    /// everywhere else). Prints only for single-series rows, where it
+    /// can't misattribute.
+    assets_total: u32,
+}
+
+/// Series key: tag text before the first ASCII digit (`qemu-v11.1.4`
+/// -> `qemu-v`, `drivers-20261207` -> `drivers-`, `v0.49.0-alpha` ->
+/// `v`). Digit-leading tags share the empty key — unprefixed versions
+/// of one product. Newest sample per key wins, sample order kept.
+fn release_series_key(tag: &str) -> &str {
+    let idx = tag.find(|c: char| c.is_ascii_digit()).unwrap_or(tag.len());
+    &tag[..idx]
+}
+
+#[derive(Debug, Clone, PartialEq)]
 struct SelectedRow {
     /// Canonical `owner/repo` id — the radar file stem derives from it,
     /// so the fragment and the radar file family can never disagree.
@@ -1130,6 +1151,13 @@ struct SelectedRow {
     /// rendered — this is a dashboard, not a `git log`.
     prs_total: usize,
     prs_states: Vec<(String, usize)>,
+    /// Release distribution: repo-wide total plus the newest sampled
+    /// tag per title series. Multi-line shippers carry several
+    /// (`qemu-*` vs `drivers-*` vs `wimlib-*`); single-line repos
+    /// collapse to one entry. Empty when the repo ships no releases.
+    /// Display only, never scored.
+    releases_total: u32,
+    release_series: Vec<ReleaseLink>,
     /// Sampled planning threads: captured total and state counts.
     /// Titles are never rendered.
     issues_total: usize,
@@ -1247,6 +1275,7 @@ fn selected_rows(graph: &jzombie_graph::graph::Graph) -> Vec<SelectedRow> {
         .iter()
         .filter(|nd| {
             !nd.private
+                && !nd.fork
                 && jzombie_graph::graph::is_own_work(nd)
                 && nd.commits_30d > 0
                 && !is_profile_repo(&nd.id)
@@ -1356,6 +1385,21 @@ fn selected_rows(graph: &jzombie_graph::graph::Graph) -> Vec<SelectedRow> {
                 label_colors: nd.issue_label_colors.clone(),
                 prs_total,
                 prs_states,
+                releases_total: nd.releases_total,
+                release_series: {
+                    let mut seen = std::collections::BTreeSet::new();
+                    let mut series = vec![];
+                    for r in &nd.recent_releases {
+                        if seen.insert(release_series_key(&r.tag_name).to_string()) {
+                            series.push(ReleaseLink {
+                                tag: r.tag_name.clone(),
+                                url: r.url.clone(),
+                                assets_total: r.assets_total,
+                            });
+                        }
+                    }
+                    series
+                },
                 issues_total,
                 issues_states,
                 ci: nd.ci_usage_30d.clone(),
@@ -1415,6 +1459,52 @@ pub fn render_selected_md(graph_json: &str) -> anyhow::Result<String> {
         // flows around the float, and the float keeps its width on
         // mobile where a table column would surrender it.
         let mut lines: Vec<String> = vec![format!("- {head} {radar}")];
+        // Release distribution rides directly under the head line, not
+        // buried with the metrics: newest sampled tag per title series
+        // plus a link to the full index. Display only, never scored.
+        // Skipped entirely when the repo ships no releases, so empty
+        // rows don't grow a line that says nothing. The file count
+        // prints only for single-series rows, where it can't
+        // misattribute across product lines.
+        if row.releases_total > 0 {
+            let index = format!("{}/releases", row.url);
+            let label = format!("[releases ({})]({index})", row.releases_total);
+            let mut body = String::new();
+            if !row.release_series.is_empty() {
+                let mut tags: Vec<String> = row
+                    .release_series
+                    .iter()
+                    .take(3)
+                    .map(|link| {
+                        let href = link.url.clone().unwrap_or_else(|| index.clone());
+                        format!("[{}]({href})", link.tag)
+                    })
+                    .collect();
+                if row.release_series.len() > 3 {
+                    tags.push(format!("+{} more", row.release_series.len() - 3));
+                }
+                body = tags.join(" · ");
+                if row.release_series.len() == 1
+                    && let Some(link) = row.release_series.first()
+                    && link.assets_total > 0
+                {
+                    body.push_str(&format!(
+                        " · {} {}",
+                        link.assets_total,
+                        if link.assets_total == 1 {
+                            "file"
+                        } else {
+                            "files"
+                        }
+                    ));
+                }
+            }
+            lines.push(if body.is_empty() {
+                format!("<sub>{label}</sub>")
+            } else {
+                format!("<sub>{label}: {body}</sub>")
+            });
+        }
         // Topics capped: the first N links carry the architecture, the
         // rest collapse to a `+N more` count instead of nine search links
         // that bury the metrics.
@@ -1458,6 +1548,8 @@ pub fn render_selected_md(graph_json: &str) -> anyhow::Result<String> {
                 lines.push(format!("<sub>{joined}</sub>"));
             }
         }
+
+        // One classification line: what the repo *is* and how it
 
         // One classification line: what the repo *is* and how it
         // *stands*. Back in a list (not a table cell) pipes are safe
@@ -3179,6 +3271,8 @@ mod tests {
                 visible_reason: None,
                 layer: std::collections::BTreeSet::from([Layer::Isolated]),
                 has_default_binary: false,
+                releases_total: 0,
+                recent_releases: vec![],
                 ci_usage_30d: Default::default(),
                 issue_label_colors: Default::default(),
             })
@@ -3242,6 +3336,8 @@ mod tests {
                 visible_reason: None,
                 layer: std::collections::BTreeSet::from([Layer::Isolated]),
                 has_default_binary: false,
+                releases_total: 0,
+                recent_releases: vec![],
                 ci_usage_30d: Default::default(),
                 issue_label_colors: Default::default(),
             })
@@ -3284,6 +3380,16 @@ mod tests {
         // Repo names can't contain these, but the emitter must be safe anyway.
         assert_eq!(xml_escape("a&b<c>"), "a&amp;b&lt;c&gt;");
         assert_eq!(f1(12.345), "12.3");
+    }
+
+    #[test]
+    fn release_series_key_splits_title_lines() {
+        assert_eq!(release_series_key("qemu-v11.1.4"), "qemu-v");
+        assert_eq!(release_series_key("drivers-20261207"), "drivers-");
+        assert_eq!(release_series_key("wimlib-v1.14.5-54"), "wimlib-v");
+        // Single-line repos collapse: every versioned tag shares `v`.
+        assert_eq!(release_series_key("v0.49.0-alpha"), "v");
+        assert_eq!(release_series_key("v0.48.0-alpha"), "v");
     }
 
     #[test]
@@ -3693,6 +3799,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         };
@@ -3796,6 +3904,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: if ci {
                 jzombie_graph::graph::CiUsage {
                     runs_sampled: 2,
@@ -3876,6 +3986,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         }];
@@ -3953,6 +4065,8 @@ mod tests {
             visible_reason: None,
             layer: tags.iter().copied().collect(),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         };
@@ -4033,6 +4147,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         };
@@ -4171,6 +4287,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         };
@@ -4358,6 +4476,8 @@ mod tests {
                     recent_prs: vec![],
                     layer: std::collections::BTreeSet::from([Layer::Isolated]),
                     has_default_binary: false,
+                    releases_total: 0,
+                    recent_releases: vec![],
                     ci_usage_30d: Default::default(),
                     issue_label_colors: Default::default(),
                 }

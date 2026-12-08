@@ -80,6 +80,8 @@ fn node(
         visible_reason: None,
         layer: std::collections::BTreeSet::from([Layer::Isolated]),
         has_default_binary: false,
+        releases_total: 0,
+        recent_releases: vec![],
         ci_usage_30d: Default::default(),
         issue_label_colors: Default::default(),
     }
@@ -225,8 +227,9 @@ fn eleven() -> Vec<Node> {
             comments: 9,
         },
     ];
-    // A diverged fork: own work, and the row says so. `r6`, not a row
-    // the ordering assertions pin.
+    // A diverged fork: still an importer (its edge counts toward
+    // `r0`'s reuse), but never a listed row — the slot goes to the
+    // next original repo.
     nodes[6].fork = true;
     nodes[6].upstream = Some("other/Quiet".into());
     nodes[6].ahead_by = Some(12);
@@ -275,8 +278,13 @@ fn selected_fragment_ranks_by_score_not_stars() {
     let r2 = pos("me/r2");
     let r1 = pos("me/r1");
     assert!(r0 < r2 && r2 < r1, "score order, not star order");
-    // Top-9 cut: the tail never renders.
-    assert!(!md.contains("me/r9"), "cut tail");
+    // Forks never list, even diverged ones: `r6` still imports `r0`
+    // (its edge counts), but the slot goes to the next original repo.
+    // Eleven nodes minus one fork leaves ten eligible, so only the
+    // last tail drops.
+    assert!(!md.contains("me/r6"), "forks never list");
+    assert!(!md.contains("fork of"), "no fork annotation");
+    assert!(md.contains("me/r9"), "freed slot goes to the next original");
     assert!(!md.contains("me/r10"), "cut tail");
     // Floated list: one bullet per row, radar pinned right at its
     // configured width at any viewport. A markdown table lets the text
@@ -319,10 +327,6 @@ fn selected_fragment_ranks_by_score_not_stars() {
     // No fixture node carries llms.txt, so no row prints a docs
     // segment at all.
     assert!(!md.contains("docs:"), "docs audit stays out:\n{md}");
-    assert!(
-        md.contains("fork of other/Quiet (+12 own commits)"),
-        "diverged fork says so"
-    );
     // Proof line: backlog closes its own group now — reuse rides
     // branched under the classification line above.
     assert!(
@@ -449,6 +453,90 @@ fn selected_fragment_emits_ci_badges_per_label_set() {
         md.matches("<sub>CI/30d:").count(),
         1,
         "only CI rows grow a line"
+    );
+}
+
+#[test]
+fn selected_fragment_links_newest_release() {
+    use jzombie_graph::graph::{RecentRelease, ReleaseAsset};
+    let mut nodes = eleven();
+    // `r0` ships: newest sampled tag linked, repo-wide total plus
+    // attached file count. `r1` ships nothing — no releases line.
+    nodes[0].releases_total = 37;
+    nodes[0].recent_releases = vec![RecentRelease {
+        tag_name: "v0.49.0-alpha".into(),
+        name: None,
+        published_at: None,
+        is_draft: false,
+        is_prerelease: false,
+        url: Some("https://github.com/me/r0/releases/tag/v0.49.0-alpha".into()),
+        assets: vec![ReleaseAsset {
+            name: "r0.tar.gz".into(),
+            size: 100,
+            content_type: None,
+            download_url: None,
+            download_count: 0,
+        }],
+        assets_total: 14,
+    }];
+    let g = jzombie_graph::output::render_json(&Graph::new(nodes, vec![])).unwrap();
+    let md = charts::render_selected_md(&g).unwrap();
+    assert!(
+        md.contains("[releases (37)](https://github.com/me/r0/releases): [v0.49.0-alpha](https://github.com/me/r0/releases/tag/v0.49.0-alpha) · 14 files"),
+        "newest tag linked with total, index, and file count:\n{md}"
+    );
+    assert_eq!(
+        md.matches("releases (").count(),
+        1,
+        "only shipping rows grow a line"
+    );
+    assert!(
+        md.find("[releases (37)]").expect("releases line")
+            < md.find("crates.io/crates/r0").expect("homepage discovery"),
+        "releases line rides directly under the head, above discovery"
+    );
+}
+
+#[test]
+fn selected_fragment_links_each_release_series() {
+    use jzombie_graph::graph::{RecentRelease, ReleaseAsset};
+    let mut nodes = eleven();
+    // Multi-line shipper: qemu vs drivers vs wimlib interleave by
+    // date, so the newest-three-tags view would hide wimlib. One link
+    // per title series instead, no file count (it can't attribute
+    // across product lines).
+    let release = |tag: &str| RecentRelease {
+        tag_name: tag.into(),
+        name: None,
+        published_at: None,
+        is_draft: false,
+        is_prerelease: false,
+        url: Some(format!("https://github.com/me/r0/releases/tag/{tag}")),
+        assets: vec![ReleaseAsset {
+            name: "x".into(),
+            size: 1,
+            content_type: None,
+            download_url: None,
+            download_count: 0,
+        }],
+        assets_total: 11,
+    };
+    nodes[0].releases_total = 27;
+    nodes[0].recent_releases = vec![
+        release("qemu-v11.1.4"),
+        release("drivers-20261207"),
+        release("qemu-v11.1.3-70"),
+        release("wimlib-v1.14.5-54"),
+    ];
+    let g = jzombie_graph::output::render_json(&Graph::new(nodes, vec![])).unwrap();
+    let md = charts::render_selected_md(&g).unwrap();
+    assert!(
+        md.contains("[releases (27)](https://github.com/me/r0/releases): [qemu-v11.1.4](https://github.com/me/r0/releases/tag/qemu-v11.1.4) · [drivers-20261207](https://github.com/me/r0/releases/tag/drivers-20261207) · [wimlib-v1.14.5-54](https://github.com/me/r0/releases/tag/wimlib-v1.14.5-54)"),
+        "newest tag per series plus index link, sample order:\n{md}"
+    );
+    assert!(
+        !md.contains("11 files"),
+        "no file count across product lines:\n{md}"
     );
 }
 

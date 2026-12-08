@@ -1,9 +1,10 @@
 ---
 source: tests/snapshot_graph.rs
+assertion_line: 215
 expression: "&pub_g"
 ---
 {
-  "schema_version": 11,
+  "schema_version": 12,
   "generated_at": "1970-01-01T00:00:00Z",
   "velocity_scope": "all",
   "nodes": [
@@ -72,6 +73,8 @@ expression: "&pub_g"
         }
       ],
       "recent_prs": [],
+      "releases_total": 0,
+      "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 0,
         "jobs": 0,
@@ -119,6 +122,8 @@ expression: "&pub_g"
       "issue_label_colors": {},
       "branch_heat": [],
       "recent_prs": [],
+      "releases_total": 0,
+      "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 0,
         "jobs": 0,
@@ -166,6 +171,8 @@ expression: "&pub_g"
       "issue_label_colors": {},
       "branch_heat": [],
       "recent_prs": [],
+      "releases_total": 0,
+      "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 0,
         "jobs": 0,
@@ -213,6 +220,8 @@ expression: "&pub_g"
       "issue_label_colors": {},
       "branch_heat": [],
       "recent_prs": [],
+      "releases_total": 0,
+      "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 0,
         "jobs": 0,

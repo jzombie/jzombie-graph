@@ -620,10 +620,14 @@ pub struct IssueComment {
 /// resolution traffic never hides as backlog attention.
 /// `recent_issues` carries the sampled threads (labels + comments);
 /// the score reads comment volume only — labels are logged, never scored.
+/// `recent_releases` carries the sampled releases with their attached
+/// artifacts (same call, no new requests); display only, never scored.
 #[derive(Debug, Clone, Default)]
 pub struct RepoVelocity {
     pub branches: Vec<BranchVelocity>,
     pub prs: Vec<crate::graph::RecentPr>,
+    pub releases_total: u32,
+    pub releases: Vec<crate::graph::RecentRelease>,
     pub issues_open_1d: u32,
     pub issues_open_5d: u32,
     pub issues_open_15d: u32,
@@ -698,6 +702,27 @@ const VELOCITY_QUERY_TEMPLATE: &str = r#"query($owner: String!, $name: String!__
         headRefName
         baseRefName
         state
+      }
+    }
+    releases: releases(first: 10, orderBy: {field: CREATED_AT, direction: DESC}) {
+      totalCount
+      nodes {
+        tagName
+        name
+        publishedAt
+        isDraft
+        isPrerelease
+        url
+        releaseAssets(first: 20) {
+          totalCount
+          nodes {
+            name
+            size
+            contentType
+            downloadUrl
+            downloadCount
+          }
+        }
       }
     }
   }
@@ -783,6 +808,8 @@ impl GitHubClient {
         Ok(RepoVelocity {
             branches: parse_branch_velocities(&value)?,
             prs: parse_recent_prs(&value),
+            releases_total: parse_releases_total(&value),
+            releases: parse_recent_releases(&value),
             issues_open_1d: issues[0],
             issues_open_5d: issues[1],
             issues_open_15d: issues[2],
@@ -975,6 +1002,98 @@ fn parse_recent_prs(value: &serde_json::Value) -> Vec<crate::graph::RecentPr> {
                 .and_then(|s| s.as_str())
                 .unwrap_or_default()
                 .to_string(),
+        });
+    }
+    out
+}
+
+/// Total releases on the repo (`releases.totalCount`). Missing block
+/// reads 0 — old fixtures and lean responses never fail the velocity
+/// they ride with.
+fn parse_releases_total(value: &serde_json::Value) -> u32 {
+    value
+        .pointer("/data/repository/releases/totalCount")
+        .and_then(|c| c.as_u64())
+        .map(|c| c.min(u32::MAX as u64) as u32)
+        .unwrap_or(0)
+}
+
+/// Pure parse for the releases connection: tag + name + publish date +
+/// draft/prerelease flags + url + attached artifacts, newest first.
+/// Lenient (skips blank tags) — a bad release node must not fail the
+/// velocity it rode in with. Missing connection is no releases.
+fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentRelease> {
+    let mut out = vec![];
+    let nodes = value
+        .pointer("/data/repository/releases/nodes")
+        .and_then(|n| n.as_array());
+    for n in nodes.into_iter().flatten() {
+        let Some(tag) = n.get("tagName").and_then(|s| s.as_str()) else {
+            continue;
+        };
+        if tag.is_empty() {
+            continue;
+        }
+        let assets: Vec<crate::graph::ReleaseAsset> = n
+            .pointer("/releaseAssets/nodes")
+            .and_then(|a| a.as_array())
+            .map(|arr| {
+                arr.iter()
+                    .filter_map(|a| {
+                        let name = a.get("name").and_then(|s| s.as_str())?;
+                        if name.is_empty() {
+                            return None;
+                        }
+                        Some(crate::graph::ReleaseAsset {
+                            name: name.to_string(),
+                            size: a.get("size").and_then(|v| v.as_u64()).unwrap_or(0),
+                            content_type: a
+                                .get("contentType")
+                                .and_then(|s| s.as_str())
+                                .filter(|s| !s.is_empty())
+                                .map(|s| s.to_string()),
+                            download_url: a
+                                .get("downloadUrl")
+                                .and_then(|s| s.as_str())
+                                .filter(|s| !s.is_empty())
+                                .map(|s| s.to_string()),
+                            download_count: a
+                                .get("downloadCount")
+                                .and_then(|v| v.as_u64())
+                                .map(|v| v.min(u32::MAX as u64) as u32)
+                                .unwrap_or(0),
+                        })
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        out.push(crate::graph::RecentRelease {
+            tag_name: tag.to_string(),
+            name: n
+                .get("name")
+                .and_then(|s| s.as_str())
+                .filter(|s| !s.is_empty())
+                .map(|s| s.to_string()),
+            published_at: n
+                .get("publishedAt")
+                .and_then(|s| s.as_str())
+                .and_then(|s| s.parse::<DateTime<Utc>>().ok()),
+            is_draft: n.get("isDraft").and_then(|b| b.as_bool()).unwrap_or(false),
+            is_prerelease: n
+                .get("isPrerelease")
+                .and_then(|b| b.as_bool())
+                .unwrap_or(false),
+            url: n
+                .get("url")
+                .and_then(|s| s.as_str())
+                .filter(|s| !s.is_empty())
+                .map(|s| s.to_string()),
+            assets_total: n
+                .pointer("/releaseAssets/totalCount")
+                .and_then(|v| v.as_u64())
+                .map(|v| v.min(u32::MAX as u64) as u32)
+                .unwrap_or(assets.len().min(u32::MAX as usize) as u32),
+            assets,
         });
     }
     out
@@ -1260,6 +1379,47 @@ mod tests {
     }
 
     #[test]
+    fn recent_releases_parse_tags_and_assets() {
+        use super::{parse_recent_releases, parse_releases_total};
+        let v = serde_json::json!({
+            "data": {"repository": {"releases": {"totalCount": 37, "nodes": [
+                {"tagName": "v0.49.0-alpha", "name": "0.49.0-alpha",
+                 "publishedAt": "2026-12-01T19:47:43Z",
+                 "isDraft": false, "isPrerelease": false,
+                 "url": "https://github.com/me/a/releases/tag/v0.49.0-alpha",
+                 "releaseAssets": {"totalCount": 2, "nodes": [
+                     {"name": "a.tar.gz", "size": 100,
+                      "contentType": "application/x-gtar",
+                      "downloadUrl": "https://example.com/a.tar.gz",
+                      "downloadCount": 224},
+                     {"name": "", "size": 1, "contentType": "x",
+                      "downloadUrl": "https://example.com/b", "downloadCount": 1},
+                 ]}},
+                {"tagName": "", "name": "blank", "publishedAt": null,
+                 "isDraft": false, "isPrerelease": false, "url": null,
+                 "releaseAssets": {"totalCount": 0, "nodes": []}},
+                {"tagName": "v0.48.0-alpha", "name": null, "publishedAt": "not-a-date",
+                 "isDraft": true, "isPrerelease": true, "url": null,
+                 "releaseAssets": {"totalCount": 0, "nodes": []}},
+            ]}}}
+        });
+        assert_eq!(parse_releases_total(&v), 37);
+        let got = parse_recent_releases(&v);
+        // Blank tag drops out; bad date reads as unpublished.
+        assert_eq!(got.len(), 2);
+        assert_eq!(got[0].tag_name, "v0.49.0-alpha");
+        assert_eq!(got[0].assets.len(), 1, "blank asset name drops");
+        assert_eq!(got[0].assets[0].download_count, 224);
+        assert_eq!(got[0].assets_total, 2);
+        assert!(got[1].published_at.is_none());
+        assert!(got[1].is_draft && got[1].is_prerelease);
+        // Missing block is no releases and zero total, not an error.
+        let bare = serde_json::json!({"data": {"repository": {}}});
+        assert!(parse_recent_releases(&bare).is_empty());
+        assert_eq!(parse_releases_total(&bare), 0);
+    }
+
+    #[test]
     fn recent_issues_parse_threads_labels_comments() {
         use super::{parse_issue_windows, parse_recent_issues};
         let v = serde_json::json!({
@@ -1374,6 +1534,11 @@ mod tests {
                 "recentIssues",
                 "createdAt",
                 "author { login }",
+                "releases(first: 10",
+                "releaseAssets(first: 20)",
+                "tagName",
+                "downloadUrl",
+                "downloadCount",
             ] {
                 assert!(qv.contains(want), "{want}");
             }
