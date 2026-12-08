@@ -620,8 +620,9 @@ pub struct IssueComment {
 /// resolution traffic never hides as backlog attention.
 /// `recent_issues` carries the sampled threads (labels + comments);
 /// the score reads comment volume only — labels are logged, never scored.
-/// `recent_releases` carries the sampled releases with their attached
-/// artifacts (same call, no new requests); display only, never scored.
+/// `recent_releases` carries the sampled releases with their notes body
+/// and attached artifacts (same call, no new requests); display only,
+/// never scored.
 #[derive(Debug, Clone, Default)]
 pub struct RepoVelocity {
     pub branches: Vec<BranchVelocity>,
@@ -709,6 +710,7 @@ const VELOCITY_QUERY_TEMPLATE: &str = r#"query($owner: String!, $name: String!__
       nodes {
         tagName
         name
+        description
         publishedAt
         isDraft
         isPrerelease
@@ -1018,10 +1020,11 @@ fn parse_releases_total(value: &serde_json::Value) -> u32 {
         .unwrap_or(0)
 }
 
-/// Pure parse for the releases connection: tag + name + publish date +
-/// draft/prerelease flags + url + attached artifacts, newest first.
-/// Lenient (skips blank tags) — a bad release node must not fail the
-/// velocity it rode in with. Missing connection is no releases.
+/// Pure parse for the releases connection: tag + name + notes body +
+/// publish date + draft/prerelease flags + url + attached artifacts,
+/// newest first. Lenient (skips blank tags) — a bad release node must
+/// not fail the velocity it rode in with. Missing connection is no
+/// releases.
 fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentRelease> {
     let mut out = vec![];
     let nodes = value
@@ -1073,6 +1076,11 @@ fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentR
                 .get("name")
                 .and_then(|s| s.as_str())
                 .filter(|s| !s.is_empty())
+                .map(|s| s.to_string()),
+            description: n
+                .get("description")
+                .and_then(|s| s.as_str())
+                .filter(|s| !s.trim().is_empty())
                 .map(|s| s.to_string()),
             published_at: n
                 .get("publishedAt")
@@ -1384,6 +1392,7 @@ mod tests {
         let v = serde_json::json!({
             "data": {"repository": {"releases": {"totalCount": 37, "nodes": [
                 {"tagName": "v0.49.0-alpha", "name": "0.49.0-alpha",
+                 "description": "## [0.49.0-alpha] - 2026-12-01\n\n### Added\n\n- Key-path projections",
                  "publishedAt": "2026-12-01T19:47:43Z",
                  "isDraft": false, "isPrerelease": false,
                  "url": "https://github.com/me/a/releases/tag/v0.49.0-alpha",
@@ -1408,11 +1417,16 @@ mod tests {
         // Blank tag drops out; bad date reads as unpublished.
         assert_eq!(got.len(), 2);
         assert_eq!(got[0].tag_name, "v0.49.0-alpha");
+        assert_eq!(
+            got[0].description.as_deref(),
+            Some("## [0.49.0-alpha] - 2026-12-01\n\n### Added\n\n- Key-path projections")
+        );
         assert_eq!(got[0].assets.len(), 1, "blank asset name drops");
         assert_eq!(got[0].assets[0].download_count, 224);
         assert_eq!(got[0].assets_total, 2);
         assert!(got[1].published_at.is_none());
         assert!(got[1].is_draft && got[1].is_prerelease);
+        assert!(got[1].description.is_none(), "missing notes read as none");
         // Missing block is no releases and zero total, not an error.
         let bare = serde_json::json!({"data": {"repository": {}}});
         assert!(parse_recent_releases(&bare).is_empty());
@@ -1537,6 +1551,7 @@ mod tests {
                 "releases(first: 10",
                 "releaseAssets(first: 20)",
                 "tagName",
+                "description",
                 "downloadUrl",
                 "downloadCount",
             ] {

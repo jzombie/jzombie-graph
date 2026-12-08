@@ -466,6 +466,7 @@ fn selected_fragment_links_newest_release() {
     nodes[0].recent_releases = vec![RecentRelease {
         tag_name: "v0.49.0-alpha".into(),
         name: None,
+        description: None,
         published_at: None,
         is_draft: false,
         is_prerelease: false,
@@ -508,6 +509,7 @@ fn selected_fragment_links_each_release_series() {
     let release = |tag: &str| RecentRelease {
         tag_name: tag.into(),
         name: None,
+        description: None,
         published_at: None,
         is_draft: false,
         is_prerelease: false,

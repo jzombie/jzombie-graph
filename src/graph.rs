@@ -165,6 +165,11 @@ pub struct RecentRelease {
     pub tag_name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// Full release notes body (GitHub `description` markdown). Stored
+    /// verbatim, untruncated — no anticipated 50 KB changelogs here, and
+    /// the JSON is the minable record. Renderers truncate for display.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub published_at: Option<DateTime<Utc>>,
     #[serde(default, skip_serializing_if = "is_false")]
