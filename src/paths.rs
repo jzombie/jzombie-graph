@@ -140,6 +140,43 @@ pub fn indicator_badge(name: &str) -> String {
     format!("{INDICATORS_DIR}/{name}.svg")
 }
 
+/// One-off badge file for a language pill. Selected rows embed these;
+/// the top-languages strip is the source of the colors.
+pub fn language_badge(stem: &str) -> String {
+    format!("{INDICATORS_DIR}/{stem}.svg")
+}
+
+/// File stem for a language pill: `Rust` -> `lang-rust`,
+/// `C++` -> `lang-c-plusplus`, `Vim script` -> `lang-vim-script`.
+/// Lowercased, `++`/`#` spelled out so C++/C#/C never collide, then
+/// any other non-alphanumeric run becomes one `-`.
+pub fn language_badge_stem(lang: &str) -> String {
+    let lower = lang.to_lowercase();
+    let spelled = lower.replace("++", "-plusplus").replace('#', "-sharp");
+    let mut slug = String::new();
+    let mut dash = false;
+    for c in spelled.chars() {
+        if c.is_ascii_alphanumeric() {
+            slug.push(c);
+            dash = false;
+        } else if !dash {
+            slug.push('-');
+            dash = true;
+        }
+    }
+    let slug = slug.trim_matches('-');
+    format!("lang-{slug}")
+}
+
+/// Relative language-pill URL for assembled markdown: same
+/// `proof/`-relative rule as indicator badges.
+pub fn language_badge_url(stem: &str) -> String {
+    let prefix = INDICATORS_DIR
+        .strip_prefix("proof/")
+        .unwrap_or(INDICATORS_DIR);
+    format!("{prefix}/{stem}.svg")
+}
+
 /// Assembled proof page. `oxdock-render` owns it — never hand-edited.
 pub fn proof_readme() -> String {
     format!("{PROOF_DIR}/{PROOF_README_FILE}")

@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Stable schema version. Bump only with a documented migration.
-pub const SCHEMA_VERSION: u32 = 12;
+pub const SCHEMA_VERSION: u32 = 13;
 
 fn is_false(b: &bool) -> bool {
     !*b
@@ -242,6 +242,13 @@ pub struct Node {
     pub topics: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
+    /// Per-language byte counts from the GitHub languages endpoint
+    /// (`Rust -> 918234`). Display only, never scored. New in schema
+    /// v13: old graphs deserialize to empty and renderers fall back to
+    /// `language`, so the contract stays backward compatible.
+    /// Stripped with private nodes (same rule as `language`).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub languages: BTreeMap<String, u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub homepage: Option<String>,
     /// Tier-0 magnet signals: free in enumerate/get (+ tree for has_*).
@@ -478,6 +485,20 @@ impl Node {
         };
         Some(base - idle / 30.0)
     }
+
+    /// Display languages, hottest first: the collected per-language byte
+    /// breakdown sorted by bytes desc, name asc on ties. Backward
+    /// compatible: pre-v13 graphs (and failed breakdown fetches) carry an
+    /// empty map, which falls back to the single primary `language` —
+    /// so old JSON renders exactly one pill, as before.
+    pub fn display_languages(&self) -> Vec<String> {
+        if self.languages.is_empty() {
+            return self.language.clone().into_iter().collect();
+        }
+        let mut ranked: Vec<(&String, &u64)> = self.languages.iter().collect();
+        ranked.sort_by(|a, b| b.1.cmp(a.1).then_with(|| a.0.cmp(b.0)));
+        ranked.into_iter().map(|(l, _)| l.clone()).collect()
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
@@ -513,13 +534,16 @@ pub struct Graph {
 
 impl Graph {
     /// Parse JSON metrics back into a `Graph` (downstream crates use this;
-    /// same shape `render_json` emits). Rejects schema mismatches explicitly
-    /// so drift surfaces as an error, not silent misread.
+    /// same shape `render_json` emits). Older schemas load: every field
+    /// added since carries `#[serde(default)]`, so missing keys fill in
+    /// and renderers fall back (e.g. empty `languages` reads the primary
+    /// `language`). Newer-than-crate schemas still fail explicitly, so
+    /// drift surfaces as an error, not silent misread.
     pub fn from_json(s: &str) -> anyhow::Result<Self> {
         let g: Self = serde_json::from_str(s)?;
         anyhow::ensure!(
-            g.schema_version == SCHEMA_VERSION,
-            "schema v{} != crate v{SCHEMA_VERSION} (regenerate JSON)",
+            g.schema_version <= SCHEMA_VERSION,
+            "schema v{} newer than crate v{SCHEMA_VERSION} (update the crate)",
             g.schema_version
         );
         Ok(g)
@@ -811,6 +835,7 @@ mod tests {
             description: None,
             topics: vec![],
             language: None,
+            languages: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -1103,6 +1128,36 @@ mod tests {
             ]
         );
         assert!((u.total_minutes() - 16.5).abs() < 1e-6);
+    }
+
+    #[test]
+    fn display_languages_prefers_breakdown_hottest_first() {
+        // Breakdown present: bytes desc, name asc on ties.
+        let mut n = node("me/a", false, false, None);
+        n.languages = BTreeMap::from([
+            ("Python".to_string(), 300u64),
+            ("Rust".to_string(), 700u64),
+            ("Shell".to_string(), 700u64),
+        ]);
+        n.language = Some("Rust".into());
+        assert_eq!(n.display_languages(), vec!["Rust", "Shell", "Python"]);
+        // Empty map (pre-v13 JSON, failed fetch): falls back to primary.
+        let mut m = node("me/b", false, false, None);
+        m.language = Some("Go".into());
+        assert_eq!(m.display_languages(), vec!["Go"]);
+        // Neither: no pills, same rule as the strip.
+        assert!(
+            node("me/c", false, false, None)
+                .display_languages()
+                .is_empty()
+        );
+        // Old JSON without the field still parses (backward compatible).
+        let old: Node = serde_json::from_str(
+            r#"{"id":"me/o","owner":"me","name":"o","fork":false,"private":false,"visible":true}"#,
+        )
+        .unwrap();
+        assert!(old.languages.is_empty());
+        assert!(old.display_languages().is_empty());
     }
 
     #[test]

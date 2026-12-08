@@ -17,6 +17,7 @@ fn node(name: &str, lang: Option<&str>, fork: bool, private: bool) -> Node {
         description: Some(format!("about {name}")),
         topics: vec![],
         language: lang.map(|l| l.into()),
+        languages: Default::default(),
         homepage: None,
         stars: 0,
         forks_count: 0,

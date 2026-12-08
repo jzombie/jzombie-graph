@@ -404,6 +404,15 @@
             "null"
           ]
         },
+        "languages": {
+          "description": "Per-language byte counts from the GitHub languages endpoint\n(`Rust -> 918234`). Display only, never scored. New in schema\nv13: old graphs deserialize to empty and renderers fall back to\n`language`, so the contract stays backward compatible.\nStripped with private nodes (same rule as `language`).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "format": "uint64",
+            "minimum": 0
+          }
+        },
         "last_commit_at": {
           "description": "Latest commit date under the sweep's authorship rule (newest 30d\ndate, else the overall newest). Idle and focus measure from here —\nfeature work counts, so a live branch keeps the repo warm while\nmain sits still. A bot-only push never warms an owner-filtered repo.",
           "type": [

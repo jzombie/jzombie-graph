@@ -18,6 +18,28 @@ fn branch(name: &str, default: bool, c1: u32, c5: u32, c15: u32, c30: u32) -> Br
     }
 }
 
+/// Contrast of a `#RRGGBB` fill against the black pill (`#000`).
+/// Mirrors the badge logic so the test pins readability, not bytes.
+fn contrast_on_black(hex: &str) -> f64 {
+    let h = hex.strip_prefix('#').unwrap_or(hex);
+    let h = if h.len() == 3 {
+        h.chars().map(|c| format!("{c}{c}")).collect::<String>()
+    } else {
+        h.to_string()
+    };
+    let chan = |i: usize| u8::from_str_radix(&h[i..i + 2], 16).unwrap_or(0) as f64;
+    let lin = |c: f64| {
+        let s = c / 255.0;
+        if s <= 0.03928 {
+            s / 12.92
+        } else {
+            ((s + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    let lum = 0.2126 * lin(chan(0)) + 0.7152 * lin(chan(2)) + 0.0722 * lin(chan(4));
+    (lum + 0.05) / 0.05
+}
+
 #[allow(clippy::too_many_arguments)]
 fn node(
     name: &str,
@@ -40,6 +62,7 @@ fn node(
         description: desc.map(|d| d.into()),
         topics: vec![],
         language: lang.map(|l| l.into()),
+        languages: Default::default(),
         homepage: None,
         stars,
         forks_count: forks,
@@ -384,6 +407,82 @@ fn selected_fragment_ranks_by_score_not_stars() {
         "topic linked to a user-scoped search"
     );
     assert!(md.contains("+2 more"), "topics cap at four");
+    // Bottom-of-row language pills: same hex the top-languages strip
+    // uses, 1px rounded border baked into the SVG (GitHub strips
+    // `style`), linked to the user-scoped language search — the common
+    // place showing every repo under that language. Pill only, no label.
+    assert!(
+        md.contains("<sub><a href=\"https://github.com/search?q=user%3Ame+language%3ARust&type=repositories\"><img src=\"dashboard/indicators/lang-rust.svg\""),
+        "Rust pill links to the language search:\n{md}"
+    );
+    assert!(
+        md.contains("height=\"20\" align=\"absmiddle\" alt=\"Rust language\""),
+        "pill sized and centered like the heat badge:\n{md}"
+    );
+    // `r5` reports no language: no pill, no `Unknown` slot — same rule
+    // as the strip.
+    let r5_item = &md[pos("me/r5")..pos("me/r8")];
+    assert!(!r5_item.contains("lang-"), "no pill without a language");
+    assert!(!md.contains("Unknown"), "unknown languages stay out");
+    // Encoding: `C++`/`C#` keep their symbols, spaced names ride quoted.
+    assert_eq!(
+        charts::language_search_url("me", "C++"),
+        "https://github.com/search?q=user%3Ame+language%3AC%2B%2B&type=repositories"
+    );
+    assert_eq!(
+        charts::language_search_url("me", "Vim script"),
+        "https://github.com/search?q=user%3Ame+language%3A%22Vim%20script%22&type=repositories"
+    );
+    // The badge itself: 1px stroke in the strip color, rounded.
+    let badge = charts::render_language_badge_svg("Rust");
+    assert!(
+        badge.contains("stroke=\"#dea584\""),
+        "strip color:\n{badge}"
+    );
+    assert!(badge.contains("stroke-width=\"1\""), "1px border:\n{badge}");
+    assert!(badge.contains("rx=\"6\""), "rounded:\n{badge}");
+    // Readable text: light stops keep the exact hex, dark stops lighten
+    // to 7:1 against the black pill while the border stays exact.
+    assert!(
+        badge.contains("fill=\"#dea584\">Rust</text>"),
+        "light text exact:\n{badge}"
+    );
+    let docker = charts::render_language_badge_svg("Dockerfile");
+    assert!(
+        docker.contains("stroke=\"#384d54\""),
+        "dark border exact:\n{docker}"
+    );
+    assert!(
+        !docker.contains("fill=\"#384d54\">Dockerfile</text>"),
+        "dark text lightened:\n{docker}"
+    );
+    // Every badge in the current portfolio must clear 7:1 — the old
+    // 4.5:1 floor still read dim at 11px, and the `#333` fallback never
+    // lightened at all (short hex). Same set the proof writes.
+    for lang in [
+        "Rust",
+        "Python",
+        "Shell",
+        "Dockerfile",
+        "Makefile",
+        "Go Template",
+        "Batchfile",
+        "PowerShell",
+        "Perl",
+        "C#",
+        "CSS",
+    ] {
+        let svg = charts::render_language_badge_svg(lang);
+        let fill = svg
+            .split("fill=\"")
+            .nth(2)
+            .and_then(|s| s.split('"').next())
+            .unwrap_or("?");
+        assert!(
+            contrast_on_black(fill) >= 7.0,
+            "{lang} text {fill} below 7:1:\n{svg}"
+        );
+    }
     // The whole head line is bold — name and description read as one
     // title — and every row ends with a clearing break that contains
     // its floated radar (a short row would otherwise spill its float
@@ -539,6 +638,40 @@ fn selected_fragment_links_each_release_series() {
     assert!(
         !md.contains("11 files"),
         "no file count across product lines:\n{md}"
+    );
+}
+
+#[test]
+fn selected_fragment_orders_pills_by_breakdown_bytes() {
+    let mut nodes = eleven();
+    // `r0` speaks two languages: Rust hottest, Python second. Pills ride
+    // hottest first, each linked to its own language search.
+    nodes[0].languages = std::collections::BTreeMap::from([
+        ("Python".to_string(), 300u64),
+        ("Rust".to_string(), 700u64),
+    ]);
+    // `r1` has no breakdown: falls back to its primary alone, exactly
+    // as pre-v13 graphs render.
+    let g = jzombie_graph::output::render_json(&Graph::new(nodes, edges())).unwrap();
+    let md = charts::render_selected_md(&g).unwrap();
+    let r0_item = &md[md.find("me/r0").expect("r0")..md.find("me/r7").expect("r7")];
+    let rust = r0_item
+        .find("lang-rust.svg")
+        .expect("Rust pill:\n{r0_item}");
+    let python = r0_item
+        .find("lang-python.svg")
+        .expect("Python pill:\n{r0_item}");
+    assert!(rust < python, "hottest first:\n{r0_item}");
+    assert!(
+        r0_item.contains("language%3APython"),
+        "each pill links to its own search:\n{r0_item}"
+    );
+    // Fallback row still renders exactly one pill.
+    let r1_item = &md[md.find("me/r1").expect("r1")..md.find("me/r4").expect("r4")];
+    assert_eq!(
+        r1_item.matches("lang-").count(),
+        1,
+        "empty breakdown falls back to the primary:\n{r1_item}"
     );
 }
 

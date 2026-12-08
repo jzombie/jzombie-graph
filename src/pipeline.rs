@@ -232,10 +232,10 @@ pub async fn collect_live(
                 + RS_FILES_CAP
                 + GO_BIN_CAP);
         let est_worst = n_repos * per_repo_worst;
-        let est_typ = n_repos * 29;
+        let est_typ = n_repos * 30;
         eprintln!(
             "budget: {n_repos} repos (default branch only): ~{est_typ} API calls typical, ~{est_worst} worst-case \
-             (two passes: live provider map + tree-gated structure; CI lane adds 1+R capped for workflow repos; no 404-retry mult; rate limit 5000/hr)"
+             (two passes: live provider map + tree-gated structure; CI lane adds 1+R capped for workflow repos; languages lane adds 1/repo; no 404-retry mult; rate limit 5000/hr)"
         );
     }
 
@@ -909,6 +909,15 @@ pub async fn collect_live(
             graph::CiUsage::default()
         };
 
+        // Language breakdown (REST languages endpoint, 1 call/repo):
+        // per-language byte counts for the selected-row pills. Fail-open
+        // to empty — renderers fall back to the primary `language`, so an
+        // old graph or a missing endpoint renders exactly as before.
+        let languages = client
+            .repo_languages(&repo.full_name)
+            .await
+            .unwrap_or_default();
+
         // Manifest edges (one per target, default branch).
         let lock_gate: Option<BTreeSet<String>> =
             if saw_lockfile { Some(lock_union) } else { None };
@@ -990,6 +999,7 @@ pub async fn collect_live(
             description: repo.description.clone(),
             topics: repo.topics.clone(),
             language: repo.language.clone(),
+            languages,
             homepage: repo.homepage.clone(),
             stars: repo.stars,
             forks_count: repo.forks_count,
@@ -1247,6 +1257,7 @@ mod tests {
                 description: None,
                 topics: vec![],
                 language: None,
+                languages: Default::default(),
                 homepage: None,
                 stars: 0,
                 forks_count: 0,
@@ -1304,6 +1315,7 @@ mod tests {
                 description: None,
                 topics: vec![],
                 language: None,
+                languages: Default::default(),
                 homepage: None,
                 stars: 0,
                 forks_count: 0,
@@ -1398,6 +1410,7 @@ mod tests {
             description: None,
             topics: vec![],
             language: None,
+            languages: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,

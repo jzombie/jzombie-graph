@@ -940,6 +940,25 @@ impl GitHubClient {
             .collect())
     }
 
+    /// Per-language byte counts (`Rust -> 918234`) for one repo.
+    /// Display only, never scored. Fail-open to empty — callers fall back
+    /// to the primary `language`, so one missing endpoint never blanks a row.
+    pub async fn repo_languages(&self, full_name: &str) -> Result<BTreeMap<String, u64>> {
+        let url = format!("{}/repos/{full_name}/languages", self.api_base);
+        let resp = self.http.get(&url).send().await?;
+        if resp.status() == reqwest::StatusCode::NOT_FOUND {
+            return Ok(BTreeMap::new());
+        }
+        if !resp.status().is_success() {
+            anyhow::bail!("{url}: HTTP {}", resp.status());
+        }
+        let map: BTreeMap<String, u64> = resp.json().await?;
+        Ok(map
+            .into_iter()
+            .filter(|(l, b)| !l.is_empty() && *b > 0)
+            .collect())
+    }
+
     /// CI usage for one repo over the window: newest completed runs
     /// (capped), jobs summed per raw label-set. Per-run jobs fail open —
     /// one missing run never zeroes the repo. `runs_sampled` counts
