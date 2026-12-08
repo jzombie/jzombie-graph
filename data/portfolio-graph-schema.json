@@ -618,6 +618,13 @@
           "default": 0,
           "minimum": 0
         },
+        "description": {
+          "description": "Full release notes body (GitHub `description` markdown). Stored\nverbatim, untruncated — no anticipated 50 KB changelogs here, and\nthe JSON is the minable record. Renderers truncate for display.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "is_draft": {
           "type": "boolean"
         },

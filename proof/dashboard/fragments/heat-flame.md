@@ -1,1 +1,1 @@
-[![flame](dashboard/charts/portfolio-graph-flame.svg?v=202612081947)](https://github.com/jzombie?tab=repositories)
+[![flame](dashboard/charts/portfolio-graph-flame.svg?v=202612082014)](https://github.com/jzombie?tab=repositories)
