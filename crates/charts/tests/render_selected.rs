@@ -227,8 +227,9 @@ fn eleven() -> Vec<Node> {
             comments: 9,
         },
     ];
-    // A diverged fork: own work, and the row says so. `r6`, not a row
-    // the ordering assertions pin.
+    // A diverged fork: still an importer (its edge counts toward
+    // `r0`'s reuse), but never a listed row — the slot goes to the
+    // next original repo.
     nodes[6].fork = true;
     nodes[6].upstream = Some("other/Quiet".into());
     nodes[6].ahead_by = Some(12);
@@ -277,8 +278,13 @@ fn selected_fragment_ranks_by_score_not_stars() {
     let r2 = pos("me/r2");
     let r1 = pos("me/r1");
     assert!(r0 < r2 && r2 < r1, "score order, not star order");
-    // Top-9 cut: the tail never renders.
-    assert!(!md.contains("me/r9"), "cut tail");
+    // Forks never list, even diverged ones: `r6` still imports `r0`
+    // (its edge counts), but the slot goes to the next original repo.
+    // Eleven nodes minus one fork leaves ten eligible, so only the
+    // last tail drops.
+    assert!(!md.contains("me/r6"), "forks never list");
+    assert!(!md.contains("fork of"), "no fork annotation");
+    assert!(md.contains("me/r9"), "freed slot goes to the next original");
     assert!(!md.contains("me/r10"), "cut tail");
     // Floated list: one bullet per row, radar pinned right at its
     // configured width at any viewport. A markdown table lets the text
@@ -321,10 +327,6 @@ fn selected_fragment_ranks_by_score_not_stars() {
     // No fixture node carries llms.txt, so no row prints a docs
     // segment at all.
     assert!(!md.contains("docs:"), "docs audit stays out:\n{md}");
-    assert!(
-        md.contains("fork of other/Quiet (+12 own commits)"),
-        "diverged fork says so"
-    );
     // Proof line: backlog closes its own group now — reuse rides
     // branched under the classification line above.
     assert!(

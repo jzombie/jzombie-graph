@@ -1254,6 +1254,7 @@ fn selected_rows(graph: &jzombie_graph::graph::Graph) -> Vec<SelectedRow> {
         .iter()
         .filter(|nd| {
             !nd.private
+                && !nd.fork
                 && jzombie_graph::graph::is_own_work(nd)
                 && nd.commits_30d > 0
                 && !is_profile_repo(&nd.id)
