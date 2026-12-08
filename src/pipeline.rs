@@ -1027,6 +1027,8 @@ pub async fn collect_live(
             last_commit_at,
             branch_heat,
             recent_prs: velocity.prs,
+            releases_total: velocity.releases_total,
+            recent_releases: velocity.releases,
             ci_usage_30d,
             has_default_binary,
             visible: false, // computed below
@@ -1287,6 +1289,8 @@ mod tests {
                 visible_reason: None,
                 layer: std::collections::BTreeSet::new(),
                 has_default_binary: false,
+                releases_total: 0,
+                recent_releases: vec![],
             },
             Node {
                 id: "me/secret".into(),
@@ -1342,6 +1346,8 @@ mod tests {
                 ci_usage_30d: Default::default(),
                 layer: std::collections::BTreeSet::new(),
                 has_default_binary: false,
+                releases_total: 0,
+                recent_releases: vec![],
             },
         ];
         let edges = vec![Edge {
@@ -1432,6 +1438,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::new(),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             recent_prs: vec![],
             ci_usage_30d: Default::default(),
         }

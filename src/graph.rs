@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Stable schema version. Bump only with a documented migration.
-pub const SCHEMA_VERSION: u32 = 11;
+pub const SCHEMA_VERSION: u32 = 12;
 
 fn is_false(b: &bool) -> bool {
     !*b
@@ -137,6 +137,48 @@ pub struct RecentIssue {
     pub labels: Vec<String>,
     #[serde(default)]
     pub comments: u32,
+}
+
+/// One file attached to a GitHub release (binary tarball, installer,
+/// checksum, …). Display plus distribution signal — what ships as a
+/// downloadable artifact, minable straight from the JSON. Never scored.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct ReleaseAsset {
+    pub name: String,
+    /// File size in bytes (GitHub `size`).
+    #[serde(default)]
+    pub size: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub content_type: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub download_url: Option<String>,
+    /// Times this asset was downloaded (GitHub `downloadCount`).
+    #[serde(default)]
+    pub download_count: u32,
+}
+
+/// A sampled release: what shipped, when, and as what artifacts.
+/// Display plus agent release signal — the distribution outside the
+/// code, minable straight from the JSON. Never scored.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct RecentRelease {
+    pub tag_name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub published_at: Option<DateTime<Utc>>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub is_draft: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub is_prerelease: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+    #[serde(default)]
+    pub assets: Vec<ReleaseAsset>,
+    /// Total assets on the release (the query caps `assets`, so this
+    /// records truncation — same shape as `open_issues` vs sampled lists).
+    #[serde(default)]
+    pub assets_total: u32,
 }
 
 /// CI usage, trailing 30d: wall-clock minutes per raw runner
@@ -318,6 +360,16 @@ pub struct Node {
     /// Display only, never scored.
     #[serde(default)]
     pub recent_prs: Vec<RecentPr>,
+    /// Total releases on the repo (GraphQL `releases.totalCount`).
+    /// Display only, never scored.
+    #[serde(default)]
+    pub releases_total: u32,
+    /// Sampled releases (GraphQL, created-desc, capped at 10) with
+    /// their attached artifacts (capped at 20 each). What shipped and
+    /// as what downloads — display plus agent distribution signal,
+    /// never scored.
+    #[serde(default)]
+    pub recent_releases: Vec<RecentRelease>,
     /// CI usage over the trailing 30d (sampled completed runs, per-label
     /// wall-clock minutes). Display only, never scored.
     #[serde(default)]
@@ -768,6 +820,8 @@ mod tests {
             has_license_file: false,
             branch_heat: vec![],
             recent_prs: vec![],
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             visible: false,
             visible_reason: None,

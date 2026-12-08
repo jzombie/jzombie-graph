@@ -62,6 +62,8 @@ fn node(id: &str, fork: bool, private: bool, ahead_by: Option<u32>) -> Node {
         visible_reason: None,
         layer: std::collections::BTreeSet::new(),
         has_default_binary: false,
+        releases_total: 0,
+        recent_releases: vec![],
         ci_usage_30d: Default::default(),
     }
 }

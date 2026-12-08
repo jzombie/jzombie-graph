@@ -80,6 +80,8 @@ fn node(
         visible_reason: None,
         layer: std::collections::BTreeSet::from([Layer::Isolated]),
         has_default_binary: false,
+        releases_total: 0,
+        recent_releases: vec![],
         ci_usage_30d: Default::default(),
         issue_label_colors: Default::default(),
     }

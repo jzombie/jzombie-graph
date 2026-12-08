@@ -3179,6 +3179,8 @@ mod tests {
                 visible_reason: None,
                 layer: std::collections::BTreeSet::from([Layer::Isolated]),
                 has_default_binary: false,
+                releases_total: 0,
+                recent_releases: vec![],
                 ci_usage_30d: Default::default(),
                 issue_label_colors: Default::default(),
             })
@@ -3242,6 +3244,8 @@ mod tests {
                 visible_reason: None,
                 layer: std::collections::BTreeSet::from([Layer::Isolated]),
                 has_default_binary: false,
+                releases_total: 0,
+                recent_releases: vec![],
                 ci_usage_30d: Default::default(),
                 issue_label_colors: Default::default(),
             })
@@ -3693,6 +3697,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         };
@@ -3796,6 +3802,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: if ci {
                 jzombie_graph::graph::CiUsage {
                     runs_sampled: 2,
@@ -3876,6 +3884,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         }];
@@ -3953,6 +3963,8 @@ mod tests {
             visible_reason: None,
             layer: tags.iter().copied().collect(),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         };
@@ -4033,6 +4045,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         };
@@ -4171,6 +4185,8 @@ mod tests {
             visible_reason: None,
             layer: std::collections::BTreeSet::from([Layer::Isolated]),
             has_default_binary: false,
+            releases_total: 0,
+            recent_releases: vec![],
             ci_usage_30d: Default::default(),
             issue_label_colors: Default::default(),
         };
@@ -4358,6 +4374,8 @@ mod tests {
                     recent_prs: vec![],
                     layer: std::collections::BTreeSet::from([Layer::Isolated]),
                     has_default_binary: false,
+                    releases_total: 0,
+                    recent_releases: vec![],
                     ci_usage_30d: Default::default(),
                     issue_label_colors: Default::default(),
                 }

@@ -329,6 +329,8 @@ mod tests {
                 visible_reason: Some("tier3: >=1 portfolio edge".into()),
                 layer: std::collections::BTreeSet::new(),
                 has_default_binary: false,
+                releases_total: 0,
+                recent_releases: vec![],
             },
             Node {
                 id: "me/b".into(),
@@ -384,6 +386,8 @@ mod tests {
                 visible_reason: Some("tier3: >=1 portfolio edge".into()),
                 layer: std::collections::BTreeSet::new(),
                 has_default_binary: false,
+                releases_total: 0,
+                recent_releases: vec![],
             },
         ];
         let edges = vec![Edge {
