@@ -455,6 +455,42 @@ fn selected_fragment_emits_ci_badges_per_label_set() {
 }
 
 #[test]
+fn selected_fragment_links_newest_release() {
+    use jzombie_graph::graph::{RecentRelease, ReleaseAsset};
+    let mut nodes = eleven();
+    // `r0` ships: newest sampled tag linked, repo-wide total plus
+    // attached file count. `r1` ships nothing — no releases line.
+    nodes[0].releases_total = 37;
+    nodes[0].recent_releases = vec![RecentRelease {
+        tag_name: "v0.49.0-alpha".into(),
+        name: None,
+        published_at: None,
+        is_draft: false,
+        is_prerelease: false,
+        url: Some("https://github.com/me/r0/releases/tag/v0.49.0-alpha".into()),
+        assets: vec![ReleaseAsset {
+            name: "r0.tar.gz".into(),
+            size: 100,
+            content_type: None,
+            download_url: None,
+            download_count: 0,
+        }],
+        assets_total: 14,
+    }];
+    let g = jzombie_graph::output::render_json(&Graph::new(nodes, vec![])).unwrap();
+    let md = charts::render_selected_md(&g).unwrap();
+    assert!(
+        md.contains("releases (37): [v0.49.0-alpha](https://github.com/me/r0/releases/tag/v0.49.0-alpha) · 14 files"),
+        "newest tag linked with total and file count:\n{md}"
+    );
+    assert_eq!(
+        md.matches("releases (").count(),
+        1,
+        "only shipping rows grow a line"
+    );
+}
+
+#[test]
 fn selected_fragment_skips_the_profile_readme_repo() {
     let mut nodes = eleven();
     // A profile README (`owner` == `name`) with the loudest stats in the

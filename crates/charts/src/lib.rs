@@ -1130,6 +1130,13 @@ struct SelectedRow {
     /// rendered — this is a dashboard, not a `git log`.
     prs_total: usize,
     prs_states: Vec<(String, usize)>,
+    /// Release distribution: repo-wide total plus the newest sampled
+    /// tag. Display only, never scored — same lane as the PR/issue
+    /// counts. Empty when the repo ships no releases.
+    releases_total: u32,
+    latest_tag: Option<String>,
+    latest_url: Option<String>,
+    latest_assets_total: u32,
     /// Sampled planning threads: captured total and state counts.
     /// Titles are never rendered.
     issues_total: usize,
@@ -1356,6 +1363,14 @@ fn selected_rows(graph: &jzombie_graph::graph::Graph) -> Vec<SelectedRow> {
                 label_colors: nd.issue_label_colors.clone(),
                 prs_total,
                 prs_states,
+                releases_total: nd.releases_total,
+                latest_tag: nd.recent_releases.first().map(|r| r.tag_name.clone()),
+                latest_url: nd.recent_releases.first().and_then(|r| r.url.clone()),
+                latest_assets_total: nd
+                    .recent_releases
+                    .first()
+                    .map(|r| r.assets_total)
+                    .unwrap_or(0),
                 issues_total,
                 issues_states,
                 ci: nd.ci_usage_30d.clone(),
@@ -1457,6 +1472,38 @@ pub fn render_selected_md(graph_json: &str) -> anyhow::Result<String> {
             } else {
                 lines.push(format!("<sub>{joined}</sub>"));
             }
+        }
+        // Release distribution: newest sampled tag linked to its page,
+        // repo-wide total plus attached file count. Same sub-line lane
+        // as the homepage/topics discovery above — display only, never
+        // scored. Skipped entirely when the repo ships no releases, so
+        // empty rows don't grow a line that says nothing.
+        if row.releases_total > 0 {
+            let href = row
+                .latest_url
+                .clone()
+                .unwrap_or_else(|| format!("{}/releases", row.url));
+            let files = if row.latest_assets_total > 0 {
+                format!(
+                    " · {} {}",
+                    row.latest_assets_total,
+                    if row.latest_assets_total == 1 {
+                        "file"
+                    } else {
+                        "files"
+                    }
+                )
+            } else {
+                String::new()
+            };
+            let body = match &row.latest_tag {
+                Some(tag) => format!("[{tag}]({href}){files}"),
+                None => format!("[releases]({href})"),
+            };
+            lines.push(format!(
+                "<sub>releases ({}): {body}</sub>",
+                row.releases_total
+            ));
         }
 
         // One classification line: what the repo *is* and how it
