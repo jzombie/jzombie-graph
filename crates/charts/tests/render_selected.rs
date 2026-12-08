@@ -18,6 +18,28 @@ fn branch(name: &str, default: bool, c1: u32, c5: u32, c15: u32, c30: u32) -> Br
     }
 }
 
+/// Contrast of a `#RRGGBB` fill against the black pill (`#000`).
+/// Mirrors the badge logic so the test pins readability, not bytes.
+fn contrast_on_black(hex: &str) -> f64 {
+    let h = hex.strip_prefix('#').unwrap_or(hex);
+    let h = if h.len() == 3 {
+        h.chars().map(|c| format!("{c}{c}")).collect::<String>()
+    } else {
+        h.to_string()
+    };
+    let chan = |i: usize| u8::from_str_radix(&h[i..i + 2], 16).unwrap_or(0) as f64;
+    let lin = |c: f64| {
+        let s = c / 255.0;
+        if s <= 0.03928 {
+            s / 12.92
+        } else {
+            ((s + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    let lum = 0.2126 * lin(chan(0)) + 0.7152 * lin(chan(2)) + 0.0722 * lin(chan(4));
+    (lum + 0.05) / 0.05
+}
+
 #[allow(clippy::too_many_arguments)]
 fn node(
     name: &str,
@@ -420,7 +442,7 @@ fn selected_fragment_ranks_by_score_not_stars() {
     assert!(badge.contains("stroke-width=\"1\""), "1px border:\n{badge}");
     assert!(badge.contains("rx=\"6\""), "rounded:\n{badge}");
     // Readable text: light stops keep the exact hex, dark stops lighten
-    // to 4.5:1 against the black pill while the border stays exact.
+    // to 7:1 against the black pill while the border stays exact.
     assert!(
         badge.contains("fill=\"#dea584\">Rust</text>"),
         "light text exact:\n{badge}"
@@ -434,6 +456,33 @@ fn selected_fragment_ranks_by_score_not_stars() {
         !docker.contains("fill=\"#384d54\">Dockerfile</text>"),
         "dark text lightened:\n{docker}"
     );
+    // Every badge in the current portfolio must clear 7:1 — the old
+    // 4.5:1 floor still read dim at 11px, and the `#333` fallback never
+    // lightened at all (short hex). Same set the proof writes.
+    for lang in [
+        "Rust",
+        "Python",
+        "Shell",
+        "Dockerfile",
+        "Makefile",
+        "Go Template",
+        "Batchfile",
+        "PowerShell",
+        "Perl",
+        "C#",
+        "CSS",
+    ] {
+        let svg = charts::render_language_badge_svg(lang);
+        let fill = svg
+            .split("fill=\"")
+            .nth(2)
+            .and_then(|s| s.split('"').next())
+            .unwrap_or("?");
+        assert!(
+            contrast_on_black(fill) >= 7.0,
+            "{lang} text {fill} below 7:1:\n{svg}"
+        );
+    }
     // The whole head line is bold — name and description read as one
     // title — and every row ends with a clearing break that contains
     // its floated radar (a short row would otherwise spill its float

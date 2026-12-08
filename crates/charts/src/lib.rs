@@ -2430,13 +2430,21 @@ pub fn language_search_url(owner: &str, lang: &str) -> String {
 
 /// Readable text variant of a language color on the black pill.
 /// Border keeps the exact strip hex (identity); text lightens toward
-/// white only as far as needed for 4.5:1 against black, so dark stops
-/// like Dockerfile `#384d54` don't vanish. Light stops return
-/// unchanged.
+/// white until it reaches 7:1 against black (WCAG AAA for the 11px
+/// pill label — 4.5:1 still reads dim for saturated blues/grays like
+/// Python `#3572A5` or Dockerfile `#384d54`). Light stops return
+/// unchanged. Handles both `#RRGGBB` and the short `#333` fallback.
 pub fn lang_text_color(lang: &str) -> String {
     let base = lang_color(lang);
     fn parse(hex: &str) -> Option<(f64, f64, f64)> {
         let h = hex.strip_prefix('#')?;
+        if h.len() == 3 {
+            let r = u8::from_str_radix(&h[0..1], 16).ok()? as f64;
+            let g = u8::from_str_radix(&h[1..2], 16).ok()? as f64;
+            let b = u8::from_str_radix(&h[2..3], 16).ok()? as f64;
+            // Expand `#RGB` -> `#RRGGBB`: duplicating the nibble.
+            return Some((r * 17.0, g * 17.0, b * 17.0));
+        }
         if h.len() != 6 {
             return None;
         }
@@ -2459,7 +2467,7 @@ pub fn lang_text_color(lang: &str) -> String {
     let Some(base_rgb) = parse(base) else {
         return base.to_string();
     };
-    if (luminance(base_rgb) + 0.05) / 0.05 >= 4.5 {
+    if (luminance(base_rgb) + 0.05) / 0.05 >= 7.0 {
         return base.to_string();
     }
     for i in 1..=20 {
@@ -2469,7 +2477,7 @@ pub fn lang_text_color(lang: &str) -> String {
             base_rgb.1 + t * (255.0 - base_rgb.1),
             base_rgb.2 + t * (255.0 - base_rgb.2),
         );
-        if (luminance(mixed) + 0.05) / 0.05 >= 4.5 {
+        if (luminance(mixed) + 0.05) / 0.05 >= 7.0 {
             return format!(
                 "#{:02X}{:02X}{:02X}",
                 mixed.0.round() as u8,
@@ -2542,7 +2550,7 @@ pub fn render_language_badges(graph_json: &str) -> anyhow::Result<Vec<(String, S
 
 /// Bottom-of-row language pill: name on black, 1px rounded border in
 /// the strip color with text in a readable variant of it (exact hex
-/// when it already contrasts, otherwise lightened to 4.5:1 — dark
+/// when it already contrasts, otherwise lightened to 7:1 — dark
 /// stops like Dockerfile would vanish at exact hex on black), linked to the
 /// user-scoped language search so a click shows every portfolio repo
 /// under that language. Skipped when the repo reports no language —
@@ -2560,6 +2568,8 @@ fn language_pill(owner: &str, lang: &str) -> String {
 /// Linguist language colors for a language dot; unknown maps to the
 /// same `#333` fallback the reference uses. Public so language pills
 /// wear exactly the colors the top-languages strip uses — one source.
+/// Values track current linguist `languages.yml` (C# is purple
+/// `#7355dd`, CSS `#663399`, Go Template rides Go).
 pub fn lang_color(lang: &str) -> &'static str {
     match lang {
         "Rust" => "#dea584",
@@ -2569,20 +2579,31 @@ pub fn lang_color(lang: &str) -> &'static str {
         "JavaScript" => "#f1e05a",
         "Python" => "#3572A5",
         "Shell" => "#89e051",
-        "CSS" => "#563d7c",
+        "CSS" => "#663399",
         "HTML" => "#e34c26",
         "Dockerfile" => "#384d54",
         "Go" => "#00ADD8",
+        "Go Template" => "#00ADD8",
         "Java" => "#b07219",
         "Kotlin" => "#A97BFF",
         "Swift" => "#F05138",
         "C" => "#555555",
         "C++" => "#f34b7d",
-        "C#" => "#178600",
+        "C#" => "#7355dd",
         "Ruby" => "#701516",
         "PHP" => "#4F5D95",
         "Lua" => "#000080",
         "Vim script" => "#199f4b",
+        "Batchfile" => "#C1F12E",
+        "Makefile" => "#427819",
+        "PowerShell" => "#012456",
+        "Perl" => "#0298c3",
+        "Objective-C" => "#438eff",
+        "Jupyter Notebook" => "#DA5B0B",
+        "Fortran" => "#4d41b1",
+        "Gherkin" => "#5B2063",
+        "Less" => "#1d365d",
+        "Svelte" => "#ff3e00",
         _ => "#333",
     }
 }
