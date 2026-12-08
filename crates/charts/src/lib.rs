@@ -1459,6 +1459,52 @@ pub fn render_selected_md(graph_json: &str) -> anyhow::Result<String> {
         // flows around the float, and the float keeps its width on
         // mobile where a table column would surrender it.
         let mut lines: Vec<String> = vec![format!("- {head} {radar}")];
+        // Release distribution rides directly under the head line, not
+        // buried with the metrics: newest sampled tag per title series
+        // plus a link to the full index. Display only, never scored.
+        // Skipped entirely when the repo ships no releases, so empty
+        // rows don't grow a line that says nothing. The file count
+        // prints only for single-series rows, where it can't
+        // misattribute across product lines.
+        if row.releases_total > 0 {
+            let index = format!("{}/releases", row.url);
+            let label = format!("[releases ({})]({index})", row.releases_total);
+            let mut body = String::new();
+            if !row.release_series.is_empty() {
+                let mut tags: Vec<String> = row
+                    .release_series
+                    .iter()
+                    .take(3)
+                    .map(|link| {
+                        let href = link.url.clone().unwrap_or_else(|| index.clone());
+                        format!("[{}]({href})", link.tag)
+                    })
+                    .collect();
+                if row.release_series.len() > 3 {
+                    tags.push(format!("+{} more", row.release_series.len() - 3));
+                }
+                body = tags.join(" · ");
+                if row.release_series.len() == 1
+                    && let Some(link) = row.release_series.first()
+                    && link.assets_total > 0
+                {
+                    body.push_str(&format!(
+                        " · {} {}",
+                        link.assets_total,
+                        if link.assets_total == 1 {
+                            "file"
+                        } else {
+                            "files"
+                        }
+                    ));
+                }
+            }
+            lines.push(if body.is_empty() {
+                format!("<sub>{label}</sub>")
+            } else {
+                format!("<sub>{label}: {body}</sub>")
+            });
+        }
         // Topics capped: the first N links carry the architecture, the
         // rest collapse to a `+N more` count instead of nine search links
         // that bury the metrics.
@@ -1502,54 +1548,8 @@ pub fn render_selected_md(graph_json: &str) -> anyhow::Result<String> {
                 lines.push(format!("<sub>{joined}</sub>"));
             }
         }
-        // Release distribution: newest sampled tag per title series,
-        // repo-wide total plus attached file count. Same sub-line lane
-        // as the homepage/topics discovery above — display only, never
-        // scored. Skipped entirely when the repo ships no releases, so
-        // empty rows don't grow a line that says nothing. The file
-        // count prints only for single-series rows, where it can't
-        // misattribute across product lines.
-        if row.releases_total > 0 {
-            let body = if row.release_series.is_empty() {
-                format!("[releases]({}/releases)", row.url)
-            } else {
-                let mut tags: Vec<String> = row
-                    .release_series
-                    .iter()
-                    .take(3)
-                    .map(|link| {
-                        let href = link
-                            .url
-                            .clone()
-                            .unwrap_or_else(|| format!("{}/releases", row.url));
-                        format!("[{}]({href})", link.tag)
-                    })
-                    .collect();
-                if row.release_series.len() > 3 {
-                    tags.push(format!("+{} more", row.release_series.len() - 3));
-                }
-                let mut body = tags.join(" · ");
-                if row.release_series.len() == 1
-                    && let Some(link) = row.release_series.first()
-                    && link.assets_total > 0
-                {
-                    body.push_str(&format!(
-                        " · {} {}",
-                        link.assets_total,
-                        if link.assets_total == 1 {
-                            "file"
-                        } else {
-                            "files"
-                        }
-                    ));
-                }
-                body
-            };
-            lines.push(format!(
-                "<sub>releases ({}): {body}</sub>",
-                row.releases_total
-            ));
-        }
+
+        // One classification line: what the repo *is* and how it
 
         // One classification line: what the repo *is* and how it
         // *stands*. Back in a list (not a table cell) pipes are safe

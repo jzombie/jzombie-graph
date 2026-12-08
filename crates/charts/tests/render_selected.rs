@@ -482,13 +482,18 @@ fn selected_fragment_links_newest_release() {
     let g = jzombie_graph::output::render_json(&Graph::new(nodes, vec![])).unwrap();
     let md = charts::render_selected_md(&g).unwrap();
     assert!(
-        md.contains("releases (37): [v0.49.0-alpha](https://github.com/me/r0/releases/tag/v0.49.0-alpha) · 14 files"),
-        "newest tag linked with total and file count:\n{md}"
+        md.contains("[releases (37)](https://github.com/me/r0/releases): [v0.49.0-alpha](https://github.com/me/r0/releases/tag/v0.49.0-alpha) · 14 files"),
+        "newest tag linked with total, index, and file count:\n{md}"
     );
     assert_eq!(
         md.matches("releases (").count(),
         1,
         "only shipping rows grow a line"
+    );
+    assert!(
+        md.find("[releases (37)]").expect("releases line")
+            < md.find("crates.io/crates/r0").expect("homepage discovery"),
+        "releases line rides directly under the head, above discovery"
     );
 }
 
@@ -526,8 +531,8 @@ fn selected_fragment_links_each_release_series() {
     let g = jzombie_graph::output::render_json(&Graph::new(nodes, vec![])).unwrap();
     let md = charts::render_selected_md(&g).unwrap();
     assert!(
-        md.contains("releases (27): [qemu-v11.1.4](https://github.com/me/r0/releases/tag/qemu-v11.1.4) · [drivers-20261207](https://github.com/me/r0/releases/tag/drivers-20261207) · [wimlib-v1.14.5-54](https://github.com/me/r0/releases/tag/wimlib-v1.14.5-54)"),
-        "newest tag per series, sample order:\n{md}"
+        md.contains("[releases (27)](https://github.com/me/r0/releases): [qemu-v11.1.4](https://github.com/me/r0/releases/tag/qemu-v11.1.4) · [drivers-20261207](https://github.com/me/r0/releases/tag/drivers-20261207) · [wimlib-v1.14.5-54](https://github.com/me/r0/releases/tag/wimlib-v1.14.5-54)"),
+        "newest tag per series plus index link, sample order:\n{md}"
     );
     assert!(
         !md.contains("11 files"),
