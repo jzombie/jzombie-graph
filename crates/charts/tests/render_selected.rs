@@ -493,6 +493,49 @@ fn selected_fragment_links_newest_release() {
 }
 
 #[test]
+fn selected_fragment_links_each_release_series() {
+    use jzombie_graph::graph::{RecentRelease, ReleaseAsset};
+    let mut nodes = eleven();
+    // Multi-line shipper: qemu vs drivers vs wimlib interleave by
+    // date, so the newest-three-tags view would hide wimlib. One link
+    // per title series instead, no file count (it can't attribute
+    // across product lines).
+    let release = |tag: &str| RecentRelease {
+        tag_name: tag.into(),
+        name: None,
+        published_at: None,
+        is_draft: false,
+        is_prerelease: false,
+        url: Some(format!("https://github.com/me/r0/releases/tag/{tag}")),
+        assets: vec![ReleaseAsset {
+            name: "x".into(),
+            size: 1,
+            content_type: None,
+            download_url: None,
+            download_count: 0,
+        }],
+        assets_total: 11,
+    };
+    nodes[0].releases_total = 27;
+    nodes[0].recent_releases = vec![
+        release("qemu-v11.1.4"),
+        release("drivers-20261207"),
+        release("qemu-v11.1.3-70"),
+        release("wimlib-v1.14.5-54"),
+    ];
+    let g = jzombie_graph::output::render_json(&Graph::new(nodes, vec![])).unwrap();
+    let md = charts::render_selected_md(&g).unwrap();
+    assert!(
+        md.contains("releases (27): [qemu-v11.1.4](https://github.com/me/r0/releases/tag/qemu-v11.1.4) · [drivers-20261207](https://github.com/me/r0/releases/tag/drivers-20261207) · [wimlib-v1.14.5-54](https://github.com/me/r0/releases/tag/wimlib-v1.14.5-54)"),
+        "newest tag per series, sample order:\n{md}"
+    );
+    assert!(
+        !md.contains("11 files"),
+        "no file count across product lines:\n{md}"
+    );
+}
+
+#[test]
 fn selected_fragment_skips_the_profile_readme_repo() {
     let mut nodes = eleven();
     // A profile README (`owner` == `name`) with the loudest stats in the
