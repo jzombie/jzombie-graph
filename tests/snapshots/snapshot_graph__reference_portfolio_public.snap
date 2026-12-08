@@ -1,10 +1,9 @@
 ---
 source: tests/snapshot_graph.rs
-assertion_line: 215
 expression: "&pub_g"
 ---
 {
-  "schema_version": 12,
+  "schema_version": 13,
   "generated_at": "1970-01-01T00:00:00Z",
   "velocity_scope": "all",
   "nodes": [

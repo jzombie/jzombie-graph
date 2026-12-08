@@ -26,6 +26,7 @@ fn node(name: &str, c1: u32, c5: u32, c15: u32, c30: u32, branches: Vec<BranchHe
         description: None,
         topics: vec![],
         language: Some("Rust".into()),
+        languages: Default::default(),
         homepage: None,
         stars: 0,
         forks_count: 0,

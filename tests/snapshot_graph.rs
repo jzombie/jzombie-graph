@@ -21,6 +21,7 @@ fn node(id: &str, fork: bool, private: bool, ahead_by: Option<u32>) -> Node {
         description: None,
         topics: vec![],
         language: None,
+        languages: Default::default(),
         homepage: None,
         stars: 0,
         forks_count: 0,

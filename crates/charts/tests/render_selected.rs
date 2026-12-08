@@ -40,6 +40,7 @@ fn node(
         description: desc.map(|d| d.into()),
         topics: vec![],
         language: lang.map(|l| l.into()),
+        languages: Default::default(),
         homepage: None,
         stars,
         forks_count: forks,
@@ -588,6 +589,40 @@ fn selected_fragment_links_each_release_series() {
     assert!(
         !md.contains("11 files"),
         "no file count across product lines:\n{md}"
+    );
+}
+
+#[test]
+fn selected_fragment_orders_pills_by_breakdown_bytes() {
+    let mut nodes = eleven();
+    // `r0` speaks two languages: Rust hottest, Python second. Pills ride
+    // hottest first, each linked to its own language search.
+    nodes[0].languages = std::collections::BTreeMap::from([
+        ("Python".to_string(), 300u64),
+        ("Rust".to_string(), 700u64),
+    ]);
+    // `r1` has no breakdown: falls back to its primary alone, exactly
+    // as pre-v13 graphs render.
+    let g = jzombie_graph::output::render_json(&Graph::new(nodes, edges())).unwrap();
+    let md = charts::render_selected_md(&g).unwrap();
+    let r0_item = &md[md.find("me/r0").expect("r0")..md.find("me/r7").expect("r7")];
+    let rust = r0_item
+        .find("lang-rust.svg")
+        .expect("Rust pill:\n{r0_item}");
+    let python = r0_item
+        .find("lang-python.svg")
+        .expect("Python pill:\n{r0_item}");
+    assert!(rust < python, "hottest first:\n{r0_item}");
+    assert!(
+        r0_item.contains("language%3APython"),
+        "each pill links to its own search:\n{r0_item}"
+    );
+    // Fallback row still renders exactly one pill.
+    let r1_item = &md[md.find("me/r1").expect("r1")..md.find("me/r4").expect("r4")];
+    assert_eq!(
+        r1_item.matches("lang-").count(),
+        1,
+        "empty breakdown falls back to the primary:\n{r1_item}"
     );
 }
 

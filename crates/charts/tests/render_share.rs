@@ -17,6 +17,7 @@ fn node(name: &str, commits_5d: u32) -> Node {
         description: None,
         topics: vec![],
         language: Some("Rust".into()),
+        languages: Default::default(),
         homepage: None,
         stars: 0,
         forks_count: 0,

@@ -1119,6 +1119,10 @@ struct SelectedRow {
     /// Positional tags (`middleware · application`) plus identity facts.
     layer: String,
     language: Option<String>,
+    /// Display languages, hottest first (breakdown bytes desc, else the
+    /// primary alone, else none). Capped so one polyglot repo can't flood
+    /// the row — the pills at the bottom ride this list.
+    languages: Vec<String>,
     license: Option<String>,
     focus: Option<f32>,
     /// Rank of this row's focus among every focus-bearing node in the
@@ -1171,6 +1175,11 @@ struct SelectedRow {
 /// destruction (a Dependabot bump teaches nothing at portfolio scale).
 /// Counts only.
 const SELECTED_TAG_MAX: usize = 4;
+
+/// Pills per row: the top-3 breakdown languages, hottest first. One
+/// more than a bilingual repo needs, few enough that a polyglot can't
+/// flood the row.
+const SELECTED_LANG_MAX: usize = 3;
 
 /// Repo size as the API reports it (KB) in the units a reader expects.
 fn size_label(size_kb: u32) -> String {
@@ -1369,6 +1378,11 @@ fn selected_rows(graph: &jzombie_graph::graph::Graph) -> Vec<SelectedRow> {
                 fork_note,
                 layer: jzombie_graph::graph::Graph::layer_string(&nd.layer),
                 language: nd.language.clone(),
+                languages: nd
+                    .display_languages()
+                    .into_iter()
+                    .take(SELECTED_LANG_MAX)
+                    .collect(),
                 license: nd.license.clone(),
                 focus: nd.focus.or_else(|| nd.focus(&now)),
                 focus_rank: focus_rank_of(&nd.id),
@@ -1723,17 +1737,21 @@ pub fn render_selected_md(graph_json: &str) -> anyhow::Result<String> {
             ));
         }
 
-        // Bottom of the row: the language pill. One pill per row today
-        // (the graph carries the primary language only — a full
-        // per-repo breakdown would need the GitHub languages endpoint
-        // plus a schema change). Same hex the top-languages strip uses,
-        // 1px rounded border baked into the SVG (GitHub strips `style`,
-        // so CSS borders never survive), linked to the user-scoped
-        // language search — the common place showing every portfolio
-        // repo under that language. No `Unknown` pill, same rule as
-        // the strip.
-        if let Some(lang) = &row.language {
-            lines.push(format!("<sub>{}</sub>", language_pill(&row.owner, lang)));
+        // Bottom of the row: the language pills, hottest first — the
+        // first pill is the most prominent language per repo (breakdown
+        // bytes desc, else the primary alone). Same hex the top-languages
+        // strip uses, 1px rounded border baked into the SVG (GitHub
+        // strips `style`, so CSS borders never survive), each linked to
+        // the user-scoped language search — the common place showing
+        // every portfolio repo under that language. No `Unknown` pill,
+        // same rule as the strip.
+        if !row.languages.is_empty() {
+            let pills: Vec<String> = row
+                .languages
+                .iter()
+                .map(|lang| language_pill(&row.owner, lang))
+                .collect();
+            lines.push(format!("<sub>{}</sub>", pills.join(" ")));
         }
 
         // Join with literal `<br>`: markdown needs a hard break inside a
@@ -2501,20 +2519,22 @@ pub fn render_language_badge_svg(lang: &str) -> String {
     )
 }
 
-/// Pill family for the selected rows: one badge per distinct primary
-/// language in the selection. Same rows the fragment lists, so an
-/// embedded pill can never point at a file the lane didn't write.
+/// Pill family for the selected rows: one badge per distinct display
+/// language in the selection (breakdown order, hottest first — the
+/// same order the row prints, so the first pill is the most prominent
+/// language per repo). Same rows the fragment lists, so an embedded
+/// pill can never point at a file the lane didn't write.
 pub fn render_language_badges(graph_json: &str) -> anyhow::Result<Vec<(String, String)>> {
     let graph = jzombie_graph::graph::Graph::from_json(graph_json)?;
     let rows = selected_rows(&graph);
     let mut seen = std::collections::BTreeSet::new();
     let mut out = vec![];
     for row in &rows {
-        if let Some(lang) = &row.language
-            && seen.insert(lang.clone())
-        {
-            let stem = jzombie_graph::paths::language_badge_stem(lang);
-            out.push((stem, render_language_badge_svg(lang)));
+        for lang in &row.languages {
+            if seen.insert(lang.clone()) {
+                let stem = jzombie_graph::paths::language_badge_stem(lang);
+                out.push((stem, render_language_badge_svg(lang)));
+            }
         }
     }
     Ok(out)
@@ -3397,6 +3417,7 @@ mod tests {
                 description: None,
                 topics: vec![],
                 language: Some("Rust".into()),
+                languages: Default::default(),
                 homepage: None,
                 stars: 0,
                 forks_count: 0,
@@ -3462,6 +3483,7 @@ mod tests {
                 description: None,
                 topics: vec![],
                 language: Some("Rust".into()),
+                languages: Default::default(),
                 homepage: None,
                 stars: 0,
                 forks_count: 0,
@@ -3925,6 +3947,7 @@ mod tests {
             description: None,
             topics: vec![],
             language: None,
+            languages: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4029,6 +4052,7 @@ mod tests {
             description: None,
             topics: vec![],
             language: None,
+            languages: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4112,6 +4136,7 @@ mod tests {
             description: Some("does \"things\" | pipes\nand lines".into()),
             topics: vec![],
             language: Some("Rust".into()),
+            languages: Default::default(),
             homepage: None,
             stars: 7,
             forks_count: 0,
@@ -4191,6 +4216,7 @@ mod tests {
             description: None,
             topics: vec![],
             language: Some("Rust".into()),
+            languages: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4273,6 +4299,7 @@ mod tests {
             description: None,
             topics: vec![],
             language: Some("Rust".into()),
+            languages: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4413,6 +4440,7 @@ mod tests {
             description: Some("does things".into()),
             topics: topics.into_iter().map(str::to_string).collect(),
             language: Some("Rust".into()),
+            languages: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4602,6 +4630,7 @@ mod tests {
                     description: None,
                     topics: vec![],
                     language: Some("Rust".into()),
+                    languages: Default::default(),
                     homepage: None,
                     stars: 0,
                     forks_count: 0,
