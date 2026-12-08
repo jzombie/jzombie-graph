@@ -1,6 +1,6 @@
 {
-  "schema_version": 12,
-  "generated_at": "2026-12-08T20:14:36.448874891Z",
+  "schema_version": 13,
+  "generated_at": "2026-12-08T21:33:59.358972900Z",
   "velocity_scope": "all",
   "velocity_owner": "jzombie",
   "nodes": [
@@ -76,6 +76,11 @@
       "pushed_at": "2023-03-18T16:42:00Z",
       "description": "The official home of the EmulatorJS project",
       "topics": [],
+      "languages": {
+        "CSS": 51792,
+        "HTML": 77701,
+        "JavaScript": 926263
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -140,6 +145,9 @@
       "description": "This project should allow any user to successfully install VirtualBox inside a docker container allowing you to intall any OS virtually inside a virtual containers! Sounds cool right?",
       "topics": [],
       "language": "Shell",
+      "languages": {
+        "Shell": 1642
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -212,6 +220,10 @@
       "pushed_at": "2022-12-10T22:05:08Z",
       "description": "Shim to insulate apps from spec changes and prefix differences. Latest adapter.js release:",
       "topics": [],
+      "languages": {
+        "HTML": 560,
+        "JavaScript": 723328
+      },
       "homepage": "https://webrtcHacks.github.io/adapter/adapter-latest.js",
       "stars": 0,
       "forks_count": 0,
@@ -276,6 +288,11 @@
       "pushed_at": "2021-05-28T00:44:36Z",
       "description": "Run TAP unit tests in 1789+ browsers.",
       "topics": [],
+      "languages": {
+        "CSS": 52,
+        "HTML": 308,
+        "JavaScript": 64851
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -381,6 +398,16 @@
       "pushed_at": "2021-08-17T23:44:16Z",
       "description": "The AWS Lambda Developer Guide",
       "topics": [],
+      "languages": {
+        "C#": 10023,
+        "Go": 2551,
+        "Java": 55724,
+        "JavaScript": 18497,
+        "PowerShell": 919,
+        "Python": 1616,
+        "Ruby": 1176,
+        "Shell": 46770
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -524,6 +551,9 @@
       "pushed_at": "2026-06-29T23:34:41Z",
       "description": "A binary encoder/decoder for Rust",
       "topics": [],
+      "languages": {
+        "Rust": 348937
+      },
       "homepage": "https://crates.io/crates/bitcode/",
       "stars": 0,
       "forks_count": 0,
@@ -588,6 +618,9 @@
       "pushed_at": "2026-05-21T19:57:46Z",
       "description": "A BM25 embedder, scorer, and search engine, written in Rust.",
       "topics": [],
+      "languages": {
+        "Rust": 69270
+      },
       "homepage": "https://crates.io/crates/bm25",
       "stars": 0,
       "forks_count": 0,
@@ -660,6 +693,10 @@
       "pushed_at": "2022-02-11T05:34:32Z",
       "description": "Measure the churn/complexity ratio. Higher values mean hotspots where refactorings should happen.",
       "topics": [],
+      "languages": {
+        "JavaScript": 626,
+        "TypeScript": 19271
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -765,6 +802,10 @@
       "description": "CodSpeed runner, gathering performance data from CI environments",
       "topics": [],
       "language": "Rust",
+      "languages": {
+        "Rust": 281644,
+        "Shell": 6301
+      },
       "homepage": "https://codspeed.io",
       "stars": 0,
       "forks_count": 0,
@@ -860,6 +901,23 @@
       "pushed_at": "2022-02-25T03:10:01Z",
       "description": "Sample code for the Microsoft Cognitive Services Speech SDK",
       "topics": [],
+      "languages": {
+        "C": 2329,
+        "C#": 178795,
+        "C++": 53432,
+        "HTML": 118089,
+        "Java": 68839,
+        "JavaScript": 18579,
+        "Jupyter Notebook": 17771,
+        "Makefile": 4594,
+        "Objective-C": 26612,
+        "PHP": 6300,
+        "Perl": 1763,
+        "Python": 6439,
+        "Ruby": 874,
+        "Shell": 4792,
+        "Swift": 12173
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -1456,6 +1514,12 @@
         "mdbook"
       ],
       "language": "Python",
+      "languages": {
+        "Dockerfile": 1089,
+        "HTML": 2588,
+        "Python": 72527,
+        "Shell": 14576
+      },
       "homepage": "https://docs.deepwiki-to-mdbook.zenosmosis.com/",
       "stars": 2,
       "forks_count": 0,
@@ -1567,6 +1631,10 @@
         "webrtc-signaling"
       ],
       "language": "Shell",
+      "languages": {
+        "Dockerfile": 476,
+        "Shell": 835
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -1632,6 +1700,10 @@
       "description": "A Docker container for Lynx, a highly configurable text-based web browser.",
       "topics": [],
       "language": "Dockerfile",
+      "languages": {
+        "Dockerfile": 348,
+        "Shell": 222
+      },
       "stars": 22,
       "forks_count": 0,
       "open_issues": 0,
@@ -1979,6 +2051,9 @@
         "orbstack"
       ],
       "language": "Shell",
+      "languages": {
+        "Shell": 2605
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 1,
@@ -2049,6 +2124,11 @@
       "pushed_at": "2024-07-26T02:17:58Z",
       "topics": [],
       "language": "Rust",
+      "languages": {
+        "Dockerfile": 723,
+        "Rust": 4254,
+        "Shell": 4094
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -2112,6 +2192,9 @@
       "description": "Build artifacts for ETFMatcher.com (https://github.com/jzombie/etf-matcher)",
       "topics": [],
       "language": "HTML",
+      "languages": {
+        "HTML": 11558
+      },
       "homepage": "https://etfmatcher.com/",
       "stars": 0,
       "forks_count": 0,
@@ -2175,6 +2258,10 @@
       "pushed_at": "2024-01-01T01:14:21Z",
       "topics": [],
       "language": "Dockerfile",
+      "languages": {
+        "Dockerfile": 304,
+        "Fortran": 61
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -2251,6 +2338,10 @@
         "unix"
       ],
       "language": "Shell",
+      "languages": {
+        "Dockerfile": 1544,
+        "Shell": 2147
+      },
       "stars": 5,
       "forks_count": 0,
       "open_issues": 3,
@@ -2362,6 +2453,10 @@
       "ahead_by": 0,
       "pushed_at": "2023-11-30T17:54:21Z",
       "topics": [],
+      "languages": {
+        "Jupyter Notebook": 1061593,
+        "Python": 10830
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -2426,6 +2521,9 @@
       "pushed_at": "2020-01-26T01:26:02Z",
       "topics": [],
       "language": "Shell",
+      "languages": {
+        "Shell": 713
+      },
       "stars": 1,
       "forks_count": 1,
       "open_issues": 0,
@@ -2487,6 +2585,9 @@
       "pushed_at": "2026-12-08T18:58:11Z",
       "topics": [],
       "language": "Go Template",
+      "languages": {
+        "Go Template": 12459
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 2,
@@ -2580,7 +2681,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-08T19:57:18Z",
+      "pushed_at": "2026-12-08T21:13:27Z",
       "description": "Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.",
       "topics": [
         "automation",
@@ -2597,17 +2698,20 @@
         "svg"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 560077
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 5,
       "license": "Apache-2.0",
-      "size_kb": 1600,
+      "size_kb": 1714,
       "has_readme": true,
       "has_license_file": true,
-      "commits_1d": 2,
-      "commits_5d": 2,
-      "commits_15d": 12,
-      "commits_30d": 64,
+      "commits_1d": 5,
+      "commits_5d": 5,
+      "commits_15d": 15,
+      "commits_30d": 61,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 1,
@@ -2627,33 +2731,39 @@
         "enhancement": "a2eeef"
       },
       "issue_heat": 0.0,
-      "commit_heat": 0.5,
-      "focus": 0.25,
-      "last_commit_at": "2026-12-08T19:57:12Z",
+      "commit_heat": 1.147541,
+      "focus": 0.5737705,
+      "last_commit_at": "2026-12-08T21:13:25Z",
       "branch_heat": [
         {
-          "branch": "releases",
+          "branch": "lang-bubbles",
           "is_default": false,
-          "commits_1d": 2,
-          "commits_5d": 2,
-          "commits_15d": 12,
-          "commits_30d": 64
+          "commits_1d": 5,
+          "commits_5d": 5,
+          "commits_15d": 15,
+          "commits_30d": 61
         },
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 1,
-          "commits_5d": 1,
-          "commits_15d": 11,
-          "commits_30d": 63
+          "commits_1d": 2,
+          "commits_5d": 2,
+          "commits_15d": 12,
+          "commits_30d": 58
         }
       ],
       "recent_prs": [
         {
+          "title": "Add primary language badges and search links to selected portfolio rows",
+          "branch": "lang-bubbles",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
           "title": "Add release notes description to recent releases graph schema",
           "branch": "releases",
           "base": "main",
-          "state": "OPEN"
+          "state": "MERGED"
         },
         {
           "title": "Add recent releases and assets to graph schema",
@@ -2762,21 +2872,15 @@
           "branch": "bump-oxdock3",
           "base": "main",
           "state": "MERGED"
-        },
-        {
-          "title": "Migrate oxfile scripts to 0.44 module semantics",
-          "branch": "bump-oxdock2",
-          "base": "main",
-          "state": "MERGED"
         }
       ],
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 18,
+        "jobs": 20,
         "minutes_by_label": {
-          "ubuntu-latest": 78.9
+          "ubuntu-latest": 38.0
         }
       },
       "recent_issues": [
@@ -2835,6 +2939,10 @@
       "pushed_at": "2022-11-07T13:59:32Z",
       "description": "Boilerplate for unit testing w/ Karma, Jasmine, and TypeScript in Node.js and browser environments.  Provides ability to execute the same unit tests in Node.js and in the browser; ideal for algorithms that run cross-platform.",
       "topics": [],
+      "languages": {
+        "JavaScript": 1293,
+        "TypeScript": 1566
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -2899,6 +3007,9 @@
       "pushed_at": "2018-05-24T11:21:15Z",
       "description": "Sinon for karma",
       "topics": [],
+      "languages": {
+        "JavaScript": 420
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -2975,6 +3086,10 @@
         "windows"
       ],
       "language": "Shell",
+      "languages": {
+        "Python": 20319,
+        "Shell": 69995
+      },
       "stars": 5,
       "forks_count": 0,
       "open_issues": 1,
@@ -3083,7 +3198,7 @@
               "size": 35442130,
               "content_type": "application/gzip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-macos-arm64-11.1.4.tar.gz",
-              "download_count": 26
+              "download_count": 27
             },
             {
               "name": "SHA256SUMS.txt",
@@ -3139,7 +3254,7 @@
               "size": 173874771,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-win-x64-UCRT64-11.1.4.zip",
-              "download_count": 338
+              "download_count": 345
             },
             {
               "name": "BUILD-INFO-linux-arm64.txt",
@@ -3236,7 +3351,7 @@
               "size": 173766045,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-win-x64-UCRT64-11.1.3.zip",
-              "download_count": 1045
+              "download_count": 1046
             },
             {
               "name": "SHA256SUMS.txt",
@@ -3760,7 +3875,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -3.7,
+      "focus": -3.7333333,
       "last_commit_at": "2026-08-18T21:23:41Z",
       "branch_heat": [
         {
@@ -3807,6 +3922,11 @@
       "pushed_at": "2026-01-07T11:47:49Z",
       "description": "General matrix multiplication of f32 and f64 matrices in Rust. Supports matrices with general strides.",
       "topics": [],
+      "languages": {
+        "Python": 4180,
+        "Rust": 185130,
+        "Shell": 457
+      },
       "homepage": "https://docs.rs/matrixmultiply/",
       "stars": 0,
       "forks_count": 0,
@@ -3871,6 +3991,10 @@
       "pushed_at": "2021-09-20T13:55:28Z",
       "description": "Unix commands for Jupyter notebooks.",
       "topics": [],
+      "languages": {
+        "Jupyter Notebook": 1105,
+        "Python": 11844
+      },
       "homepage": "https://nbcommands.readthedocs.io",
       "stars": 0,
       "forks_count": 0,
@@ -3935,6 +4059,13 @@
       "pushed_at": "2023-01-10T21:02:10Z",
       "description": "Native Node.js bindings for the ViGEm virtual gamepad driver",
       "topics": [],
+      "languages": {
+        "C": 38347,
+        "C++": 18929,
+        "JavaScript": 30208,
+        "Python": 690,
+        "TypeScript": 3078
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -3960,7 +4091,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -47.566666,
+      "focus": -47.6,
       "branch_heat": [
         {
           "branch": "master",
@@ -3998,6 +4129,10 @@
       "pushed_at": "2021-03-24T15:15:43Z",
       "description": "Avatar builder for nodejs, build multi avatar (cat, github, 8bit, square, identicon, etc) or compose avatar",
       "topics": [],
+      "languages": {
+        "JavaScript": 5484,
+        "TypeScript": 38773
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -4077,6 +4212,9 @@
       "pushed_at": "2021-08-23T18:49:54Z",
       "description": "Send us a pull request by editing expansions.txt",
       "topics": [],
+      "languages": {
+        "JavaScript": 1136
+      },
       "homepage": "http://npm.im/npm-expansions",
       "stars": 0,
       "forks_count": 0,
@@ -4172,6 +4310,16 @@
       "pushed_at": "2024-02-05T22:28:02Z",
       "description": "Static low-bandwidth search at scale",
       "topics": [],
+      "languages": {
+        "CSS": 24490,
+        "Gherkin": 244449,
+        "HTML": 2546,
+        "JavaScript": 76631,
+        "Rust": 1145501,
+        "Shell": 3609,
+        "Svelte": 36253,
+        "TypeScript": 42649
+      },
       "homepage": "https://pagefind.app",
       "stars": 0,
       "forks_count": 0,
@@ -4237,6 +4385,9 @@
       "pushed_at": "2024-02-04T19:25:39Z",
       "description": "A simple and efficient tool to parallelize Pandas operations on all available CPUs",
       "topics": [],
+      "languages": {
+        "Python": 55550
+      },
       "homepage": "https://nalepae.github.io/pandarallel",
       "stars": 0,
       "forks_count": 0,
@@ -4312,6 +4463,10 @@
         "virtual-environments"
       ],
       "language": "Shell",
+      "languages": {
+        "Dockerfile": 685,
+        "Shell": 12619
+      },
       "stars": 4,
       "forks_count": 0,
       "open_issues": 2,
@@ -4341,7 +4496,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -22.133333,
+      "focus": -22.166666,
       "last_commit_at": "2025-02-11T20:40:53Z",
       "branch_heat": [
         {
@@ -4528,6 +4683,9 @@
       "ahead_by": 0,
       "pushed_at": "2022-10-08T12:40:26Z",
       "topics": [],
+      "languages": {
+        "Shell": 259614
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -4591,6 +4749,12 @@
       "pushed_at": "2022-08-16T03:40:28Z",
       "description": "Potrace Porting in Web Assembly",
       "topics": [],
+      "languages": {
+        "C": 104813,
+        "HTML": 2636,
+        "JavaScript": 294340,
+        "Shell": 370
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -4661,6 +4825,10 @@
         "python3"
       ],
       "language": "Python",
+      "languages": {
+        "Makefile": 179,
+        "Python": 15758
+      },
       "homepage": "https://pypi.org/project/enum-with-dict/",
       "stars": 2,
       "forks_count": 0,
@@ -4813,6 +4981,12 @@
       "pushed_at": "2024-07-18T17:23:06Z",
       "description": "A React tiling window manager",
       "topics": [],
+      "languages": {
+        "HTML": 290,
+        "JavaScript": 269,
+        "Less": 9100,
+        "TypeScript": 72892
+      },
       "homepage": "https://nomcopter.github.io/react-mosaic/",
       "stars": 0,
       "forks_count": 0,
@@ -4877,6 +5051,9 @@
       "description": "WIP",
       "topics": [],
       "language": "JavaScript",
+      "languages": {
+        "JavaScript": 23855
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 2,
@@ -4965,6 +5142,9 @@
       "description": "Wrapper around reqwest to allow for client middleware chains.",
       "topics": [],
       "language": "Rust",
+      "languages": {
+        "Rust": 124208
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -5052,6 +5232,9 @@
         "rust"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 4559
+      },
       "homepage": "https://crates.io/crates/abs-file-macro",
       "stars": 0,
       "forks_count": 0,
@@ -5134,6 +5317,9 @@
         "tui"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 729062
+      },
       "homepage": "https://crates.io/crates/argtuner",
       "stars": 0,
       "forks_count": 0,
@@ -5145,7 +5331,7 @@
       "has_license_file": true,
       "commits_1d": 0,
       "commits_5d": 0,
-      "commits_15d": 1,
+      "commits_15d": 0,
       "commits_30d": 11,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
@@ -5153,7 +5339,7 @@
       "issues_open_30d": 1,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
-      "issues_closed_15d": 1,
+      "issues_closed_15d": 0,
       "issues_closed_30d": 1,
       "issue_comments_1d": 0,
       "issue_comments_5d": 0,
@@ -5167,8 +5353,8 @@
         "bug": "d73a4a",
         "enhancement": "a2eeef"
       },
-      "commit_heat": 0.060606062,
-      "focus": -0.4060606,
+      "commit_heat": 0.0,
+      "focus": -0.5,
       "last_commit_at": "2026-11-23T20:20:08Z",
       "branch_heat": [
         {
@@ -5184,7 +5370,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 1,
+          "commits_15d": 0,
           "commits_30d": 1
         },
         {
@@ -5192,7 +5378,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 1,
+          "commits_15d": 0,
           "commits_30d": 1
         },
         {
@@ -5200,7 +5386,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 1,
+          "commits_15d": 0,
           "commits_30d": 1
         },
         {
@@ -5208,7 +5394,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 1,
+          "commits_15d": 0,
           "commits_30d": 1
         },
         {
@@ -5216,7 +5402,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 1,
+          "commits_15d": 0,
           "commits_30d": 1
         },
         {
@@ -5224,7 +5410,7 @@
           "is_default": true,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 1,
+          "commits_15d": 0,
           "commits_30d": 1
         },
         {
@@ -5494,6 +5680,9 @@
         "workspace"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 91339
+      },
       "homepage": "https://crates.io/crates/cache-manager",
       "stars": 0,
       "forks_count": 0,
@@ -5701,6 +5890,9 @@
         "rust"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 34825
+      },
       "homepage": "https://crates.io/crates/cargo-pkg-info-struct-builder",
       "stars": 0,
       "forks_count": 0,
@@ -5853,6 +6045,9 @@
       "pushed_at": "2025-02-23T03:58:08Z",
       "topics": [],
       "language": "Rust",
+      "languages": {
+        "Rust": 9681
+      },
       "homepage": "https://crates.io/crates/embed-bytes",
       "stars": 1,
       "forks_count": 0,
@@ -5956,6 +6151,9 @@
         "stock-analysis-machine-learning-finance"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 10511
+      },
       "homepage": "https://etfmatcher.com/",
       "stars": 0,
       "forks_count": 0,
@@ -6049,6 +6247,9 @@
         "zero-dependency"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 58267
+      },
       "homepage": "https://crates.io/crates/line-ending",
       "stars": 5,
       "forks_count": 1,
@@ -6198,6 +6399,10 @@
         "sqllogictest"
       ],
       "language": "Rust",
+      "languages": {
+        "Python": 10390,
+        "Rust": 4197769
+      },
       "homepage": "https://docs.llkv.zenosmosis.com/",
       "stars": 8,
       "forks_count": 1,
@@ -6597,6 +6802,10 @@
         "websocket-server"
       ],
       "language": "Rust",
+      "languages": {
+        "Makefile": 1330,
+        "Rust": 453903
+      },
       "homepage": "https://crates.io/crates/muxio",
       "stars": 37,
       "forks_count": 2,
@@ -6909,23 +7118,32 @@
         "rust-macro"
       ],
       "language": "Rust",
+      "languages": {
+        "Batchfile": 5502,
+        "Go Template": 398032,
+        "PowerShell": 19471,
+        "Python": 191,
+        "RenderScript": 105,
+        "Rust": 7585486,
+        "Shell": 35217
+      },
       "homepage": "https://crates.io/crates/oxdock",
       "stars": 1,
       "forks_count": 0,
       "open_issues": 88,
       "license": "Apache-2.0",
-      "size_kb": 11132,
+      "size_kb": 11611,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 31,
+      "commits_1d": 30,
       "commits_5d": 100,
       "commits_15d": 117,
       "commits_30d": 135,
       "issues_open_1d": 0,
       "issues_open_5d": 1,
       "issues_open_15d": 17,
-      "issues_open_30d": 31,
+      "issues_open_30d": 29,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 8,
@@ -6947,14 +7165,14 @@
         "needs research": "fbca04"
       },
       "issue_heat": 0.6666667,
-      "commit_heat": 4.355556,
-      "focus": 2.5111113,
-      "last_commit_at": "2026-12-08T19:59:25Z",
+      "commit_heat": 4.2814813,
+      "focus": 2.474074,
+      "last_commit_at": "2026-12-08T21:25:39Z",
       "branch_heat": [
         {
           "branch": "344-compile",
           "is_default": false,
-          "commits_1d": 31,
+          "commits_1d": 30,
           "commits_5d": 100,
           "commits_15d": 100,
           "commits_30d": 100
@@ -7144,98 +7362,98 @@
               "size": 3944593,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-aarch64-apple-darwin.tar.gz",
-              "download_count": 234
+              "download_count": 237
             },
             {
               "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
               "size": 4655198,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 234
+              "download_count": 237
             },
             {
               "name": "oxdock-aarch64-pc-windows-msvc.tar.gz",
               "size": 4379758,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 233
+              "download_count": 236
             },
             {
               "name": "oxdock-x86_64-unknown-linux-musl.tar.gz",
               "size": 4406049,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 356
+              "download_count": 386
             },
             {
               "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
               "size": 4145544,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 233
+              "download_count": 236
             },
             {
               "name": "oxdock-render-x86_64-unknown-linux-musl.tar.gz",
               "size": 3814227,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 119
+              "download_count": 129
             },
             {
               "name": "oxdock-render-aarch64-unknown-linux-musl.tar.gz",
               "size": 3572939,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 79
+              "download_count": 80
             },
             {
               "name": "oxdock-render-x86_64-pc-windows-msvc.tar.gz",
               "size": 4030306,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 80
+              "download_count": 81
             },
             {
               "name": "oxdock-render-aarch64-apple-darwin.tar.gz",
               "size": 3410288,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-aarch64-apple-darwin.tar.gz",
-              "download_count": 79
+              "download_count": 80
             },
             {
               "name": "oxdock-render-aarch64-pc-windows-msvc.tar.gz",
               "size": 3771867,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 79
+              "download_count": 80
             },
             {
               "name": "SHA256SUMS",
               "size": 1333,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/SHA256SUMS",
-              "download_count": 1282
+              "download_count": 1324
             },
             {
               "name": "install.sh",
               "size": 18157,
               "content_type": "application/x-shellscript",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/install.sh",
-              "download_count": 1282
+              "download_count": 1324
             },
             {
               "name": "install.ps1",
               "size": 19372,
               "content_type": "application/x-powershell",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/install.ps1",
-              "download_count": 1281
+              "download_count": 1323
             },
             {
               "name": "install.oxfile",
               "size": 10287,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/install.oxfile",
-              "download_count": 1280
+              "download_count": 1322
             }
           ],
           "assets_total": 14
@@ -8214,14 +8432,14 @@
         }
       ],
       "ci_usage_30d": {
-        "runs_sampled": 10,
-        "jobs": 426,
+        "runs_sampled": 9,
+        "jobs": 344,
         "minutes_by_label": {
-          "macos-latest": 341.0,
-          "ubuntu-26.04-arm": 212.3,
-          "ubuntu-latest": 3691.0,
+          "macos-latest": 366.4,
+          "ubuntu-26.04-arm": 232.5,
+          "ubuntu-latest": 430.6,
           "windows-11-arm": 278.8,
-          "windows-latest": 468.2
+          "windows-latest": 526.4
         }
       },
       "recent_issues": [
@@ -8358,6 +8576,9 @@
         "storage-container"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 118879
+      },
       "homepage": "https://crates.io/crates/reqwest-drive",
       "stars": 2,
       "forks_count": 0,
@@ -8590,6 +8811,9 @@
         "stocks"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 1011372
+      },
       "homepage": "https://crates.io/crates/sec-fetcher",
       "stars": 1,
       "forks_count": 0,
@@ -8830,6 +9054,11 @@
         "zero-copy"
       ],
       "language": "Rust",
+      "languages": {
+        "Python": 62205,
+        "Rust": 392706,
+        "Shell": 3039
+      },
       "homepage": "https://crates.io/crates/simd-r-drive",
       "stars": 13,
       "forks_count": 0,
@@ -9105,6 +9334,12 @@
       "pushed_at": "2018-12-23T20:38:09Z",
       "description": "A very simple virtual dom implementation in Rust and Web Assembly",
       "topics": [],
+      "languages": {
+        "HTML": 33,
+        "JavaScript": 2472,
+        "Makefile": 90,
+        "Rust": 7683
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -9128,7 +9363,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -96.86667,
+      "focus": -96.9,
       "branch_heat": [
         {
           "branch": "master",
@@ -9173,6 +9408,9 @@
         "stdin-stream"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 8849
+      },
       "homepage": "https://crates.io/crates/stdin-nonblocking",
       "stars": 0,
       "forks_count": 0,
@@ -9294,6 +9532,9 @@
         "string-utils"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 6515
+      },
       "homepage": "https://crates.io/crates/string-auto-indent",
       "stars": 0,
       "forks_count": 0,
@@ -9393,6 +9634,9 @@
       "description": "A Rust crate which efficiently replaces all occurrences of a pattern in a string with a specified replacement, supporting both exact matches and regex-based replacements.",
       "topics": [],
       "language": "Rust",
+      "languages": {
+        "Rust": 10643
+      },
       "homepage": "https://crates.io/crates/string-replace-all",
       "stars": 0,
       "forks_count": 0,
@@ -9484,6 +9728,9 @@
         "wasm-capable"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 119763
+      },
       "homepage": "https://crates.io/crates/ticker-sniffer",
       "stars": 0,
       "forks_count": 0,
@@ -9689,6 +9936,10 @@
         "triplet-mining"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 2600945,
+        "Shell": 722
+      },
       "homepage": "https://crates.io/crates/triplets",
       "stars": 1,
       "forks_count": 0,
@@ -10015,6 +10266,9 @@
       "pushed_at": "2021-04-23T17:00:08Z",
       "description": "A temporary fork of the Sauce Labs browser provider to fix GitHub Actions build number reporting.",
       "topics": [],
+      "languages": {
+        "JavaScript": 8188
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -10095,6 +10349,9 @@
       "pushed_at": "2021-07-15T21:40:34Z",
       "description": "A simple parser/writer for the Session Description Protocol",
       "topics": [],
+      "languages": {
+        "JavaScript": 63302
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -10159,6 +10416,9 @@
       "pushed_at": "2021-04-26T02:56:23Z",
       "description": "📡 Simple WebRTC video, voice, and data channels",
       "topics": [],
+      "languages": {
+        "JavaScript": 82245
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -10592,6 +10852,11 @@
       "description": "Expose Spacy nlp text parsing to Nodejs (and other languages) via socketIO",
       "topics": [],
       "language": "JavaScript",
+      "languages": {
+        "JavaScript": 22589,
+        "Python": 11727,
+        "Shell": 1303
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -10661,6 +10926,9 @@
         "sqllogictest"
       ],
       "language": "Dockerfile",
+      "languages": {
+        "Dockerfile": 754
+      },
       "homepage": "https://docs.sqlite-sqllogictest-corpus.zenosmosis.com/overview.html",
       "stars": 0,
       "forks_count": 0,
@@ -10739,6 +11007,11 @@
         "sqlsmith"
       ],
       "language": "Python",
+      "languages": {
+        "Dockerfile": 3579,
+        "Python": 8710,
+        "Shell": 4579
+      },
       "stars": 1,
       "forks_count": 0,
       "open_issues": 0,
@@ -10806,6 +11079,9 @@
         "sshfs-mounting"
       ],
       "language": "Dockerfile",
+      "languages": {
+        "Dockerfile": 823
+      },
       "homepage": "https://docs.sshfs-mac-docker.zenosmosis.com/",
       "stars": 9,
       "forks_count": 0,
@@ -10871,6 +11147,10 @@
       "description": "A Sans I/O WebRTC implementation in Rust.",
       "topics": [],
       "language": "Rust",
+      "languages": {
+        "Rust": 4063555,
+        "Shell": 1883
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -10896,7 +11176,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -2.1333334,
+      "focus": -2.1666667,
       "branch_heat": [
         {
           "branch": "main",
@@ -10934,6 +11214,9 @@
       "pushed_at": "2021-08-27T15:15:51Z",
       "topics": [],
       "language": "JavaScript",
+      "languages": {
+        "JavaScript": 20930
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 3,
@@ -11033,6 +11316,11 @@
       "description": "Short-term experiment repo.",
       "topics": [],
       "language": "Rust",
+      "languages": {
+        "PowerShell": 13055,
+        "Rust": 568156,
+        "Shell": 17524
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 1,
@@ -11119,6 +11407,11 @@
         "workspace"
       ],
       "language": "Rust",
+      "languages": {
+        "Dockerfile": 1413,
+        "Makefile": 1322,
+        "Rust": 3957077
+      },
       "homepage": "https://crates.io/crates/term-wm",
       "stars": 7,
       "forks_count": 2,
@@ -11132,18 +11425,18 @@
       "commits_5d": 3,
       "commits_15d": 3,
       "commits_30d": 13,
-      "issues_open_1d": 0,
-      "issues_open_5d": 0,
-      "issues_open_15d": 1,
+      "issues_open_1d": 1,
+      "issues_open_5d": 1,
+      "issues_open_15d": 2,
       "issues_open_30d": 7,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 0,
       "issues_closed_30d": 4,
-      "issue_comments_1d": 0,
-      "issue_comments_5d": 0,
-      "issue_comments_15d": 0,
-      "issue_comments_30d": 5,
+      "issue_comments_1d": 1,
+      "issue_comments_5d": 1,
+      "issue_comments_15d": 1,
+      "issue_comments_30d": 6,
       "issue_labels": {
         "bug": 1,
         "enhancement": 5,
@@ -11155,9 +11448,9 @@
         "needs research": "fbca04",
         "rust": "000000"
       },
-      "issue_heat": 0.0,
+      "issue_heat": 2.1111112,
       "commit_heat": 2.9230766,
-      "focus": 1.4615383,
+      "focus": 2.517094,
       "last_commit_at": "2026-12-08T16:39:44Z",
       "branch_heat": [
         {
@@ -11344,6 +11637,15 @@
       },
       "recent_issues": [
         {
+          "number": 414,
+          "title": "OxDock plugin for term-wm",
+          "state": "OPEN",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 1
+        },
+        {
           "number": 422,
           "title": "bug: Selected terminal text changes if buffer is appended to",
           "state": "OPEN",
@@ -11359,15 +11661,6 @@
           "title": "CI coverage: single test run with --no-report + report-only passes (match rust-triplets)",
           "state": "OPEN",
           "labels": [],
-          "comments": 0
-        },
-        {
-          "number": 414,
-          "title": "Demo: OxDock-driven pong with term-wm as view layer (view! + DSL extensions)",
-          "state": "OPEN",
-          "labels": [
-            "enhancement"
-          ],
           "comments": 0
         },
         {
@@ -11461,6 +11754,10 @@
         "vt100"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 261689,
+        "Shell": 1115
+      },
       "homepage": "https://crates.io/crates/term-wm-vt100",
       "stars": 1,
       "forks_count": 1,
@@ -11676,6 +11973,9 @@
       "description": "Record terminal sessions as SVG animations",
       "topics": [],
       "language": "Rust",
+      "languages": {
+        "Rust": 114932
+      },
       "homepage": "https://crates.io/crates/termtosvg",
       "stars": 0,
       "forks_count": 0,
@@ -11772,6 +12072,10 @@
       "pushed_at": "2021-12-01T14:22:13Z",
       "topics": [],
       "language": "TypeScript",
+      "languages": {
+        "JavaScript": 99,
+        "TypeScript": 4890
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -11834,6 +12138,11 @@
       "pushed_at": "2017-12-01T03:01:15Z",
       "topics": [],
       "language": "Python",
+      "languages": {
+        "Batchfile": 4818,
+        "Python": 30538,
+        "Shell": 23398
+      },
       "stars": 1,
       "forks_count": 0,
       "open_issues": 0,
@@ -11904,6 +12213,9 @@
       "pushed_at": "2022-11-30T13:09:11Z",
       "description": "Potrace based multi-colored raster to vector tracer. Inputs PNG/JPG returns SVG",
       "topics": [],
+      "languages": {
+        "JavaScript": 17151
+      },
       "homepage": "https://vectormaker.co/",
       "stars": 0,
       "forks_count": 0,
@@ -11978,6 +12290,9 @@
         "windows-headless"
       ],
       "language": "Rust",
+      "languages": {
+        "Rust": 552109
+      },
       "homepage": "https://crates.io/crates/windows-headless",
       "stars": 1,
       "forks_count": 0,
@@ -12245,9 +12560,15 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-06T18:34:57Z",
+      "pushed_at": "2026-12-08T21:18:11Z",
       "topics": [],
       "language": "CSS",
+      "languages": {
+        "CSS": 19697,
+        "Dockerfile": 530,
+        "HTML": 17160,
+        "JavaScript": 5650
+      },
       "homepage": "https://blog.zenosmosis.com/",
       "stars": 0,
       "forks_count": 0,
@@ -12255,10 +12576,10 @@
       "size_kb": 1438,
       "has_readme": true,
       "has_agents_md": true,
-      "commits_1d": 0,
-      "commits_5d": 2,
-      "commits_15d": 6,
-      "commits_30d": 31,
+      "commits_1d": 1,
+      "commits_5d": 3,
+      "commits_15d": 7,
+      "commits_30d": 32,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 2,
@@ -12277,17 +12598,17 @@
         "enhancement": "a2eeef"
       },
       "issue_heat": 0.11111111,
-      "commit_heat": 0.2580645,
-      "focus": 0.11792114,
-      "last_commit_at": "2026-12-06T18:34:53Z",
+      "commit_heat": 0.6458333,
+      "focus": 0.3784722,
+      "last_commit_at": "2026-12-08T21:18:11Z",
       "branch_heat": [
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 0,
-          "commits_5d": 2,
-          "commits_15d": 6,
-          "commits_30d": 31
+          "commits_1d": 1,
+          "commits_5d": 3,
+          "commits_15d": 7,
+          "commits_30d": 32
         }
       ],
       "recent_prs": [
@@ -12418,7 +12739,7 @@
         "runs_sampled": 10,
         "jobs": 20,
         "minutes_by_label": {
-          "ubuntu-latest": 5.3
+          "ubuntu-latest": 6.2
         }
       },
       "recent_issues": [
@@ -12502,19 +12823,25 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-08T19:42:13Z",
+      "pushed_at": "2026-12-08T21:17:05Z",
       "topics": [],
       "language": "TypeScript",
+      "languages": {
+        "CSS": 32841,
+        "HTML": 1138,
+        "JavaScript": 18245,
+        "TypeScript": 90036
+      },
       "homepage": "https://zenosmosis.com",
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 4,
-      "size_kb": 1175,
+      "open_issues": 9,
+      "size_kb": 1208,
       "has_readme": true,
-      "commits_1d": 4,
-      "commits_5d": 4,
-      "commits_15d": 4,
-      "commits_30d": 15,
+      "commits_1d": 2,
+      "commits_5d": 2,
+      "commits_15d": 2,
+      "commits_30d": 13,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
@@ -12538,28 +12865,96 @@
         "needs-research": "bfd4f2"
       },
       "issue_heat": 0.0,
-      "commit_heat": 3.377778,
-      "focus": 1.688889,
-      "last_commit_at": "2026-12-08T19:42:09Z",
+      "commit_heat": 1.9487181,
+      "focus": 0.97435904,
+      "last_commit_at": "2026-12-08T21:15:39Z",
       "branch_heat": [
         {
-          "branch": "extended-graph",
+          "branch": "dependabot/npm_and_yarn/eslint-10.16.0",
           "is_default": false,
-          "commits_1d": 4,
-          "commits_5d": 4,
-          "commits_15d": 4,
-          "commits_30d": 15
+          "commits_1d": 2,
+          "commits_5d": 2,
+          "commits_15d": 2,
+          "commits_30d": 13
+        },
+        {
+          "branch": "dependabot/npm_and_yarn/globals-17.15.0",
+          "is_default": false,
+          "commits_1d": 2,
+          "commits_5d": 2,
+          "commits_15d": 2,
+          "commits_30d": 13
+        },
+        {
+          "branch": "dependabot/npm_and_yarn/multi-467026961e",
+          "is_default": false,
+          "commits_1d": 2,
+          "commits_5d": 2,
+          "commits_15d": 2,
+          "commits_30d": 13
+        },
+        {
+          "branch": "dependabot/npm_and_yarn/types/node-26.6.11",
+          "is_default": false,
+          "commits_1d": 2,
+          "commits_5d": 2,
+          "commits_15d": 2,
+          "commits_30d": 13
+        },
+        {
+          "branch": "dependabot/npm_and_yarn/vitejs/plugin-react-6.3.1",
+          "is_default": false,
+          "commits_1d": 2,
+          "commits_5d": 2,
+          "commits_15d": 2,
+          "commits_30d": 13
         },
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 0,
-          "commits_30d": 11
+          "commits_1d": 2,
+          "commits_5d": 2,
+          "commits_15d": 2,
+          "commits_30d": 13
         }
       ],
       "recent_prs": [
+        {
+          "title": "Bump eslint from 9.39.1 to 10.16.0",
+          "branch": "dependabot/npm_and_yarn/eslint-10.16.0",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump @types/node from 24.10.0 to 26.6.11",
+          "branch": "dependabot/npm_and_yarn/types/node-26.6.11",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump @vitejs/plugin-react from 5.1.0 to 6.3.1",
+          "branch": "dependabot/npm_and_yarn/vitejs/plugin-react-6.3.1",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump react and @types/react",
+          "branch": "dependabot/npm_and_yarn/multi-467026961e",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump globals from 16.5.0 to 17.15.0",
+          "branch": "dependabot/npm_and_yarn/globals-17.15.0",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Incorporate latest release info from graph",
+          "branch": "extended-graph",
+          "base": "main",
+          "state": "MERGED"
+        },
         {
           "title": "Add llms[-full].txt",
           "branch": "24-add-llmstxt-for-geo-magnet-vector-semantic-discoverability",
@@ -12643,51 +13038,15 @@
           "branch": "feature/exp",
           "base": "main",
           "state": "MERGED"
-        },
-        {
-          "title": "List core technologies per project",
-          "branch": "feature/project-technologies",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Remove background animation",
-          "branch": "fix/remove-background-animation",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Remove non-utilized function",
-          "branch": "fix/remove-nonutilized-js",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Highlight connect options",
-          "branch": "feature/improve-connect",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Fix footer column alignment",
-          "branch": "fix/header-wrap",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Ensure service APIs hydrate through cache",
-          "branch": "fix/service-cache",
-          "base": "main",
-          "state": "MERGED"
         }
       ],
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 20,
+        "jobs": 18,
         "minutes_by_label": {
-          "ubuntu-latest": 4.1
+          "ubuntu-latest": 10.7
         }
       },
       "recent_issues": [
@@ -12971,7 +13330,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-08T19:57:18Z",
+      "recency": "2026-12-08T21:13:27Z",
       "version": "0.5.2"
     },
     {
@@ -12981,7 +13340,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-08T19:57:18Z",
+      "recency": "2026-12-08T21:13:27Z",
       "version": "0.49.0-alpha"
     },
     {
@@ -13011,7 +13370,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-08T19:57:18Z",
+      "recency": "2026-12-08T21:13:27Z",
       "version": "0.13.5-alpha.2"
     },
     {
@@ -13353,6 +13712,16 @@
       ],
       "recency": "2026-12-06T04:23:16Z",
       "version": "0.6.0"
+    },
+    {
+      "source": "jzombie/zenosmosis-website",
+      "target": "jzombie/rust-oxdock",
+      "kind": "workflow",
+      "declaring_branches": [
+        "main"
+      ],
+      "recency": null,
+      "version": null
     }
   ]
 }
