@@ -63,6 +63,7 @@ fn node(
         topics: vec![],
         language: lang.map(|l| l.into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         homepage: None,
         stars,
         forks_count: forks,
@@ -256,6 +257,18 @@ fn eleven() -> Vec<Node> {
     nodes[6].fork = true;
     nodes[6].upstream = Some("other/Quiet".into());
     nodes[6].ahead_by = Some(12);
+    // Secondary-language coverage: `r0` speaks Makefile as a breakdown
+    // secondary (never any node's primary in this fixture), `r8` speaks
+    // Go Template the same way. Both pills must ride code search with
+    // working links — repo search would be empty for them.
+    nodes[0].languages = std::collections::BTreeMap::from([
+        ("Rust".to_string(), 700u64),
+        ("Makefile".to_string(), 100u64),
+    ]);
+    nodes[8].languages = std::collections::BTreeMap::from([
+        ("Python".to_string(), 500u64),
+        ("Go Template".to_string(), 200u64),
+    ]);
     nodes
 }
 
@@ -415,6 +428,17 @@ fn selected_fragment_ranks_by_score_not_stars() {
         md.contains("<sub><a href=\"https://github.com/search?q=user%3Ame+language%3ARust&type=repositories\"><img src=\"dashboard/indicators/lang-rust.svg\""),
         "Rust pill links to the language search:\n{md}"
     );
+    // Never-primary secondaries ride code search (repo search would be
+    // empty): Makefile unquoted, Go Template quoted. The links come
+    // from the stored per-node graph links, not rebuilt heuristics.
+    assert!(
+        md.contains("<a href=\"https://github.com/search?q=user%3Ame+language%3AMakefile&type=code\"><img src=\"dashboard/indicators/lang-makefile.svg\""),
+        "Makefile pill rides code search:\n{md}"
+    );
+    assert!(
+        md.contains("<a href=\"https://github.com/search?q=user%3Ame+language%3A%22Go%20Template%22&type=code\"><img src=\"dashboard/indicators/lang-go-template.svg\""),
+        "Go Template pill quoted on code search:\n{md}"
+    );
     assert!(
         md.contains("height=\"20\" align=\"absmiddle\" alt=\"Rust language\""),
         "pill sized and centered like the heat badge:\n{md}"
@@ -432,6 +456,16 @@ fn selected_fragment_ranks_by_score_not_stars() {
     assert_eq!(
         charts::language_search_url("me", "Vim script"),
         "https://github.com/search?q=user%3Ame+language%3A%22Vim%20script%22&type=repositories"
+    );
+    // Code search carries the same encoding with `type=code`: the
+    // working link for never-primary languages.
+    assert_eq!(
+        charts::language_code_search_url("me", "Makefile"),
+        "https://github.com/search?q=user%3Ame+language%3AMakefile&type=code"
+    );
+    assert_eq!(
+        charts::language_code_search_url("me", "Go Template"),
+        "https://github.com/search?q=user%3Ame+language%3A%22Go%20Template%22&type=code"
     );
     // The badge itself: 1px stroke in the strip color, rounded.
     let badge = charts::render_language_badge_svg("Rust");

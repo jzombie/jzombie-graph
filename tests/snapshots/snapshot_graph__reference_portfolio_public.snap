@@ -3,7 +3,7 @@ source: tests/snapshot_graph.rs
 expression: "&pub_g"
 ---
 {
-  "schema_version": 13,
+  "schema_version": 14,
   "generated_at": "1970-01-01T00:00:00Z",
   "velocity_scope": "all",
   "nodes": [
@@ -22,6 +22,9 @@ expression: "&pub_g"
         "graph"
       ],
       "language": "Rust",
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ame+language%3ARust&type=repositories"
+      },
       "homepage": "https://example.com/hub",
       "stars": 42,
       "forks_count": 7,

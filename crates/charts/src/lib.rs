@@ -1123,6 +1123,14 @@ struct SelectedRow {
     /// primary alone, else none). Capped so one polyglot repo can't flood
     /// the row — the pills at the bottom ride this list.
     languages: Vec<String>,
+    /// Working search link per display language, straight from the graph
+    /// (`Node::language_search_urls`): repo search when the language is
+    /// primary somewhere, code search when it is never primary (repo
+    /// search would be empty). Rendered pills read this map instead of
+    /// rebuilding URLs — no per-language heuristics in the renderer.
+    /// Falls back to the repo-search URL when a stored link is missing
+    /// (hand-built JSON predating schema v14).
+    language_urls: std::collections::BTreeMap<String, String>,
     license: Option<String>,
     focus: Option<f32>,
     /// Rank of this row's focus among every focus-bearing node in the
@@ -1383,6 +1391,7 @@ fn selected_rows(graph: &jzombie_graph::graph::Graph) -> Vec<SelectedRow> {
                     .into_iter()
                     .take(SELECTED_LANG_MAX)
                     .collect(),
+                language_urls: nd.language_search_urls.clone(),
                 license: nd.license.clone(),
                 focus: nd.focus.or_else(|| nd.focus(&now)),
                 focus_rank: focus_rank_of(&nd.id),
@@ -1749,7 +1758,14 @@ pub fn render_selected_md(graph_json: &str) -> anyhow::Result<String> {
             let pills: Vec<String> = row
                 .languages
                 .iter()
-                .map(|lang| language_pill(&row.owner, lang))
+                .map(|lang| {
+                    let url = row.language_urls.get(lang).cloned().unwrap_or_else(|| {
+                        // Pre-v14 JSON without stored links: same
+                        // fallback the graph backfill uses.
+                        language_search_url(&row.owner, lang)
+                    });
+                    language_pill(&url, lang)
+                })
                 .collect();
             lines.push(format!("<sub>{}</sub>", pills.join(" ")));
         }
@@ -2407,25 +2423,22 @@ fn radar_img(
 /// same shape as the topic pills (`user:owner + topic:x`), so a pill
 /// click lands on the portfolio slice that speaks that language.
 /// `C++`/`C#`/spaced names are percent-encoded; spaced names ride
-/// quoted, which is what GitHub search expects.
+/// quoted, which is what GitHub search expects. Canonical encoding
+/// lives in the graph core (`language_repo_search_url`); this stays as
+/// the charts-facing alias so existing callers keep compiling.
+/// NOTE: repo search only indexes the *primary* language — pills for
+/// never-primary languages (Makefile, Batchfile) must use
+/// [`language_code_search_url`], which the stored per-node links
+/// (`Node::language_search_urls`) already select.
 pub fn language_search_url(owner: &str, lang: &str) -> String {
-    let quoted = if lang
-        .chars()
-        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '+' | '#' | '.' | '_'))
-    {
-        lang.to_string()
-    } else {
-        format!("\"{lang}\"")
-    };
-    let mut enc = String::with_capacity(quoted.len());
-    for b in quoted.bytes() {
-        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
-            enc.push(b as char);
-        } else {
-            enc.push_str(&format!("%{b:02X}"));
-        }
-    }
-    format!("https://github.com/search?q=user%3A{owner}+language%3A{enc}&type=repositories")
+    jzombie_graph::graph::language_repo_search_url(owner, lang)
+}
+
+/// Code search for a language: every file under it, user-scoped. The
+/// working link for never-primary languages, where repo search is
+/// empty. Canonical encoding lives in the graph core.
+pub fn language_code_search_url(owner: &str, lang: &str) -> String {
+    jzombie_graph::graph::language_code_search_url(owner, lang)
 }
 
 /// Readable text variant of a language color on the black pill.
@@ -2551,15 +2564,15 @@ pub fn render_language_badges(graph_json: &str) -> anyhow::Result<Vec<(String, S
 /// Bottom-of-row language pill: name on black, 1px rounded border in
 /// the strip color with text in a readable variant of it (exact hex
 /// when it already contrasts, otherwise lightened to 7:1 — dark
-/// stops like Dockerfile would vanish at exact hex on black), linked to the
-/// user-scoped language search so a click shows every portfolio repo
-/// under that language. Skipped when the repo reports no language —
+/// stops like Dockerfile would vanish at exact hex on black), linked to
+/// the stored per-node search URL (repo search when the language is
+/// primary somewhere, code search when it is never primary and repo
+/// search would be empty). Skipped when the repo reports no language —
 /// no `Unknown` pill, same rule as the strip.
-fn language_pill(owner: &str, lang: &str) -> String {
+fn language_pill(search_url: &str, lang: &str) -> String {
     let stem = jzombie_graph::paths::language_badge_stem(lang);
     format!(
-        "<a href=\"{search}\"><img src=\"{src}\" height=\"20\" align=\"absmiddle\" alt=\"{label} language\"></a>",
-        search = language_search_url(owner, lang),
+        "<a href=\"{search_url}\"><img src=\"{src}\" height=\"20\" align=\"absmiddle\" alt=\"{label} language\"></a>",
         src = jzombie_graph::paths::language_badge_url(&stem),
         label = xml_escape(lang),
     )
@@ -3439,6 +3452,7 @@ mod tests {
                 topics: vec![],
                 language: Some("Rust".into()),
                 languages: Default::default(),
+                language_search_urls: Default::default(),
                 homepage: None,
                 stars: 0,
                 forks_count: 0,
@@ -3505,6 +3519,7 @@ mod tests {
                 topics: vec![],
                 language: Some("Rust".into()),
                 languages: Default::default(),
+                language_search_urls: Default::default(),
                 homepage: None,
                 stars: 0,
                 forks_count: 0,
@@ -3969,6 +3984,7 @@ mod tests {
             topics: vec![],
             language: None,
             languages: Default::default(),
+            language_search_urls: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4074,6 +4090,7 @@ mod tests {
             topics: vec![],
             language: None,
             languages: Default::default(),
+            language_search_urls: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4158,6 +4175,7 @@ mod tests {
             topics: vec![],
             language: Some("Rust".into()),
             languages: Default::default(),
+            language_search_urls: Default::default(),
             homepage: None,
             stars: 7,
             forks_count: 0,
@@ -4238,6 +4256,7 @@ mod tests {
             topics: vec![],
             language: Some("Rust".into()),
             languages: Default::default(),
+            language_search_urls: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4321,6 +4340,7 @@ mod tests {
             topics: vec![],
             language: Some("Rust".into()),
             languages: Default::default(),
+            language_search_urls: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4462,6 +4482,7 @@ mod tests {
             topics: topics.into_iter().map(str::to_string).collect(),
             language: Some("Rust".into()),
             languages: Default::default(),
+            language_search_urls: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -4652,6 +4673,7 @@ mod tests {
                     topics: vec![],
                     language: Some("Rust".into()),
                     languages: Default::default(),
+                    language_search_urls: Default::default(),
                     homepage: None,
                     stars: 0,
                     forks_count: 0,

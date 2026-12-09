@@ -17,6 +17,7 @@ fn node(name: &str, focus: Option<f32>) -> Node {
         topics: vec![],
         language: Some("Rust".into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         homepage: None,
         stars: 0,
         forks_count: 0,

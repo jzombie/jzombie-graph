@@ -25,6 +25,7 @@ fn repo(name: &str, stars: u32, focus: f32, commits: u32, prs: usize) -> Node {
         topics: vec![],
         language: Some("Rust".into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         homepage: None,
         stars,
         forks_count: 0,
