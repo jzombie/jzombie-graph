@@ -1,6 +1,6 @@
 {
-  "schema_version": 13,
-  "generated_at": "2026-12-09T04:43:17.264313166Z",
+  "schema_version": 14,
+  "generated_at": "2026-12-09T17:44:30.442198375Z",
   "velocity_scope": "all",
   "velocity_owner": "jzombie",
   "nodes": [
@@ -38,7 +38,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -87.46667,
+      "focus": -87.5,
       "branch_heat": [
         {
           "branch": "master",
@@ -81,6 +81,11 @@
         "HTML": 77701,
         "JavaScript": 926263
       },
+      "language_search_urls": {
+        "CSS": "https://github.com/search?q=user%3Ajzombie+language%3ACSS&type=repositories",
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -106,7 +111,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -45.366665,
+      "focus": -45.4,
       "branch_heat": [
         {
           "branch": "main",
@@ -147,6 +152,9 @@
       "language": "Shell",
       "languages": {
         "Shell": 1642
+      },
+      "language_search_urls": {
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -224,6 +232,10 @@
         "HTML": 560,
         "JavaScript": 723328
       },
+      "language_search_urls": {
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
+      },
       "homepage": "https://webrtcHacks.github.io/adapter/adapter-latest.js",
       "stars": 0,
       "forks_count": 0,
@@ -292,6 +304,11 @@
         "CSS": 52,
         "HTML": 308,
         "JavaScript": 64851
+      },
+      "language_search_urls": {
+        "CSS": "https://github.com/search?q=user%3Ajzombie+language%3ACSS&type=repositories",
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -407,6 +424,16 @@
         "Python": 1616,
         "Ruby": 1176,
         "Shell": 46770
+      },
+      "language_search_urls": {
+        "C#": "https://github.com/search?q=user%3Ajzombie+language%3AC%23&type=code",
+        "Go": "https://github.com/search?q=user%3Ajzombie+language%3AGo&type=code",
+        "Java": "https://github.com/search?q=user%3Ajzombie+language%3AJava&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "PowerShell": "https://github.com/search?q=user%3Ajzombie+language%3APowerShell&type=code",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Ruby": "https://github.com/search?q=user%3Ajzombie+language%3ARuby&type=code",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -554,6 +581,9 @@
       "languages": {
         "Rust": 348937
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/bitcode/",
       "stars": 0,
       "forks_count": 0,
@@ -620,6 +650,9 @@
       "topics": [],
       "languages": {
         "Rust": 69270
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
       },
       "homepage": "https://crates.io/crates/bm25",
       "stars": 0,
@@ -697,6 +730,10 @@
         "JavaScript": 626,
         "TypeScript": 19271
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "TypeScript": "https://github.com/search?q=user%3Ajzombie+language%3ATypeScript&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -722,7 +759,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -58.7,
+      "focus": -58.733334,
       "branch_heat": [
         {
           "branch": "dependabot/npm_and_yarn/ajv-6.12.6",
@@ -805,6 +842,10 @@
       "languages": {
         "Rust": 281644,
         "Shell": 6301
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "homepage": "https://codspeed.io",
       "stars": 0,
@@ -917,6 +958,23 @@
         "Ruby": 874,
         "Shell": 4792,
         "Swift": 12173
+      },
+      "language_search_urls": {
+        "C": "https://github.com/search?q=user%3Ajzombie+language%3AC&type=code",
+        "C#": "https://github.com/search?q=user%3Ajzombie+language%3AC%23&type=code",
+        "C++": "https://github.com/search?q=user%3Ajzombie+language%3AC%2B%2B&type=code",
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "Java": "https://github.com/search?q=user%3Ajzombie+language%3AJava&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "Jupyter Notebook": "https://github.com/search?q=user%3Ajzombie+language%3A%22Jupyter%20Notebook%22&type=code",
+        "Makefile": "https://github.com/search?q=user%3Ajzombie+language%3AMakefile&type=code",
+        "Objective-C": "https://github.com/search?q=user%3Ajzombie+language%3AObjective-C&type=code",
+        "PHP": "https://github.com/search?q=user%3Ajzombie+language%3APHP&type=code",
+        "Perl": "https://github.com/search?q=user%3Ajzombie+language%3APerl&type=code",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Ruby": "https://github.com/search?q=user%3Ajzombie+language%3ARuby&type=code",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories",
+        "Swift": "https://github.com/search?q=user%3Ajzombie+language%3ASwift&type=code"
       },
       "stars": 0,
       "forks_count": 0,
@@ -1520,6 +1578,12 @@
         "Python": 72527,
         "Shell": 14576
       },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "homepage": "https://docs.deepwiki-to-mdbook.zenosmosis.com/",
       "stars": 2,
       "forks_count": 0,
@@ -1635,6 +1699,10 @@
         "Dockerfile": 476,
         "Shell": 835
       },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -1703,6 +1771,10 @@
       "languages": {
         "Dockerfile": 348,
         "Shell": 222
+      },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 22,
       "forks_count": 0,
@@ -2054,6 +2126,9 @@
       "languages": {
         "Shell": 2605
       },
+      "language_search_urls": {
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 1,
@@ -2077,7 +2152,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -7.9333334,
+      "focus": -7.9666667,
       "last_commit_at": "2026-04-14T14:42:45Z",
       "branch_heat": [
         {
@@ -2128,6 +2203,11 @@
         "Dockerfile": 723,
         "Rust": 4254,
         "Shell": 4094
+      },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -2194,6 +2274,10 @@
       "languages": {
         "Dockerfile": 304,
         "Fortran": 61
+      },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "Fortran": "https://github.com/search?q=user%3Ajzombie+language%3AFortran&type=code"
       },
       "stars": 0,
       "forks_count": 0,
@@ -2274,6 +2358,10 @@
       "languages": {
         "Dockerfile": 1544,
         "Shell": 2147
+      },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 5,
       "forks_count": 0,
@@ -2390,6 +2478,10 @@
         "Jupyter Notebook": 1061593,
         "Python": 10830
       },
+      "language_search_urls": {
+        "Jupyter Notebook": "https://github.com/search?q=user%3Ajzombie+language%3A%22Jupyter%20Notebook%22&type=code",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -2457,6 +2549,9 @@
       "languages": {
         "Shell": 713
       },
+      "language_search_urls": {
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "stars": 1,
       "forks_count": 1,
       "open_issues": 0,
@@ -2515,20 +2610,23 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-08T22:25:44Z",
+      "pushed_at": "2026-12-09T05:34:54Z",
       "topics": [],
       "language": "Go Template",
       "languages": {
         "Go Template": 12459
       },
+      "language_search_urls": {
+        "Go Template": "https://github.com/search?q=user%3Ajzombie+language%3A%22Go%20Template%22&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 2,
-      "size_kb": 256,
+      "size_kb": 267,
       "has_readme": true,
       "commits_1d": 0,
       "commits_5d": 0,
-      "commits_15d": 1,
+      "commits_15d": 0,
       "commits_30d": 15,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
@@ -2545,8 +2643,8 @@
       "issue_labels": {},
       "issue_label_colors": {},
       "issue_heat": 0.0,
-      "commit_heat": 0.044444446,
-      "focus": -0.44444445,
+      "commit_heat": 0.0,
+      "focus": -0.5,
       "last_commit_at": "2026-11-24T16:52:28Z",
       "branch_heat": [
         {
@@ -2554,7 +2652,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 1,
+          "commits_15d": 0,
           "commits_30d": 15
         },
         {
@@ -2614,7 +2712,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-08T22:25:11Z",
+      "pushed_at": "2026-12-09T17:21:27Z",
       "description": "Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.",
       "topics": [
         "automation",
@@ -2634,20 +2732,23 @@
       "languages": {
         "Rust": 582641
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 4,
+      "open_issues": 5,
       "license": "Apache-2.0",
-      "size_kb": 1641,
+      "size_kb": 1655,
       "has_readme": true,
       "has_license_file": true,
-      "commits_1d": 3,
-      "commits_5d": 3,
-      "commits_15d": 12,
-      "commits_30d": 40,
+      "commits_1d": 6,
+      "commits_5d": 6,
+      "commits_15d": 13,
+      "commits_30d": 38,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
-      "issues_open_15d": 1,
+      "issues_open_15d": 0,
       "issues_open_30d": 4,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
@@ -2664,20 +2765,34 @@
         "enhancement": "a2eeef"
       },
       "issue_heat": 0.0,
-      "commit_heat": 1.1,
-      "focus": 0.55,
-      "last_commit_at": "2026-12-08T22:25:08Z",
+      "commit_heat": 2.1228073,
+      "focus": 1.0614036,
+      "last_commit_at": "2026-12-09T17:21:22Z",
       "branch_heat": [
+        {
+          "branch": "graph-links",
+          "is_default": false,
+          "commits_1d": 6,
+          "commits_5d": 6,
+          "commits_15d": 13,
+          "commits_30d": 38
+        },
         {
           "branch": "main",
           "is_default": true,
           "commits_1d": 3,
           "commits_5d": 3,
-          "commits_15d": 12,
-          "commits_30d": 40
+          "commits_15d": 10,
+          "commits_30d": 35
         }
       ],
       "recent_prs": [
+        {
+          "title": "Use heuristics for secondary lang links",
+          "branch": "graph-links",
+          "base": "main",
+          "state": "OPEN"
+        },
         {
           "title": "Add primary language badges and search links to selected portfolio rows",
           "branch": "lang-bubbles",
@@ -2791,12 +2906,6 @@
           "branch": "bump-oxdock3",
           "base": "main",
           "state": "MERGED"
-        },
-        {
-          "title": "Bump oxdock to v0.44.1-alpha",
-          "branch": "bump-oxdock3",
-          "base": "main",
-          "state": "MERGED"
         }
       ],
       "releases_total": 0,
@@ -2805,7 +2914,7 @@
         "runs_sampled": 10,
         "jobs": 18,
         "minutes_by_label": {
-          "ubuntu-latest": 54.9
+          "ubuntu-latest": 56.7
         }
       },
       "recent_issues": [
@@ -2868,6 +2977,10 @@
         "JavaScript": 1293,
         "TypeScript": 1566
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "TypeScript": "https://github.com/search?q=user%3Ajzombie+language%3ATypeScript&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -2893,7 +3006,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -49.733334,
+      "focus": -49.766666,
       "last_commit_at": "2022-11-07T13:59:29Z",
       "branch_heat": [
         {
@@ -2935,6 +3048,9 @@
       "languages": {
         "JavaScript": 420
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -2959,7 +3075,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -104.0,
+      "focus": -104.03333,
       "branch_heat": [
         {
           "branch": "master",
@@ -2994,7 +3110,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-07T07:56:30Z",
+      "pushed_at": "2026-12-09T17:02:19Z",
       "description": "Extract-and-run QEMU + wimlib (WHPX/KVM/HVF, no installer, headless-ready) plus virtio-win drivers.",
       "topics": [
         "emulation",
@@ -3015,15 +3131,19 @@
         "Python": 20319,
         "Shell": 69995
       },
+      "language_search_urls": {
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "stars": 5,
       "forks_count": 0,
-      "open_issues": 1,
-      "size_kb": 78,
+      "open_issues": 2,
+      "size_kb": 106,
       "has_readme": true,
-      "commits_1d": 0,
-      "commits_5d": 0,
-      "commits_15d": 2,
-      "commits_30d": 5,
+      "commits_1d": 3,
+      "commits_5d": 3,
+      "commits_15d": 5,
+      "commits_30d": 8,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
@@ -3040,10 +3160,18 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "commit_heat": 0.26666668,
-      "focus": 0.0,
-      "last_commit_at": "2026-11-30T18:47:45Z",
+      "commit_heat": 4.9166665,
+      "focus": 4.9166665,
+      "last_commit_at": "2026-12-09T17:01:02Z",
       "branch_heat": [
+        {
+          "branch": "upstram-release-notes",
+          "is_default": false,
+          "commits_1d": 3,
+          "commits_5d": 3,
+          "commits_15d": 5,
+          "commits_30d": 8
+        },
         {
           "branch": "main",
           "is_default": true,
@@ -3054,6 +3182,12 @@
         }
       ],
       "recent_prs": [
+        {
+          "title": "Add automated upstream release notes fetching and testing",
+          "branch": "upstram-release-notes",
+          "base": "main",
+          "state": "OPEN"
+        },
         {
           "title": "Pin MSYS2 mingw-w64 to 13.x for Windows ARM64 QEMU build",
           "branch": "debug-win-arm64",
@@ -3123,21 +3257,21 @@
               "size": 35442130,
               "content_type": "application/gzip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-macos-arm64-11.1.4.tar.gz",
-              "download_count": 28
+              "download_count": 31
             },
             {
               "name": "SHA256SUMS.txt",
               "size": 1014,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/SHA256SUMS.txt",
-              "download_count": 36
+              "download_count": 56
             },
             {
               "name": "BUILD-INFO-win-x64-ucrt64.txt",
               "size": 404,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/BUILD-INFO-win-x64-ucrt64.txt",
-              "download_count": 5
+              "download_count": 11
             },
             {
               "name": "BUILD-INFO-linux-x64.txt",
@@ -3158,7 +3292,7 @@
               "size": 66164072,
               "content_type": "application/x-xz",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-linux-x86_64-11.1.4.tar.xz",
-              "download_count": 12
+              "download_count": 18
             },
             {
               "name": "qemu-portable-win-arm64-CLANGARM64-11.1.4.zip",
@@ -3179,7 +3313,7 @@
               "size": 173874771,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-win-x64-UCRT64-11.1.4.zip",
-              "download_count": 383
+              "download_count": 541
             },
             {
               "name": "BUILD-INFO-linux-arm64.txt",
@@ -3248,7 +3382,7 @@
               "size": 398,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/BUILD-INFO-macos-arm64.txt",
-              "download_count": 9
+              "download_count": 10
             },
             {
               "name": "BUILD-INFO-win-x64-ucrt64.txt",
@@ -3262,7 +3396,7 @@
               "size": 421,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/BUILD-INFO-linux-arm64.txt",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "qemu-portable-win-arm64-CLANGARM64-11.1.3.zip",
@@ -3276,7 +3410,7 @@
               "size": 173766045,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-win-x64-UCRT64-11.1.3.zip",
-              "download_count": 1046
+              "download_count": 1048
             },
             {
               "name": "SHA256SUMS.txt",
@@ -3290,28 +3424,28 @@
               "size": 418,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/BUILD-INFO-linux-x64.txt",
-              "download_count": 5
+              "download_count": 6
             },
             {
               "name": "qemu-portable-macos-arm64-11.1.3.tar.gz",
               "size": 35436303,
               "content_type": "application/gzip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-macos-arm64-11.1.3.tar.gz",
-              "download_count": 42
+              "download_count": 43
             },
             {
               "name": "qemu-portable-linux-aarch64-11.1.3.tar.xz",
               "size": 71874940,
               "content_type": "application/x-xz",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-linux-aarch64-11.1.3.tar.xz",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "qemu-portable-linux-x86_64-11.1.3.tar.xz",
               "size": 66647632,
               "content_type": "application/x-xz",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-linux-x86_64-11.1.3.tar.xz",
-              "download_count": 36
+              "download_count": 37
             }
           ],
           "assets_total": 11
@@ -3401,7 +3535,7 @@
               "size": 3192182,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-54/wimlib-portable-win-x64-UCRT64-1.14.5.zip",
-              "download_count": 13
+              "download_count": 17
             },
             {
               "name": "BUILD-INFO-wimlib-macos-arm64.txt",
@@ -3529,7 +3663,7 @@
               "size": 174694036,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-62/qemu-portable-win-x64-UCRT64-11.1.3.zip",
-              "download_count": 2259
+              "download_count": 2260
             },
             {
               "name": "BUILD-INFO-win-arm64-clangarm64.txt",
@@ -3651,7 +3785,7 @@
               "size": 174695662,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-59/qemu-portable-win-x64-UCRT64-11.1.3.zip",
-              "download_count": 223
+              "download_count": 225
             }
           ],
           "assets_total": 11
@@ -3732,14 +3866,14 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 50,
+        "jobs": 35,
         "minutes_by_label": {
-          "macos-15": 55.1,
-          "ubuntu-24.04": 51.0,
-          "ubuntu-24.04-arm": 62.0,
-          "ubuntu-latest": 10.0,
-          "windows-11-arm": 356.7,
-          "windows-latest": 163.4
+          "macos-15": 18.5,
+          "ubuntu-24.04": 21.6,
+          "ubuntu-24.04-arm": 21.9,
+          "ubuntu-latest": 7.7,
+          "windows-11-arm": 81.4,
+          "windows-latest": 48.1
         }
       },
       "recent_issues": [
@@ -3852,6 +3986,11 @@
         "Rust": 185130,
         "Shell": 457
       },
+      "language_search_urls": {
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "homepage": "https://docs.rs/matrixmultiply/",
       "stars": 0,
       "forks_count": 0,
@@ -3877,7 +4016,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -11.166667,
+      "focus": -11.2,
       "branch_heat": [
         {
           "branch": "master",
@@ -3920,6 +4059,10 @@
         "Jupyter Notebook": 1105,
         "Python": 11844
       },
+      "language_search_urls": {
+        "Jupyter Notebook": "https://github.com/search?q=user%3Ajzombie+language%3A%22Jupyter%20Notebook%22&type=code",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories"
+      },
       "homepage": "https://nbcommands.readthedocs.io",
       "stars": 0,
       "forks_count": 0,
@@ -3946,7 +4089,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -63.5,
+      "focus": -63.533333,
       "branch_heat": [
         {
           "branch": "master",
@@ -3990,6 +4133,13 @@
         "JavaScript": 30208,
         "Python": 690,
         "TypeScript": 3078
+      },
+      "language_search_urls": {
+        "C": "https://github.com/search?q=user%3Ajzombie+language%3AC&type=code",
+        "C++": "https://github.com/search?q=user%3Ajzombie+language%3AC%2B%2B&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "TypeScript": "https://github.com/search?q=user%3Ajzombie+language%3ATypeScript&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -4058,6 +4208,10 @@
         "JavaScript": 5484,
         "TypeScript": 38773
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "TypeScript": "https://github.com/search?q=user%3Ajzombie+language%3ATypeScript&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -4082,7 +4236,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -69.5,
+      "focus": -69.53333,
       "last_commit_at": "2021-03-24T15:14:57Z",
       "branch_heat": [
         {
@@ -4139,6 +4293,9 @@
       "topics": [],
       "languages": {
         "JavaScript": 1136
+      },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
       },
       "homepage": "http://npm.im/npm-expansions",
       "stars": 0,
@@ -4245,6 +4402,16 @@
         "Svelte": 36253,
         "TypeScript": 42649
       },
+      "language_search_urls": {
+        "CSS": "https://github.com/search?q=user%3Ajzombie+language%3ACSS&type=repositories",
+        "Gherkin": "https://github.com/search?q=user%3Ajzombie+language%3AGherkin&type=code",
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories",
+        "Svelte": "https://github.com/search?q=user%3Ajzombie+language%3ASvelte&type=code",
+        "TypeScript": "https://github.com/search?q=user%3Ajzombie+language%3ATypeScript&type=repositories"
+      },
       "homepage": "https://pagefind.app",
       "stars": 0,
       "forks_count": 0,
@@ -4312,6 +4479,9 @@
       "topics": [],
       "languages": {
         "Python": 55550
+      },
+      "language_search_urls": {
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories"
       },
       "homepage": "https://nalepae.github.io/pandarallel",
       "stars": 0,
@@ -4391,6 +4561,10 @@
       "languages": {
         "Dockerfile": 685,
         "Shell": 12619
+      },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 4,
       "forks_count": 0,
@@ -4611,6 +4785,9 @@
       "languages": {
         "Shell": 259614
       },
+      "language_search_urls": {
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -4636,7 +4813,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -50.733334,
+      "focus": -50.766666,
       "branch_heat": [
         {
           "branch": "master",
@@ -4679,6 +4856,12 @@
         "HTML": 2636,
         "JavaScript": 294340,
         "Shell": 370
+      },
+      "language_search_urls": {
+        "C": "https://github.com/search?q=user%3Ajzombie+language%3AC&type=code",
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -4753,6 +4936,10 @@
       "languages": {
         "Makefile": 179,
         "Python": 15758
+      },
+      "language_search_urls": {
+        "Makefile": "https://github.com/search?q=user%3Ajzombie+language%3AMakefile&type=code",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories"
       },
       "homepage": "https://pypi.org/project/enum-with-dict/",
       "stars": 2,
@@ -4912,6 +5099,12 @@
         "Less": 9100,
         "TypeScript": 72892
       },
+      "language_search_urls": {
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "Less": "https://github.com/search?q=user%3Ajzombie+language%3ALess&type=code",
+        "TypeScript": "https://github.com/search?q=user%3Ajzombie+language%3ATypeScript&type=repositories"
+      },
       "homepage": "https://nomcopter.github.io/react-mosaic/",
       "stars": 0,
       "forks_count": 0,
@@ -4937,7 +5130,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -29.1,
+      "focus": -29.133333,
       "branch_heat": [
         {
           "branch": "master",
@@ -4979,6 +5172,9 @@
       "languages": {
         "JavaScript": 23855
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 2,
@@ -5008,7 +5204,7 @@
         "Discovery": "256704",
         "enhancement": "a2eeef"
       },
-      "focus": -58.233334,
+      "focus": -58.266666,
       "last_commit_at": "2022-02-25T17:17:58Z",
       "branch_heat": [
         {
@@ -5069,6 +5265,9 @@
       "language": "Rust",
       "languages": {
         "Rust": 124208
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -5160,6 +5359,9 @@
       "languages": {
         "Rust": 4559
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/abs-file-macro",
       "stars": 0,
       "forks_count": 0,
@@ -5244,6 +5446,9 @@
       "language": "Rust",
       "languages": {
         "Rust": 729062
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
       },
       "homepage": "https://crates.io/crates/argtuner",
       "stars": 0,
@@ -5608,6 +5813,9 @@
       "languages": {
         "Rust": 91339
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/cache-manager",
       "stars": 0,
       "forks_count": 0,
@@ -5639,7 +5847,7 @@
         "bug": "d73a4a",
         "enhancement": "a2eeef"
       },
-      "focus": -2.0333333,
+      "focus": -2.0666666,
       "last_commit_at": "2026-10-08T05:58:24Z",
       "branch_heat": [
         {
@@ -5818,6 +6026,9 @@
       "languages": {
         "Rust": 34825
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/cargo-pkg-info-struct-builder",
       "stars": 0,
       "forks_count": 0,
@@ -5973,6 +6184,9 @@
       "languages": {
         "Rust": 9681
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/embed-bytes",
       "stars": 1,
       "forks_count": 0,
@@ -6079,6 +6293,9 @@
       "languages": {
         "Rust": 10511
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://etfmatcher.com/",
       "stars": 0,
       "forks_count": 0,
@@ -6175,6 +6392,9 @@
       "languages": {
         "Rust": 58267
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/line-ending",
       "stars": 5,
       "forks_count": 1,
@@ -6201,7 +6421,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -1.3666667,
+      "focus": -1.4,
       "last_commit_at": "2026-10-28T16:04:08Z",
       "branch_heat": [
         {
@@ -6284,10 +6504,10 @@
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
-        "runs_sampled": 4,
-        "jobs": 4,
+        "runs_sampled": 5,
+        "jobs": 5,
         "minutes_by_label": {
-          "ubuntu-latest": 1.9
+          "ubuntu-latest": 2.4
         }
       },
       "recent_issues": [
@@ -6327,6 +6547,10 @@
       "languages": {
         "Python": 10390,
         "Rust": 4197769
+      },
+      "language_search_urls": {
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
       },
       "homepage": "https://docs.llkv.zenosmosis.com/",
       "stars": 8,
@@ -6731,6 +6955,10 @@
         "Makefile": 1330,
         "Rust": 453903
       },
+      "language_search_urls": {
+        "Makefile": "https://github.com/search?q=user%3Ajzombie+language%3AMakefile&type=code",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/muxio",
       "stars": 37,
       "forks_count": 2,
@@ -6765,7 +6993,7 @@
         "needs research": "fbca04"
       },
       "commit_heat": 0.26666668,
-      "focus": 0.0,
+      "focus": -0.03333333,
       "last_commit_at": "2026-11-30T16:25:52Z",
       "branch_heat": [
         {
@@ -7031,7 +7259,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-09T00:50:19Z",
+      "pushed_at": "2026-12-09T16:28:36Z",
       "description": "An experimental DSL used for building embeddable artifacts and orchestrating pipelines.",
       "topics": [
         "build-tools",
@@ -7052,18 +7280,27 @@
         "Rust": 7585486,
         "Shell": 35217
       },
+      "language_search_urls": {
+        "Batchfile": "https://github.com/search?q=user%3Ajzombie+language%3ABatchfile&type=code",
+        "Go Template": "https://github.com/search?q=user%3Ajzombie+language%3A%22Go%20Template%22&type=repositories",
+        "PowerShell": "https://github.com/search?q=user%3Ajzombie+language%3APowerShell&type=code",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "RenderScript": "https://github.com/search?q=user%3Ajzombie+language%3ARenderScript&type=code",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "homepage": "https://crates.io/crates/oxdock",
       "stars": 1,
       "forks_count": 0,
       "open_issues": 88,
       "license": "Apache-2.0",
-      "size_kb": 12381,
+      "size_kb": 12414,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 19,
+      "commits_1d": 18,
       "commits_5d": 100,
-      "commits_15d": 116,
+      "commits_15d": 115,
       "commits_30d": 135,
       "issues_open_1d": 0,
       "issues_open_5d": 1,
@@ -7090,14 +7327,14 @@
         "needs research": "fbca04"
       },
       "issue_heat": 0.6666667,
-      "commit_heat": 3.4617283,
-      "focus": 2.0641975,
-      "last_commit_at": "2026-12-09T00:50:15Z",
+      "commit_heat": 3.3827162,
+      "focus": 2.0246913,
+      "last_commit_at": "2026-12-09T16:28:32Z",
       "branch_heat": [
         {
           "branch": "344-compile",
           "is_default": false,
-          "commits_1d": 19,
+          "commits_1d": 18,
           "commits_5d": 100,
           "commits_15d": 100,
           "commits_30d": 100
@@ -7139,7 +7376,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 1,
+          "commits_15d": 0,
           "commits_30d": 7
         },
         {
@@ -7287,98 +7524,98 @@
               "size": 3944593,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-aarch64-apple-darwin.tar.gz",
-              "download_count": 252
+              "download_count": 258
             },
             {
               "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
               "size": 4655198,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 252
+              "download_count": 258
             },
             {
               "name": "oxdock-aarch64-pc-windows-msvc.tar.gz",
               "size": 4379758,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 251
+              "download_count": 257
             },
             {
               "name": "oxdock-x86_64-unknown-linux-musl.tar.gz",
               "size": 4406049,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 418
+              "download_count": 434
             },
             {
               "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
               "size": 4145544,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 251
+              "download_count": 257
             },
             {
               "name": "oxdock-render-x86_64-unknown-linux-musl.tar.gz",
               "size": 3814227,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 140
+              "download_count": 145
             },
             {
               "name": "oxdock-render-aarch64-unknown-linux-musl.tar.gz",
               "size": 3572939,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 85
+              "download_count": 87
             },
             {
               "name": "oxdock-render-x86_64-pc-windows-msvc.tar.gz",
               "size": 4030306,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 86
+              "download_count": 88
             },
             {
               "name": "oxdock-render-aarch64-apple-darwin.tar.gz",
               "size": 3410288,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-aarch64-apple-darwin.tar.gz",
-              "download_count": 85
+              "download_count": 87
             },
             {
               "name": "oxdock-render-aarch64-pc-windows-msvc.tar.gz",
               "size": 3771867,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/oxdock-render-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 85
+              "download_count": 87
             },
             {
               "name": "SHA256SUMS",
               "size": 1333,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/SHA256SUMS",
-              "download_count": 1416
+              "download_count": 1456
             },
             {
               "name": "install.sh",
               "size": 18157,
               "content_type": "application/x-shellscript",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/install.sh",
-              "download_count": 1415
+              "download_count": 1455
             },
             {
               "name": "install.ps1",
               "size": 19372,
               "content_type": "application/x-powershell",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/install.ps1",
-              "download_count": 1415
+              "download_count": 1455
             },
             {
               "name": "install.oxfile",
               "size": 10287,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.49.0-alpha/install.oxfile",
-              "download_count": 1414
+              "download_count": 1455
             }
           ],
           "assets_total": 14
@@ -8358,13 +8595,13 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 410,
+        "jobs": 439,
         "minutes_by_label": {
-          "macos-latest": 430.1,
-          "ubuntu-26.04-arm": 262.1,
-          "ubuntu-latest": 452.9,
-          "windows-11-arm": 301.2,
-          "windows-latest": 596.6
+          "macos-latest": 361.0,
+          "ubuntu-26.04-arm": 231.6,
+          "ubuntu-latest": 3604.6,
+          "windows-11-arm": 243.6,
+          "windows-latest": 529.1
         }
       },
       "recent_issues": [
@@ -8503,6 +8740,9 @@
       "language": "Rust",
       "languages": {
         "Rust": 118879
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
       },
       "homepage": "https://crates.io/crates/reqwest-drive",
       "stars": 2,
@@ -8738,6 +8978,9 @@
       "language": "Rust",
       "languages": {
         "Rust": 1011372
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
       },
       "homepage": "https://crates.io/crates/sec-fetcher",
       "stars": 2,
@@ -8984,6 +9227,11 @@
         "Rust": 392706,
         "Shell": 3039
       },
+      "language_search_urls": {
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "homepage": "https://crates.io/crates/simd-r-drive",
       "stars": 13,
       "forks_count": 0,
@@ -9019,7 +9267,7 @@
       },
       "issue_heat": 0.6666667,
       "commit_heat": 0.33333334,
-      "focus": 0.23333332,
+      "focus": 0.19999999,
       "last_commit_at": "2026-11-30T17:21:43Z",
       "branch_heat": [
         {
@@ -9265,6 +9513,12 @@
         "Makefile": 90,
         "Rust": 7683
       },
+      "language_search_urls": {
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "Makefile": "https://github.com/search?q=user%3Ajzombie+language%3AMakefile&type=code",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -9336,6 +9590,9 @@
       "languages": {
         "Rust": 8849
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/stdin-nonblocking",
       "stars": 0,
       "forks_count": 0,
@@ -9364,7 +9621,7 @@
       "issue_label_colors": {
         "bug": "d73a4a"
       },
-      "focus": -21.166666,
+      "focus": -21.2,
       "last_commit_at": "2025-03-13T04:54:14Z",
       "branch_heat": [
         {
@@ -9459,6 +9716,9 @@
       "language": "Rust",
       "languages": {
         "Rust": 6515
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
       },
       "homepage": "https://crates.io/crates/string-auto-indent",
       "stars": 0,
@@ -9562,6 +9822,9 @@
       "languages": {
         "Rust": 10643
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/string-replace-all",
       "stars": 0,
       "forks_count": 0,
@@ -9655,6 +9918,9 @@
       "language": "Rust",
       "languages": {
         "Rust": 119763
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
       },
       "homepage": "https://crates.io/crates/ticker-sniffer",
       "stars": 0,
@@ -9864,6 +10130,10 @@
       "languages": {
         "Rust": 2600945,
         "Shell": 722
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "homepage": "https://crates.io/crates/triplets",
       "stars": 1,
@@ -10194,6 +10464,9 @@
       "languages": {
         "JavaScript": 8188
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -10219,7 +10492,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -68.5,
+      "focus": -68.53333,
       "last_commit_at": "2021-04-23T16:59:59Z",
       "branch_heat": [
         {
@@ -10276,6 +10549,9 @@
       "topics": [],
       "languages": {
         "JavaScript": 63302
+      },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -10343,6 +10619,9 @@
       "topics": [],
       "languages": {
         "JavaScript": 82245
+      },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -10782,6 +11061,11 @@
         "Python": 11727,
         "Shell": 1303
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -10807,7 +11091,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -93.8,
+      "focus": -93.833336,
       "branch_heat": [
         {
           "branch": "master",
@@ -10854,6 +11138,9 @@
       "languages": {
         "Dockerfile": 754
       },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories"
+      },
       "homepage": "https://docs.sqlite-sqllogictest-corpus.zenosmosis.com/overview.html",
       "stars": 0,
       "forks_count": 0,
@@ -10878,7 +11165,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -13.133333,
+      "focus": -13.166667,
       "last_commit_at": "2025-11-09T12:20:22Z",
       "branch_heat": [
         {
@@ -10936,6 +11223,11 @@
         "Dockerfile": 3579,
         "Python": 8710,
         "Shell": 4579
+      },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 1,
       "forks_count": 0,
@@ -11007,6 +11299,9 @@
       "languages": {
         "Dockerfile": 823
       },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories"
+      },
       "homepage": "https://docs.sshfs-mac-docker.zenosmosis.com/",
       "stars": 9,
       "forks_count": 0,
@@ -11032,7 +11327,7 @@
       "issue_labels": {},
       "issue_label_colors": {},
       "commit_heat": 0.0,
-      "focus": -0.8666667,
+      "focus": -0.9,
       "last_commit_at": "2026-11-12T14:36:07Z",
       "branch_heat": [
         {
@@ -11075,6 +11370,10 @@
       "languages": {
         "Rust": 4063555,
         "Shell": 1883
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 0,
       "forks_count": 0,
@@ -11142,6 +11441,9 @@
       "languages": {
         "JavaScript": 20930
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 3,
@@ -11173,7 +11475,7 @@
         "Discovery": "fef2c0",
         "enhancement": "a2eeef"
       },
-      "focus": -64.3,
+      "focus": -64.333336,
       "last_commit_at": "2021-08-27T15:15:51Z",
       "branch_heat": [
         {
@@ -11246,6 +11548,11 @@
         "Rust": 568156,
         "Shell": 17524
       },
+      "language_search_urls": {
+        "PowerShell": "https://github.com/search?q=user%3Ajzombie+language%3APowerShell&type=code",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 1,
@@ -11269,7 +11576,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -3.5,
+      "focus": -3.5333333,
       "last_commit_at": "2026-08-25T16:24:49Z",
       "branch_heat": [
         {
@@ -11337,6 +11644,11 @@
         "Makefile": 1322,
         "Rust": 3957077
       },
+      "language_search_urls": {
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "Makefile": "https://github.com/search?q=user%3Ajzombie+language%3AMakefile&type=code",
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/term-wm",
       "stars": 7,
       "forks_count": 2,
@@ -11346,25 +11658,25 @@
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 3,
+      "commits_1d": 0,
       "commits_5d": 3,
       "commits_15d": 3,
       "commits_30d": 13,
-      "issues_open_1d": 2,
-      "issues_open_5d": 2,
-      "issues_open_15d": 3,
-      "issues_open_30d": 8,
+      "issues_open_1d": 3,
+      "issues_open_5d": 3,
+      "issues_open_15d": 4,
+      "issues_open_30d": 9,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 0,
       "issues_closed_30d": 4,
-      "issue_comments_1d": 1,
-      "issue_comments_5d": 1,
-      "issue_comments_15d": 1,
-      "issue_comments_30d": 4,
+      "issue_comments_1d": 2,
+      "issue_comments_5d": 2,
+      "issue_comments_15d": 2,
+      "issue_comments_30d": 5,
       "issue_labels": {
         "bug": 1,
-        "enhancement": 6,
+        "enhancement": 7,
         "needs research": 2
       },
       "issue_label_colors": {
@@ -11373,15 +11685,15 @@
         "needs research": "fbca04",
         "rust": "000000"
       },
-      "issue_heat": 3.1666667,
-      "commit_heat": 2.9230766,
-      "focus": 3.0448718,
+      "issue_heat": 5.0666666,
+      "commit_heat": 0.6153846,
+      "focus": 2.8076923,
       "last_commit_at": "2026-12-08T16:39:44Z",
       "branch_heat": [
         {
           "branch": "dev--draft--readme-overhauls",
           "is_default": false,
-          "commits_1d": 3,
+          "commits_1d": 0,
           "commits_5d": 3,
           "commits_15d": 3,
           "commits_30d": 8
@@ -11389,7 +11701,7 @@
         {
           "branch": "dev--draft",
           "is_default": false,
-          "commits_1d": 2,
+          "commits_1d": 0,
           "commits_5d": 2,
           "commits_15d": 2,
           "commits_30d": 6
@@ -11405,7 +11717,7 @@
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 1,
+          "commits_1d": 0,
           "commits_5d": 1,
           "commits_15d": 1,
           "commits_30d": 3
@@ -11562,6 +11874,15 @@
       },
       "recent_issues": [
         {
+          "number": 295,
+          "title": "sessions: Add ability to kick a user",
+          "state": "OPEN",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 1
+        },
+        {
           "number": 424,
           "title": "ui: Add ability to force redraw",
           "state": "OPEN",
@@ -11646,15 +11967,6 @@
             "rust"
           ],
           "comments": 1
-        },
-        {
-          "number": 398,
-          "title": "bug[help-menu]: No attached keybinding for opening new terminal window",
-          "state": "CLOSED",
-          "labels": [
-            "bug"
-          ],
-          "comments": 0
         }
       ],
       "has_default_binary": true,
@@ -11683,6 +11995,10 @@
       "languages": {
         "Rust": 261689,
         "Shell": 1115
+      },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "homepage": "https://crates.io/crates/term-wm-vt100",
       "stars": 1,
@@ -11902,6 +12218,9 @@
       "languages": {
         "Rust": 114932
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/termtosvg",
       "stars": 0,
       "forks_count": 0,
@@ -12002,6 +12321,10 @@
         "JavaScript": 99,
         "TypeScript": 4890
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "TypeScript": "https://github.com/search?q=user%3Ajzombie+language%3ATypeScript&type=repositories"
+      },
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
@@ -12025,7 +12348,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -61.1,
+      "focus": -61.133335,
       "last_commit_at": "2021-12-01T14:22:03Z",
       "branch_heat": [
         {
@@ -12068,6 +12391,11 @@
         "Batchfile": 4818,
         "Python": 30538,
         "Shell": 23398
+      },
+      "language_search_urls": {
+        "Batchfile": "https://github.com/search?q=user%3Ajzombie+language%3ABatchfile&type=code",
+        "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
+        "Shell": "https://github.com/search?q=user%3Ajzombie+language%3AShell&type=repositories"
       },
       "stars": 1,
       "forks_count": 0,
@@ -12142,6 +12470,9 @@
       "languages": {
         "JavaScript": 17151
       },
+      "language_search_urls": {
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
+      },
       "homepage": "https://vectormaker.co/",
       "stars": 0,
       "forks_count": 0,
@@ -12168,7 +12499,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -48.966667,
+      "focus": -49.0,
       "branch_heat": [
         {
           "branch": "master",
@@ -12219,10 +12550,13 @@
       "languages": {
         "Rust": 552109
       },
+      "language_search_urls": {
+        "Rust": "https://github.com/search?q=user%3Ajzombie+language%3ARust&type=repositories"
+      },
       "homepage": "https://crates.io/crates/windows-headless",
       "stars": 1,
       "forks_count": 0,
-      "open_issues": 8,
+      "open_issues": 9,
       "license": "Apache-2.0",
       "size_kb": 5803,
       "has_readme": true,
@@ -12231,10 +12565,10 @@
       "commits_5d": 0,
       "commits_15d": 1,
       "commits_30d": 4,
-      "issues_open_1d": 0,
+      "issues_open_1d": 1,
       "issues_open_5d": 1,
-      "issues_open_15d": 1,
-      "issues_open_30d": 2,
+      "issues_open_15d": 2,
+      "issues_open_30d": 3,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 0,
@@ -12252,7 +12586,7 @@
         "enhancement": "a2eeef"
       },
       "commit_heat": 0.16666667,
-      "focus": -0.10000001,
+      "focus": -0.13333334,
       "last_commit_at": "2026-11-30T05:14:59Z",
       "branch_heat": [
         {
@@ -12446,6 +12780,15 @@
       },
       "recent_issues": [
         {
+          "number": 71,
+          "title": "Auto re-pin binary deps",
+          "state": "OPEN",
+          "status": "Backlog",
+          "status_category": "backlog",
+          "labels": [],
+          "comments": 0
+        },
+        {
           "number": 22,
           "title": "Stall watchdog misdiagnoses frozen installer progress as parked-at-input-screen",
           "state": "OPEN",
@@ -12486,7 +12829,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-08T21:18:11Z",
+      "pushed_at": "2026-12-09T15:59:21Z",
       "topics": [],
       "language": "CSS",
       "languages": {
@@ -12495,17 +12838,23 @@
         "HTML": 17160,
         "JavaScript": 5650
       },
+      "language_search_urls": {
+        "CSS": "https://github.com/search?q=user%3Ajzombie+language%3ACSS&type=repositories",
+        "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories"
+      },
       "homepage": "https://blog.zenosmosis.com/",
       "stars": 0,
       "forks_count": 0,
       "open_issues": 5,
-      "size_kb": 1440,
+      "size_kb": 1441,
       "has_readme": true,
       "has_agents_md": true,
-      "commits_1d": 1,
-      "commits_5d": 3,
-      "commits_15d": 7,
-      "commits_30d": 32,
+      "commits_1d": 3,
+      "commits_5d": 5,
+      "commits_15d": 9,
+      "commits_30d": 34,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 2,
@@ -12524,17 +12873,17 @@
         "enhancement": "a2eeef"
       },
       "issue_heat": 0.11111111,
-      "commit_heat": 0.6458333,
-      "focus": 0.3784722,
-      "last_commit_at": "2026-12-08T21:18:11Z",
+      "commit_heat": 1.3529412,
+      "focus": 0.73202616,
+      "last_commit_at": "2026-12-09T15:59:16Z",
       "branch_heat": [
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 1,
-          "commits_5d": 3,
-          "commits_15d": 7,
-          "commits_30d": 32
+          "commits_1d": 3,
+          "commits_5d": 5,
+          "commits_15d": 9,
+          "commits_30d": 34
         }
       ],
       "recent_prs": [
@@ -12665,7 +13014,7 @@
         "runs_sampled": 10,
         "jobs": 20,
         "minutes_by_label": {
-          "ubuntu-latest": 6.2
+          "ubuntu-latest": 7.5
         }
       },
       "recent_issues": [
@@ -12749,7 +13098,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-08T22:41:55Z",
+      "pushed_at": "2026-12-09T16:08:21Z",
       "topics": [],
       "language": "TypeScript",
       "languages": {
@@ -12758,16 +13107,22 @@
         "JavaScript": 621,
         "TypeScript": 172080
       },
+      "language_search_urls": {
+        "CSS": "https://github.com/search?q=user%3Ajzombie+language%3ACSS&type=repositories",
+        "HTML": "https://github.com/search?q=user%3Ajzombie+language%3AHTML&type=code",
+        "JavaScript": "https://github.com/search?q=user%3Ajzombie+language%3AJavaScript&type=repositories",
+        "TypeScript": "https://github.com/search?q=user%3Ajzombie+language%3ATypeScript&type=repositories"
+      },
       "homepage": "https://zenosmosis.com",
       "stars": 0,
       "forks_count": 0,
       "open_issues": 10,
-      "size_kb": 1205,
+      "size_kb": 1217,
       "has_readme": true,
-      "commits_1d": 7,
-      "commits_5d": 7,
-      "commits_15d": 7,
-      "commits_30d": 18,
+      "commits_1d": 9,
+      "commits_5d": 9,
+      "commits_15d": 9,
+      "commits_30d": 20,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
@@ -12791,17 +13146,17 @@
         "needs-research": "bfd4f2"
       },
       "issue_heat": 0.0,
-      "commit_heat": 4.9259257,
-      "focus": 2.4629629,
-      "last_commit_at": "2026-12-08T22:41:51Z",
+      "commit_heat": 5.7000003,
+      "focus": 2.8500001,
+      "last_commit_at": "2026-12-09T16:08:16Z",
       "branch_heat": [
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 7,
-          "commits_5d": 7,
-          "commits_15d": 7,
-          "commits_30d": 18
+          "commits_1d": 9,
+          "commits_5d": 9,
+          "commits_15d": 9,
+          "commits_30d": 20
         },
         {
           "branch": "dependabot/npm_and_yarn/eslint-10.16.0",
@@ -12853,6 +13208,18 @@
         }
       ],
       "recent_prs": [
+        {
+          "title": "Add robots.txt",
+          "branch": "sitemap",
+          "base": "main",
+          "state": "MERGED"
+        },
+        {
+          "title": "Trigger build and deploy on nightly refresh completion",
+          "branch": "utc",
+          "base": "main",
+          "state": "MERGED"
+        },
         {
           "title": "Add lang badges",
           "branch": "badges",
@@ -12960,27 +13327,15 @@
           "branch": "feature/link-to-prs",
           "base": "main",
           "state": "MERGED"
-        },
-        {
-          "title": "Fix issue where opened PRs would display \"closed\"",
-          "branch": "fix/incorrect-pr-open-state",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Update footer headline, link sidebar icons, and adjust footer breakpoint",
-          "branch": "feature/micro-updates",
-          "base": "main",
-          "state": "MERGED"
         }
       ],
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 20,
+        "jobs": 19,
         "minutes_by_label": {
-          "ubuntu-latest": 11.4
+          "ubuntu-latest": 10.1
         }
       },
       "recent_issues": [
@@ -13264,7 +13619,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-08T22:25:11Z",
+      "recency": "2026-12-09T17:21:27Z",
       "version": "0.5.2"
     },
     {
@@ -13274,7 +13629,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-08T22:25:11Z",
+      "recency": "2026-12-09T17:21:27Z",
       "version": "0.49.0-alpha"
     },
     {
@@ -13304,7 +13659,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-08T22:25:11Z",
+      "recency": "2026-12-09T17:21:27Z",
       "version": "0.13.5-alpha.2"
     },
     {
@@ -13404,7 +13759,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-09T00:50:19Z",
+      "recency": "2026-12-09T16:28:36Z",
       "version": "1.6.0"
     },
     {
@@ -13414,7 +13769,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-09T00:50:19Z",
+      "recency": "2026-12-09T16:28:36Z",
       "version": "0.17.0-alpha"
     },
     {
