@@ -20,6 +20,7 @@ fn node(id: &str, fork: bool, private: bool) -> Node {
         topics: vec![],
         language: None,
         languages: Default::default(),
+        language_search_urls: Default::default(),
         homepage: None,
         stars: 0,
         forks_count: 0,
@@ -173,6 +174,7 @@ fn docs_satellite_with_prose_but_no_language_stays_out() {
     let asset = Node {
         language: None,
         languages: Default::default(),
+        language_search_urls: Default::default(),
         ..node("me/blobs", false, false)
     };
     let mut nodes = vec![
@@ -195,6 +197,7 @@ fn docs_satellite_with_language_is_kept() {
     let tool = Node {
         language: Some("Shell".into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         ..node("me/tool", false, false)
     };
     let mut nodes = vec![node("me/a", false, false), node("me/b", false, false), tool];
@@ -226,6 +229,7 @@ fn docs_satellite_without_project_signals_stays_out() {
         description: None,
         language: None,
         languages: Default::default(),
+        language_search_urls: Default::default(),
         topics: vec![],
         ..node("me/blobs", false, false)
     };
@@ -403,6 +407,7 @@ fn profile_repo_with_docs_to_everything_stays_out() {
     let profile = Node {
         language: Some("Go Template".into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         ..node("me/me", false, false)
     };
     let mut nodes = vec![
@@ -432,11 +437,13 @@ fn profile_repo_cannot_drag_isolated_nodes_in() {
     let profile = Node {
         language: Some("Go Template".into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         ..node("me/me", false, false)
     };
     let lonely = Node {
         language: Some("Rust".into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         ..node("me/lonely", false, false)
     };
     let mut nodes = vec![
@@ -467,6 +474,7 @@ fn docs_hub_with_many_edges_stays_out() {
     let hub = Node {
         language: Some("Rust".into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         ..node("me/hub", false, false)
     };
     nodes.push(hub);
@@ -498,11 +506,13 @@ fn satellite_cannot_anchor_another_satellite() {
     let mid = Node {
         language: Some("Shell".into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         ..node("me/mid", false, false)
     };
     let zebra = Node {
         language: Some("Shell".into()),
         languages: Default::default(),
+        language_search_urls: Default::default(),
         ..node("me/zebra", false, false)
     };
     let mut nodes = vec![

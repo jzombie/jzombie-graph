@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Stable schema version. Bump only with a documented migration.
-pub const SCHEMA_VERSION: u32 = 13;
+pub const SCHEMA_VERSION: u32 = 14;
 
 fn is_false(b: &bool) -> bool {
     !*b
@@ -249,6 +249,22 @@ pub struct Node {
     /// Stripped with private nodes (same rule as `language`).
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub languages: BTreeMap<String, u64>,
+    /// Working search link per display language
+    /// (`Rust -> https://github.com/search?...`), owner-scoped to this
+    /// node. GitHub repo search (`type=repositories`) indexes the
+    /// *primary* language only, so a language that is never primary
+    /// anywhere in the sweep (Makefile, Batchfile: build files, never
+    /// the linguist winner) yields an empty repo search — those ride
+    /// code search (`type=code`, where `language:` matches files
+    /// whatever the repo primary is) instead, which is non-empty.
+    /// New in schema v14: old graphs deserialize to empty and renderers
+    /// fall back to the repo-search URL, so the contract stays backward
+    /// compatible. Set at ingestion (`Graph::new`, backfilled on
+    /// `from_json`); stripped with private nodes (same rule as
+    /// `languages`). Downstream consumers read these links instead of
+    /// rebuilding them (and re-discovering the empty-search heuristics).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub language_search_urls: BTreeMap<String, String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub homepage: Option<String>,
     /// Tier-0 magnet signals: free in enumerate/get (+ tree for has_*).
@@ -501,6 +517,86 @@ impl Node {
     }
 }
 
+/// Query value for a `language:` search qualifier: bare when the name is
+/// URL-safe (`C++`/`C#` keep their symbols), double-quoted when it
+/// carries spaces or other search syntax (`Go Template`, `Vim script`),
+/// which is what GitHub search expects. Quoting matters: an unquoted
+/// `language:Go Template` parses as `language:Go` plus free text and
+/// misses the intended repos.
+fn language_query_value(lang: &str) -> String {
+    if lang
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '+' | '#' | '.' | '_'))
+    {
+        lang.to_string()
+    } else {
+        format!("\"{lang}\"")
+    }
+}
+
+/// Percent-encode a search query value: alphanumerics plus `-_.~` ride
+/// through, everything else becomes `%XX` (`C++` keeps its `+` in the
+/// value, then encodes it here — same bytes the charts renderer emits).
+fn encode_search_value(quoted: &str) -> String {
+    let mut enc = String::with_capacity(quoted.len());
+    for b in quoted.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.' | b'~') {
+            enc.push(b as char);
+        } else {
+            enc.push_str(&format!("%{b:02X}"));
+        }
+    }
+    enc
+}
+
+fn language_search_url_with_type(owner: &str, lang: &str, search_type: &str) -> String {
+    let enc = encode_search_value(&language_query_value(lang));
+    format!("https://github.com/search?q=user%3A{owner}+language%3A{enc}&type={search_type}")
+}
+
+/// Repo search for a language: every repo under it, user-scoped. This
+/// is the common place the pills link to — but it only indexes the
+/// *primary* language, so it is empty for languages that are never
+/// primary (use [`language_code_search_url`] for those).
+pub fn language_repo_search_url(owner: &str, lang: &str) -> String {
+    language_search_url_with_type(owner, lang, "repositories")
+}
+
+/// Code search for a language: every file under it, user-scoped. The
+/// working link for secondary languages (Makefile, Batchfile, Go
+/// Template secondaries): `language:` matches files whatever the repo
+/// primary is, so this is non-empty where repo search is empty.
+/// Verified against the API (`user:jzombie language:Makefile` returns
+/// zero repos, while the code-search form does not).
+pub fn language_code_search_url(owner: &str, lang: &str) -> String {
+    language_search_url_with_type(owner, lang, "code")
+}
+
+/// Fill `language_search_urls` for every node from the sweep's own
+/// primary-language inventory: a language that is some node's primary
+/// gets the repo-search URL (non-empty by construction — that node
+/// itself matches); a language that is never primary gets the
+/// code-search URL (repo search would be empty). Data-driven, no
+/// hardcoded language list: the graph's own primaries decide. One URL
+/// per (owner, language), so the pill is the common place per language.
+fn populate_language_search_urls(nodes: &mut [Node]) {
+    let primaries: BTreeSet<String> = nodes.iter().filter_map(|n| n.language.clone()).collect();
+    for n in nodes.iter_mut() {
+        let display = n.display_languages();
+        let owner = n.owner.clone();
+        let mut urls = BTreeMap::new();
+        for lang in &display {
+            let url = if primaries.contains(lang.as_str()) {
+                language_repo_search_url(&owner, lang)
+            } else {
+                language_code_search_url(&owner, lang)
+            };
+            urls.insert(lang.clone(), url);
+        }
+        n.language_search_urls = urls;
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
 pub struct Edge {
     pub source: String,
@@ -540,12 +636,21 @@ impl Graph {
     /// `language`). Newer-than-crate schemas still fail explicitly, so
     /// drift surfaces as an error, not silent misread.
     pub fn from_json(s: &str) -> anyhow::Result<Self> {
-        let g: Self = serde_json::from_str(s)?;
+        let mut g: Self = serde_json::from_str(s)?;
         anyhow::ensure!(
             g.schema_version <= SCHEMA_VERSION,
             "schema v{} newer than crate v{SCHEMA_VERSION} (update the crate)",
             g.schema_version
         );
+        // Backfill pre-v14 graphs (no stored links): same rule as `new`,
+        // so old JSON renders working pills without a re-sweep. Nodes
+        // with no display languages legitimately carry no links.
+        if g.nodes
+            .iter()
+            .any(|n| n.language_search_urls.is_empty() && !n.display_languages().is_empty())
+        {
+            populate_language_search_urls(&mut g.nodes);
+        }
         Ok(g)
     }
 
@@ -554,6 +659,7 @@ impl Graph {
         let mut nodes = nodes;
         nodes.sort_by(|a, b| a.id.cmp(&b.id));
         edges.sort_by(|a, b| (&a.source, &a.target, a.kind).cmp(&(&b.source, &b.target, b.kind)));
+        populate_language_search_urls(&mut nodes);
         Self {
             schema_version: SCHEMA_VERSION,
             generated_at: Utc::now(),
@@ -810,6 +916,20 @@ pub fn public_subgraph(graph: &Graph) -> Graph {
         .cloned()
         .collect();
     let mut out = Graph::new(nodes, edges);
+    // `new` recomputes links over the public nodes only; restore the
+    // true-graph verdicts instead (a language primary only on a private
+    // node keeps its repo-search URL) — same verbatim-preservation rule
+    // as `layer`.
+    let urls: BTreeMap<&str, &BTreeMap<String, String>> = graph
+        .nodes
+        .iter()
+        .map(|n| (n.id.as_str(), &n.language_search_urls))
+        .collect();
+    for n in out.nodes.iter_mut() {
+        if let Some(u) = urls.get(n.id.as_str()) {
+            n.language_search_urls = (*u).clone();
+        }
+    }
     // Audit fields survive the strip: the public file must say what its
     // gauges summed and whose authorship they count.
     out.velocity_scope = graph.velocity_scope;
@@ -836,6 +956,7 @@ mod tests {
             topics: vec![],
             language: None,
             languages: Default::default(),
+            language_search_urls: Default::default(),
             homepage: None,
             stars: 0,
             forks_count: 0,
@@ -1158,6 +1279,101 @@ mod tests {
         .unwrap();
         assert!(old.languages.is_empty());
         assert!(old.display_languages().is_empty());
+    }
+
+    #[test]
+    fn language_search_urls_repo_when_primary_code_when_never_primary() {
+        // Rust is primary somewhere: repo search (non-empty by
+        // construction). Makefile is breakdown-only: code search (repo
+        // search would be empty — the API returns zero repos for
+        // `user:jzombie language:Makefile`).
+        let mut a = node("me/a", false, false, None);
+        a.language = Some("Rust".into());
+        a.languages = BTreeMap::from([
+            ("Rust".to_string(), 900u64),
+            ("Makefile".to_string(), 100u64),
+        ]);
+        let mut b = node("me/b", false, false, None);
+        b.language = Some("Rust".into());
+        b.languages = BTreeMap::from([("Rust".to_string(), 500u64)]);
+        let g = Graph::new(vec![a, b], vec![]);
+        let urls = &g
+            .nodes
+            .iter()
+            .find(|n| n.id == "me/a")
+            .unwrap()
+            .language_search_urls;
+        assert_eq!(
+            urls["Rust"],
+            "https://github.com/search?q=user%3Ame+language%3ARust&type=repositories"
+        );
+        assert_eq!(
+            urls["Makefile"],
+            "https://github.com/search?q=user%3Ame+language%3AMakefile&type=code"
+        );
+    }
+
+    #[test]
+    fn language_search_urls_quote_spaced_names() {
+        // `Go Template` quoted: an unquoted `language:Go Template`
+        // parses as `language:Go` plus free text and misses.
+        let mut a = node("me/a", false, false, None);
+        a.language = Some("Go Template".into());
+        let g = Graph::new(vec![a], vec![]);
+        let urls = &g.nodes[0].language_search_urls;
+        assert_eq!(
+            urls["Go Template"],
+            "https://github.com/search?q=user%3Ame+language%3A%22Go%20Template%22&type=repositories"
+        );
+        assert_eq!(
+            language_code_search_url("me", "C++"),
+            "https://github.com/search?q=user%3Ame+language%3AC%2B%2B&type=code"
+        );
+    }
+
+    #[test]
+    fn language_search_urls_backfilled_on_old_json() {
+        // Pre-v14 JSON carries no links: `from_json` fills them with the
+        // same rule as `new`, so old graphs render working pills.
+        let mut a = node("me/a", false, false, None);
+        a.language = Some("Rust".into());
+        a.languages = BTreeMap::from([
+            ("Rust".to_string(), 900u64),
+            ("Makefile".to_string(), 100u64),
+        ]);
+        let mut g = Graph::new(vec![a], vec![]);
+        for n in g.nodes.iter_mut() {
+            n.language_search_urls.clear();
+        }
+        g.schema_version = 13;
+        let text = serde_json::to_string(&g).unwrap();
+        let back = Graph::from_json(&text).unwrap();
+        let urls = &back.nodes[0].language_search_urls;
+        assert!(urls["Rust"].ends_with("&type=repositories"));
+        assert!(urls["Makefile"].ends_with("&type=code"));
+    }
+
+    #[test]
+    fn public_subgraph_preserves_true_graph_links() {
+        // A language primary only on the private node keeps its
+        // repo-search URL after stripping (same rule as `layer`).
+        let mut pub_n = node("me/pub", false, false, None);
+        pub_n.languages = BTreeMap::from([("Makefile".to_string(), 50u64)]);
+        let mut sec = node("me/secret", false, true, None);
+        sec.language = Some("Makefile".into());
+        let edges = vec![edge("me/pub", "me/secret", EdgeKind::Manifest)];
+        let g = Graph::new(vec![pub_n, sec], edges);
+        let pub_g = public_subgraph(&g);
+        let urls = &pub_g
+            .nodes
+            .iter()
+            .find(|n| n.id == "me/pub")
+            .unwrap()
+            .language_search_urls;
+        assert!(
+            urls["Makefile"].ends_with("&type=repositories"),
+            "true-graph verdict preserved: {urls:?}"
+        );
     }
 
     #[test]

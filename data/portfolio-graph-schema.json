@@ -404,6 +404,13 @@
             "null"
           ]
         },
+        "language_search_urls": {
+          "description": "Working search link per display language\n(`Rust -> https://github.com/search?...`), owner-scoped to this\nnode. GitHub repo search (`type=repositories`) indexes the\n*primary* language only, so a language that is never primary\nanywhere in the sweep (Makefile, Batchfile: build files, never\nthe linguist winner) yields an empty repo search — those ride\ncode search (`type=code`, where `language:` matches files\nwhatever the repo primary is) instead, which is non-empty.\nNew in schema v14: old graphs deserialize to empty and renderers\nfall back to the repo-search URL, so the contract stays backward\ncompatible. Set at ingestion (`Graph::new`, backfilled on\n`from_json`); stripped with private nodes (same rule as\n`languages`). Downstream consumers read these links instead of\nrebuilding them (and re-discovering the empty-search heuristics).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
         "languages": {
           "description": "Per-language byte counts from the GitHub languages endpoint\n(`Rust -> 918234`). Display only, never scored. New in schema\nv13: old graphs deserialize to empty and renderers fall back to\n`language`, so the contract stays backward compatible.\nStripped with private nodes (same rule as `language`).",
           "type": "object",
