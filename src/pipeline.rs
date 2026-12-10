@@ -337,7 +337,7 @@ pub async fn collect_live(
             repo.full_name,
             repo.default_branch
         );
-        let velocity = match client
+        let mut velocity = match client
             .repo_velocity(
                 &repo.owner,
                 &repo.name,
@@ -514,6 +514,27 @@ pub async fn collect_live(
         } else {
             None
         };
+        // Upstream notes text: newest 2 releases only, public repos only,
+        // and only when the asset is known present and within the byte cap.
+        // 0 calls otherwise. Fail-open: missed download reads as `None`.
+        if !repo.private {
+            for rel in velocity.releases.iter_mut().take(2) {
+                let asset = rel
+                    .assets
+                    .iter()
+                    .find(|a| a.name == "upstream-release-notes.md");
+                let Some(a) = asset else { continue };
+                if a.size == 0
+                    || a.size > crate::github::UPSTREAM_NOTES_MAX_BYTES
+                {
+                    continue;
+                }
+                let Some(u) = a.download_url.clone() else { continue };
+                if let Ok(Some(text)) = client.release_asset_text(&u).await {
+                    rel.upstream_release_notes = Some(text);
+                }
+            }
+        }
         works.push(RepoWork {
             repo: repo.clone(),
             velocity,

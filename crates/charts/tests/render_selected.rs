@@ -612,6 +612,7 @@ fn selected_fragment_links_newest_release() {
             download_count: 0,
         }],
         assets_total: 14,
+        upstream_release_notes: None,
     }];
     let g = jzombie_graph::output::render_json(&Graph::new(nodes, vec![])).unwrap();
     let md = charts::render_selected_md(&g).unwrap();
@@ -655,6 +656,7 @@ fn selected_fragment_links_each_release_series() {
             download_count: 0,
         }],
         assets_total: 11,
+        upstream_release_notes: None,
     };
     nodes[0].releases_total = 27;
     nodes[0].recent_releases = vec![

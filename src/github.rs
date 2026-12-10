@@ -6,6 +6,14 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::time::Duration;
 
+/// Single User-Agent for every HTTP client in this crate.
+pub const USER_AGENT_STR: &str = "jzombie-graph/0.1";
+
+/// Hard cap for `upstream-release-notes.md` downloads: fail-open to
+/// `None` above this. Bounds memory per asset and committed JSON size
+/// (`portfolio-graph.json` must stay committable).
+pub const UPSTREAM_NOTES_MAX_BYTES: u64 = 64 * 1024;
+
 /// Minimal repo metadata from the REST API. `fork` rides along as fact.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RepoMeta {
@@ -204,6 +212,12 @@ pub struct GitHubClient {
     /// 404s, so routing missing-manifest probes through it costs
     /// `1 + max_retries` per miss. `raw` makes a 404 cost exactly 1 call.
     raw: reqwest::Client,
+    /// Unauthenticated client for release-asset downloads (`downloadUrl`
+    /// is a `github.com` web URL, never an API endpoint). Carries
+    /// `USER_AGENT_STR` only — no `Authorization`, so the PAT cannot ride
+    /// to download hosts or redirects. Reused across calls, never rebuilt
+    /// per asset.
+    asset_http: reqwest::Client,
     token: String,
     api_base: String,
 }
@@ -275,7 +289,7 @@ impl GitHubClient {
                     .context("token is not a valid header value")?,
             );
         }
-        headers.insert(USER_AGENT, HeaderValue::from_static("jzombie-graph/0.1"));
+        headers.insert(USER_AGENT, HeaderValue::from_static(USER_AGENT_STR));
         let raw = reqwest::Client::builder()
             .default_headers(headers.clone())
             .timeout(Duration::from_secs(30))
@@ -297,9 +311,15 @@ impl GitHubClient {
             max_retries: 3,
         });
         let http = ClientBuilder::new(inner).with(throttle).build();
+        let asset_http = reqwest::Client::builder()
+            .user_agent(USER_AGENT_STR)
+            .timeout(Duration::from_secs(30))
+            .build()
+            .context("building asset client")?;
         Ok(Self {
             http,
             raw,
+            asset_http,
             token: token.clone(),
             api_base: api_base.trim_end_matches('/').to_string(),
         })
@@ -532,6 +552,62 @@ impl GitHubClient {
             return Ok(None);
         };
         Ok(String::from_utf8(bytes).ok())
+    }
+
+    /// Download a release asset by its `download_url` (e.g.
+    /// `upstream-release-notes.md`). Fail-open `Ok(None)` on 404,
+    /// non-success, untrusted host, `text/html` (login/error pages),
+    /// oversize, or non-UTF8 — only transport errors are `Err` (callers
+    /// treat those fail-open too). Sends NO credentials: the reused
+    /// `asset_http` client (no `Authorization`), never `self.http` (whose
+    /// `default_headers` carry the PAT). Only `https://github.com/` and
+    /// `self.api_base` origins are fetched (exact origin boundary, so
+    /// lookalike hosts like `api.github.com.evil.com` never pass).
+    /// Callers invoke only when the asset is known present from the
+    /// velocity `releaseAssets` list, so this costs 0 calls for repos
+    /// without the file.
+    pub async fn release_asset_text(&self, download_url: &str) -> Result<Option<String>> {
+        let api_origin = format!("{}/", self.api_base);
+        if !(download_url.starts_with("https://github.com/")
+            || download_url.starts_with(api_origin.as_str()))
+        {
+            return Ok(None);
+        }
+        let resp = self.asset_http.get(download_url).send().await?;
+        if !resp.status().is_success() {
+            return Ok(None);
+        }
+        if resp
+            .headers()
+            .get(reqwest::header::CONTENT_TYPE)
+            .and_then(|v| v.to_str().ok())
+            .is_some_and(|ct| ct.trim().to_ascii_lowercase().starts_with("text/html"))
+        {
+            return Ok(None);
+        }
+        if resp
+            .content_length()
+            .is_some_and(|n| n > UPSTREAM_NOTES_MAX_BYTES)
+        {
+            return Ok(None);
+        }
+        let mut total: u64 = 0;
+        let mut buf: Vec<u8> = vec![];
+        let mut stream = resp;
+        while let Some(chunk) = stream.chunk().await? {
+            total += chunk.len() as u64;
+            if total > UPSTREAM_NOTES_MAX_BYTES {
+                return Ok(None);
+            }
+            buf.extend_from_slice(&chunk);
+        }
+        let Ok(text) = String::from_utf8(buf) else {
+            return Ok(None);
+        };
+        if text.trim().is_empty() {
+            return Ok(None);
+        }
+        Ok(Some(text))
     }
 
     pub async fn list_branches(&self, full_name: &str, max: usize) -> Result<Vec<Branch>> {
@@ -1281,6 +1357,7 @@ fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentR
                 .and_then(|v| v.as_u64())
                 .map(|v| v.min(u32::MAX as u64) as u32)
                 .unwrap_or(assets.len().min(u32::MAX as usize) as u32),
+            upstream_release_notes: None,
             assets,
         });
     }
@@ -1611,6 +1688,244 @@ mod tests {
         let bare = serde_json::json!({"data": {"repository": {}}});
         assert!(parse_recent_releases(&bare).is_empty());
         assert_eq!(parse_releases_total(&bare), 0);
+        assert!(
+            got.iter().all(|r| r.upstream_release_notes.is_none()),
+            "asset text is fetched separately, never parsed from GraphQL"
+        );
+    }
+
+    #[test]
+    fn recent_release_upstream_notes_serde_round_trip() {
+        use crate::graph::{RecentRelease, ReleaseAsset};
+        let base = RecentRelease {
+            tag_name: "v1".into(),
+            name: None,
+            description: Some("own notes".into()),
+            published_at: None,
+            is_draft: false,
+            is_prerelease: false,
+            url: None,
+            assets: vec![ReleaseAsset {
+                name: "upstream-release-notes.md".into(),
+                size: 10,
+                content_type: None,
+                download_url: Some("https://github.com/o/r/releases/download/v1/upstream-release-notes.md".into()),
+                download_count: 0,
+            }],
+            assets_total: 1,
+            upstream_release_notes: None,
+        };
+        let text = serde_json::to_string(&base).unwrap();
+        assert!(
+            !text.contains("upstream_release_notes"),
+            "None omits the key: {text}"
+        );
+        let back: RecentRelease = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.upstream_release_notes, None);
+        let full = RecentRelease {
+            upstream_release_notes: Some("upstream text".into()),
+            ..base
+        };
+        let text = serde_json::to_string(&full).unwrap();
+        assert!(text.contains("upstream text"));
+        let back: RecentRelease = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.upstream_release_notes.as_deref(), Some("upstream text"));
+    }
+
+    async fn one_shot_asset_server(
+        status: &'static str,
+        extra_headers: &'static str,
+        body: Vec<u8>,
+        seen_auth: std::sync::Arc<std::sync::Mutex<Option<String>>>,
+    ) -> String {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let Ok((mut sock, _)) = listener.accept().await else {
+                return;
+            };
+            use tokio::io::AsyncReadExt as _;
+            use tokio::io::AsyncWriteExt as _;
+            let mut req = vec![0u8; 8192];
+            let n = sock.read(&mut req).await.unwrap_or(0);
+            let req_text = String::from_utf8_lossy(&req[..n]).into_owned();
+            let auth = req_text
+                .lines()
+                .find(|l| l.to_ascii_lowercase().starts_with("authorization:"))
+                .map(|l| l.to_string());
+            *seen_auth.lock().unwrap() = auth;
+            let head = format!(
+                "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n{extra_headers}\r\n",
+                body.len()
+            );
+            sock.write_all(head.as_bytes()).await.ok();
+            sock.write_all(&body).await.ok();
+        });
+        format!("http://{addr}")
+    }
+
+    async fn one_shot_asset_server_no_length(
+        status: &'static str,
+        extra_headers: &'static str,
+        body: Vec<u8>,
+        seen_auth: std::sync::Arc<std::sync::Mutex<Option<String>>>,
+    ) -> String {
+        // No `Content-Length`: forces the client through the chunked
+        // streaming cap (connection-close framing) instead of the
+        // header pre-check.
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let Ok((mut sock, _)) = listener.accept().await else {
+                return;
+            };
+            use tokio::io::AsyncReadExt as _;
+            use tokio::io::AsyncWriteExt as _;
+            let mut req = vec![0u8; 8192];
+            let n = sock.read(&mut req).await.unwrap_or(0);
+            let req_text = String::from_utf8_lossy(&req[..n]).into_owned();
+            let auth = req_text
+                .lines()
+                .find(|l| l.to_ascii_lowercase().starts_with("authorization:"))
+                .map(|l| l.to_string());
+            *seen_auth.lock().unwrap() = auth;
+            let head = format!(
+                "HTTP/1.1 {status}\r\nConnection: close\r\n{extra_headers}\r\n"
+            );
+            sock.write_all(head.as_bytes()).await.ok();
+            sock.write_all(&body).await.ok();
+        });
+        format!("http://{addr}")
+    }
+
+    fn test_client_for(base: &str) -> super::GitHubClient {
+        super::GitHubClient::with_base_optional("test-token".to_string(), base.to_string(), true)
+            .unwrap()
+    }
+
+    #[tokio::test]
+    async fn release_asset_text_rejects_untrusted_host_without_network() {
+        let c = test_client_for("https://api.github.com");
+        let got = c
+            .release_asset_text("https://example.com/evil.md")
+            .await
+            .unwrap();
+        assert_eq!(got, None, "arbitrary hosts never fetched");
+        let got = c
+            .release_asset_text("http://github.com/o/r/releases/download/v1/upstream-release-notes.md")
+            .await
+            .unwrap();
+        assert_eq!(got, None, "non-https never fetched");
+        // Lookalike hosts must not pass the api_base prefix check
+        // (exact origin boundary — trailing `/` matters).
+        let got = c
+            .release_asset_text("https://api.github.com.evil.com/x.md")
+            .await
+            .unwrap();
+        assert_eq!(got, None, "suffix lookalike host rejected");
+        let got = c
+            .release_asset_text("https://api.github.com@evil.com/x.md")
+            .await
+            .unwrap();
+        assert_eq!(got, None, "userinfo lookalike host rejected");
+    }
+
+    #[tokio::test]
+    async fn release_asset_text_success_404_html_oversize_nonutf8() {
+        use std::sync::{Arc, Mutex};
+        // Success: text stored, no Authorization forwarded.
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server(
+            "200 OK",
+            "Content-Type: text/markdown\r\n",
+            b"hello upstream".to_vec(),
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = c
+            .release_asset_text(&format!("{base}/upstream-release-notes.md"))
+            .await
+            .unwrap();
+        assert_eq!(got.as_deref(), Some("hello upstream"));
+        assert!(
+            seen.lock().unwrap().is_none(),
+            "PAT must not ride to download hosts"
+        );
+        // 404 -> None, no auth.
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server("404 Not Found", "", b"nope".to_vec(), seen.clone()).await;
+        let c = test_client_for(&base);
+        let got = c
+            .release_asset_text(&format!("{base}/missing.md"))
+            .await
+            .unwrap();
+        assert_eq!(got, None);
+        assert!(seen.lock().unwrap().is_none());
+        // HTML login page -> None.
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server(
+            "200 OK",
+            "Content-Type: text/html; charset=utf-8\r\n",
+            b"<html>login</html>".to_vec(),
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = c
+            .release_asset_text(&format!("{base}/page.md"))
+            .await
+            .unwrap();
+        assert_eq!(got, None, "html pages must not pollute notes");
+        // Oversize via Content-Length pre-check -> None (header branch).
+        let big = vec![b'a'; 70 * 1024];
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server(
+            "200 OK",
+            "Content-Type: text/markdown\r\n",
+            big,
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = c
+            .release_asset_text(&format!("{base}/big.md"))
+            .await
+            .unwrap();
+        assert_eq!(got, None, "header pre-check must reject oversize");
+        assert!(seen.lock().unwrap().is_none());
+        // Oversize without Content-Length -> None (streaming-cap branch).
+        let big = vec![b'b'; 70 * 1024];
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server_no_length(
+            "200 OK",
+            "Content-Type: text/markdown\r\n",
+            big,
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = c
+            .release_asset_text(&format!("{base}/big-stream.md"))
+            .await
+            .unwrap();
+        assert_eq!(got, None, "streaming cap must abort oversize");
+        assert!(seen.lock().unwrap().is_none());
+        // Non-UTF8 -> None.
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server(
+            "200 OK",
+            "Content-Type: text/markdown\r\n",
+            vec![0xff, 0xfe, 0x00],
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = c
+            .release_asset_text(&format!("{base}/bin.md"))
+            .await
+            .unwrap();
+        assert_eq!(got, None);
     }
 
     #[test]

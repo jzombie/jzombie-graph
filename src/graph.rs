@@ -4,7 +4,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// Stable schema version. Bump only with a documented migration.
-pub const SCHEMA_VERSION: u32 = 14;
+/// v15: `RecentRelease.upstream_release_notes` (text of the
+/// `upstream-release-notes.md` asset when attached).
+pub const SCHEMA_VERSION: u32 = 15;
 
 fn is_false(b: &bool) -> bool {
     !*b
@@ -184,6 +186,14 @@ pub struct RecentRelease {
     /// records truncation — same shape as `open_issues` vs sampled lists).
     #[serde(default)]
     pub assets_total: u32,
+    /// Full text of the `upstream-release-notes.md` release asset when
+    /// attached (exact asset-name match). This is the upstream project's
+    /// own release notes, distinct from `description` (this repo's release
+    /// notes body). Fetched via the asset `download_url` — `None` when no
+    /// release ships the file or the download fails. Stored verbatim,
+    /// untruncated; renderers truncate for display.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub upstream_release_notes: Option<String>,
 }
 
 /// CI usage, trailing 30d: wall-clock minutes per raw runner
