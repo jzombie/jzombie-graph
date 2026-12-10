@@ -1,8 +1,8 @@
-# Request Optimization Plan — jzombie-graph sweep (v5 PASS)
+# Request Optimization Plan — jzombie-graph sweep (v6 PASS)
 
 ## 0. Status
 
-v4 PASS (SEV-1/2 resolved, ~2,140 nodes/20-repo preflight << 500k cap). This v5 locks 4 SEV-3 implementation invariants for coding. No code changed yet.
+v5 PASS with 4 boundary invariants locked. This v6 adds 3 execution guardrails for coding. No code changed yet.
 
 ## 1. Baseline
 
@@ -20,7 +20,7 @@ Inner middleware AFTER DriveThrottleBackoff, `(EndpointCategory,StatusCode,Attem
 * Retry `429,500,502,503,504`, `403` ONLY if `retry-after` present or `x-ratelimit-remaining==0`. Else 0 retries.
 * `truncated` guardrail: check `truncated` on every recursive tree. If `true`, structured warn + fallback to non-recursive `/git/trees` traversal for target dirs or explicit tree-less resolution for that repo. NEVER treat truncated `tree_set` as exhaustive.
 * Retain `--force-full`: bypass `.cache/sweep-state-v1.json` reads, still write fresh state on clean completion. Write sidecar atomically via temp-file + `rename`.
-* NEW — persist sidecar in CI: add `.cache/` to `.gitignore` (never committed), add `actions/cache` restore/save in `.github/workflows/nightly.yml` keyed `sweep-state-v1-${{ github.run_id }}` with `restore-keys: sweep-state-v1-`, save even when `data/portfolio-graph.json` has zero diff. Without this every nightly on ephemeral runners is a cold full ~80-repo sweep + risks committing sidecar.
+* NEW — persist sidecar in CI: add `.cache/` to `.gitignore` (never committed), add `actions/cache` restore/save in `.github/workflows/nightly.yml` keyed `sweep-state-v1-${{ github.run_id }}` with `restore-keys: sweep-state-v1-`, save on clean exit 0 even when `data/portfolio-graph.json` has zero diff, NEVER save on abort (`velocity_blackout`, rate-limit exhaustion, non-zero exit). Without this every nightly on ephemeral runners is a cold full ~80-repo sweep + risks committing sidecar or poisoning cache with partial state.
 
 ## 4. Phase 2 — Single pass + sidecar + correct watermarks (Directives 2+3+4)
 
@@ -33,6 +33,8 @@ Inner middleware AFTER DriveThrottleBackoff, `(EndpointCategory,StatusCode,Attem
   - `issues(first:1,orderBy:{field:UPDATED_AT,direction:DESC}){totalCount nodes{updatedAt}}`
   - `pullRequests(first:1,orderBy:{field:UPDATED_AT,direction:DESC}){totalCount nodes{updatedAt}}`
   - `releases(first:5,orderBy:{field:CREATED_AT,direction:DESC}){totalCount nodes{tagName updatedAt releaseAssets(first:20){totalCount nodes{databaseId name size updatedAt}}}}`
+  - Empty/unborn guard: if `isEmpty==true` or `defaultBranchRef==null`, skip `/git/trees`, blob batch, `refs/heads/` (0 follow-ups), record empty Layer A/B entry keyed to null-ref state. Never treat as error.
+  - Sweep-mode scoping: full `--user` prunes sidecar entries absent from live enumeration BEFORE global edge link (deleted/transferred repos cannot export `ProvidedPackages`). Partial `--repos` merges updated entries WITHOUT evicting unselected, and emitted `data/portfolio-graph.json` nodes/edges are restricted STRICTLY to the requested `--repos` slice (never emit all cached repos).
   - Rationale: `ReleaseOrderField` allows ONLY `CREATED_AT|NAME`. Use `first:5/CREATED_AT` so tag-edit / asset-replace on prior tag still surfaces + catches async asset-upload race. `totalCount` detects deletions. `description/homepageUrl/isArchived` here (not Layer C) so repo-scalar edits apply every sweep at ~0 point cost. Select `databaseId+size`, NOT `downloadUrl`: `downloadUrl` is the `github.com/.../releases/download` browser URL, not `/repos/{owner}/{repo}/releases/assets/{id}`; `size` allows pre-flight `>65_536` skip.
 * Layer A (key: `default_branch_tree_oid`): `ProvidedPackages, UnresolvedDependencies, has_non_push_triggers, workflow presence, doc flags, language bytes`. `languages(first:10){totalSize edges{size node{name}}}` is attached to the FIRST Layer A blob-batch GraphQL for that repo (or standalone 1-field query when 0 blobs via GraphQL) — NEVER inside Layer C metadata query, so code pushes refresh languages without forcing issue/PR/release fetches. Parse workflow YAML for `has_non_push_triggers` (`schedule|workflow_dispatch|repository_dispatch`). Drop raw Strings after `collect.rs` parse.
 * Layer B per-branch indexed (NOT repo-flat): `branch_tips: BTreeMap<BranchName,CommitOid>`, `branch_commits: BTreeMap<BranchName,BTreeSet<CommitOid>>`, `commit_timestamps: BTreeMap<CommitOid,DateTime<Utc>>`. When `pushedAt != cached.pushedAt`: first fetch `refs(refPrefix:"refs/heads/",first:100){nodes{name target{oid}} pageInfo{hasNextPage endCursor}}`, paginate to exhaustion BEFORE diffing (never GC-delete on partial first page for >100-branch repos), delete removed branches from both maps, fetch `history(first:100, since:$now_minus_365d)` ONLY for new/modified OIDs, OVERWRITE `branch_commits[branch]` with fresh set, GC `commit_timestamps` entries unreferenced by any branch or >365d. Union across branches at query time for `commits_7d/30d`.
