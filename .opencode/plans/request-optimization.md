@@ -1,103 +1,63 @@
-# Request Optimization Plan — jzombie-graph sweep
+# Request Optimization Plan — jzombie-graph sweep (v5 PASS)
 
-## 1. Context / baseline
+## 0. Status
 
-Current sweep cost (`src/pipeline.rs:204-240`, `src/github.rs:220-277`):
+v4 PASS (SEV-1/2 resolved, ~2,140 nodes/20-repo preflight << 500k cap). This v5 locks 4 SEV-3 implementation invariants for coding. No code changed yet.
 
-* Typical: `~30 calls/repo` x 80 repos = `~2400 calls` = 48% of PAT `5000/hr`, 240% of `GITHUB_TOKEN` `1000/hr`.
-* Worst: `~99 calls/repo` x 80 = `~7920` > limit, sweep fails.
-* Two passes duplicate work: `collect_providers()` (`src/pipeline.rs:82-150`) does `branch_sha + tree_paths + file_content` per repo, structure pass (`src/pipeline.rs:516-895`) repeats `tree_paths + file_content` for same manifests.
-* REST fan-out per repo: roots 4 + members 10 + rs 10 + go 10 + workflows 10 + locks 2 + docs 2 + `list_dir` 1 + `tree` 1 + `velocity` 1 GraphQL + `languages` 1 + `CI 1+R (up to 11)` + `ahead_by 2-12` for forks + parent `get_repo` 1.
-* `DriveThrottleBackoff::without_cache` + `max_retries:3` retries `404`s (`src/github.rs:279-294`). Every miss costs `4x`.
-* Single `VELOCITY_QUERY_TEMPLATE` (`src/github.rs:663-731`) fetches `refs(100) x history(100) + 8x issue counts + recentIssues(10x comments20) + prs20 + releases10 x assets20` in one call — timeout + point-cost risk.
+## 1. Baseline
 
-Goal: quiet night `~2400 -> <10 calls`, active night `~30 -> ~8-10 calls/repo` for dirty repos only, no data loss, all existing tests green.
+* `src/pipeline.rs:204-240`: `~30 typical, ~99 worst/repo` x 80.
+* Transport `src/github.rs:262-271` retries inside middleware; count below it (Phase 0 v2 stays).
+* `VELOCITY_QUERY_TEMPLATE src/github.rs:663-731` timeout risk stays — split by concern, not by day (v2 §6 stays, as amended below).
 
-## 2. Phased work
+## 2. Phase 0 — Telemetry (unchanged from v2)
 
-### Phase 0 — Measure (no behavior change)
-1. Add request counter to `GitHubClient`: wrap `get_json`, `http.get/post` to log `method path status rate-remaining` to stderr when `JZOMBIE_GRAPH_DEBUG_BUDGET=1`.
-2. Record baseline on 5-repo subset: `cargo run -- --repos a,b,c,d,e` with counter, save `calls/repo` breakdown by category (tree, contents, velocity, CI, languages, ahead_by).
-3. Assert current budget comment matches reality. Update `pipeline.rs:234-238` estimate if off.
+Inner middleware AFTER DriveThrottleBackoff, `(EndpointCategory,StatusCode,AttemptIndex)` + `x-ratelimit-remaining` + GraphQL `rateLimit`. Mock-server 1-vs-4 test.
 
-Accept: reproducible `calls/repo` table in PR description.
+## 3. Phase 1 — Zero-404 + 403 predicate + truncated guard + force-full + CI persistence (Directives 2+4 partial)
 
-### Phase 1 — P0: Don't retry 404 (1-2h, immediate 2-4x on miss path)
-File: `src/github.rs:264-294`
-* Change `ThrottlePolicy` / `ClientBuilder` retry predicate to retry only `429/5xx`, never `404`/`401`/`403`.
-* If `reqwest-drive` doesn't expose predicate, short-circuit in `file_content`/`list_dir`: map `404` before middleware retry, or set `max_retries:0` for probing calls vs `3` for real calls.
-* Keep tree-gating (`pipeline.rs:517-541`) as-is.
+* Gate EVERY lookup vs `tree_set` from `/git/trees/{commit_oid}?recursive=1` (`src/github.rs:343-365`). Delete `list_dir` entirely; prefix-scan `tree_set`.
+* Retry `429,500,502,503,504`, `403` ONLY if `retry-after` present or `x-ratelimit-remaining==0`. Else 0 retries.
+* `truncated` guardrail: check `truncated` on every recursive tree. If `true`, structured warn + fallback to non-recursive `/git/trees` traversal for target dirs or explicit tree-less resolution for that repo. NEVER treat truncated `tree_set` as exhaustive.
+* Retain `--force-full`: bypass `.cache/sweep-state-v1.json` reads, still write fresh state on clean completion. Write sidecar atomically via temp-file + `rename`.
+* NEW — persist sidecar in CI: add `.cache/` to `.gitignore` (never committed), add `actions/cache` restore/save in `.github/workflows/nightly.yml` keyed `sweep-state-v1-${{ github.run_id }}` with `restore-keys: sweep-state-v1-`, save even when `data/portfolio-graph.json` has zero diff. Without this every nightly on ephemeral runners is a cold full ~80-repo sweep + risks committing sidecar.
 
-Accept: `file_content` miss = 1 HTTP, hit tests in `github.rs` still pass, `cargo test`.
+## 4. Phase 2 — Single pass + sidecar + correct watermarks (Directives 2+3+4)
 
-Saving: up to `3 calls` per missing file x ~10 misses/repo = `~30 calls/repo` worst-case eliminated.
+* Explicit: DELETE `collect_providers()` (`src/pipeline.rs:82-150`). Single per-repo pass emits `(ProvidedPackages, UnresolvedDependencies)` into Layer A, then global in-memory edge linker across all 80 repos EVERY sweep.
+* Sidecar `.cache/sweep-state-v1.json` keyed `(cache_format_version, extractor_version)`, never in `data/portfolio-graph.json`.
+* Preflight `batch_repo_watermarks` (20 repos/query = 4 GraphQL):
+  - `description homepageUrl isEmpty isArchived isFork pushedAt updatedAt`
+  - `defaultBranchRef{name target{oid ...on Commit{tree{oid}}}}`
+  - `parent{nameWithOwner defaultBranchRef{name target{oid}}}`
+  - `issues(first:1,orderBy:{field:UPDATED_AT,direction:DESC}){totalCount nodes{updatedAt}}`
+  - `pullRequests(first:1,orderBy:{field:UPDATED_AT,direction:DESC}){totalCount nodes{updatedAt}}`
+  - `releases(first:5,orderBy:{field:CREATED_AT,direction:DESC}){totalCount nodes{tagName updatedAt releaseAssets(first:20){totalCount nodes{databaseId name size updatedAt}}}}`
+  - Rationale: `ReleaseOrderField` allows ONLY `CREATED_AT|NAME`. Use `first:5/CREATED_AT` so tag-edit / asset-replace on prior tag still surfaces + catches async asset-upload race. `totalCount` detects deletions. `description/homepageUrl/isArchived` here (not Layer C) so repo-scalar edits apply every sweep at ~0 point cost. Select `databaseId+size`, NOT `downloadUrl`: `downloadUrl` is the `github.com/.../releases/download` browser URL, not `/repos/{owner}/{repo}/releases/assets/{id}`; `size` allows pre-flight `>65_536` skip.
+* Layer A (key: `default_branch_tree_oid`): `ProvidedPackages, UnresolvedDependencies, has_non_push_triggers, workflow presence, doc flags, language bytes`. `languages(first:10){totalSize edges{size node{name}}}` is attached to the FIRST Layer A blob-batch GraphQL for that repo (or standalone 1-field query when 0 blobs via GraphQL) — NEVER inside Layer C metadata query, so code pushes refresh languages without forcing issue/PR/release fetches. Parse workflow YAML for `has_non_push_triggers` (`schedule|workflow_dispatch|repository_dispatch`). Drop raw Strings after `collect.rs` parse.
+* Layer B per-branch indexed (NOT repo-flat): `branch_tips: BTreeMap<BranchName,CommitOid>`, `branch_commits: BTreeMap<BranchName,BTreeSet<CommitOid>>`, `commit_timestamps: BTreeMap<CommitOid,DateTime<Utc>>`. When `pushedAt != cached.pushedAt`: first fetch `refs(refPrefix:"refs/heads/",first:100){nodes{name target{oid}} pageInfo{hasNextPage endCursor}}`, paginate to exhaustion BEFORE diffing (never GC-delete on partial first page for >100-branch repos), delete removed branches from both maps, fetch `history(first:100, since:$now_minus_365d)` ONLY for new/modified OIDs, OVERWRITE `branch_commits[branch]` with fresh set, GC `commit_timestamps` entries unreferenced by any branch or >365d. Union across branches at query time for `commits_7d/30d`.
+* Layer C (keys: `issuesUpdatedAt+totalCount, prsUpdatedAt+totalCount, releasesWatermark, fork_head_oid, parent_head_oid`): refresh only on advance. Reuse preflight `parent.defaultBranchRef` — deletes parent `get_repo` REST. Commit watermarks ONLY on full per-repo success. Repo-scalar `description` NOT here (now in preflight §above).
 
-### Phase 2 — P0: Merge provider + structure passes (4-6h, ~35% total)
-Files: `src/pipeline.rs:82-150`, `158-250`, `484-651`
-* Delete `collect_providers()` second sweep. Do one `tree_paths` per repo.
-* From single `tree_set`, build both `providers` map (package names) and `manifest_union` (deps) from same fetched text. Cache `file_content` results in `HashMap<(repo,path,sha), Option<String>>` for the run.
-* Provider discovery becomes post-pass over in-memory manifests, not network pass.
-* Keep `MANIFEST_KINDS` registry (`src/collect.rs:392-421`) unchanged.
+## 5. Phase 3 — OID blob batch (v2 stays) + hardened asset lane (Directive 5)
 
-Accept: `cargo test`, 5-repo sweep produces identical `data/portfolio-graph.json` edges (diff empty except `generated_at`), call count `-40%`.
+* Blobs: `object(oid:"<blob_oid>"){...on Blob{isBinary isTruncated text}}`, 25 blobs / 512KB agg / 128KB each, `>128KB` or truncated via REST `/git/blobs/{oid}`. No `HEAD:<path>`, no append to velocity.
+* `upstream-release-notes.md`: discovery free via watermark above (`databaseId+size`). Fetch `GET https://api.github.com/repos/{owner}/{repo}/releases/assets/{databaseId}` with `Accept: application/octet-stream`, STRIP `Authorization` on cross-origin redirect to `*.githubusercontent.com`, pre-skip `size>65_536`, enforce streaming `64KiB` cap before alloc, route through inner telemetry counter. Track `upstream_notes_fetched_for_asset_updated_at` SEPARATE from `releasesUpdatedAt`; on transient fail-open do NOT advance asset watermark → next sweep retries notes without re-fetching metadata. Tree data unchanged by this lane.
 
-Saving: `~6-15 calls/repo`.
+## 6. Phase 4 — History/metadata split + quiet-night CI gate with local decay (Directives 1+2)
 
-### Phase 3 — P1: OID freshness gate / incremental sweep (1 day, quiet-night 2400->4)
-Files: new `src/freshness.rs` or `github.rs:749-826`, `pipeline.rs:158-283`
-* Store `head_sha` per repo in graph JSON (already have `b_sha` from velocity; persist it as `last_seen_sha`).
-* New `batch_head_oids(repos)`: batched GraphQL with aliases, 20 repos/query:
-  `r0: repository(owner:$o, name:$n){ defaultBranchRef{ target{ oid } } pushedAt }`
-  80 repos = 4 HTTP requests, ~20 pts each, well under GraphQL `5000 pts/hr`.
-* If `oid == cached && pushed_at == cached`, reuse stored node, skip all per-repo REST + velocity + CI + languages.
-* If dirty, run full per-repo collection.
-* `--force-full` flag to bypass gate for backfills.
-* Caveat documented: gate is manifest/head freshness only. Velocity/issues/PRs/CI still refreshed for dirty repos; clean repos reuse prior windows. Add digest line `fresh: X/Y skipped`.
+* No nightly-light/weekly-full split. Keep `releaseAssets(first:20)+description` in full metadata query; `description` also in preflight for cheap scalar refresh.
+* History query: bounded `since:$now_minus_365d` per-branch per §4 Layer B. Metadata query: issues/PRs/releases only (NO `languages` — now Layer A §4).
+* CI: store `Vec<CachedWorkflowRun>{run_id, created_at, status, conclusion, run_duration_ms}` trailing-30d in sidecar. If zero workflows in `tree_set` → 0 calls. Else if `pushedAt==cached && prsUpdatedAt==cached && !has_non_push_triggers && cached_runs.iter().all(|r| r.status=="completed")` → skip `/actions/runs`, filter cached runs `created_at >= now-30d` and recompute totals locally. Any `queued|in_progress` cached run forces re-poll next sweep even with watermarks static. Else `/actions/runs?created=>={30d_iso}&per_page=5`, 0 detail calls if empty. Quiet-night total 4 preflight + ~0-5 = `<10`.
 
-Accept: second consecutive run on no-change portfolio = 4-6 calls + 0 writes (pipeline already `gated on change`), dirty repo still fully refreshed.
+## 7. Verification additions (amend-2 + PASS invariants)
 
-Saving: quiet night `~2400 -> ~5`.
+* Branch-set test + refs pagination test (>100 branches, `hasNextPage` exhausted before GC-delete).
+* Cache persistence test + sweep-mode test: full `--user` prunes absent repos before edge link; partial `--repos` merges without evicting unselected.
+* CI decay test + non-terminal re-poll test (`queued/in_progress` forces next-sweep fetch).
+* Release endpoint test (`databaseId/size`, Bearer strip, 64KiB cap).
+* Languages orthogonality test.
+* Phase-boundary greenness: Phase 2 keeps `languages` standalone 1-field query until Phase 3 lands; full velocity history/metadata stays wired on Layer B/C misses until Phase 4 lands — `cargo test` + `snapshot_graph` green at every phase.
 
-### Phase 4 — P1: Collapse file fetches into GraphQL Blob batch (1-2d)
-File: `src/github.rs:663-826`
-* Extend `repo_velocity()` query with `f0: object(expression:"HEAD:Cargo.toml"){...on Blob{text oid}}` aliases for: `Cargo.toml, package.json, pyproject.toml, go.mod, Cargo.lock, package-lock.json, .gitmodules, README.md, llms.txt`.
-* Parse texts from same response, keep REST `file_content` fallback for >1MB blobs / truncation.
-* Member `Cargo.toml`s (up to 10) + `.rs` use-site files (up to 10) + workflow files (up to 10) stay REST for now — tree-gated.
+## 8. Order
 
-Accept: `parse_branch_velocities` tests + new blob-parse tests pass, REST calls/repo `-8 to -12`.
-
-Risk: GraphQL `Blob.text` limit / rate points. Mitigate with size guard + fallback.
-
-### Phase 5 — P2: Trim velocity + fold languages + gate CI (half day)
-* Split `VELOCITY_QUERY_TEMPLATE`: nightly-light (refs+hist+issue counts+prs) vs weekly-full (+recentIssues comments, releases+assets). Reduce `releaseAssets(first:20->5)`, drop `description` from nightly.
-* Fold `repo_languages()` (`src/github.rs:946-960`) into GraphQL `languages(first:10){edges{size node{name}}}` — saves `1/repo` (80 calls).
-* Gate `repo_ci_usage` on `commits_30d>0 || has_ci_workflows`; lower `CI_RUNS_CAP 10->5`. Saves up to `6 calls/repo` on dormant repos.
-* Cache parent `default_branch` in `HashMap<parent, branch>` in `ahead_by` loop; cap compare paging at 2-3 pages with `truncated` digest note.
-
-Accept: no schema break (`data/portfolio-graph-schema.json` unchanged or version-bumped with drift test updated), 10s timeout errors disappear.
-
-## 3. Verification
-
-* `cargo test` (55 tests) green after each phase.
-* `cargo run -- --repos <5 known>` before/after: compare `portfolio-graph.json` (minus timestamps) + request-counter table.
-* Nightly dry-run: `JZOMBIE_GRAPH_DEBUG_BUDGET=1 cargo run -- --user jzombie` logs `budget: X calls typical`.
-* CI: `.github/workflows/nightly.yml` + `ci.yml` pass, no `velocity_blackout` abort (`pipeline.rs:1074-1079`).
-
-## 4. Non-goals / risks
-
-* No change to public JSON contract unless schema version bumped.
-* No multi-process concurrency change to local stores (`simd.drive` single-process constraint stays).
-* GraphQL alias batching must respect `max 100 nodes/query` and server 10s timeout — keep batches at 20, 4 queries.
-* No `termwm` prose changes — dependency-tree only.
-* Token math: REST `5000/hr` vs GraphQL points are separate buckets; track both via `x-ratelimit-remaining` + GraphQL `rateLimit` field in debug mode.
-
-## 5. Order of execution
-
-1. Phase 0 measure
-2. Phase 1 no-retry-404
-3. Phase 2 merge passes
-4. Phase 3 freshness gate
-5. Phase 4 blob batch
-6. Phase 5 trim/split
-
-Review checkpoint requested after this plan, before Phase 1 code.
+0 telemetry → 1 zero-404 + 403 + truncated + force-full → 2 single-pass + sidecar + fixed watermarks → 3 OID blobs + hardened assets → 4 split queries + gated CI.
