@@ -1,6 +1,6 @@
 {
   "schema_version": 15,
-  "generated_at": "2026-12-10T19:03:46.725526489Z",
+  "generated_at": "2026-12-10T19:30:41.442241491Z",
   "velocity_scope": "all",
   "velocity_owner": "jzombie",
   "nodes": [
@@ -2712,7 +2712,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-10T18:54:49Z",
+      "pushed_at": "2026-12-10T19:19:27Z",
       "description": "Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.",
       "topics": [
         "automation",
@@ -2742,10 +2742,10 @@
       "size_kb": 1035,
       "has_readme": true,
       "has_license_file": true,
-      "commits_1d": 8,
-      "commits_5d": 11,
-      "commits_15d": 18,
-      "commits_30d": 34,
+      "commits_1d": 11,
+      "commits_5d": 14,
+      "commits_15d": 21,
+      "commits_30d": 37,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
@@ -2765,17 +2765,17 @@
         "enhancement": "a2eeef"
       },
       "issue_heat": 0.0,
-      "commit_heat": 3.3529413,
-      "focus": 1.6764706,
-      "last_commit_at": "2026-12-10T18:54:39Z",
+      "commit_heat": 4.108108,
+      "focus": 2.054054,
+      "last_commit_at": "2026-12-10T19:19:23Z",
       "branch_heat": [
         {
           "branch": "optimization",
           "is_default": false,
-          "commits_1d": 8,
-          "commits_5d": 11,
-          "commits_15d": 18,
-          "commits_30d": 34
+          "commits_1d": 11,
+          "commits_5d": 14,
+          "commits_15d": 21,
+          "commits_30d": 37
         },
         {
           "branch": "main",
@@ -2912,9 +2912,9 @@
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 19,
+        "jobs": 17,
         "minutes_by_label": {
-          "ubuntu-latest": 54.9
+          "ubuntu-latest": 40.1
         }
       },
       "recent_issues": [
@@ -3140,7 +3140,7 @@
       "open_issues": 1,
       "size_kb": 119,
       "has_readme": true,
-      "commits_1d": 2,
+      "commits_1d": 1,
       "commits_5d": 2,
       "commits_15d": 4,
       "commits_30d": 6,
@@ -3160,14 +3160,14 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "commit_heat": 4.444444,
-      "focus": 4.444444,
+      "commit_heat": 2.7777777,
+      "focus": 2.7777777,
       "last_commit_at": "2026-12-09T22:11:05Z",
       "branch_heat": [
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 2,
+          "commits_1d": 1,
           "commits_5d": 2,
           "commits_15d": 4,
           "commits_30d": 6
@@ -3276,7 +3276,7 @@
               "size": 14372,
               "content_type": "text/markdown",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/upstream-release-notes.md",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "BUILD-INFO-linux-arm64.txt",
@@ -3311,7 +3311,7 @@
               "size": 173874779,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/qemu-portable-win-x64-UCRT64-11.1.4.zip",
-              "download_count": 153
+              "download_count": 155
             },
             {
               "name": "qemu-portable-macos-arm64-11.1.4.tar.gz",
@@ -3350,7 +3350,7 @@
               "size": 616,
               "content_type": "text/markdown",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-62/upstream-release-notes.md",
-              "download_count": 1
+              "download_count": 2
             },
             {
               "name": "wimlib-portable-win-x64-UCRT64-1.14.5.zip",
@@ -4565,7 +4565,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -34.633335,
+      "focus": -34.666668,
       "branch_heat": [
         {
           "branch": "master",
@@ -5027,7 +5027,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -32.6,
+      "focus": -32.633335,
       "last_commit_at": "2024-04-05T19:10:06Z",
       "branch_heat": [
         {
@@ -6643,7 +6643,7 @@
         "question": "d876e3",
         "rust": "000000"
       },
-      "focus": -12.066667,
+      "focus": -12.1,
       "last_commit_at": "2025-12-12T19:19:30Z",
       "branch_heat": [
         {
@@ -7586,7 +7586,7 @@
               "size": 4578605,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.50.1-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 30
+              "download_count": 53
             },
             {
               "name": "oxdock-aarch64-apple-darwin.tar.gz",
@@ -7614,7 +7614,7 @@
               "size": 3963485,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.50.1-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 11
+              "download_count": 15
             },
             {
               "name": "oxdock-render-aarch64-unknown-linux-musl.tar.gz",
@@ -7642,7 +7642,7 @@
               "size": 1333,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.50.1-alpha/SHA256SUMS",
-              "download_count": 83
+              "download_count": 106
             },
             {
               "name": "oxdock-render-aarch64-pc-windows-msvc.tar.gz",
@@ -7656,21 +7656,21 @@
               "size": 18157,
               "content_type": "application/x-shellscript",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.50.1-alpha/install.sh",
-              "download_count": 83
+              "download_count": 94
             },
             {
               "name": "install.ps1",
               "size": 19372,
               "content_type": "application/x-powershell",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.50.1-alpha/install.ps1",
-              "download_count": 83
+              "download_count": 94
             },
             {
               "name": "install.oxfile",
               "size": 10287,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.50.1-alpha/install.oxfile",
-              "download_count": 82
+              "download_count": 105
             }
           ],
           "assets_total": 14
@@ -9801,7 +9801,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -21.533333,
+      "focus": -21.566668,
       "last_commit_at": "2025-03-03T19:22:55Z",
       "branch_heat": [
         {
@@ -12620,7 +12620,7 @@
       "forks_count": 0,
       "open_issues": 5,
       "license": "Apache-2.0",
-      "size_kb": 5803,
+      "size_kb": 5804,
       "has_readme": true,
       "has_license_file": true,
       "commits_1d": 2,
@@ -13603,7 +13603,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-10T18:54:49Z",
+      "recency": "2026-12-10T19:19:27Z",
       "version": "0.5.2"
     },
     {
@@ -13613,7 +13613,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-10T18:54:49Z",
+      "recency": "2026-12-10T19:19:27Z",
       "version": "0.50.1-alpha"
     },
     {
@@ -13643,7 +13643,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-10T18:54:49Z",
+      "recency": "2026-12-10T19:19:27Z",
       "version": "0.13.5-alpha.2"
     },
     {
