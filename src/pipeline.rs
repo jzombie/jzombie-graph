@@ -104,7 +104,11 @@ fn select_member_manifests(paths: &BTreeSet<String>) -> Vec<String> {
     v
 }
 fn select_workflow_files(paths: &BTreeSet<String>) -> Vec<String> {
-    let mut v: Vec<String> = paths.iter().filter(|p| is_workflow_path(p)).cloned().collect();
+    let mut v: Vec<String> = paths
+        .iter()
+        .filter(|p| is_workflow_path(p))
+        .cloned()
+        .collect();
     v.sort();
     v.truncate(WORKFLOW_FILES_CAP);
     v
@@ -139,9 +143,7 @@ fn select_go_candidates(paths: &BTreeSet<String>) -> Vec<String> {
 /// so this walks those same texts. Collisions are NOT resolved here.
 /// Package registration never depends on dependency-table parsing and each
 /// manifest parses at most once here (Phase 2 re-parses for deps).
-fn providers_from_blobs(
-    works: &[RepoWork],
-) -> HashMap<String, Vec<String>> {
+fn providers_from_blobs(works: &[RepoWork]) -> HashMap<String, Vec<String>> {
     use std::collections::{BTreeMap, BTreeSet};
     let mut providers: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     for w in works {
@@ -152,7 +154,10 @@ fn providers_from_blobs(
             if let Some(pkg) = (kind.package_name)(text)
                 && !pkg.is_empty()
             {
-                providers.entry(pkg).or_default().insert(w.repo.full_name.clone());
+                providers
+                    .entry(pkg)
+                    .or_default()
+                    .insert(w.repo.full_name.clone());
             }
         }
     }
@@ -204,7 +209,13 @@ fn wanted_paths_for_tree(tree_paths: &[String]) -> Vec<String> {
             out.push(f);
         }
     }
-    for doc in ["README.md", "llms.txt", ".gitmodules", "Cargo.lock", "package-lock.json"] {
+    for doc in [
+        "README.md",
+        "llms.txt",
+        ".gitmodules",
+        "Cargo.lock",
+        "package-lock.json",
+    ] {
         push(&mut out, &mut seen, doc);
     }
     // Source prefetch is manifest-gated: Phase 2 only reads `.rs` when
@@ -366,7 +377,9 @@ pub async fn collect_live(
         // Rare fallback (0 calls happy path): velocity failure or >100-branch
         // repos where refs(first:100) omits the default branch.
         if b_sha.is_empty()
-            && let Ok(sha) = client.branch_sha(&repo.full_name, &repo.default_branch).await
+            && let Ok(sha) = client
+                .branch_sha(&repo.full_name, &repo.default_branch)
+                .await
         {
             b_sha = sha;
         }
@@ -429,7 +442,10 @@ pub async fn collect_live(
                 && (chunk_paths.len() >= BLOB_BATCH_MAX_N
                     || chunk_bytes + sz > BLOB_BATCH_MAX_BYTES)
             {
-                chunks.push((std::mem::take(&mut chunk_paths), std::mem::take(&mut chunk_oids)));
+                chunks.push((
+                    std::mem::take(&mut chunk_paths),
+                    std::mem::take(&mut chunk_oids),
+                ));
                 chunk_bytes = 0;
             }
             chunk_bytes += sz;
@@ -468,9 +484,11 @@ pub async fn collect_live(
         // covers whole-query Err, `Missing` aliases (isTruncated/null-text),
         // and pre-split >128 KiB blobs. `Binary` aliases never reach here
         // (no blob entry, no fallback). 1 retried call per miss.
-        for (p, oid) in big_paths.iter().chain(want_paths.iter()).zip(
-            big_oids.iter().chain(want_oids.iter()),
-        ) {
+        for (p, oid) in big_paths
+            .iter()
+            .chain(want_paths.iter())
+            .zip(big_oids.iter().chain(want_oids.iter()))
+        {
             if blobs.contains_key(p) || binary_paths.contains(p) {
                 continue;
             }
@@ -524,12 +542,12 @@ pub async fn collect_live(
                     .iter()
                     .find(|a| a.name == "upstream-release-notes.md");
                 let Some(a) = asset else { continue };
-                if a.size == 0
-                    || a.size > crate::github::UPSTREAM_NOTES_MAX_BYTES
-                {
+                if a.size == 0 || a.size > crate::github::UPSTREAM_NOTES_MAX_BYTES {
                     continue;
                 }
-                let Some(u) = a.download_url.clone() else { continue };
+                let Some(u) = a.download_url.clone() else {
+                    continue;
+                };
                 if let Ok(Some(text)) = client.release_asset_text(&u).await {
                     rel.upstream_release_notes = Some(text);
                 }
@@ -1047,9 +1065,7 @@ pub async fn collect_live(
             }
 
             // Workflows: shared selector (no list_dir) + blob bodies (no REST).
-            if has_ci_workflows
-                && let Some(set) = &tree_set
-            {
+            if has_ci_workflows && let Some(set) = &tree_set {
                 let files: Vec<String> = select_workflow_files(set);
                 for f in &files {
                     if let Some(text) = get_blob(f) {

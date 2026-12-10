@@ -515,11 +515,7 @@ impl GitHubClient {
     /// closed — never `Some("")`). Used as the per-`Missing`-blob fallback
     /// after `blob_batch` (whole-query Err, partial alias None, isTruncated,
     /// or `>128 KiB` pre-split).
-    pub async fn git_blob(
-        &self,
-        full_name: &str,
-        oid: &str,
-    ) -> Result<Option<String>> {
+    pub async fn git_blob(&self, full_name: &str, oid: &str) -> Result<Option<String>> {
         #[derive(Deserialize)]
         struct BlobResp {
             #[serde(default)]
@@ -529,10 +525,7 @@ impl GitHubClient {
             #[serde(default)]
             truncated: bool,
         }
-        let url = format!(
-            "{}/repos/{full_name}/git/blobs/{oid}",
-            self.api_base
-        );
+        let url = format!("{}/repos/{full_name}/git/blobs/{oid}", self.api_base);
         let resp = self.http.get(&url).send().await?;
         if resp.status() == reqwest::StatusCode::NOT_FOUND {
             return Ok(None);
@@ -540,14 +533,21 @@ impl GitHubClient {
         if !resp.status().is_success() {
             anyhow::bail!("{url}: HTTP {}", resp.status());
         }
-        let body: BlobResp = resp.json().await.with_context(|| format!("decoding {url}"))?;
+        let body: BlobResp = resp
+            .json()
+            .await
+            .with_context(|| format!("decoding {url}"))?;
         if body.truncated {
             return Ok(None);
         }
         if body.encoding != "base64" || body.content.is_empty() {
             return Ok(None);
         }
-        let cleaned: String = body.content.chars().filter(|c| !c.is_whitespace()).collect();
+        let cleaned: String = body
+            .content
+            .chars()
+            .filter(|c| !c.is_whitespace())
+            .collect();
         use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
         let Ok(bytes) = B64.decode(&cleaned) else {
             return Ok(None);
@@ -1751,7 +1751,9 @@ mod tests {
                 name: "upstream-release-notes.md".into(),
                 size: 10,
                 content_type: None,
-                download_url: Some("https://github.com/o/r/releases/download/v1/upstream-release-notes.md".into()),
+                download_url: Some(
+                    "https://github.com/o/r/releases/download/v1/upstream-release-notes.md".into(),
+                ),
                 download_count: 0,
             }],
             assets_total: 1,
@@ -1771,7 +1773,10 @@ mod tests {
         let text = serde_json::to_string(&full).unwrap();
         assert!(text.contains("upstream text"));
         let back: RecentRelease = serde_json::from_str(&text).unwrap();
-        assert_eq!(back.upstream_release_notes.as_deref(), Some("upstream text"));
+        assert_eq!(
+            back.upstream_release_notes.as_deref(),
+            Some("upstream text")
+        );
     }
 
     async fn one_shot_asset_server(
@@ -1833,9 +1838,7 @@ mod tests {
                 .find(|l| l.to_ascii_lowercase().starts_with("authorization:"))
                 .map(|l| l.to_string());
             *seen_auth.lock().unwrap() = auth;
-            let head = format!(
-                "HTTP/1.1 {status}\r\nConnection: close\r\n{extra_headers}\r\n"
-            );
+            let head = format!("HTTP/1.1 {status}\r\nConnection: close\r\n{extra_headers}\r\n");
             sock.write_all(head.as_bytes()).await.ok();
             sock.write_all(&body).await.ok();
         });
@@ -1856,7 +1859,9 @@ mod tests {
             .unwrap();
         assert_eq!(got, None, "arbitrary hosts never fetched");
         let got = c
-            .release_asset_text("http://github.com/o/r/releases/download/v1/upstream-release-notes.md")
+            .release_asset_text(
+                "http://github.com/o/r/releases/download/v1/upstream-release-notes.md",
+            )
             .await
             .unwrap();
         assert_eq!(got, None, "non-https never fetched");
