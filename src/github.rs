@@ -313,6 +313,7 @@ impl GitHubClient {
         let http = ClientBuilder::new(inner).with(throttle).build();
         let asset_http = reqwest::Client::builder()
             .user_agent(USER_AGENT_STR)
+            .https_only(cfg!(not(test)))
             .timeout(Duration::from_secs(30))
             .build()
             .context("building asset client")?;
@@ -554,6 +555,30 @@ impl GitHubClient {
         Ok(String::from_utf8(bytes).ok())
     }
 
+    /// Pure allowlist check for release-asset downloads. Parses
+    /// `download_url`, requires `https`, rejects embedded credentials, and
+    /// compares the parsed `url.origin()` against the parsed origins of
+    /// `https://github.com` and `self.api_base` (so explicit default ports
+    /// and case variants normalize identically). Returns the parsed `Url`
+    /// for the fetch, `None` to skip. No I/O — unit-tested on accept and
+    /// reject inputs.
+    fn is_allowed_asset_url(&self, download_url: &str) -> Option<reqwest::Url> {
+        let url = reqwest::Url::parse(download_url).ok()?;
+        if url.scheme() != "https" {
+            return None;
+        }
+        if !url.username().is_empty() || url.password().is_some() {
+            return None;
+        }
+        let github = reqwest::Url::parse("https://github.com").ok()?;
+        let api = reqwest::Url::parse(&self.api_base).ok()?;
+        if url.origin() == github.origin() || url.origin() == api.origin() {
+            Some(url)
+        } else {
+            None
+        }
+    }
+
     /// Download a release asset by its `download_url` (e.g.
     /// `upstream-release-notes.md`). Fail-open `Ok(None)` on 404,
     /// non-success, untrusted host, `text/html` (login/error pages),
@@ -567,13 +592,18 @@ impl GitHubClient {
     /// velocity `releaseAssets` list, so this costs 0 calls for repos
     /// without the file.
     pub async fn release_asset_text(&self, download_url: &str) -> Result<Option<String>> {
-        let api_origin = format!("{}/", self.api_base);
-        if !(download_url.starts_with("https://github.com/")
-            || download_url.starts_with(api_origin.as_str()))
-        {
+        let Some(url) = self.is_allowed_asset_url(download_url) else {
             return Ok(None);
-        }
-        let resp = self.asset_http.get(download_url).send().await?;
+        };
+        self.fetch_asset_text(url).await
+    }
+
+    /// Unauthenticated fetch core, called exclusively from
+    /// `release_asset_text` in production (https + origin already
+    /// enforced). Unit tests reach the core through the `#[cfg(test)]`
+    /// `fetch_asset_text_for_test` entry below with loopback URLs.
+    async fn fetch_asset_text(&self, url: reqwest::Url) -> Result<Option<String>> {
+        let resp = self.asset_http.get(url).send().await?;
         if !resp.status().is_success() {
             return Ok(None);
         }
@@ -608,6 +638,18 @@ impl GitHubClient {
             return Ok(None);
         }
         Ok(Some(text))
+    }
+
+    /// Test-only entry to the fetch core with loopback URLs. Production
+    /// code always goes through `release_asset_text` (https + origin
+    /// allowlist); this bypass exists solely for unit tests and is
+    /// compiled out of non-test builds.
+    #[cfg(test)]
+    pub(crate) async fn fetch_asset_text_for_test(
+        &self,
+        url: reqwest::Url,
+    ) -> Result<Option<String>> {
+        self.fetch_asset_text(url).await
     }
 
     pub async fn list_branches(&self, full_name: &str, max: usize) -> Result<Vec<Branch>> {
@@ -1738,6 +1780,8 @@ mod tests {
         body: Vec<u8>,
         seen_auth: std::sync::Arc<std::sync::Mutex<Option<String>>>,
     ) -> String {
+        // NOTE: loopback-only traffic; under `#[cfg(test)]`, so release
+        // builds never see these servers.
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let addr = listener.local_addr().unwrap();
         tokio::spawn(async move {
@@ -1830,9 +1874,50 @@ mod tests {
         assert_eq!(got, None, "userinfo lookalike host rejected");
     }
 
+    #[test]
+    fn asset_url_allowlist_accepts_and_rejects() {
+        // Positive path: allowed HTTPS origins pass (parsed-origin compare,
+        // so case and explicit default ports normalize identically).
+        let c = test_client_for("https://api.github.com");
+        for ok in [
+            "https://github.com/o/r/releases/download/v1/upstream-release-notes.md",
+            "HTTPS://GITHUB.COM/o/r/releases/download/v1/upstream-release-notes.md",
+            "https://github.com:443/o/r/releases/download/v1/upstream-release-notes.md",
+            "https://api.github.com/repos/o/r/releases/assets/1",
+        ] {
+            assert!(
+                c.is_allowed_asset_url(ok).is_some(),
+                "allowlist must accept: {ok}"
+            );
+        }
+        // Negative path: cleartext, lookalikes, credentials, garbage.
+        for bad in [
+            "http://github.com/o/r/releases/download/v1/upstream-release-notes.md",
+            "https://api.github.com.evil.com/x.md",
+            "https://api.github.com@evil.com/x.md",
+            "https://github.com@evil.com/x.md",
+            "https://evil.com/https://github.com/",
+            "not a url",
+            "",
+        ] {
+            assert!(
+                c.is_allowed_asset_url(bad).is_none(),
+                "allowlist must reject: {bad}"
+            );
+        }
+    }
+
     #[tokio::test]
     async fn release_asset_text_success_404_html_oversize_nonutf8() {
         use std::sync::{Arc, Mutex};
+        // Loopback servers exercise the fetch core through the test-only
+        // entry point: the public wrapper enforces https-only, so unit
+        // traffic bypasses it here (see `asset_url_allowlist_*` for the
+        // allowlist itself, tested on both accept and reject inputs).
+        async fn fetch(c: &super::GitHubClient, url: &str) -> Option<String> {
+            let url = reqwest::Url::parse(url).unwrap();
+            c.fetch_asset_text_for_test(url).await.unwrap()
+        }
         // Success: text stored, no Authorization forwarded.
         let seen = Arc::new(Mutex::new(None));
         let base = one_shot_asset_server(
@@ -1843,10 +1928,7 @@ mod tests {
         )
         .await;
         let c = test_client_for(&base);
-        let got = c
-            .release_asset_text(&format!("{base}/upstream-release-notes.md"))
-            .await
-            .unwrap();
+        let got = fetch(&c, &format!("{base}/upstream-release-notes.md")).await;
         assert_eq!(got.as_deref(), Some("hello upstream"));
         assert!(
             seen.lock().unwrap().is_none(),
@@ -1856,10 +1938,7 @@ mod tests {
         let seen = Arc::new(Mutex::new(None));
         let base = one_shot_asset_server("404 Not Found", "", b"nope".to_vec(), seen.clone()).await;
         let c = test_client_for(&base);
-        let got = c
-            .release_asset_text(&format!("{base}/missing.md"))
-            .await
-            .unwrap();
+        let got = fetch(&c, &format!("{base}/missing.md")).await;
         assert_eq!(got, None);
         assert!(seen.lock().unwrap().is_none());
         // HTML login page -> None.
@@ -1872,10 +1951,7 @@ mod tests {
         )
         .await;
         let c = test_client_for(&base);
-        let got = c
-            .release_asset_text(&format!("{base}/page.md"))
-            .await
-            .unwrap();
+        let got = fetch(&c, &format!("{base}/page.md")).await;
         assert_eq!(got, None, "html pages must not pollute notes");
         // Oversize via Content-Length pre-check -> None (header branch).
         let big = vec![b'a'; 70 * 1024];
@@ -1888,10 +1964,7 @@ mod tests {
         )
         .await;
         let c = test_client_for(&base);
-        let got = c
-            .release_asset_text(&format!("{base}/big.md"))
-            .await
-            .unwrap();
+        let got = fetch(&c, &format!("{base}/big.md")).await;
         assert_eq!(got, None, "header pre-check must reject oversize");
         assert!(seen.lock().unwrap().is_none());
         // Oversize without Content-Length -> None (streaming-cap branch).
@@ -1905,10 +1978,7 @@ mod tests {
         )
         .await;
         let c = test_client_for(&base);
-        let got = c
-            .release_asset_text(&format!("{base}/big-stream.md"))
-            .await
-            .unwrap();
+        let got = fetch(&c, &format!("{base}/big-stream.md")).await;
         assert_eq!(got, None, "streaming cap must abort oversize");
         assert!(seen.lock().unwrap().is_none());
         // Non-UTF8 -> None.
@@ -1921,10 +1991,7 @@ mod tests {
         )
         .await;
         let c = test_client_for(&base);
-        let got = c
-            .release_asset_text(&format!("{base}/bin.md"))
-            .await
-            .unwrap();
+        let got = fetch(&c, &format!("{base}/bin.md")).await;
         assert_eq!(got, None);
     }
 
