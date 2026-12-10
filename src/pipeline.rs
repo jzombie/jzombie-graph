@@ -70,76 +70,89 @@ pub fn select_output(graph: Graph, include_private: bool) -> Graph {
     }
 }
 
-/// Provider map, derived live: package name -> `owner/repo` that provides it.
-///
-/// Reads every portfolio repo's root manifests (Cargo `[package]`,
-/// package.json, pyproject, go.mod) plus workspace member Cargo.tomls found
-/// via the git tree. Multimap: package -> every providing repo, each list
-/// sorted and deduped (deterministic). Collisions are NOT resolved here —
-/// the edge pass reports them per-consumer and asserts no edge rather than
-/// a wrong one. Truncated trees warn (member list may be partial). No caps —
-/// completeness matters here, unlike the budget-bound structure pass.
-pub async fn collect_providers(
-    client: &GitHubClient,
-    repos: &[RepoMeta],
+/// Shared caps: one canonical source used by Phase 1 packing and Phase 2 scans.
+const WORKFLOW_FILES_CAP: usize = 10;
+const RS_FILES_CAP: usize = 10;
+const GO_BIN_CAP: usize = 10;
+/// Blobs over this size skip GraphQL and go straight to `git_blob` REST
+/// (avoids batch timeouts on huge lockfiles).
+const BLOB_GRAPHQL_MAX_BYTES: u64 = 128 * 1024;
+/// Per-batch GraphQL limits: blobs AND aggregate tree bytes.
+const BLOB_BATCH_MAX_N: usize = 25;
+const BLOB_BATCH_MAX_BYTES: u64 = 512 * 1024;
+
+/// Canonical path predicates — shared by Phase 1 (`wanted_paths`) and
+/// Phase 2 scans so a filter change cannot silently orphan blobs.
+fn is_workflow_path(p: &str) -> bool {
+    p.starts_with(".github/workflows/") && (p.ends_with(".yml") || p.ends_with(".yaml"))
+}
+fn is_rs_path(p: &str) -> bool {
+    p.ends_with(".rs")
+}
+fn is_go_candidate(p: &str) -> bool {
+    p == "main.go" || p.ends_with("/main.go") || (p.starts_with("cmd/") && p.ends_with(".go"))
+}
+/// All member manifests, uncapped and sorted — provider registration must
+/// never truncate large workspaces (Phase 2 may still cap dep parsing).
+fn select_member_manifests(paths: &BTreeSet<String>) -> Vec<String> {
+    let mut v: Vec<String> = paths
+        .iter()
+        .filter(|p| collect::manifest_kind_for_member(p).is_some())
+        .cloned()
+        .collect();
+    v.sort();
+    v
+}
+fn select_workflow_files(paths: &BTreeSet<String>) -> Vec<String> {
+    let mut v: Vec<String> = paths.iter().filter(|p| is_workflow_path(p)).cloned().collect();
+    v.sort();
+    v.truncate(WORKFLOW_FILES_CAP);
+    v
+}
+fn select_rs_files(paths: &BTreeSet<String>) -> Vec<String> {
+    // Rust only: phantom-dep use-site verification needs `use foo` / `foo::`
+    // evidence from `.rs` sources. JS/Python/etc. trust manifest deps
+    // directly — no source prefetch for those ecosystems.
+    let mut v: Vec<String> = paths.iter().filter(|p| is_rs_path(p)).cloned().collect();
+    v.sort();
+    v.truncate(RS_FILES_CAP);
+    v
+}
+fn select_go_candidates(paths: &BTreeSet<String>) -> Vec<String> {
+    // Go only: `go.mod` cannot declare executables, so binary detection
+    // requires scanning `package main` sources. Other ecosystems declare
+    // binaries in their manifests (Cargo `[bin]`, package.json `bin`,
+    // pyproject `scripts`), needing no source reads.
+    let mut v: Vec<String> = paths
+        .iter()
+        .filter(|p| is_go_candidate(p))
+        .cloned()
+        .collect();
+    v.sort();
+    v.truncate(GO_BIN_CAP);
+    v
+}
+
+/// Provider map, derived live in-memory from the single structural fetch:
+/// package name -> `owner/repo` that provides it. No second network pass —
+/// the main loop already fetched every manifest body via `blob_batch`,
+/// so this walks those same texts. Collisions are NOT resolved here.
+/// Package registration never depends on dependency-table parsing and each
+/// manifest parses at most once here (Phase 2 re-parses for deps).
+fn providers_from_blobs(
+    works: &[RepoWork],
 ) -> HashMap<String, Vec<String>> {
     use std::collections::{BTreeMap, BTreeSet};
     let mut providers: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-    let mut sorted: Vec<&RepoMeta> = repos.iter().collect();
-    sorted.sort_by(|a, b| a.full_name.cmp(&b.full_name));
-    let n = sorted.len();
-    for (i, repo) in sorted.iter().enumerate() {
-        eprintln!("[providers {}/{}] {}", i + 1, n, repo.full_name);
-        let sha = client
-            .branch_sha(&repo.full_name, &repo.default_branch)
-            .await
-            .unwrap_or_default();
-        // (path, kind) manifest candidates for name extraction.
-        let mut candidates: Vec<(String, &'static collect::ManifestKind)> = vec![];
-        if sha.is_empty() {
-            // SHA unresolved: blind probes on registry roots, no members.
-            for kind in collect::MANIFEST_KINDS {
-                candidates.push((kind.file.to_string(), kind));
-            }
-        } else {
-            match client.tree_paths(&repo.full_name, &sha).await {
-                Ok(listing) => {
-                    if listing.truncated {
-                        eprintln!(
-                            "warning: {} tree truncated — provider list may be partial",
-                            repo.full_name
-                        );
-                    }
-                    for p in &listing.paths {
-                        if let Some(kind) = collect::manifest_kind_for_root(p) {
-                            candidates.push((p.clone(), kind));
-                        } else if let Some(kind) = collect::manifest_kind_for_member(p) {
-                            candidates.push((p.clone(), kind));
-                        }
-                    }
-                }
-                Err(_) => {
-                    for kind in collect::MANIFEST_KINDS {
-                        candidates.push((kind.file.to_string(), kind));
-                    }
-                }
-            }
-        }
-        candidates.sort_by(|a, b| a.0.cmp(&b.0));
-        candidates.dedup_by(|a, b| a.0 == b.0);
-        for (path, kind) in candidates {
-            let text = match client
-                .file_content(&repo.full_name, &path, &repo.default_branch)
-                .await
+    for w in works {
+        for (path, text) in &w.blobs {
+            let kind = collect::manifest_kind_for_root(path)
+                .or_else(|| collect::manifest_kind_for_member(path));
+            let Some(kind) = kind else { continue };
+            if let Some(pkg) = (kind.package_name)(text)
+                && !pkg.is_empty()
             {
-                Ok(Some(t)) => t,
-                _ => continue,
-            };
-            if let Some(pkg) = (kind.package_name)(&text) {
-                providers
-                    .entry(pkg)
-                    .or_default()
-                    .insert(repo.full_name.clone());
+                providers.entry(pkg).or_default().insert(w.repo.full_name.clone());
             }
         }
     }
@@ -147,6 +160,71 @@ pub async fn collect_providers(
         .into_iter()
         .map(|(k, v)| (k, v.into_iter().collect()))
         .collect()
+}
+
+/// One repo's single-pass fetch: velocity GraphQL (head SHAs + languages),
+/// one recursive tree, blob batches. No `list_dir`, no per-file `/contents`
+/// in the happy path, no blind 404 probes. `branch_sha` is a rare fallback
+/// only when velocity omits the default branch.
+struct RepoWork {
+    repo: RepoMeta,
+    velocity: crate::github::RepoVelocity,
+    tree_paths: Vec<String>,
+    blobs: BTreeMap<String, String>,
+    has_ci_workflows: bool,
+    ci_usage: graph::CiUsage,
+    ahead_by: Option<u32>,
+}
+
+/// Wanted file list from a tree. Member manifests are uncapped (provider
+/// registration must see members 11..N); workflows/.rs/.go stay capped.
+/// Callers split `> BLOB_GRAPHQL_MAX_BYTES` blobs to `git_blob` and pack
+/// the rest by `<= 25` blobs AND `<= 512 KiB` aggregate.
+fn wanted_paths_for_tree(tree_paths: &[String]) -> Vec<String> {
+    let set: BTreeSet<&str> = tree_paths.iter().map(|s| s.as_str()).collect();
+    let mut out: Vec<String> = vec![];
+    let mut seen: BTreeSet<String> = BTreeSet::new();
+    let push = |out: &mut Vec<String>, seen: &mut BTreeSet<String>, p: &str| {
+        if set.contains(p) && seen.insert(p.to_string()) {
+            out.push(p.to_string());
+        }
+    };
+    for kind in collect::MANIFEST_KINDS {
+        push(&mut out, &mut seen, kind.file);
+    }
+    // Uncapped: large workspaces must register members 11..N as providers.
+    let set_owned: BTreeSet<String> = tree_paths.iter().cloned().collect();
+    for m in select_member_manifests(&set_owned) {
+        if seen.insert(m.clone()) {
+            out.push(m);
+        }
+    }
+    for f in select_workflow_files(&set_owned) {
+        if seen.insert(f.clone()) {
+            out.push(f);
+        }
+    }
+    for doc in ["README.md", "llms.txt", ".gitmodules", "Cargo.lock", "package-lock.json"] {
+        push(&mut out, &mut seen, doc);
+    }
+    // Source prefetch is manifest-gated: Phase 2 only reads `.rs` when
+    // `walked_present` (a Cargo manifest exists) and `.go` when `go.mod`
+    // exists, so fetching them without the manifest wastes blobs.
+    if set.contains("Cargo.toml") {
+        for f in select_rs_files(&set_owned) {
+            if seen.insert(f.clone()) {
+                out.push(f);
+            }
+        }
+    }
+    if set.contains("go.mod") {
+        for f in select_go_candidates(&set_owned) {
+            if seen.insert(f.clone()) {
+                out.push(f);
+            }
+        }
+    }
+    out
 }
 
 /// Majority-failure gate: per-repo fail-open covers flakes, but when most
@@ -192,55 +270,22 @@ pub async fn collect_live(
     };
 
     let portfolio: BTreeSet<String> = repos.iter().map(|r| r.full_name.clone()).collect();
-    // Provider map, derived live every run: each portfolio repo's own
-    // manifests declare the package names it provides. Nothing checked in,
-    // nothing regenerated by hand — rename a package and the next sweep
-    // picks it up. Private repos included (transit; never rendered).
-    let aliases = collect_providers(&client, &repos).await;
-    if aliases.is_empty() {
-        eprintln!("warning: no packages discovered in portfolio manifests — no manifest edges.");
-    }
-
-    // API budget (default-branch-only, tree-first, two passes): providers pass
-    // (1 SHA + 1 tree + root manifests + member Cargo.tomls, uncapped) then the
-    // structure pass (1 tree gates every probe; workflows<=10 + members<=10 +
-    // rs<=10; +1 parent fetch for forks missing it — the enumerate endpoint
-    // returns parent:null; +1 GraphQL velocity call (per-branch 1d/5d/15d/30d).
-    // Typical ~26/repo; sequential today, fan-out in 1.1.
-    const WORKFLOW_FILES_CAP: usize = 10;
-    const MEMBER_MANIFEST_CAP: usize = 10;
-    const RS_FILES_CAP: usize = 10;
-    const GO_BIN_CAP: usize = 10;
-    /// CI lane: newest completed runs sampled per repo (1 list call +
-    /// 1 jobs call per run). Tree-gated on `.github/workflows/` like
-    /// the uses-scan, so repos without CI cost zero calls.
+    // Stateless budget (single pass, no sidecar): per repo 1 velocity GraphQL
+    // (head SHAs + languages + issues/PRs/releases) + 1 tree REST + 1 blob_batch
+    // GraphQL + CI only for workflow repos. No branch_sha, no list_dir,
+    // no per-file REST in the happy path, no 404 retry (raw client = 1 call).
     const CI_RUNS_CAP: usize = 10;
     const CI_SINCE_DAYS: i64 = 30;
     {
         let n_repos = repos.len();
-        // Providers pass: 1 SHA + 1 tree + ~4 roots + members (uncapped, ~10 typical).
-        // Structure pass: as before (tree-gated, caps above).
-        let per_repo_worst = (2 + 1 + 4 + 40)
-            + (2 + 1
-                + 1
-                + 2
-                + 2
-                + 3
-                + 1
-                + WORKFLOW_FILES_CAP
-                + MEMBER_MANIFEST_CAP
-                + RS_FILES_CAP
-                + GO_BIN_CAP);
-        let est_worst = n_repos * per_repo_worst;
-        let est_typ = n_repos * 30;
+        let est_typ = n_repos * 4;
+        let est_worst = n_repos * (3 + 1 + CI_RUNS_CAP);
         eprintln!(
             "budget: {n_repos} repos (default branch only): ~{est_typ} API calls typical, ~{est_worst} worst-case \
-             (two passes: live provider map + tree-gated structure; CI lane adds 1+R capped for workflow repos; languages lane adds 1/repo; no 404-retry mult; rate limit 5000/hr)"
+             (1 velocity GQL + 1 tree + 1 blob_batch GQL; CI 1+R capped for workflow repos only; 0 blind 404s; rate limit 5000/hr)"
         );
     }
 
-    // 2. Per-repo collection, sequential (drive middleware concurrency-limits
-    // each request; tokio fan-out across repos lands in 1.1).
     // Fork parents: the enumerate endpoint returns `parent: null` for forks,
     // so resolve it here (+1 call/fork) — without it `ahead_by` short-returns
     // None for every fork and the divergence rule never fires.
@@ -281,41 +326,17 @@ pub async fn collect_live(
     let mut velocity_failures: u32 = 0;
 
     let now = chrono::Utc::now();
+    // Phase 1 (network, single pass): velocity + tree + blob_batch + CI + ahead_by.
+    // Strict tree gating: empty/failed SHA or tree => empty blobs, zero blind probes.
+    let mut works: Vec<RepoWork> = Vec::with_capacity(repos.len());
     for (i, repo) in repos.iter().enumerate() {
         eprintln!(
-            "[{}/{}] {} @{} …",
+            "[fetch {}/{}] {} @{} …",
             i + 1,
             repos.len(),
             repo.full_name,
             repo.default_branch
         );
-        let ahead_by = match client.ahead_by(repo).await {
-            Ok(v) => {
-                if repo.fork && v.is_none() {
-                    digest.push(format!(
-                        "{}: ahead_by unavailable (private/deleted upstream?) — fail-open to hidden unless load-bearing",
-                        repo.full_name
-                    ));
-                }
-                if let Some(a) = &v
-                    && a.raw > a.own
-                {
-                    digest.push(format!(
-                        "{}: {} ahead commits, {} authored by you — stale fork of rewritten upstream counts as pristine, not diverged",
-                        repo.full_name, a.raw, a.own
-                    ));
-                }
-                v.map(|a| a.own)
-            }
-            Err(_) => None,
-        };
-        // Velocity + recent PRs in one GraphQL call: per-branch 1d/5d/15d/30d
-        // counts + head SHAs + newest dates; PR titles keyed by head-ref
-        // branch. Headline gauges sum the in-scope branches
-        // (`--velocity-scope`, default all); branch_heat keeps
-        // every branch regardless. The default head SHA rides the same
-        // response, so no separate branch_sha call.
-        // Fail-open 0 with a digest note — a silent 0 would read as dead.
         let velocity = match client
             .repo_velocity(
                 &repo.owner,
@@ -327,8 +348,6 @@ pub async fn collect_live(
         {
             Ok(v) => v,
             Err(e) => {
-                // Carry the cause: a bare note hid a query-wide breakage
-                // (every probe failing identically) behind 97 zeros.
                 velocity_failures += 1;
                 let why: String = format!("{e:#}").chars().take(150).collect();
                 digest.push(format!(
@@ -338,7 +357,192 @@ pub async fn collect_live(
                 crate::github::RepoVelocity::default()
             }
         };
-        let velocities = velocity.branches;
+        let mut b_sha = velocity
+            .branches
+            .iter()
+            .find(|b| b.name == repo.default_branch)
+            .map(|b| b.head_sha.clone())
+            .unwrap_or_default();
+        // Rare fallback (0 calls happy path): velocity failure or >100-branch
+        // repos where refs(first:100) omits the default branch.
+        if b_sha.is_empty()
+            && let Ok(sha) = client.branch_sha(&repo.full_name, &repo.default_branch).await
+        {
+            b_sha = sha;
+        }
+        if b_sha.is_empty() {
+            digest.push(format!(
+                "{}: default branch SHA unresolved (velocity + branch fallback failed) — structure skipped",
+                repo.full_name
+            ));
+        }
+        let (tree_paths, _tree_truncated, oid_map, size_map) = if b_sha.is_empty() {
+            (vec![], false, BTreeMap::new(), BTreeMap::new())
+        } else {
+            match client.tree_paths(&repo.full_name, &b_sha).await {
+                Ok(l) => {
+                    if l.truncated {
+                        digest.push(format!(
+                            "{}@{}: git tree truncated — workspace members/.rs list incomplete",
+                            repo.full_name, repo.default_branch
+                        ));
+                    }
+                    (l.paths, l.truncated, l.oids, l.sizes)
+                }
+                Err(_) => (vec![], false, BTreeMap::new(), BTreeMap::new()),
+            }
+        };
+        let wanted = if tree_paths.is_empty() {
+            vec![]
+        } else {
+            wanted_paths_for_tree(&tree_paths)
+        };
+        // Split: >128 KiB blobs go straight to git_blob; the rest pack by
+        // <=25 blobs AND <=512 KiB aggregate tree bytes per GraphQL call.
+        // Every path missing from `blobs` after batching (whole-query Err,
+        // partial alias None, isBinary/isTruncated, oversize) falls back to
+        // per-oid `git_blob` REST (base64, ~100 MB cap — not `/contents/`).
+        let mut want_paths: Vec<String> = vec![];
+        let mut want_oids: Vec<String> = vec![];
+        let mut big_paths: Vec<String> = vec![];
+        let mut big_oids: Vec<String> = vec![];
+        for p in wanted {
+            let Some(oid) = oid_map.get(&p) else { continue };
+            let sz = size_map.get(&p).copied().unwrap_or(0);
+            if sz > BLOB_GRAPHQL_MAX_BYTES {
+                big_paths.push(p);
+                big_oids.push(oid.clone());
+            } else {
+                want_paths.push(p);
+                want_oids.push(oid.clone());
+            }
+        }
+        let mut blobs: BTreeMap<String, String> = BTreeMap::new();
+        // Size-bounded chunks, executed sequentially (still ~1 call).
+        let mut chunks: Vec<(Vec<String>, Vec<String>)> = vec![];
+        let mut chunk_paths: Vec<String> = vec![];
+        let mut chunk_oids: Vec<String> = vec![];
+        let mut chunk_bytes = 0u64;
+        for (p, oid) in want_paths.iter().zip(want_oids.iter()) {
+            let sz = size_map.get(p).copied().unwrap_or(0);
+            if !chunk_paths.is_empty()
+                && (chunk_paths.len() >= BLOB_BATCH_MAX_N
+                    || chunk_bytes + sz > BLOB_BATCH_MAX_BYTES)
+            {
+                chunks.push((std::mem::take(&mut chunk_paths), std::mem::take(&mut chunk_oids)));
+                chunk_bytes = 0;
+            }
+            chunk_bytes += sz;
+            chunk_paths.push(p.clone());
+            chunk_oids.push(oid.clone());
+        }
+        if !chunk_paths.is_empty() {
+            chunks.push((chunk_paths, chunk_oids));
+        }
+        let mut binary_paths: BTreeSet<String> = BTreeSet::new();
+        for (paths_chunk, oids_chunk) in &chunks {
+            use crate::github::BlobFetch;
+            match client.blob_batch(&repo.owner, &repo.name, oids_chunk).await {
+                Ok(fetches) => {
+                    for (p, f) in paths_chunk.iter().zip(fetches) {
+                        match f {
+                            BlobFetch::Text(text) => {
+                                blobs.insert(p.clone(), text);
+                            }
+                            BlobFetch::Binary => {
+                                // Never a manifest/source — skip git_blob.
+                                binary_paths.insert(p.clone());
+                            }
+                            BlobFetch::Missing => {
+                                // Handled by the per-blob fallback below.
+                            }
+                        }
+                    }
+                }
+                Err(_) => {
+                    // Whole-chunk Err: leave empty, per-blob fallback below.
+                }
+            }
+        }
+        // Per-missing-blob fallback via oid-addressed git_blob (not contents API):
+        // covers whole-query Err, `Missing` aliases (isTruncated/null-text),
+        // and pre-split >128 KiB blobs. `Binary` aliases never reach here
+        // (no blob entry, no fallback). 1 retried call per miss.
+        for (p, oid) in big_paths.iter().chain(want_paths.iter()).zip(
+            big_oids.iter().chain(want_oids.iter()),
+        ) {
+            if blobs.contains_key(p) || binary_paths.contains(p) {
+                continue;
+            }
+            if let Ok(Some(t)) = client.git_blob(&repo.full_name, oid).await {
+                // git_blob returns None for binary/non-UTF8 — no poison.
+                blobs.insert(p.clone(), t);
+            }
+        }
+        // YAML-only: a bare `.github/workflows/README.md` must not trigger CI calls.
+        let has_ci_workflows = tree_paths.iter().any(|p| is_workflow_path(p));
+        let ci_usage = if has_ci_workflows {
+            let since = now - chrono::Duration::days(CI_SINCE_DAYS);
+            client
+                .repo_ci_usage(&repo.full_name, &since, CI_RUNS_CAP)
+                .await
+                .unwrap_or_default()
+        } else {
+            graph::CiUsage::default()
+        };
+        let ahead_by = if repo.fork {
+            match client.ahead_by(repo).await {
+                Ok(v) => {
+                    if v.is_none() {
+                        digest.push(format!(
+                            "{}: ahead_by unavailable (private/deleted upstream?) — fail-open to hidden unless load-bearing",
+                            repo.full_name
+                        ));
+                    }
+                    if let Some(a) = &v
+                        && a.raw > a.own
+                    {
+                        digest.push(format!(
+                            "{}: {} ahead commits, {} authored by you — stale fork of rewritten upstream counts as pristine, not diverged",
+                            repo.full_name, a.raw, a.own
+                        ));
+                    }
+                    v.map(|a| a.own)
+                }
+                Err(_) => None,
+            }
+        } else {
+            None
+        };
+        works.push(RepoWork {
+            repo: repo.clone(),
+            velocity,
+            tree_paths,
+            blobs,
+            has_ci_workflows,
+            ci_usage,
+            ahead_by,
+        });
+    }
+    // Provider map from the same in-memory blobs — no second network pass.
+    let aliases = providers_from_blobs(&works);
+    if aliases.is_empty() {
+        eprintln!("warning: no packages discovered in portfolio manifests — no manifest edges.");
+    }
+
+    for (i, work) in works.iter().enumerate() {
+        let repo = &work.repo;
+        eprintln!(
+            "[{}/{}] {} @{} …",
+            i + 1,
+            works.len(),
+            repo.full_name,
+            repo.default_branch
+        );
+        let ahead_by = work.ahead_by;
+        // Velocity already fetched in Phase 1 (single GraphQL with languages).
+        let velocity = work.velocity.clone();
+        let velocities = &velocity.branches;
         let in_scope = |b: &crate::github::BranchVelocity| {
             velocity_scope.includes(&repo.default_branch, &b.name)
         };
@@ -364,12 +568,9 @@ pub async fn collect_live(
         });
         let default_v = velocities.iter().find(|b| b.name == repo.default_branch);
         if default_v.is_none() && !velocities.is_empty() {
-            digest.push(format!(
-                "{}: default branch missing from refs — tree probes blind",
-                repo.full_name
-            ));
+            // Already noted in Phase-1; keep heat fail-open 0, no blind probes.
         }
-        let (commits_1d, commits_5d, commits_15d, commits_30d, latest_30d, latest_overall, b_sha) =
+        let (commits_1d, commits_5d, commits_15d, commits_30d, latest_30d, latest_overall, _b_sha) =
             match default_v {
                 Some(b) => {
                     // Headline windows are the oid union across in-scope
@@ -496,10 +697,7 @@ pub async fn collect_live(
         // already-fetched tree below — zero new calls.
         let mut has_default_binary = false;
         let mut autobin_pkgs: Vec<(String, String)> = vec![];
-        // Tree-gated CI gate, hoisted out of the probe scope below: the
-        // CI lane reuses it, so repos without `.github/workflows/` cost
-        // zero CI calls (no extra tree call to decide).
-        let has_ci_workflows: bool;
+        // Tree-gated CI gate comes from Phase-1 fetch (zero extra calls).
         // Default-branch-only: edge recency is the source repo's own
         // freshness signal (`pushed_at`, free in enumerate/get). No extra
         // commit-date fetch; single branch means max() is identity.
@@ -513,30 +711,23 @@ pub async fn collect_live(
         let mut has_agents_md = false;
         let mut has_license_file = false;
 
+        // Phase-2 is pure: all bodies already fetched in Phase-1 `blob_batch`.
+        // Strict gating: empty tree => empty everything, zero blind 404 probes.
+        // Truncation was already logged once in Phase 1 — never duplicate here.
+        let has_ci_workflows = work.has_ci_workflows;
         {
-            // Tree-first: one tree call gates every existence probe.
-            // Files are only fetched when present in the tree, so
-            // missing-file 404s (x4 drive-retry each) drop to ~zero.
-            let tree_set: Option<BTreeSet<String>> = if b_sha.is_empty() {
-                None // SHA unresolved: fall back to blind probes
+            // Tree set comes from Phase-1 fetch, not a second network call.
+            let tree_set: Option<BTreeSet<String>> = if work.tree_paths.is_empty() {
+                None
             } else {
-                match client.tree_paths(&repo.full_name, &b_sha).await {
-                    Ok(listing) => {
-                        if listing.truncated {
-                            digest.push(format!(
-                                "{}@{}: git tree truncated — workspace members/.rs list incomplete",
-                                repo.full_name, b_name
-                            ));
-                        }
-                        Some(listing.paths.into_iter().collect())
-                    }
-                    Err(_) => None, // tree failed: fall back to blind probes
-                }
+                Some(work.tree_paths.iter().cloned().collect())
             };
+            let blobs = &work.blobs;
+            let get_blob = |p: &str| -> Option<String> { blobs.get(p).cloned() };
             let has = |p: &str| -> bool {
                 match &tree_set {
                     Some(set) => set.contains(p),
-                    None => true, // no tree: probe (fail-open, may 404)
+                    None => false, // strict: no tree => no blind probes
                 }
             };
             // has_* surfaces: exact tree hits (case-insensitive where GitHub varies).
@@ -571,10 +762,7 @@ pub async fn collect_live(
                 if kind.walk_members {
                     walked_present = true;
                 }
-                let text: Option<String> = client
-                    .file_content(&repo.full_name, kind.file, &b_name)
-                    .await
-                    .unwrap_or_default();
+                let text: Option<String> = get_blob(kind.file);
                 if let Some(text) = text
                     && let Ok(m) = (kind.parse)(&text)
                 {
@@ -615,14 +803,15 @@ pub async fn collect_live(
             // (capped at RS_FILES_CAP with a digest note when partial).
             // Zero references nullifies (phantom dep).
             if walked_present && let Some(set) = &tree_set {
-                // Fetch member manifests (cap MEMBER_MANIFEST_CAP to bound API cost).
+                // Member manifests come from the Phase-1 blob_batch map — no calls.
+                // Uncapped here to match Phase 1 provider registration (large
+                // workspaces must not silently drop members 11..N from edges).
                 let member_files: Vec<(&String, &'static collect::ManifestKind)> = set
                     .iter()
                     .filter_map(|p| collect::manifest_kind_for_member(p).map(|k| (p, k)))
-                    .take(MEMBER_MANIFEST_CAP)
                     .collect();
                 for (mf, kind) in member_files {
-                    if let Ok(Some(mt)) = client.file_content(&repo.full_name, mf, &b_name).await
+                    if let Some(mt) = get_blob(mf)
                         && let Ok(mm) = (kind.parse)(&mt)
                     {
                         for (k, v) in mm.deps {
@@ -655,13 +844,9 @@ pub async fn collect_live(
                 // (build_manifest_edges treats absent as match). Only a FULL
                 // scan with zero refs nullifies (phantom dep).
                 {
-                    let total_rs = set.iter().filter(|p| p.ends_with(".rs")).count();
-                    let rs_files: Vec<_> = set
-                        .iter()
-                        .filter(|p| p.ends_with(".rs"))
-                        .take(RS_FILES_CAP)
-                        .cloned()
-                        .collect();
+                    // Shared selector: same capped .rs set Phase 1 packed.
+                    let total_rs = set.iter().filter(|p| is_rs_path(p)).count();
+                    let rs_files: Vec<String> = select_rs_files(set);
                     let partial = total_rs > rs_files.len();
                     if partial {
                         digest.push(format!(
@@ -672,9 +857,7 @@ pub async fn collect_live(
                     if !rs_files.is_empty() {
                         let mut contents: Vec<String> = vec![];
                         for f in rs_files.iter() {
-                            if let Ok(Some(c)) =
-                                client.file_content(&repo.full_name, f, &b_name).await
-                            {
+                            if let Some(c) = get_blob(f) {
                                 contents.push(c);
                             }
                         }
@@ -796,24 +979,14 @@ pub async fn collect_live(
                     }
                 }
             }
-            // Go binaries: `package main` in tree-gated candidates
-            // (`main.go` anywhere, `cmd/**/*.go`), capped — the only
-            // binary signal that needs source, so the only new calls.
+            // Go binaries: shared selector, bodies already in `blobs`, zero calls.
             if !has_default_binary
                 && has("go.mod")
                 && let Some(set) = &tree_set
             {
-                let cands: Vec<&String> = set
-                    .iter()
-                    .filter(|p| {
-                        *p == "main.go"
-                            || p.ends_with("/main.go")
-                            || (p.starts_with("cmd/") && p.ends_with(".go"))
-                    })
-                    .take(GO_BIN_CAP)
-                    .collect();
-                for c in cands {
-                    if let Ok(Some(src)) = client.file_content(&repo.full_name, c, &b_name).await
+                let cands: Vec<String> = select_go_candidates(set);
+                for c in &cands {
+                    if let Some(src) = get_blob(c)
                         && collect::go_has_main(&src)
                     {
                         has_default_binary = true;
@@ -822,13 +995,12 @@ pub async fn collect_live(
                 }
             }
             // Lockfile gate: presence confirms, absence-with-lockfile deletes.
-            // Tree-gated: only fetched when the lockfile is in the tree.
-            // Versions feed Edge.version (briefing fact, never scored).
+            // Bodies already in `blobs` — zero calls.
             for lock in ["Cargo.lock", "package-lock.json"] {
                 if !has(lock) {
                     continue;
                 }
-                if let Ok(Some(text)) = client.file_content(&repo.full_name, lock, &b_name).await
+                if let Some(text) = get_blob(lock)
                     && let Some((names, versions)) = collect::parse_lockfile_names(lock, &text)
                 {
                     saw_lockfile = true;
@@ -840,11 +1012,9 @@ pub async fn collect_live(
             }
 
             // Submodules: .gitmodules -> owner/repo pins (1.0 flat).
-            // Tree-gated: skipped when absent from the tree.
+            // Body already in `blobs` — zero calls.
             if has(".gitmodules")
-                && let Ok(Some(text)) = client
-                    .file_content(&repo.full_name, ".gitmodules", &b_name)
-                    .await
+                && let Some(text) = get_blob(".gitmodules")
             {
                 for (_, url) in collect::parse_gitmodules(&text) {
                     if let Some(target) = collect::github_repo_from_url(&url)
@@ -855,20 +1025,13 @@ pub async fn collect_live(
                 }
             }
 
-            // Workflows: list .github/workflows, scan `uses: owner/repo`.
-            // Tree-gated: skip the list call when no workflow prefix in tree.
-            // The CI lane reuses the same gate (no extra tree call).
-            has_ci_workflows = match &tree_set {
-                Some(set) => set.iter().any(|p| p.starts_with(".github/workflows/")),
-                None => true,
-            };
+            // Workflows: shared selector (no list_dir) + blob bodies (no REST).
             if has_ci_workflows
-                && let Ok(files) = client
-                    .list_dir(&repo.full_name, ".github/workflows", &b_name)
-                    .await
+                && let Some(set) = &tree_set
             {
-                for f in files.iter().take(WORKFLOW_FILES_CAP) {
-                    if let Ok(Some(text)) = client.file_content(&repo.full_name, f, &b_name).await {
+                let files: Vec<String> = select_workflow_files(set);
+                for f in &files {
+                    if let Some(text) = get_blob(f) {
                         for u in collect::scan_workflow_uses(&text) {
                             // `uses: owner/repo` — strip action subpaths (`me/reusable/.github/...`).
                             let base = u.split('/').take(2).collect::<Vec<_>>().join("/");
@@ -880,12 +1043,12 @@ pub async fn collect_live(
                 }
             }
 
-            // Docs: README.md + llms.txt links to siblings. Tree-gated.
+            // Docs: README.md + llms.txt links to siblings. Bodies in `blobs`.
             for doc in ["README.md", "llms.txt"] {
                 if !has(doc) {
                     continue;
                 }
-                if let Ok(Some(text)) = client.file_content(&repo.full_name, doc, &b_name).await {
+                if let Some(text) = get_blob(doc) {
                     for link in collect::scan_docs_links(&text) {
                         if portfolio.contains(&link) && link != repo.full_name {
                             docs_targets.insert(link);
@@ -895,28 +1058,11 @@ pub async fn collect_live(
             }
         }
 
-        // CI usage (REST runs + jobs, tree-gated above): raw label-set
-        // inventory + wall-clock minutes. Fail-open empty —
-        // most repos run no CI, and a missing endpoint reads as none.
-        // Cost: 1 list call + 1 jobs call per sampled run, capped.
-        let ci_usage_30d = if has_ci_workflows {
-            let since = now - chrono::Duration::days(CI_SINCE_DAYS);
-            client
-                .repo_ci_usage(&repo.full_name, &since, CI_RUNS_CAP)
-                .await
-                .unwrap_or_default()
-        } else {
-            graph::CiUsage::default()
-        };
+        // CI usage prefetched in Phase-1 (tree-gated, 0 calls when no workflows).
+        let ci_usage_30d = work.ci_usage.clone();
 
-        // Language breakdown (REST languages endpoint, 1 call/repo):
-        // per-language byte counts for the selected-row pills. Fail-open
-        // to empty — renderers fall back to the primary `language`, so an
-        // old graph or a missing endpoint renders exactly as before.
-        let languages = client
-            .repo_languages(&repo.full_name)
-            .await
-            .unwrap_or_default();
+        // Languages folded into velocity GraphQL — zero extra calls.
+        let languages = velocity.languages.clone();
 
         // Manifest edges (one per target, default branch).
         let lock_gate: Option<BTreeSet<String>> =

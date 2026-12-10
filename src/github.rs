@@ -56,6 +56,12 @@ pub struct Branch {
 #[derive(Debug, Clone)]
 pub struct TreeListing {
     pub paths: Vec<String>,
+    /// blob path -> git oid (only for `type == "blob"` entries).
+    /// Lets `blob_batch` fetch by oid in one GraphQL call, no per-file REST.
+    pub oids: BTreeMap<String, String>,
+    /// blob path -> byte size from the tree (0 when unknown).
+    /// Lets packing exclude >128 KiB blobs up front.
+    pub sizes: BTreeMap<String, u64>,
     pub truncated: bool,
 }
 
@@ -179,9 +185,25 @@ pub struct AheadBy {
     pub own: u32,
 }
 
+/// OID-addressed blob fetch outcome: binary blobs skip the REST fallback,
+/// only `Missing` (truncated / null-text / errored alias) retries via `git_blob`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum BlobFetch {
+    Text(String),
+    /// Known binary (`isBinary`) — never a manifest/source; skip `git_blob`.
+    Binary,
+    /// Retryable miss: truncated, null text, or errored alias.
+    Missing,
+}
+
 #[derive(Debug, Clone)]
 pub struct GitHubClient {
     http: ClientWithMiddleware,
+    /// No-retry client for fail-open existence probes (`file_content`
+    /// fallback). The drive middleware retries every non-2xx including
+    /// 404s, so routing missing-manifest probes through it costs
+    /// `1 + max_retries` per miss. `raw` makes a 404 cost exactly 1 call.
+    raw: reqwest::Client,
     token: String,
     api_base: String,
 }
@@ -254,6 +276,11 @@ impl GitHubClient {
             );
         }
         headers.insert(USER_AGENT, HeaderValue::from_static("jzombie-graph/0.1"));
+        let raw = reqwest::Client::builder()
+            .default_headers(headers.clone())
+            .timeout(Duration::from_secs(30))
+            .build()
+            .context("building HTTP client")?;
         let inner = reqwest::Client::builder()
             .default_headers(headers)
             .timeout(Duration::from_secs(30))
@@ -262,6 +289,7 @@ impl GitHubClient {
         // Reuse `rust-reqwest-drive` for retries, backoff, and concurrency
         // limiting (spec: no new client logic). Throttle-only mode — no cache
         // file; the store/privacy rule keeps all cache state out of this repo.
+        // `http` retries (velocity/tree/CI); `raw` never retries (fail-open probes).
         let throttle = DriveThrottleBackoff::without_cache(ThrottlePolicy {
             base_delay_ms: 200,
             adaptive_jitter_ms: 100,
@@ -271,17 +299,17 @@ impl GitHubClient {
         let http = ClientBuilder::new(inner).with(throttle).build();
         Ok(Self {
             http,
+            raw,
             token: token.clone(),
             api_base: api_base.trim_end_matches('/').to_string(),
         })
     }
 
     /// GET via the drive middleware (retries + exponential backoff on
-    /// failures, concurrency-limited). Note: the middleware retries any
-    /// non-2xx including 404s, so fail-open 404 probes (missing manifests)
-    /// cost `1 + max_retries` calls worst-case — accounted in the budget
-    /// estimate printed before fetching. A 404 that survives retries is
-    /// returned here as an error; `file_content`/`list_dir` map it to None/empty.
+    /// failures, concurrency-limited). Used for real data (enumerate / tree /
+    /// velocity / CI) where a retry can save the sweep. Never used for
+    /// fail-open existence probes — those go through `raw` so a 404 costs
+    /// exactly 1 call instead of `1 + max_retries`.
     async fn get_json<T: serde::de::DeserializeOwned>(&self, url: &str) -> Result<T> {
         let resp = self.http.get(url).send().await?;
         let status = resp.status();
@@ -336,10 +364,12 @@ impl GitHubClient {
         Ok(repo_meta_from_api(r))
     }
 
-    /// Recursive git tree (paths only). Used for workspace members
+    /// Recursive git tree (paths + blob oids + sizes). Used for workspace members
     /// (`crates/` subdirs collapse to the repo node) and use-site file discovery.
     /// Returns paths plus the API `truncated` flag — callers log truncation
     /// to the briefing digest (silent truncation hid workspace members).
+    /// `oids` feeds `blob_batch` so file bodies cost 1 GraphQL call, not N REST.
+    /// `sizes` feeds size-aware packing (large lockfiles excluded up front).
     pub async fn tree_paths(&self, full_name: &str, sha: &str) -> Result<TreeListing> {
         #[derive(Deserialize)]
         struct Tree {
@@ -351,57 +381,157 @@ impl GitHubClient {
         struct TreeEntry {
             path: String,
             #[serde(rename = "type")]
-            _type: String,
+            entry_type: String,
+            sha: String,
+            size: Option<u64>,
         }
         let url = format!(
             "{}/repos/{full_name}/git/trees/{sha}?recursive=1",
             self.api_base
         );
         let t: Tree = self.get_json(&url).await?;
+        let mut paths = Vec::with_capacity(t.tree.len());
+        let mut oids = BTreeMap::new();
+        let mut sizes = BTreeMap::new();
+        for e in t.tree {
+            if e.entry_type == "blob" {
+                oids.insert(e.path.clone(), e.sha.clone());
+                sizes.insert(e.path.clone(), e.size.unwrap_or(0));
+            }
+            paths.push(e.path);
+        }
         Ok(TreeListing {
-            paths: t.tree.into_iter().map(|e| e.path).collect(),
+            paths,
+            oids,
+            sizes,
             truncated: t.truncated,
         })
     }
 
-    /// Directory listing via contents API (workflows dir, etc.).
-    /// Returns file paths relative to the dir. Empty on 404.
-    pub async fn list_dir(&self, full_name: &str, dir: &str, branch: &str) -> Result<Vec<String>> {
-        let url = format!(
-            "{}/repos/{full_name}/contents/{dir}?ref={branch}",
-            self.api_base
-        );
-        let resp = self.http.get(&url).send().await?;
-        if resp.status() == reqwest::StatusCode::NOT_FOUND {
+    /// OID-addressed blob batch: one GraphQL call fetches small file bodies
+    /// for a single repo (`repository.object(oid)` per alias).
+    /// Callers pack by `<= 25` blobs AND `<= 512 KiB` aggregate tree size and
+    /// exclude `> 128 KiB` blobs up front (those go straight to `git_blob`).
+    /// Returns per-oid `BlobFetch` (`Binary` skips REST; `Missing` retries).
+    /// Whole-query failure is `Err` so the caller can fall back per-file.
+    pub async fn blob_batch(
+        &self,
+        owner: &str,
+        name: &str,
+        oids: &[String],
+    ) -> Result<Vec<BlobFetch>> {
+        if oids.is_empty() {
             return Ok(vec![]);
         }
+        anyhow::ensure!(oids.len() <= 25, "blob_batch capped at 25 oids/call");
+        let mut q = String::from(
+            "query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) {",
+        );
+        for (i, oid) in oids.iter().enumerate() {
+            q.push_str(&format!(
+                "b{i}: object(oid: {oid:?}) {{ ... on Blob {{ isBinary isTruncated text }} }} "
+            ));
+        }
+        q.push_str("} }");
+        let body = serde_json::json!({
+            "query": q,
+            "variables": { "owner": owner, "name": name },
+        });
+        let url = format!("{}/graphql", self.api_base);
+        let resp = self.http.post(&url).json(&body).send().await?;
         if !resp.status().is_success() {
             anyhow::bail!("{url}: HTTP {}", resp.status());
         }
         let v: serde_json::Value = resp.json().await?;
-        let mut out = vec![];
-        if let Some(arr) = v.as_array() {
-            for item in arr {
-                if item.get("type").and_then(|t| t.as_str()) == Some("file")
-                    && let (Some(_name), Some(path)) = (
-                        item.get("name").and_then(|n| n.as_str()),
-                        item.get("path").and_then(|p| p.as_str()),
-                    )
-                {
-                    out.push(path.to_string());
-                }
+        if v.get("data").is_none_or(|d| d.is_null()) && v.get("errors").is_some() {
+            anyhow::bail!("blob_batch graphql errors: {}", v["errors"]);
+        }
+        let mut out = Vec::with_capacity(oids.len());
+        for i in 0..oids.len() {
+            let base = format!("/data/repository/b{i}");
+            let binary = v
+                .pointer(&format!("{base}/isBinary"))
+                .and_then(|b| b.as_bool())
+                .unwrap_or(false);
+            if binary {
+                out.push(BlobFetch::Binary);
+                continue;
+            }
+            let truncated = v
+                .pointer(&format!("{base}/isTruncated"))
+                .and_then(|b| b.as_bool())
+                .unwrap_or(false);
+            let text = if truncated {
+                None
+            } else {
+                v.pointer(&format!("{base}/text"))
+                    .and_then(|t| t.as_str())
+                    .map(|s| s.to_string())
+            };
+            match text {
+                Some(t) => out.push(BlobFetch::Text(t)),
+                None => out.push(BlobFetch::Missing),
             }
         }
         Ok(out)
     }
 
-    /// Resolve one branch name to its head SHA. Used for the default branch
-    /// only (collection is default-branch-only): the SHA feeds the single
-    /// tree call that gates every existence probe. Fail-open to empty.
+    /// Resolve one branch name to its head SHA. Rare fallback only: the happy
+    /// path takes the SHA from velocity GraphQL (0 calls). Called when
+    /// `velocity.branches` omits the default branch (velocity failure or
+    /// >100-branch repos where refs(first:100) misses it). Fail-open to Err.
     pub async fn branch_sha(&self, full_name: &str, branch: &str) -> Result<String> {
         let url = format!("{}/repos/{full_name}/branches/{branch}", self.api_base);
         let b: ApiBranch = self.get_json(&url).await?;
         Ok(b.commit.sha)
+    }
+
+    /// Single blob by oid via REST `GET /repos/{owner}/{repo}/git/blobs/{oid}`.
+    /// Base64-decoded; supports up to ~100 MB (unlike `/contents/` 1 MB cap).
+    /// OIDs come from a live `tree_paths` listing so 404 is unexpected, but
+    /// still maps to `Ok(None)`; transient 429/5xx keep `DriveThrottleBackoff`
+    /// retries via `self.http`. Base64 decode failure is `Ok(None)` (fail
+    /// closed — never `Some("")`). Used as the per-`Missing`-blob fallback
+    /// after `blob_batch` (whole-query Err, partial alias None, isTruncated,
+    /// or `>128 KiB` pre-split).
+    pub async fn git_blob(
+        &self,
+        full_name: &str,
+        oid: &str,
+    ) -> Result<Option<String>> {
+        #[derive(Deserialize)]
+        struct BlobResp {
+            #[serde(default)]
+            encoding: String,
+            #[serde(default)]
+            content: String,
+            #[serde(default)]
+            truncated: bool,
+        }
+        let url = format!(
+            "{}/repos/{full_name}/git/blobs/{oid}",
+            self.api_base
+        );
+        let resp = self.http.get(&url).send().await?;
+        if resp.status() == reqwest::StatusCode::NOT_FOUND {
+            return Ok(None);
+        }
+        if !resp.status().is_success() {
+            anyhow::bail!("{url}: HTTP {}", resp.status());
+        }
+        let body: BlobResp = resp.json().await.with_context(|| format!("decoding {url}"))?;
+        if body.truncated {
+            return Ok(None);
+        }
+        if body.encoding != "base64" || body.content.is_empty() {
+            return Ok(None);
+        }
+        let cleaned: String = body.content.chars().filter(|c| !c.is_whitespace()).collect();
+        use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
+        let Ok(bytes) = B64.decode(&cleaned) else {
+            return Ok(None);
+        };
+        Ok(String::from_utf8(bytes).ok())
     }
 
     pub async fn list_branches(&self, full_name: &str, max: usize) -> Result<Vec<Branch>> {
@@ -420,6 +550,8 @@ impl GitHubClient {
     /// Fetch a file at a branch via the contents API. Returns None on 404
     /// (missing manifest/lockfile/doc — the normal fail-open case).
     /// Other errors propagate; callers treat them per-file, never fatal.
+    /// Uses the no-retry `raw` client: a 404 costs 1 call, not `1 + retries`.
+    /// Hot path is `blob_batch`; this is fallback only.
     pub async fn file_content(
         &self,
         full_name: &str,
@@ -430,7 +562,7 @@ impl GitHubClient {
             "{}/repos/{full_name}/contents/{path}?ref={branch}",
             self.api_base
         );
-        let resp = self.http.get(&url).send().await?;
+        let resp = self.raw.get(&url).send().await?;
         if resp.status() == reqwest::StatusCode::NOT_FOUND {
             return Ok(None);
         }
@@ -642,6 +774,9 @@ pub struct RepoVelocity {
     /// (`enhancement -> "0e8a16"`), first-seen wins. Repo-scoped by
     /// construction — one map per velocity call, merged per node.
     pub issue_label_colors: BTreeMap<String, String>,
+    /// Per-language byte counts, folded into the same GraphQL call
+    /// (was 1 extra REST `/languages` per repo). Display only, never scored.
+    pub languages: BTreeMap<String, u64>,
 }
 
 /// GitTimestamp shape GitHub accepts: seconds precision, Zulu suffix.
@@ -726,6 +861,9 @@ const VELOCITY_QUERY_TEMPLATE: &str = r#"query($owner: String!, $name: String!__
           }
         }
       }
+    }
+    langs: languages(first: 20, orderBy: {field: SIZE, direction: DESC}) {
+      edges { size node { name } }
     }
   }
 }"#;
@@ -822,8 +960,29 @@ impl GitHubClient {
             issues_closed_30d: issues[7],
             recent_issues: parse_recent_issues(&value),
             issue_label_colors: parse_issue_label_colors(&value),
+            languages: parse_languages(&value),
         })
     }
+}
+
+/// Per-language byte counts folded into velocity (`langs` connection).
+/// Missing block is empty — same fail-open the REST endpoint had.
+fn parse_languages(value: &serde_json::Value) -> BTreeMap<String, u64> {
+    let mut out = BTreeMap::new();
+    let edges = value
+        .pointer("/data/repository/langs/edges")
+        .and_then(|e| e.as_array());
+    for e in edges.into_iter().flatten() {
+        let name = e
+            .pointer("/node/name")
+            .and_then(|s| s.as_str())
+            .unwrap_or_default();
+        let size = e.get("size").and_then(|s| s.as_u64()).unwrap_or(0);
+        if !name.is_empty() && size > 0 {
+            out.insert(name.to_string(), size);
+        }
+    }
+    out
 }
 
 /// One Actions job's CI footprint: runner labels carry the platform
@@ -943,9 +1102,11 @@ impl GitHubClient {
     /// Per-language byte counts (`Rust -> 918234`) for one repo.
     /// Display only, never scored. Fail-open to empty — callers fall back
     /// to the primary `language`, so one missing endpoint never blanks a row.
+    /// Kept for the `--format ci`-style lanes; the main sweep folds
+    /// languages into velocity GraphQL and never calls this.
     pub async fn repo_languages(&self, full_name: &str) -> Result<BTreeMap<String, u64>> {
         let url = format!("{}/repos/{full_name}/languages", self.api_base);
-        let resp = self.http.get(&url).send().await?;
+        let resp = self.raw.get(&url).send().await?;
         if resp.status() == reqwest::StatusCode::NOT_FOUND {
             return Ok(BTreeMap::new());
         }
@@ -1569,6 +1730,7 @@ mod tests {
                 "author { login }",
                 "releases(first: 10",
                 "releaseAssets(first: 20)",
+                "langs: languages(first: 20",
                 "tagName",
                 "description",
                 "downloadUrl",
