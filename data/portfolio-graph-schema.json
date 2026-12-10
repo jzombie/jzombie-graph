@@ -663,6 +663,13 @@
         "tag_name": {
           "type": "string"
         },
+        "upstream_release_notes": {
+          "description": "Full text of the `upstream-release-notes.md` release asset when\nattached (exact asset-name match). This is the upstream project's\nown release notes, distinct from `description` (this repo's release\nnotes body). Fetched via the asset `download_url` — `None` when no\nrelease ships the file or the download fails. Stored verbatim,\nuntruncated; renderers truncate for display.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "url": {
           "type": [
             "string",

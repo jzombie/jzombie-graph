@@ -3,7 +3,7 @@ source: tests/snapshot_graph.rs
 expression: "&pub_g"
 ---
 {
-  "schema_version": 14,
+  "schema_version": 15,
   "generated_at": "1970-01-01T00:00:00Z",
   "velocity_scope": "all",
   "nodes": [

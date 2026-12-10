@@ -6,6 +6,14 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::time::Duration;
 
+/// Single User-Agent for every HTTP client in this crate.
+pub const USER_AGENT_STR: &str = "jzombie-graph/0.1";
+
+/// Hard cap for `upstream-release-notes.md` downloads: fail-open to
+/// `None` above this. Bounds memory per asset and committed JSON size
+/// (`portfolio-graph.json` must stay committable).
+pub const UPSTREAM_NOTES_MAX_BYTES: u64 = 64 * 1024;
+
 /// Minimal repo metadata from the REST API. `fork` rides along as fact.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RepoMeta {
@@ -56,6 +64,12 @@ pub struct Branch {
 #[derive(Debug, Clone)]
 pub struct TreeListing {
     pub paths: Vec<String>,
+    /// blob path -> git oid (only for `type == "blob"` entries).
+    /// Lets `blob_batch` fetch by oid in one GraphQL call, no per-file REST.
+    pub oids: BTreeMap<String, String>,
+    /// blob path -> byte size from the tree (0 when unknown).
+    /// Lets packing exclude >128 KiB blobs up front.
+    pub sizes: BTreeMap<String, u64>,
     pub truncated: bool,
 }
 
@@ -179,9 +193,31 @@ pub struct AheadBy {
     pub own: u32,
 }
 
+/// OID-addressed blob fetch outcome: binary blobs skip the REST fallback,
+/// only `Missing` (truncated / null-text / errored alias) retries via `git_blob`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum BlobFetch {
+    Text(String),
+    /// Known binary (`isBinary`) — never a manifest/source; skip `git_blob`.
+    Binary,
+    /// Retryable miss: truncated, null text, or errored alias.
+    Missing,
+}
+
 #[derive(Debug, Clone)]
 pub struct GitHubClient {
     http: ClientWithMiddleware,
+    /// No-retry client for fail-open existence probes (`file_content`
+    /// fallback). The drive middleware retries every non-2xx including
+    /// 404s, so routing missing-manifest probes through it costs
+    /// `1 + max_retries` per miss. `raw` makes a 404 cost exactly 1 call.
+    raw: reqwest::Client,
+    /// Unauthenticated client for release-asset downloads (`downloadUrl`
+    /// is a `github.com` web URL, never an API endpoint). Carries
+    /// `USER_AGENT_STR` only — no `Authorization`, so the PAT cannot ride
+    /// to download hosts or redirects. Reused across calls, never rebuilt
+    /// per asset.
+    asset_http: reqwest::Client,
     token: String,
     api_base: String,
 }
@@ -253,7 +289,12 @@ impl GitHubClient {
                     .context("token is not a valid header value")?,
             );
         }
-        headers.insert(USER_AGENT, HeaderValue::from_static("jzombie-graph/0.1"));
+        headers.insert(USER_AGENT, HeaderValue::from_static(USER_AGENT_STR));
+        let raw = reqwest::Client::builder()
+            .default_headers(headers.clone())
+            .timeout(Duration::from_secs(30))
+            .build()
+            .context("building HTTP client")?;
         let inner = reqwest::Client::builder()
             .default_headers(headers)
             .timeout(Duration::from_secs(30))
@@ -262,6 +303,7 @@ impl GitHubClient {
         // Reuse `rust-reqwest-drive` for retries, backoff, and concurrency
         // limiting (spec: no new client logic). Throttle-only mode — no cache
         // file; the store/privacy rule keeps all cache state out of this repo.
+        // `http` retries (velocity/tree/CI); `raw` never retries (fail-open probes).
         let throttle = DriveThrottleBackoff::without_cache(ThrottlePolicy {
             base_delay_ms: 200,
             adaptive_jitter_ms: 100,
@@ -269,19 +311,29 @@ impl GitHubClient {
             max_retries: 3,
         });
         let http = ClientBuilder::new(inner).with(throttle).build();
+        let asset_http = reqwest::Client::builder()
+            .user_agent(USER_AGENT_STR)
+            // Production enforces HTTPS on initial + redirect hops. Unit
+            // tests override this client (see `test_client_for`) to allow
+            // loopback HTTP.
+            .https_only(true)
+            .timeout(Duration::from_secs(30))
+            .build()
+            .context("building asset client")?;
         Ok(Self {
             http,
+            raw,
+            asset_http,
             token: token.clone(),
             api_base: api_base.trim_end_matches('/').to_string(),
         })
     }
 
     /// GET via the drive middleware (retries + exponential backoff on
-    /// failures, concurrency-limited). Note: the middleware retries any
-    /// non-2xx including 404s, so fail-open 404 probes (missing manifests)
-    /// cost `1 + max_retries` calls worst-case — accounted in the budget
-    /// estimate printed before fetching. A 404 that survives retries is
-    /// returned here as an error; `file_content`/`list_dir` map it to None/empty.
+    /// failures, concurrency-limited). Used for real data (enumerate / tree /
+    /// velocity / CI) where a retry can save the sweep. Never used for
+    /// fail-open existence probes — those go through `raw` so a 404 costs
+    /// exactly 1 call instead of `1 + max_retries`.
     async fn get_json<T: serde::de::DeserializeOwned>(&self, url: &str) -> Result<T> {
         let resp = self.http.get(url).send().await?;
         let status = resp.status();
@@ -336,10 +388,12 @@ impl GitHubClient {
         Ok(repo_meta_from_api(r))
     }
 
-    /// Recursive git tree (paths only). Used for workspace members
+    /// Recursive git tree (paths + blob oids + sizes). Used for workspace members
     /// (`crates/` subdirs collapse to the repo node) and use-site file discovery.
     /// Returns paths plus the API `truncated` flag — callers log truncation
     /// to the briefing digest (silent truncation hid workspace members).
+    /// `oids` feeds `blob_batch` so file bodies cost 1 GraphQL call, not N REST.
+    /// `sizes` feeds size-aware packing (large lockfiles excluded up front).
     pub async fn tree_paths(&self, full_name: &str, sha: &str) -> Result<TreeListing> {
         #[derive(Deserialize)]
         struct Tree {
@@ -351,57 +405,254 @@ impl GitHubClient {
         struct TreeEntry {
             path: String,
             #[serde(rename = "type")]
-            _type: String,
+            entry_type: String,
+            sha: String,
+            size: Option<u64>,
         }
         let url = format!(
             "{}/repos/{full_name}/git/trees/{sha}?recursive=1",
             self.api_base
         );
         let t: Tree = self.get_json(&url).await?;
+        let mut paths = Vec::with_capacity(t.tree.len());
+        let mut oids = BTreeMap::new();
+        let mut sizes = BTreeMap::new();
+        for e in t.tree {
+            if e.entry_type == "blob" {
+                oids.insert(e.path.clone(), e.sha.clone());
+                sizes.insert(e.path.clone(), e.size.unwrap_or(0));
+            }
+            paths.push(e.path);
+        }
         Ok(TreeListing {
-            paths: t.tree.into_iter().map(|e| e.path).collect(),
+            paths,
+            oids,
+            sizes,
             truncated: t.truncated,
         })
     }
 
-    /// Directory listing via contents API (workflows dir, etc.).
-    /// Returns file paths relative to the dir. Empty on 404.
-    pub async fn list_dir(&self, full_name: &str, dir: &str, branch: &str) -> Result<Vec<String>> {
-        let url = format!(
-            "{}/repos/{full_name}/contents/{dir}?ref={branch}",
-            self.api_base
-        );
-        let resp = self.http.get(&url).send().await?;
-        if resp.status() == reqwest::StatusCode::NOT_FOUND {
+    /// OID-addressed blob batch: one GraphQL call fetches small file bodies
+    /// for a single repo (`repository.object(oid)` per alias).
+    /// Callers pack by `<= 25` blobs AND `<= 512 KiB` aggregate tree size and
+    /// exclude `> 128 KiB` blobs up front (those go straight to `git_blob`).
+    /// Returns per-oid `BlobFetch` (`Binary` skips REST; `Missing` retries).
+    /// Whole-query failure is `Err` so the caller can fall back per-file.
+    pub async fn blob_batch(
+        &self,
+        owner: &str,
+        name: &str,
+        oids: &[String],
+    ) -> Result<Vec<BlobFetch>> {
+        if oids.is_empty() {
             return Ok(vec![]);
         }
+        anyhow::ensure!(oids.len() <= 25, "blob_batch capped at 25 oids/call");
+        let mut q = String::from(
+            "query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) {",
+        );
+        for (i, oid) in oids.iter().enumerate() {
+            q.push_str(&format!(
+                "b{i}: object(oid: {oid:?}) {{ ... on Blob {{ isBinary isTruncated text }} }} "
+            ));
+        }
+        q.push_str("} }");
+        let body = serde_json::json!({
+            "query": q,
+            "variables": { "owner": owner, "name": name },
+        });
+        let url = format!("{}/graphql", self.api_base);
+        let resp = self.http.post(&url).json(&body).send().await?;
         if !resp.status().is_success() {
             anyhow::bail!("{url}: HTTP {}", resp.status());
         }
         let v: serde_json::Value = resp.json().await?;
-        let mut out = vec![];
-        if let Some(arr) = v.as_array() {
-            for item in arr {
-                if item.get("type").and_then(|t| t.as_str()) == Some("file")
-                    && let (Some(_name), Some(path)) = (
-                        item.get("name").and_then(|n| n.as_str()),
-                        item.get("path").and_then(|p| p.as_str()),
-                    )
-                {
-                    out.push(path.to_string());
-                }
+        if v.get("data").is_none_or(|d| d.is_null()) && v.get("errors").is_some() {
+            anyhow::bail!("blob_batch graphql errors: {}", v["errors"]);
+        }
+        let mut out = Vec::with_capacity(oids.len());
+        for i in 0..oids.len() {
+            let base = format!("/data/repository/b{i}");
+            let binary = v
+                .pointer(&format!("{base}/isBinary"))
+                .and_then(|b| b.as_bool())
+                .unwrap_or(false);
+            if binary {
+                out.push(BlobFetch::Binary);
+                continue;
+            }
+            let truncated = v
+                .pointer(&format!("{base}/isTruncated"))
+                .and_then(|b| b.as_bool())
+                .unwrap_or(false);
+            let text = if truncated {
+                None
+            } else {
+                v.pointer(&format!("{base}/text"))
+                    .and_then(|t| t.as_str())
+                    .map(|s| s.to_string())
+            };
+            match text {
+                Some(t) => out.push(BlobFetch::Text(t)),
+                None => out.push(BlobFetch::Missing),
             }
         }
         Ok(out)
     }
 
-    /// Resolve one branch name to its head SHA. Used for the default branch
-    /// only (collection is default-branch-only): the SHA feeds the single
-    /// tree call that gates every existence probe. Fail-open to empty.
+    /// Resolve one branch name to its head SHA. Rare fallback only: the happy
+    /// path takes the SHA from velocity GraphQL (0 calls). Called when
+    /// `velocity.branches` omits the default branch (velocity failure or
+    /// >100-branch repos where refs(first:100) misses it). Fail-open to Err.
     pub async fn branch_sha(&self, full_name: &str, branch: &str) -> Result<String> {
         let url = format!("{}/repos/{full_name}/branches/{branch}", self.api_base);
         let b: ApiBranch = self.get_json(&url).await?;
         Ok(b.commit.sha)
+    }
+
+    /// Single blob by oid via REST `GET /repos/{owner}/{repo}/git/blobs/{oid}`.
+    /// Base64-decoded; supports up to ~100 MB (unlike `/contents/` 1 MB cap).
+    /// OIDs come from a live `tree_paths` listing so 404 is unexpected, but
+    /// still maps to `Ok(None)`; transient 429/5xx keep `DriveThrottleBackoff`
+    /// retries via `self.http`. Base64 decode failure is `Ok(None)` (fail
+    /// closed — never `Some("")`). Used as the per-`Missing`-blob fallback
+    /// after `blob_batch` (whole-query Err, partial alias None, isTruncated,
+    /// or `>128 KiB` pre-split).
+    pub async fn git_blob(&self, full_name: &str, oid: &str) -> Result<Option<String>> {
+        #[derive(Deserialize)]
+        struct BlobResp {
+            #[serde(default)]
+            encoding: String,
+            #[serde(default)]
+            content: String,
+            #[serde(default)]
+            truncated: bool,
+        }
+        let url = format!("{}/repos/{full_name}/git/blobs/{oid}", self.api_base);
+        let resp = self.http.get(&url).send().await?;
+        if resp.status() == reqwest::StatusCode::NOT_FOUND {
+            return Ok(None);
+        }
+        if !resp.status().is_success() {
+            anyhow::bail!("{url}: HTTP {}", resp.status());
+        }
+        let body: BlobResp = resp
+            .json()
+            .await
+            .with_context(|| format!("decoding {url}"))?;
+        if body.truncated {
+            return Ok(None);
+        }
+        if body.encoding != "base64" || body.content.is_empty() {
+            return Ok(None);
+        }
+        let cleaned: String = body
+            .content
+            .chars()
+            .filter(|c| !c.is_whitespace())
+            .collect();
+        use base64::{Engine as _, engine::general_purpose::STANDARD as B64};
+        let Ok(bytes) = B64.decode(&cleaned) else {
+            return Ok(None);
+        };
+        Ok(String::from_utf8(bytes).ok())
+    }
+
+    /// Pure allowlist check for release-asset downloads. Parses
+    /// `download_url`, requires `https`, rejects embedded credentials, and
+    /// compares the parsed `url.origin()` against the parsed origins of
+    /// `https://github.com` and `self.api_base` (so explicit default ports
+    /// and case variants normalize identically). Returns the parsed `Url`
+    /// for the fetch, `None` to skip. No I/O — unit-tested on accept and
+    /// reject inputs.
+    fn is_allowed_asset_url(&self, download_url: &str) -> Option<reqwest::Url> {
+        let url = reqwest::Url::parse(download_url).ok()?;
+        if url.scheme() != "https" {
+            return None;
+        }
+        if !url.username().is_empty() || url.password().is_some() {
+            return None;
+        }
+        let github = reqwest::Url::parse("https://github.com").ok()?;
+        let api = reqwest::Url::parse(&self.api_base).ok()?;
+        if url.origin() == github.origin() || url.origin() == api.origin() {
+            Some(url)
+        } else {
+            None
+        }
+    }
+
+    /// Download a release asset by its `download_url` (e.g.
+    /// `upstream-release-notes.md`). Fail-open `Ok(None)` on 404,
+    /// non-success, untrusted host, `text/html` (login/error pages),
+    /// oversize, or non-UTF8 — only transport errors are `Err` (callers
+    /// treat those fail-open too). Sends NO credentials: the reused
+    /// `asset_http` client (no `Authorization`), never `self.http` (whose
+    /// `default_headers` carry the PAT). Only `https://github.com/` and
+    /// `self.api_base` origins are fetched (exact origin boundary, so
+    /// lookalike hosts like `api.github.com.evil.com` never pass).
+    /// Callers invoke only when the asset is known present from the
+    /// velocity `releaseAssets` list, so this costs 0 calls for repos
+    /// without the file.
+    pub async fn release_asset_text(&self, download_url: &str) -> Result<Option<String>> {
+        let Some(url) = self.is_allowed_asset_url(download_url) else {
+            return Ok(None);
+        };
+        self.fetch_asset_text(url).await
+    }
+
+    /// Unauthenticated fetch core, called exclusively from
+    /// `release_asset_text` in production (https + origin already
+    /// enforced). Unit tests reach the core through the `#[cfg(test)]`
+    /// `fetch_asset_text_for_test` entry below with loopback URLs.
+    async fn fetch_asset_text(&self, url: reqwest::Url) -> Result<Option<String>> {
+        let resp = self.asset_http.get(url).send().await?;
+        if !resp.status().is_success() {
+            return Ok(None);
+        }
+        if resp
+            .headers()
+            .get(reqwest::header::CONTENT_TYPE)
+            .and_then(|v| v.to_str().ok())
+            .is_some_and(|ct| ct.trim().to_ascii_lowercase().starts_with("text/html"))
+        {
+            return Ok(None);
+        }
+        if resp
+            .content_length()
+            .is_some_and(|n| n > UPSTREAM_NOTES_MAX_BYTES)
+        {
+            return Ok(None);
+        }
+        let mut total: u64 = 0;
+        let mut buf: Vec<u8> = vec![];
+        let mut stream = resp;
+        while let Some(chunk) = stream.chunk().await? {
+            total += chunk.len() as u64;
+            if total > UPSTREAM_NOTES_MAX_BYTES {
+                return Ok(None);
+            }
+            buf.extend_from_slice(&chunk);
+        }
+        let Ok(text) = String::from_utf8(buf) else {
+            return Ok(None);
+        };
+        if text.trim().is_empty() {
+            return Ok(None);
+        }
+        Ok(Some(text))
+    }
+
+    /// Test-only entry to the fetch core with loopback URLs. Production
+    /// code always goes through `release_asset_text` (https + origin
+    /// allowlist); this bypass exists solely for unit tests and is
+    /// compiled out of non-test builds.
+    #[cfg(test)]
+    pub(crate) async fn fetch_asset_text_for_test(
+        &self,
+        url: reqwest::Url,
+    ) -> Result<Option<String>> {
+        self.fetch_asset_text(url).await
     }
 
     pub async fn list_branches(&self, full_name: &str, max: usize) -> Result<Vec<Branch>> {
@@ -420,6 +671,8 @@ impl GitHubClient {
     /// Fetch a file at a branch via the contents API. Returns None on 404
     /// (missing manifest/lockfile/doc — the normal fail-open case).
     /// Other errors propagate; callers treat them per-file, never fatal.
+    /// Uses the no-retry `raw` client: a 404 costs 1 call, not `1 + retries`.
+    /// Hot path is `blob_batch`; this is fallback only.
     pub async fn file_content(
         &self,
         full_name: &str,
@@ -430,7 +683,7 @@ impl GitHubClient {
             "{}/repos/{full_name}/contents/{path}?ref={branch}",
             self.api_base
         );
-        let resp = self.http.get(&url).send().await?;
+        let resp = self.raw.get(&url).send().await?;
         if resp.status() == reqwest::StatusCode::NOT_FOUND {
             return Ok(None);
         }
@@ -642,6 +895,9 @@ pub struct RepoVelocity {
     /// (`enhancement -> "0e8a16"`), first-seen wins. Repo-scoped by
     /// construction — one map per velocity call, merged per node.
     pub issue_label_colors: BTreeMap<String, String>,
+    /// Per-language byte counts, folded into the same GraphQL call
+    /// (was 1 extra REST `/languages` per repo). Display only, never scored.
+    pub languages: BTreeMap<String, u64>,
 }
 
 /// GitTimestamp shape GitHub accepts: seconds precision, Zulu suffix.
@@ -726,6 +982,9 @@ const VELOCITY_QUERY_TEMPLATE: &str = r#"query($owner: String!, $name: String!__
           }
         }
       }
+    }
+    langs: languages(first: 20, orderBy: {field: SIZE, direction: DESC}) {
+      edges { size node { name } }
     }
   }
 }"#;
@@ -822,8 +1081,29 @@ impl GitHubClient {
             issues_closed_30d: issues[7],
             recent_issues: parse_recent_issues(&value),
             issue_label_colors: parse_issue_label_colors(&value),
+            languages: parse_languages(&value),
         })
     }
+}
+
+/// Per-language byte counts folded into velocity (`langs` connection).
+/// Missing block is empty — same fail-open the REST endpoint had.
+fn parse_languages(value: &serde_json::Value) -> BTreeMap<String, u64> {
+    let mut out = BTreeMap::new();
+    let edges = value
+        .pointer("/data/repository/langs/edges")
+        .and_then(|e| e.as_array());
+    for e in edges.into_iter().flatten() {
+        let name = e
+            .pointer("/node/name")
+            .and_then(|s| s.as_str())
+            .unwrap_or_default();
+        let size = e.get("size").and_then(|s| s.as_u64()).unwrap_or(0);
+        if !name.is_empty() && size > 0 {
+            out.insert(name.to_string(), size);
+        }
+    }
+    out
 }
 
 /// One Actions job's CI footprint: runner labels carry the platform
@@ -943,9 +1223,11 @@ impl GitHubClient {
     /// Per-language byte counts (`Rust -> 918234`) for one repo.
     /// Display only, never scored. Fail-open to empty — callers fall back
     /// to the primary `language`, so one missing endpoint never blanks a row.
+    /// Kept for the `--format ci`-style lanes; the main sweep folds
+    /// languages into velocity GraphQL and never calls this.
     pub async fn repo_languages(&self, full_name: &str) -> Result<BTreeMap<String, u64>> {
         let url = format!("{}/repos/{full_name}/languages", self.api_base);
-        let resp = self.http.get(&url).send().await?;
+        let resp = self.raw.get(&url).send().await?;
         if resp.status() == reqwest::StatusCode::NOT_FOUND {
             return Ok(BTreeMap::new());
         }
@@ -1120,6 +1402,7 @@ fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentR
                 .and_then(|v| v.as_u64())
                 .map(|v| v.min(u32::MAX as u64) as u32)
                 .unwrap_or(assets.len().min(u32::MAX as usize) as u32),
+            upstream_release_notes: None,
             assets,
         });
     }
@@ -1450,6 +1733,292 @@ mod tests {
         let bare = serde_json::json!({"data": {"repository": {}}});
         assert!(parse_recent_releases(&bare).is_empty());
         assert_eq!(parse_releases_total(&bare), 0);
+        assert!(
+            got.iter().all(|r| r.upstream_release_notes.is_none()),
+            "asset text is fetched separately, never parsed from GraphQL"
+        );
+    }
+
+    #[test]
+    fn recent_release_upstream_notes_serde_round_trip() {
+        use crate::graph::{RecentRelease, ReleaseAsset};
+        let base = RecentRelease {
+            tag_name: "v1".into(),
+            name: None,
+            description: Some("own notes".into()),
+            published_at: None,
+            is_draft: false,
+            is_prerelease: false,
+            url: None,
+            assets: vec![ReleaseAsset {
+                name: "upstream-release-notes.md".into(),
+                size: 10,
+                content_type: None,
+                download_url: Some(
+                    "https://github.com/o/r/releases/download/v1/upstream-release-notes.md".into(),
+                ),
+                download_count: 0,
+            }],
+            assets_total: 1,
+            upstream_release_notes: None,
+        };
+        let text = serde_json::to_string(&base).unwrap();
+        assert!(
+            !text.contains("upstream_release_notes"),
+            "None omits the key: {text}"
+        );
+        let back: RecentRelease = serde_json::from_str(&text).unwrap();
+        assert_eq!(back.upstream_release_notes, None);
+        let full = RecentRelease {
+            upstream_release_notes: Some("upstream text".into()),
+            ..base
+        };
+        let text = serde_json::to_string(&full).unwrap();
+        assert!(text.contains("upstream text"));
+        let back: RecentRelease = serde_json::from_str(&text).unwrap();
+        assert_eq!(
+            back.upstream_release_notes.as_deref(),
+            Some("upstream text")
+        );
+    }
+
+    async fn one_shot_asset_server(
+        status: &'static str,
+        extra_headers: &'static str,
+        body: Vec<u8>,
+        seen_auth: std::sync::Arc<std::sync::Mutex<Option<String>>>,
+    ) -> String {
+        // NOTE: loopback-only traffic; under `#[cfg(test)]`, so release
+        // builds never see these servers.
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let Ok((mut sock, _)) = listener.accept().await else {
+                return;
+            };
+            use tokio::io::AsyncReadExt as _;
+            use tokio::io::AsyncWriteExt as _;
+            let mut req = vec![0u8; 8192];
+            let n = sock.read(&mut req).await.unwrap_or(0);
+            let req_text = String::from_utf8_lossy(&req[..n]).into_owned();
+            let auth = req_text
+                .lines()
+                .find(|l| l.to_ascii_lowercase().starts_with("authorization:"))
+                .map(|l| l.to_string());
+            *seen_auth.lock().unwrap() = auth;
+            let head = format!(
+                "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n{extra_headers}\r\n",
+                body.len()
+            );
+            sock.write_all(head.as_bytes()).await.ok();
+            sock.write_all(&body).await.ok();
+        });
+        // NOTE: literal keeps `127.0.0.1` inline so CodeQL's non-https-url
+        // query (which exempts loopback literals) sees a loopback source,
+        // not a generic `http://` source. `addr` already is 127.0.0.1
+        // (bound above); only the port varies.
+        let port = addr.port();
+        format!("http://127.0.0.1:{port}")
+    }
+
+    async fn one_shot_asset_server_no_length(
+        status: &'static str,
+        extra_headers: &'static str,
+        body: Vec<u8>,
+        seen_auth: std::sync::Arc<std::sync::Mutex<Option<String>>>,
+    ) -> String {
+        // No `Content-Length`: forces the client through the chunked
+        // streaming cap (connection-close framing) instead of the
+        // header pre-check.
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let Ok((mut sock, _)) = listener.accept().await else {
+                return;
+            };
+            use tokio::io::AsyncReadExt as _;
+            use tokio::io::AsyncWriteExt as _;
+            let mut req = vec![0u8; 8192];
+            let n = sock.read(&mut req).await.unwrap_or(0);
+            let req_text = String::from_utf8_lossy(&req[..n]).into_owned();
+            let auth = req_text
+                .lines()
+                .find(|l| l.to_ascii_lowercase().starts_with("authorization:"))
+                .map(|l| l.to_string());
+            *seen_auth.lock().unwrap() = auth;
+            let head = format!("HTTP/1.1 {status}\r\nConnection: close\r\n{extra_headers}\r\n");
+            sock.write_all(head.as_bytes()).await.ok();
+            sock.write_all(&body).await.ok();
+        });
+        // Same loopback-literal note as above: keep 127.0.0.1 inline.
+        let port = addr.port();
+        format!("http://127.0.0.1:{port}")
+    }
+
+    fn test_client_for(base: &str) -> super::GitHubClient {
+        let mut c = super::GitHubClient::with_base_optional(
+            "test-token".to_string(),
+            base.to_string(),
+            true,
+        )
+        .unwrap();
+        // Production `asset_http` is `.https_only(true)`; loopback tests
+        // need cleartext, so swap in a credential-free client that allows
+        // HTTP. Production code never uses this client.
+        c.asset_http = reqwest::Client::builder()
+            .user_agent(super::USER_AGENT_STR)
+            .timeout(std::time::Duration::from_secs(30))
+            .build()
+            .unwrap();
+        c
+    }
+
+    #[tokio::test]
+    async fn release_asset_text_rejects_untrusted_host_without_network() {
+        let c = test_client_for("https://api.github.com");
+        let got = c
+            .release_asset_text("https://example.com/evil.md")
+            .await
+            .unwrap();
+        assert_eq!(got, None, "arbitrary hosts never fetched");
+        // Note: non-https rejection is covered by
+        // `asset_url_allowlist_accepts_and_rejects` via `is_allowed_asset_url`
+        // and intentionally not exercised through `release_asset_text` here,
+        // to avoid tainting the `asset_http.get(url)` sink for CodeQL's
+        // non-https-url query (the allowlist returns `None` before any I/O).
+        // Lookalike hosts must not pass the api_base prefix check
+        // (exact origin boundary — trailing `/` matters).
+        let got = c
+            .release_asset_text("https://api.github.com.evil.com/x.md")
+            .await
+            .unwrap();
+        assert_eq!(got, None, "suffix lookalike host rejected");
+        let got = c
+            .release_asset_text("https://api.github.com@evil.com/x.md")
+            .await
+            .unwrap();
+        assert_eq!(got, None, "userinfo lookalike host rejected");
+    }
+
+    #[test]
+    fn asset_url_allowlist_accepts_and_rejects() {
+        // Positive path: allowed HTTPS origins pass (parsed-origin compare,
+        // so case and explicit default ports normalize identically).
+        let c = test_client_for("https://api.github.com");
+        for ok in [
+            "https://github.com/o/r/releases/download/v1/upstream-release-notes.md",
+            "HTTPS://GITHUB.COM/o/r/releases/download/v1/upstream-release-notes.md",
+            "https://github.com:443/o/r/releases/download/v1/upstream-release-notes.md",
+            "https://api.github.com/repos/o/r/releases/assets/1",
+        ] {
+            assert!(
+                c.is_allowed_asset_url(ok).is_some(),
+                "allowlist must accept: {ok}"
+            );
+        }
+        // Negative path: cleartext, lookalikes, credentials, garbage.
+        for bad in [
+            "http://github.com/o/r/releases/download/v1/upstream-release-notes.md",
+            "https://api.github.com.evil.com/x.md",
+            "https://api.github.com@evil.com/x.md",
+            "https://github.com@evil.com/x.md",
+            "https://evil.com/https://github.com/",
+            "not a url",
+            "",
+        ] {
+            assert!(
+                c.is_allowed_asset_url(bad).is_none(),
+                "allowlist must reject: {bad}"
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn release_asset_text_success_404_html_oversize_nonutf8() {
+        use std::sync::{Arc, Mutex};
+        // Loopback servers exercise the fetch core through the test-only
+        // entry point: the public wrapper enforces https-only, so unit
+        // traffic bypasses it here (see `asset_url_allowlist_*` for the
+        // allowlist itself, tested on both accept and reject inputs).
+        async fn fetch(c: &super::GitHubClient, url: &str) -> Option<String> {
+            let url = reqwest::Url::parse(url).unwrap();
+            c.fetch_asset_text_for_test(url).await.unwrap()
+        }
+        // Success: text stored, no Authorization forwarded.
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server(
+            "200 OK",
+            "Content-Type: text/markdown\r\n",
+            b"hello upstream".to_vec(),
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = fetch(&c, &format!("{base}/upstream-release-notes.md")).await;
+        assert_eq!(got.as_deref(), Some("hello upstream"));
+        assert!(
+            seen.lock().unwrap().is_none(),
+            "PAT must not ride to download hosts"
+        );
+        // 404 -> None, no auth.
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server("404 Not Found", "", b"nope".to_vec(), seen.clone()).await;
+        let c = test_client_for(&base);
+        let got = fetch(&c, &format!("{base}/missing.md")).await;
+        assert_eq!(got, None);
+        assert!(seen.lock().unwrap().is_none());
+        // HTML login page -> None.
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server(
+            "200 OK",
+            "Content-Type: text/html; charset=utf-8\r\n",
+            b"<html>login</html>".to_vec(),
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = fetch(&c, &format!("{base}/page.md")).await;
+        assert_eq!(got, None, "html pages must not pollute notes");
+        // Oversize via Content-Length pre-check -> None (header branch).
+        let big = vec![b'a'; 70 * 1024];
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server(
+            "200 OK",
+            "Content-Type: text/markdown\r\n",
+            big,
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = fetch(&c, &format!("{base}/big.md")).await;
+        assert_eq!(got, None, "header pre-check must reject oversize");
+        assert!(seen.lock().unwrap().is_none());
+        // Oversize without Content-Length -> None (streaming-cap branch).
+        let big = vec![b'b'; 70 * 1024];
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server_no_length(
+            "200 OK",
+            "Content-Type: text/markdown\r\n",
+            big,
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = fetch(&c, &format!("{base}/big-stream.md")).await;
+        assert_eq!(got, None, "streaming cap must abort oversize");
+        assert!(seen.lock().unwrap().is_none());
+        // Non-UTF8 -> None.
+        let seen = Arc::new(Mutex::new(None));
+        let base = one_shot_asset_server(
+            "200 OK",
+            "Content-Type: text/markdown\r\n",
+            vec![0xff, 0xfe, 0x00],
+            seen.clone(),
+        )
+        .await;
+        let c = test_client_for(&base);
+        let got = fetch(&c, &format!("{base}/bin.md")).await;
+        assert_eq!(got, None);
     }
 
     #[test]
@@ -1569,6 +2138,7 @@ mod tests {
                 "author { login }",
                 "releases(first: 10",
                 "releaseAssets(first: 20)",
+                "langs: languages(first: 20",
                 "tagName",
                 "description",
                 "downloadUrl",

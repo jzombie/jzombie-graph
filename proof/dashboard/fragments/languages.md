@@ -1,5 +1,5 @@
 ## Top languages
 
-[![languages](dashboard/charts/portfolio-graph-languages.svg?v=202612100441)](https://github.com/jzombie?tab=repositories)
+[![languages](dashboard/charts/portfolio-graph-languages.svg?v=202612101930)](https://github.com/jzombie?tab=repositories)
 
 <sub>Share of portfolio repos by detected language; repos without one stay out.</sub>
