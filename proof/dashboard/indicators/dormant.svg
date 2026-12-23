@@ -67,4 +67,4 @@
             @media (prefers-reduced-motion: reduce) {
                 .pulse, .halo, .card { animation: none; }
             }
-        </style><circle cx="22.0" cy="22.0" r="8.0" fill="none " stroke="#BBBBBB" stroke-width="2"><title>dormant 0.00</title></circle><circle cx="22.0" cy="22.0" r="8.0" fill="#BBBBBB" opacity="0.45"><title>dormant 0.00</title></circle></svg>
+        </style><circle cx="22.0" cy="22.0" r="8.0" fill="none" stroke="#BBBBBB" stroke-width="2"><title>dormant 0.00</title></circle><circle cx="22.0" cy="22.0" r="8.0" fill="#BBBBBB" opacity="0.45"><title>dormant 0.00</title></circle></svg>
