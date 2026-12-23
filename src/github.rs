@@ -9,10 +9,20 @@ use std::time::Duration;
 /// Single User-Agent for every HTTP client in this crate.
 pub const USER_AGENT_STR: &str = "jzombie-graph/0.1";
 
-/// Hard cap for `upstream-release-notes.md` downloads: fail-open to
-/// `None` above this. Bounds memory per asset and committed JSON size
-/// (`portfolio-graph.json` must stay committable).
-pub const UPSTREAM_NOTES_MAX_BYTES: u64 = 64 * 1024;
+/// Hard cap for release-asset text downloads (`upstream-release-notes.md`,
+/// `INSTALL.md`): fail-open to `None` above this. Bounds memory per asset
+/// and committed JSON size (`portfolio-graph.json` must stay committable).
+pub const RELEASE_ASSET_TEXT_MAX_BYTES: u64 = 64 * 1024;
+
+/// Back-compat name for the release-asset text cap (schema v15 named it
+/// for its then-only asset); same value, kept for existing readers.
+pub const UPSTREAM_NOTES_MAX_BYTES: u64 = RELEASE_ASSET_TEXT_MAX_BYTES;
+
+/// Release asset carrying the upstream project's own release notes.
+pub const UPSTREAM_RELEASE_NOTES_ASSET: &str = "upstream-release-notes.md";
+/// Release asset carrying the release's installation instructions.
+/// Matched case-insensitively (`INSTALL.md`, `install.md`, …).
+pub const INSTALL_MD_ASSET: &str = "INSTALL.md";
 
 /// Minimal repo metadata from the REST API. `fork` rides along as fact.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -583,7 +593,7 @@ impl GitHubClient {
     }
 
     /// Download a release asset by its `download_url` (e.g.
-    /// `upstream-release-notes.md`). Fail-open `Ok(None)` on 404,
+    /// `upstream-release-notes.md`, `INSTALL.md`). Fail-open `Ok(None)` on 404,
     /// non-success, untrusted host, `text/html` (login/error pages),
     /// oversize, or non-UTF8 — only transport errors are `Err` (callers
     /// treat those fail-open too). Sends NO credentials: the reused
@@ -620,7 +630,7 @@ impl GitHubClient {
         }
         if resp
             .content_length()
-            .is_some_and(|n| n > UPSTREAM_NOTES_MAX_BYTES)
+            .is_some_and(|n| n > RELEASE_ASSET_TEXT_MAX_BYTES)
         {
             return Ok(None);
         }
@@ -629,7 +639,7 @@ impl GitHubClient {
         let mut stream = resp;
         while let Some(chunk) = stream.chunk().await? {
             total += chunk.len() as u64;
-            if total > UPSTREAM_NOTES_MAX_BYTES {
+            if total > RELEASE_ASSET_TEXT_MAX_BYTES {
                 return Ok(None);
             }
             buf.extend_from_slice(&chunk);
@@ -1403,6 +1413,7 @@ fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentR
                 .map(|v| v.min(u32::MAX as u64) as u32)
                 .unwrap_or(assets.len().min(u32::MAX as usize) as u32),
             upstream_release_notes: None,
+            install_md: None,
             assets,
         });
     }
@@ -1737,6 +1748,10 @@ mod tests {
             got.iter().all(|r| r.upstream_release_notes.is_none()),
             "asset text is fetched separately, never parsed from GraphQL"
         );
+        assert!(
+            got.iter().all(|r| r.install_md.is_none()),
+            "INSTALL.md text is fetched separately, never parsed from GraphQL"
+        );
     }
 
     #[test]
@@ -1761,25 +1776,31 @@ mod tests {
             }],
             assets_total: 1,
             upstream_release_notes: None,
+            install_md: None,
         };
         let text = serde_json::to_string(&base).unwrap();
         assert!(
             !text.contains("upstream_release_notes"),
             "None omits the key: {text}"
         );
+        assert!(!text.contains("install_md"), "None omits the key: {text}");
         let back: RecentRelease = serde_json::from_str(&text).unwrap();
         assert_eq!(back.upstream_release_notes, None);
+        assert_eq!(back.install_md, None);
         let full = RecentRelease {
             upstream_release_notes: Some("upstream text".into()),
+            install_md: Some("extract, then run".into()),
             ..base
         };
         let text = serde_json::to_string(&full).unwrap();
         assert!(text.contains("upstream text"));
+        assert!(text.contains("install_md"));
         let back: RecentRelease = serde_json::from_str(&text).unwrap();
         assert_eq!(
             back.upstream_release_notes.as_deref(),
             Some("upstream text")
         );
+        assert_eq!(back.install_md.as_deref(), Some("extract, then run"));
     }
 
     async fn one_shot_asset_server(

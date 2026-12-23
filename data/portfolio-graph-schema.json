@@ -641,6 +641,13 @@
             "null"
           ]
         },
+        "install_md": {
+          "description": "Full text of the `INSTALL.md` release asset when attached\n(asset-name match, case-insensitive). This is the release's own\ninstallation instructions, distinct from both `description`\n(the release notes body) and `upstream_release_notes`. Fetched\nvia the asset `download_url` — `None` when no release ships the\nfile or the download fails. Stored verbatim, untruncated;\nrenderers truncate for display.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "is_draft": {
           "type": "boolean"
         },

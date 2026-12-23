@@ -244,6 +244,19 @@ fn velocity_blackout(failures: u32, total: usize) -> bool {
     total > 0 && failures * 2 > total as u32
 }
 
+/// Download URL for a named release-asset text doc (upstream notes /
+/// `INSTALL.md`), when the asset is present, non-empty, within the byte
+/// cap, and carries a download URL. Name match is ASCII case-insensitive
+/// so `INSTALL.md` / `install.md` both land. `None` costs 0 calls — the
+/// asset list from the velocity query already proved presence/absence.
+fn release_doc_download_url<'a>(assets: &'a [graph::ReleaseAsset], name: &str) -> Option<&'a str> {
+    let a = assets.iter().find(|a| a.name.eq_ignore_ascii_case(name))?;
+    if a.size == 0 || a.size > crate::github::RELEASE_ASSET_TEXT_MAX_BYTES {
+        return None;
+    }
+    a.download_url.as_deref()
+}
+
 pub async fn collect_live(
     user: Option<String>,
     org: Option<String>,
@@ -532,24 +545,29 @@ pub async fn collect_live(
         } else {
             None
         };
-        // Upstream notes text: newest 2 releases only, public repos only,
-        // and only when the asset is known present and within the byte cap.
-        // 0 calls otherwise. Fail-open: missed download reads as `None`.
+        // Release-doc asset texts (upstream notes + `INSTALL.md`): newest 2
+        // releases only, public repos only, and only when the asset is known
+        // present and within the byte cap. 0 calls otherwise. Fail-open:
+        // a missed download reads as `None`.
         if !repo.private {
             for rel in velocity.releases.iter_mut().take(2) {
-                let asset = rel
-                    .assets
-                    .iter()
-                    .find(|a| a.name == "upstream-release-notes.md");
-                let Some(a) = asset else { continue };
-                if a.size == 0 || a.size > crate::github::UPSTREAM_NOTES_MAX_BYTES {
-                    continue;
-                }
-                let Some(u) = a.download_url.clone() else {
-                    continue;
-                };
-                if let Ok(Some(text)) = client.release_asset_text(&u).await {
+                let notes_url = release_doc_download_url(
+                    &rel.assets,
+                    crate::github::UPSTREAM_RELEASE_NOTES_ASSET,
+                )
+                .map(str::to_string);
+                if let Some(u) = notes_url
+                    && let Ok(Some(text)) = client.release_asset_text(&u).await
+                {
                     rel.upstream_release_notes = Some(text);
+                }
+                let install_url =
+                    release_doc_download_url(&rel.assets, crate::github::INSTALL_MD_ASSET)
+                        .map(str::to_string);
+                if let Some(u) = install_url
+                    && let Ok(Some(text)) = client.release_asset_text(&u).await
+                {
+                    rel.install_md = Some(text);
                 }
             }
         }
@@ -1334,6 +1352,68 @@ mod tests {
         assert!(velocity_blackout(49, 97));
         assert!(velocity_blackout(97, 97));
         assert!(!velocity_blackout(0, 0));
+    }
+
+    #[test]
+    fn release_doc_download_url_matches_install_md_case_insensitively() {
+        use crate::graph::ReleaseAsset;
+        let asset = |name: &str, size: u64, url: Option<&str>| ReleaseAsset {
+            name: name.to_string(),
+            size,
+            content_type: None,
+            download_url: url.map(str::to_string),
+            download_count: 0,
+        };
+        let url = "https://github.com/o/r/releases/download/v1/INSTALL.md";
+        // Exact conventional name lands, among other assets.
+        let assets = vec![
+            asset(
+                "r.tar.gz",
+                10,
+                Some("https://github.com/o/r/releases/download/v1/r.tar.gz"),
+            ),
+            asset("INSTALL.md", 10, Some(url)),
+        ];
+        assert_eq!(
+            release_doc_download_url(&assets, crate::github::INSTALL_MD_ASSET),
+            Some(url)
+        );
+        // Lower-case producer spelling lands too ("any INSTALL.md").
+        let assets = vec![asset("install.md", 10, Some(url))];
+        assert_eq!(
+            release_doc_download_url(&assets, crate::github::INSTALL_MD_ASSET),
+            Some(url)
+        );
+        // Absent, empty, oversize, and URL-less assets cost 0 calls.
+        let assets = vec![asset("upstream-release-notes.md", 10, Some(url))];
+        assert_eq!(
+            release_doc_download_url(&assets, crate::github::INSTALL_MD_ASSET),
+            None
+        );
+        for assets in [
+            vec![asset("INSTALL.md", 0, Some(url))],
+            vec![asset(
+                "INSTALL.md",
+                crate::github::RELEASE_ASSET_TEXT_MAX_BYTES + 1,
+                Some(url),
+            )],
+            vec![asset("INSTALL.md", 10, None)],
+        ] {
+            assert_eq!(
+                release_doc_download_url(&assets, crate::github::INSTALL_MD_ASSET),
+                None
+            );
+        }
+        // The upstream-notes selector rides the same rule.
+        let assets = vec![asset(
+            crate::github::UPSTREAM_RELEASE_NOTES_ASSET,
+            10,
+            Some(url),
+        )];
+        assert_eq!(
+            release_doc_download_url(&assets, crate::github::UPSTREAM_RELEASE_NOTES_ASSET),
+            Some(url)
+        );
     }
 
     #[test]

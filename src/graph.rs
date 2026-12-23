@@ -6,7 +6,9 @@ use std::collections::{BTreeMap, BTreeSet};
 /// Stable schema version. Bump only with a documented migration.
 /// v15: `RecentRelease.upstream_release_notes` (text of the
 /// `upstream-release-notes.md` asset when attached).
-pub const SCHEMA_VERSION: u32 = 15;
+/// v16: `RecentRelease.install_md` (text of the `INSTALL.md` asset
+/// when attached).
+pub const SCHEMA_VERSION: u32 = 16;
 
 fn is_false(b: &bool) -> bool {
     !*b
@@ -194,6 +196,15 @@ pub struct RecentRelease {
     /// untruncated; renderers truncate for display.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub upstream_release_notes: Option<String>,
+    /// Full text of the `INSTALL.md` release asset when attached
+    /// (asset-name match, case-insensitive). This is the release's own
+    /// installation instructions, distinct from both `description`
+    /// (the release notes body) and `upstream_release_notes`. Fetched
+    /// via the asset `download_url` — `None` when no release ships the
+    /// file or the download fails. Stored verbatim, untruncated;
+    /// renderers truncate for display.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub install_md: Option<String>,
 }
 
 /// CI usage, trailing 30d: wall-clock minutes per raw runner
