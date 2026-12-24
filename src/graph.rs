@@ -6,7 +6,11 @@ use std::collections::{BTreeMap, BTreeSet};
 /// Stable schema version. Bump only with a documented migration.
 /// v15: `RecentRelease.upstream_release_notes` (text of the
 /// `upstream-release-notes.md` asset when attached).
-pub const SCHEMA_VERSION: u32 = 15;
+/// v16: `RecentRelease.install_md` (text of the `INSTALL.md` asset
+/// when attached).
+/// v17: `RecentRelease.installers_json` (`installers.json` asset
+/// spliced verbatim as a JSON object when attached).
+pub const SCHEMA_VERSION: u32 = 17;
 
 fn is_false(b: &bool) -> bool {
     !*b
@@ -194,6 +198,28 @@ pub struct RecentRelease {
     /// untruncated; renderers truncate for display.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub upstream_release_notes: Option<String>,
+    /// Full text of the `INSTALL.md` release asset when attached
+    /// (asset-name match, case-insensitive). This is the release's own
+    /// installation instructions, distinct from both `description`
+    /// (the release notes body) and `upstream_release_notes`. Fetched
+    /// via the asset `download_url` — `None` when no release ships the
+    /// file or the download fails. Stored verbatim, untruncated;
+    /// renderers truncate for display.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub install_md: Option<String>,
+    /// The `installers.json` release asset when attached
+    /// (asset-name match, case-insensitive), spliced into the
+    /// graph verbatim as a JSON object: the generator's index of
+    /// absolute latest/pinned installer URLs and exact
+    /// per-product install commands. No local mirror of its
+    /// schema — the producer's `schema` field versions it, and
+    /// future fields splice through untouched. Fetched via the
+    /// asset `download_url` — `None` when no release ships the
+    /// file, the download fails, or the body is not a JSON
+    /// object. Display plus distribution signal: the
+    /// machine-readable install surface. Never scored.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub installers_json: Option<serde_json::Value>,
 }
 
 /// CI usage, trailing 30d: wall-clock minutes per raw runner
