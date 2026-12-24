@@ -10,8 +10,9 @@ use std::time::Duration;
 pub const USER_AGENT_STR: &str = "jzombie-graph/0.1";
 
 /// Hard cap for release-asset text downloads (`upstream-release-notes.md`,
-/// `INSTALL.md`): fail-open to `None` above this. Bounds memory per asset
-/// and committed JSON size (`portfolio-graph.json` must stay committable).
+/// `INSTALL.md`, `installers.json`): fail-open to `None` above this.
+/// Bounds memory per asset and committed JSON size
+/// (`portfolio-graph.json` must stay committable).
 pub const RELEASE_ASSET_TEXT_MAX_BYTES: u64 = 64 * 1024;
 
 /// Back-compat name for the release-asset text cap (schema v15 named it
@@ -23,6 +24,10 @@ pub const UPSTREAM_RELEASE_NOTES_ASSET: &str = "upstream-release-notes.md";
 /// Release asset carrying the release's installation instructions.
 /// Matched case-insensitively (`INSTALL.md`, `install.md`, …).
 pub const INSTALL_MD_ASSET: &str = "INSTALL.md";
+/// Release asset carrying the installers index: absolute
+/// installer URLs and per-product commands, spliced into the
+/// graph verbatim as JSON. Matched case-insensitively.
+pub const INSTALLERS_JSON_ASSET: &str = "installers.json";
 
 /// Minimal repo metadata from the REST API. `fork` rides along as fact.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -1414,6 +1419,7 @@ fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentR
                 .unwrap_or(assets.len().min(u32::MAX as usize) as u32),
             upstream_release_notes: None,
             install_md: None,
+            installers_json: None,
             assets,
         });
     }
@@ -1752,6 +1758,10 @@ mod tests {
             got.iter().all(|r| r.install_md.is_none()),
             "INSTALL.md text is fetched separately, never parsed from GraphQL"
         );
+        assert!(
+            got.iter().all(|r| r.installers_json.is_none()),
+            "installers.json is fetched and spliced separately, never parsed from GraphQL"
+        );
     }
 
     #[test]
@@ -1777,6 +1787,7 @@ mod tests {
             assets_total: 1,
             upstream_release_notes: None,
             install_md: None,
+            installers_json: None,
         };
         let text = serde_json::to_string(&base).unwrap();
         assert!(
@@ -1784,23 +1795,36 @@ mod tests {
             "None omits the key: {text}"
         );
         assert!(!text.contains("install_md"), "None omits the key: {text}");
+        assert!(
+            !text.contains("\"installers_json\""),
+            "None omits the key: {text}"
+        );
         let back: RecentRelease = serde_json::from_str(&text).unwrap();
         assert_eq!(back.upstream_release_notes, None);
         assert_eq!(back.install_md, None);
+        assert_eq!(back.installers_json, None);
         let full = RecentRelease {
             upstream_release_notes: Some("upstream text".into()),
             install_md: Some("extract, then run".into()),
+            installers_json: Some(serde_json::json!({
+                "schema": 1,
+                "product": "demo",
+                "installers": [],
+                "instructions": "INSTALL.md",
+            })),
             ..base
         };
         let text = serde_json::to_string(&full).unwrap();
         assert!(text.contains("upstream text"));
         assert!(text.contains("install_md"));
+        assert!(text.contains("\"installers_json\""));
         let back: RecentRelease = serde_json::from_str(&text).unwrap();
         assert_eq!(
             back.upstream_release_notes.as_deref(),
             Some("upstream text")
         );
         assert_eq!(back.install_md.as_deref(), Some("extract, then run"));
+        assert_eq!(back.installers_json, full.installers_json);
     }
 
     async fn one_shot_asset_server(

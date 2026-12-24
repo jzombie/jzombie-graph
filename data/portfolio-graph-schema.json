@@ -648,6 +648,9 @@
             "null"
           ]
         },
+        "installers_json": {
+          "description": "The `installers.json` release asset when attached\n(asset-name match, case-insensitive), spliced into the\ngraph verbatim as a JSON object: the generator's index of\nabsolute latest/pinned installer URLs and exact\nper-product install commands. No local mirror of its\nschema — the producer's `schema` field versions it, and\nfuture fields splice through untouched. Fetched via the\nasset `download_url` — `None` when no release ships the\nfile, the download fails, or the body is not a JSON\nobject. Display plus distribution signal: the\nmachine-readable install surface. Never scored."
+        },
         "is_draft": {
           "type": "boolean"
         },

@@ -245,16 +245,33 @@ fn velocity_blackout(failures: u32, total: usize) -> bool {
 }
 
 /// Download URL for a named release-asset text doc (upstream notes /
-/// `INSTALL.md`), when the asset is present, non-empty, within the byte
-/// cap, and carries a download URL. Name match is ASCII case-insensitive
-/// so `INSTALL.md` / `install.md` both land. `None` costs 0 calls — the
-/// asset list from the velocity query already proved presence/absence.
+/// `INSTALL.md` / `installers.json`), when the asset is present,
+/// non-empty, within the byte cap, and carries a download URL. Name
+/// match is ASCII case-insensitive so `INSTALL.md` / `install.md` both
+/// land. `None` costs 0 calls — the asset list from the velocity query
+/// already proved presence/absence.
 fn release_doc_download_url<'a>(assets: &'a [graph::ReleaseAsset], name: &str) -> Option<&'a str> {
     let a = assets.iter().find(|a| a.name.eq_ignore_ascii_case(name))?;
     if a.size == 0 || a.size > crate::github::RELEASE_ASSET_TEXT_MAX_BYTES {
         return None;
     }
     a.download_url.as_deref()
+}
+
+/// Splice an `installers.json` asset body into the graph as a raw
+/// JSON value — deliberately unmodeled: the producer's own
+/// `schema` field versions the shape, so future producer fields
+/// splice through without a graph change. Fail-open `None` only
+/// when the body is not a JSON object (the index is an object by
+/// construction; a scalar/array asset is not an index).
+///
+/// TODO: potentially parse this into a typed installers index
+/// once the graph's schema-seal locking gains map support
+/// (https://github.com/jzombie/rust-schema-seal/issues/8); until
+/// then a freeform value cannot be seal-locked, so it splices raw.
+fn splice_installers_json(text: &str) -> Option<serde_json::Value> {
+    let value: serde_json::Value = serde_json::from_str(text).ok()?;
+    value.is_object().then_some(value)
 }
 
 pub async fn collect_live(
@@ -545,10 +562,11 @@ pub async fn collect_live(
         } else {
             None
         };
-        // Release-doc asset texts (upstream notes + `INSTALL.md`): newest 2
-        // releases only, public repos only, and only when the asset is known
-        // present and within the byte cap. 0 calls otherwise. Fail-open:
-        // a missed download reads as `None`.
+        // Release-doc asset texts (upstream notes + `INSTALL.md` +
+        // `installers.json`): newest 2 releases only, public repos only,
+        // and only when the asset is known present and within the byte
+        // cap. 0 calls otherwise. Fail-open: a missed download (or, for
+        // the index, a failed parse) reads as `None`.
         if !repo.private {
             for rel in velocity.releases.iter_mut().take(2) {
                 let notes_url = release_doc_download_url(
@@ -568,6 +586,14 @@ pub async fn collect_live(
                     && let Ok(Some(text)) = client.release_asset_text(&u).await
                 {
                     rel.install_md = Some(text);
+                }
+                let installers_url =
+                    release_doc_download_url(&rel.assets, crate::github::INSTALLERS_JSON_ASSET)
+                        .map(str::to_string);
+                if let Some(u) = installers_url
+                    && let Ok(Some(text)) = client.release_asset_text(&u).await
+                {
+                    rel.installers_json = splice_installers_json(&text);
                 }
             }
         }
@@ -1414,6 +1440,178 @@ mod tests {
             release_doc_download_url(&assets, crate::github::UPSTREAM_RELEASE_NOTES_ASSET),
             Some(url)
         );
+    }
+
+    #[test]
+    fn splice_installers_json_splices_upstream_golden_verbatim() {
+        // Golden string verbatim from the generator's pinned
+        // multi-package render test (`installers_json_pinned_
+        // multi_package_renders_exactly`, rust-oxdock PR #434);
+        // only the generator-version placeholder is substituted
+        // with the PR branch's version word.
+        let pinned = r#"{
+          "schema": 1,
+          "product": "oxdock",
+          "variant": "oxdock",
+          "version": "9.9.9-t",
+          "tag": "v9.9.9-t",
+          "generator": {
+            "name": "OxDock",
+            "version": "0.56.0-debug"
+          },
+          "products": [
+            "oxdock",
+            "oxdock-render"
+          ],
+          "installers": [
+            {
+              "file": "install.sh",
+              "platforms": [
+                "x86_64-unknown-linux-musl",
+                "aarch64-unknown-linux-musl",
+                "aarch64-apple-darwin",
+                "x86_64-apple-darwin"
+              ],
+              "url": "https://github.com/jzombie/rust-oxdock/releases/download/v9.9.9-t/install.sh",
+              "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh"
+            },
+            {
+              "file": "install.ps1",
+              "platforms": [
+                "x86_64-pc-windows-msvc",
+                "aarch64-pc-windows-msvc"
+              ],
+              "url": "https://github.com/jzombie/rust-oxdock/releases/download/v9.9.9-t/install.ps1",
+              "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1"
+            },
+            {
+              "file": "install.oxfile",
+              "platforms": [
+                "x86_64-unknown-linux-musl",
+                "aarch64-unknown-linux-musl",
+                "aarch64-apple-darwin",
+                "x86_64-apple-darwin",
+                "x86_64-pc-windows-msvc",
+                "aarch64-pc-windows-msvc"
+              ],
+              "url": "https://github.com/jzombie/rust-oxdock/releases/download/v9.9.9-t/install.oxfile",
+              "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.oxfile"
+            }
+          ],
+          "commands": [
+            {
+              "product": "oxdock",
+              "family": "unix",
+              "platforms": [
+                "x86_64-unknown-linux-musl",
+                "aarch64-unknown-linux-musl",
+                "aarch64-apple-darwin",
+                "x86_64-apple-darwin"
+              ],
+              "shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v9.9.9-t/install.sh | bash",
+              "latest_shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash"
+            },
+            {
+              "product": "oxdock",
+              "family": "windows",
+              "platforms": [
+                "x86_64-pc-windows-msvc",
+                "aarch64-pc-windows-msvc"
+              ],
+              "powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v9.9.9-t/install.ps1) | iex\"",
+              "latest_powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\""
+            },
+            {
+              "product": "oxdock-render",
+              "family": "unix",
+              "platforms": [
+                "x86_64-unknown-linux-musl",
+                "aarch64-unknown-linux-musl",
+                "aarch64-apple-darwin",
+                "x86_64-apple-darwin"
+              ],
+              "shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v9.9.9-t/install.sh | bash)",
+              "latest_shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash)"
+            },
+            {
+              "product": "oxdock-render",
+              "family": "windows",
+              "platforms": [
+                "x86_64-pc-windows-msvc",
+                "aarch64-pc-windows-msvc"
+              ],
+              "powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v9.9.9-t/install.ps1) | iex\"",
+              "latest_powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\""
+            }
+          ],
+          "instructions": "INSTALL.md",
+          "checksums": "SHA256SUMS"
+        }"#;
+        let idx = splice_installers_json(pinned).expect("golden index splices");
+        fn str_of(v: &serde_json::Value) -> &str {
+            v.as_str().unwrap_or_default()
+        }
+        assert_eq!(idx["schema"], serde_json::json!(1));
+        assert_eq!(str_of(&idx["product"]), "oxdock");
+        assert_eq!(str_of(&idx["variant"]), "oxdock");
+        assert_eq!(str_of(&idx["version"]), "9.9.9-t");
+        assert_eq!(str_of(&idx["tag"]), "v9.9.9-t");
+        assert_eq!(str_of(&idx["generator"]["name"]), "OxDock");
+        assert_eq!(str_of(&idx["generator"]["version"]), "0.56.0-debug");
+        assert_eq!(
+            idx["products"],
+            serde_json::json!(["oxdock", "oxdock-render"])
+        );
+        let installers = idx["installers"].as_array().expect("installers array");
+        let files: Vec<&str> = installers.iter().map(|i| str_of(&i["file"])).collect();
+        assert_eq!(files, ["install.sh", "install.ps1", "install.oxfile"]);
+        assert_eq!(
+            str_of(&installers[0]["url"]),
+            "https://github.com/jzombie/rust-oxdock/releases/download/v9.9.9-t/install.sh"
+        );
+        assert_eq!(
+            str_of(&installers[0]["latest_url"]),
+            "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh"
+        );
+        assert_eq!(installers[1]["platforms"].as_array().unwrap().len(), 2);
+        assert_eq!(installers[2]["platforms"].as_array().unwrap().len(), 6);
+        let commands = idx["commands"].as_array().expect("commands array");
+        assert_eq!(commands.len(), 4);
+        assert_eq!(str_of(&commands[0]["product"]), "oxdock");
+        assert_eq!(str_of(&commands[0]["family"]), "unix");
+        assert_eq!(commands[0]["platforms"].as_array().unwrap().len(), 4);
+        assert!(str_of(&commands[0]["shell"]).contains("/v9.9.9-t/install.sh"));
+        assert!(str_of(&commands[0]["latest_shell"]).contains("/latest/download/install.sh"));
+        assert_eq!(str_of(&commands[1]["product"]), "oxdock");
+        assert_eq!(str_of(&commands[1]["family"]), "windows");
+        assert!(str_of(&commands[1]["powershell"]).contains("/v9.9.9-t/install.ps1"));
+        assert!(str_of(&commands[1]["latest_powershell"]).contains("/latest/download/install.ps1"));
+        assert_eq!(str_of(&commands[2]["product"]), "oxdock-render");
+        assert!(str_of(&commands[2]["shell"]).contains("OXDOCK_PRODUCT=oxdock-render"));
+        assert_eq!(str_of(&commands[3]["product"]), "oxdock-render");
+        assert!(str_of(&commands[3]["powershell"]).contains("Env:OXDOCK_PRODUCT oxdock-render"));
+        assert_eq!(str_of(&idx["instructions"]), "INSTALL.md");
+        assert_eq!(str_of(&idx["checksums"]), "SHA256SUMS");
+        // Splice round-trips losslessly as a value: serializing the
+        // spliced object and splicing again yields the same value
+        // (object key order is not part of the splice contract).
+        let rendered = serde_json::to_string_pretty(&idx).unwrap();
+        assert_eq!(splice_installers_json(&rendered), Some(idx.clone()));
+        // Unpinned generation carries explicit nulls, spliced as-is.
+        let unpinned = pinned.replace("\"version\": \"9.9.9-t\"", "\"version\": null");
+        let unpinned = unpinned.replace("\"tag\": \"v9.9.9-t\"", "\"tag\": null");
+        let idx = splice_installers_json(&unpinned).expect("unpinned index splices");
+        assert!(idx["version"].is_null());
+        assert!(idx["tag"].is_null());
+        // No local schema gate: a future producer schema splices
+        // through untouched — that is the point of not modeling it.
+        let future = pinned.replace("\"schema\": 1", "\"schema\": 2");
+        let idx = splice_installers_json(&future).expect("future schema splices");
+        assert_eq!(idx["schema"], serde_json::json!(2));
+        // Garbage and non-object bodies fail open to None.
+        assert_eq!(splice_installers_json("not json"), None);
+        assert_eq!(splice_installers_json("[1, 2]"), None);
+        assert_eq!(splice_installers_json("\"text\""), None);
     }
 
     #[test]
