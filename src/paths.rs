@@ -55,15 +55,16 @@ pub fn graph_json() -> String {
     format!("{DATA_DIR}/{GRAPH_FILE}")
 }
 
-/// Schema lane output: `schemas/portfolio-graph.v<version>.json`,
-/// named by schema-seal's lockfile convention (`<id>.v<version>.json`).
-/// The drift test guards this file: whatever `Graph::table_schema()`
-/// returns is what ships.
+/// Schema lane output: `schemas/portfolio-graph.v<version>.json`.
+/// The filename comes from schema-seal's own `lockfile_path` (built
+/// from the spec's id and version), so there is one source for the
+/// name. The drift test guards this file: whatever
+/// `Graph::table_schema()` returns is what ships.
 pub fn seal_schema_json() -> String {
-    format!(
-        "{SCHEMAS_DIR}/{GRAPH_NAME}.v{}.json",
-        crate::graph::SCHEMA_VERSION
-    )
+    let dir = std::path::Path::new(SCHEMAS_DIR);
+    schema_seal::lockfile_path(dir, &crate::graph::Graph::table_schema())
+        .to_string_lossy()
+        .into_owned()
 }
 
 /// Cartographer output: the verbatim fragment.
