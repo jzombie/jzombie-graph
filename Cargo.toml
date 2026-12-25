@@ -65,8 +65,3 @@ tempfile.workspace = true
 
 [lints]
 workspace = true
-
-# Trial: use the local schema-seal checkout (0.4.0, with `LogicalType::Map`)
-# instead of the crates.io release. Remove this section once 0.4 ships.
-[patch.crates-io]
-schema-seal = { path = "../schema-seal" }
