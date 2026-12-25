@@ -25,7 +25,7 @@ pub fn write_file(path: &std::path::Path, contents: &str) -> anyhow::Result<()> 
 }
 /// `--format schema`: the schema-seal description of the graph
 /// contract (see `Graph::table_schema`), written to
-/// `schemas/portfolio-graph.v<version>.json`. Static: no graph data,
+/// `schemas/portfolio-graph.schema.json` (the stable rolling name). Static: no graph data,
 /// no API, no selector. Trailing newline included — it is a file
 /// asset, and the bytes written are the bytes compared.
 pub fn render_seal_schema() -> String {

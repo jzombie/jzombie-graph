@@ -55,14 +55,16 @@ pub fn graph_json() -> String {
     format!("{DATA_DIR}/{GRAPH_FILE}")
 }
 
-/// Schema lane output: `schemas/portfolio-graph.v<version>.json`.
-/// The filename comes from schema-seal's own `lockfile_path` (built
-/// from the spec's id and version), so there is one source for the
-/// name. The drift test guards this file: whatever
+/// Schema lane output: `schemas/portfolio-graph.schema.json`. Rolling
+/// name — no version in the filename (the version lives inside
+/// the spec), so a schema bump rewrites this same file and diffs
+/// in place. The filename comes from schema-seal's own
+/// `rolling_lockfile_path`, so there is one source for the name.
+/// The drift test guards this file: whatever
 /// `Graph::table_schema()` returns is what ships.
 pub fn seal_schema_json() -> String {
     let dir = std::path::Path::new(SCHEMAS_DIR);
-    schema_seal::lockfile_path(dir, &crate::graph::Graph::table_schema())
+    schema_seal::rolling_lockfile_path(dir, &crate::graph::Graph::table_schema())
         .to_string_lossy()
         .into_owned()
 }

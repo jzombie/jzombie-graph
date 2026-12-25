@@ -1,7 +1,7 @@
 {
   "id": "portfolio-graph",
-  "version": "17",
-  "description": "Visibility-flagged portfolio graph: nodes/edges JSON (schema v17).",
+  "version": "18",
+  "description": "Visibility-flagged portfolio graph: nodes/edges JSON (schema v18).",
   "order_significant": false,
   "columns": [
     {
@@ -389,6 +389,30 @@
                             {
                               "name": "description",
                               "logical_type": "utf8",
+                              "nullable": true
+                            },
+                            {
+                              "name": "description_sections",
+                              "logical_type": {
+                                "list": {
+                                  "element": {
+                                    "table": {
+                                      "fields": [
+                                        {
+                                          "name": "heading",
+                                          "logical_type": "utf8",
+                                          "nullable": true
+                                        },
+                                        {
+                                          "name": "body",
+                                          "logical_type": "utf8",
+                                          "nullable": false
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
                               "nullable": true
                             },
                             {

@@ -30,11 +30,12 @@ insta = { version = "1", features = ["json"] }
 oxdock = "=0.56.0-alpha"
 oxdock-core = "=0.56.0-alpha"
 oxdock-markdown-plugin = "=0.56.0-alpha"
+pulldown-cmark = { version = "0.13.6", default-features = false }
 regex = "1"
 reqwest = { version = "0.13.5", features = ["json", "rustls"] }
 reqwest-drive = "0.13.5-alpha.1"
 reqwest-middleware = { version = "0.5", features = ["json"] }
-schema-seal = "0.4"
+schema-seal = "0.5"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 syn = { version = "3", features = ["full", "parsing"] }
@@ -48,6 +49,7 @@ base64.workspace = true
 chrono.workspace = true
 clap.workspace = true
 indoc.workspace = true
+pulldown-cmark.workspace = true
 regex.workspace = true
 reqwest.workspace = true
 reqwest-drive.workspace = true
@@ -65,3 +67,8 @@ tempfile.workspace = true
 
 [lints]
 workspace = true
+
+# Local schema-seal checkout (rolling lockfile dumps). Remove once
+# the rolling parameter ships in a published release.
+[patch.crates-io]
+schema-seal = { path = "../schema-seal" }

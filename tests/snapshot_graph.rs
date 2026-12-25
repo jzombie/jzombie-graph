@@ -218,15 +218,18 @@ fn snapshot_reference_portfolio() {
     });
 }
 
-/// Schema drift guard: the committed `schemas/portfolio-graph.v<version>.json`
+/// Schema drift guard: the committed `schemas/portfolio-graph.schema.json`
 /// is generated output, never hand-edited. Any change to
 /// `Graph::table_schema()` fails here until the schema is consciously
 /// regenerated (`cargo run --example dump_graph_schema`).
 #[test]
 fn seal_schema_matches_committed_asset() {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("schemas");
+    // Rolling: a versioned `portfolio-graph.v<old>.json` left in
+    // `schemas/` also fails — re-run the example generator to prune it.
     schema_seal::testing::assert_lockfiles_match(
         &[jzombie_graph::graph::Graph::table_schema()],
         &dir,
+        true,
     );
 }

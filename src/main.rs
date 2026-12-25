@@ -95,7 +95,7 @@ async fn main() -> Result<()> {
     // `--format schema` short-circuits: the description comes from
     // `Graph::table_schema()` alone, so it takes no selector, no
     // token, and no graph data — and it is byte-identical to the
-    // copy the drift test guards (schemas/portfolio-graph.v<version>.json).
+    // copy the drift test guards (schemas/portfolio-graph.schema.json).
     if cli.format == Format::Schema {
         let schema = paths::seal_schema_json();
         return write_out(

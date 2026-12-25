@@ -10,7 +10,9 @@ use std::collections::{BTreeMap, BTreeSet};
 /// when attached).
 /// v17: `RecentRelease.installers_json` (`installers.json` asset
 /// spliced verbatim as a JSON object when attached).
-pub const SCHEMA_VERSION: u32 = 17;
+/// v18: `RecentRelease.description_sections` (`description` split at
+/// its top-level headings into heading/body entries).
+pub const SCHEMA_VERSION: u32 = 18;
 
 fn is_false(b: &bool) -> bool {
     !*b
@@ -157,6 +159,19 @@ pub struct ReleaseAsset {
     pub download_count: u32,
 }
 
+/// One slice of a markdown body: the heading it starts under and
+/// the markdown text below it, up to the next heading at the same
+/// level. `heading` is `None` only for the text before the first
+/// heading. Pieces are plain markdown in order, so a reader can
+/// take the whole list or just the section it wants (for example
+/// the last one, which is usually the changelog).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MarkdownSection {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub heading: Option<String>,
+    pub body: String,
+}
+
 /// A sampled release: what shipped, when, and as what artifacts.
 /// Display plus agent release signal — the distribution outside the
 /// code, minable straight from the JSON. Never scored.
@@ -170,6 +185,13 @@ pub struct RecentRelease {
     /// the JSON is the minable record. Renderers truncate for display.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
+    /// `description` split at its top-level headings (the shallowest
+    /// heading level in the text), in order, by
+    /// `split_markdown_sections`. Filled at ingestion and backfilled
+    /// on read, so older graph files gain it without a new sweep.
+    /// Empty when there is no `description`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub description_sections: Vec<MarkdownSection>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub published_at: Option<DateTime<Utc>>,
     #[serde(default, skip_serializing_if = "is_false")]
@@ -668,6 +690,94 @@ fn populate_language_search_urls(nodes: &mut [Node]) {
     }
 }
 
+/// Split markdown at its top-level headings, parsed with
+/// pulldown-cmark (the same CommonMark parser the rest of the
+/// portfolio uses). Top level means the shallowest heading level
+/// in the text; deeper headings stay in the body they fall under,
+/// and `#` lines inside code fences are code, not headings. The
+/// parser decides both. Bodies are slices of the original text,
+/// trimmed. Text before the first top-level heading becomes a
+/// section with no heading, unless it is blank. Text with no
+/// headings at all is one headless section; blank text is none.
+pub fn split_markdown_sections(text: &str) -> Vec<MarkdownSection> {
+    use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
+
+    // Every heading as (source range, level, plain text). The plain
+    // text is the words between the heading tags, so inline markup
+    // (code spans, emphasis, links) reads as its words.
+    let mut headings: Vec<(std::ops::Range<usize>, usize, String)> = vec![];
+    let mut open: Option<(std::ops::Range<usize>, usize, String)> = None;
+    for (event, range) in Parser::new_ext(text, Options::empty()).into_offset_iter() {
+        match event {
+            Event::Start(Tag::Heading { level, .. }) => {
+                open = Some((range, level as usize, String::new()));
+            }
+            Event::End(TagEnd::Heading(_)) => {
+                if let Some(heading) = open.take() {
+                    headings.push(heading);
+                }
+            }
+            Event::Text(t) | Event::Code(t) if open.is_some() => {
+                if let Some((_, _, plain)) = &mut open {
+                    plain.push_str(&t);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    let Some(split_level) = headings.iter().map(|h| h.1).min() else {
+        let body = text.trim();
+        return if body.is_empty() {
+            vec![]
+        } else {
+            vec![MarkdownSection {
+                heading: None,
+                body: body.to_string(),
+            }]
+        };
+    };
+
+    // Cut the source at the top-level headings: each body is the
+    // text between one heading's end and the next heading's start.
+    let cuts: Vec<&(std::ops::Range<usize>, usize, String)> =
+        headings.iter().filter(|h| h.1 == split_level).collect();
+    let mut sections = Vec::new();
+    let preamble = text[..cuts[0].0.start].trim();
+    if !preamble.is_empty() {
+        sections.push(MarkdownSection {
+            heading: None,
+            body: preamble.to_string(),
+        });
+    }
+    for (i, heading) in cuts.iter().enumerate() {
+        let end = cuts
+            .get(i + 1)
+            .map(|next| next.0.start)
+            .unwrap_or(text.len());
+        sections.push(MarkdownSection {
+            heading: Some(heading.2.clone()),
+            body: text[heading.0.end..end].trim().to_string(),
+        });
+    }
+    sections
+}
+
+/// Fill `description_sections` from `description` wherever it is
+/// still empty. Same backfill-on-read rule as the language links:
+/// older graph files gain the split without a new sweep.
+fn populate_release_sections(nodes: &mut [Node]) {
+    for node in nodes.iter_mut() {
+        for release in node.recent_releases.iter_mut() {
+            if release.description_sections.is_empty()
+                && let Some(description) = &release.description
+            {
+                release.description_sections = split_markdown_sections(description);
+            }
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Edge {
     pub source: String,
@@ -811,12 +921,27 @@ fn installers_json_fields() -> Vec<ColumnSpec> {
     ]
 }
 
+fn markdown_section_fields() -> Vec<ColumnSpec> {
+    use LogicalType::Utf8;
+    vec![
+        // Left out for the headless opening section, so optional here.
+        spec_column("heading", Utf8, true),
+        spec_column("body", Utf8, false),
+    ]
+}
+
 fn recent_release_fields() -> Vec<ColumnSpec> {
     use LogicalType::{Boolean, UInt32, Utf8};
     vec![
         spec_column("tag_name", Utf8, false),
         spec_column("name", Utf8, true),
         spec_column("description", Utf8, true),
+        // Left out of the JSON when empty, so optional here.
+        spec_column(
+            "description_sections",
+            spec_list(spec_table(markdown_section_fields())),
+            true,
+        ),
         spec_column("published_at", SPEC_TIMESTAMP, true),
         spec_column("is_draft", Boolean, true),
         spec_column("is_prerelease", Boolean, true),
@@ -979,7 +1104,7 @@ impl Graph {
             id: "portfolio-graph".to_string(),
             version: SCHEMA_VERSION.to_string(),
             description: Some(
-                "Visibility-flagged portfolio graph: nodes/edges JSON (schema v17).".to_string(),
+                "Visibility-flagged portfolio graph: nodes/edges JSON (schema v18).".to_string(),
             ),
             order_significant: false,
             columns: vec![
@@ -1026,6 +1151,10 @@ impl Graph {
         {
             populate_language_search_urls(&mut g.nodes);
         }
+        // Backfill pre-v18 graphs (no stored release sections): the
+        // split is derived from `description`, so old JSON gains it
+        // here without a re-sweep.
+        populate_release_sections(&mut g.nodes);
         g.validate_seal()?;
         Ok(g)
     }
@@ -1036,6 +1165,7 @@ impl Graph {
         nodes.sort_by(|a, b| a.id.cmp(&b.id));
         edges.sort_by(|a, b| (&a.source, &a.target, a.kind).cmp(&(&b.source, &b.target, b.kind)));
         populate_language_search_urls(&mut nodes);
+        populate_release_sections(&mut nodes);
         Self {
             schema_version: SCHEMA_VERSION,
             generated_at: Utc::now(),
@@ -1828,5 +1958,88 @@ mod tests {
         let ch = n.commit_heat().unwrap();
         let ih = n.issue_heat().unwrap();
         assert!((n.focus(&now).unwrap() - (ch + ih) / 2.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn markdown_sections_split_at_top_level_headings() {
+        // The shape the autorelease notes actually ship: an install
+        // section with deeper sub-headings, then the changelog
+        // section. Both stay, in order, sub-headings in the body.
+        let text = "## Install demo v1\n\nSupported platforms: Linux.\n\n### Linux and macOS\n\n```\ncurl demo | bash\n```\n\n## [1.0.0] - 2026-12-24\n\n### Added\n\n- A thing.\n";
+        let sections = split_markdown_sections(text);
+        assert_eq!(sections.len(), 2);
+        assert_eq!(sections[0].heading.as_deref(), Some("Install demo v1"));
+        assert!(sections[0].body.starts_with("Supported platforms: Linux."));
+        assert!(sections[0].body.contains("### Linux and macOS"));
+        assert!(sections[0].body.contains("curl demo | bash"));
+        assert_eq!(sections[1].heading.as_deref(), Some("[1.0.0] - 2026-12-24"));
+        assert_eq!(sections[1].body, "### Added\n\n- A thing.");
+    }
+
+    #[test]
+    fn markdown_sections_keep_preamble_and_fenced_hash_lines() {
+        // Text before the first heading is a headless section, and
+        // a `#` line inside a code fence is code, not a heading:
+        // pulldown-cmark decides both, no line scanning of our own.
+        let text = "intro words here\n\n```\n## not a heading\n```\n\n# Title\n\nbody text\n";
+        let sections = split_markdown_sections(text);
+        assert_eq!(sections.len(), 2);
+        assert_eq!(sections[0].heading, None);
+        assert!(sections[0].body.contains("## not a heading"));
+        assert_eq!(sections[1].heading.as_deref(), Some("Title"));
+        assert_eq!(sections[1].body, "body text");
+    }
+
+    #[test]
+    fn markdown_sections_without_headings_is_one_headless_section() {
+        let sections = split_markdown_sections("just some notes\n");
+        assert_eq!(
+            sections,
+            vec![MarkdownSection {
+                heading: None,
+                body: "just some notes".into(),
+            }]
+        );
+        assert!(split_markdown_sections("  \n\n").is_empty());
+        assert!(split_markdown_sections("").is_empty());
+    }
+
+    #[test]
+    fn release_sections_backfilled_on_old_json() {
+        // Pre-v18 JSON carries no sections: `from_json` derives them
+        // from `description`, same rule as `new`.
+        let mut a = node("me/a", false, false, None);
+        a.recent_releases = vec![RecentRelease {
+            tag_name: "v1".into(),
+            name: None,
+            description: Some("## Install demo v1\n\ninstall words here\n\n## [1.0.0] - 2026-12-24\n\n- A thing.\n".into()),
+            description_sections: vec![],
+            published_at: None,
+            is_draft: false,
+            is_prerelease: false,
+            url: None,
+            assets: vec![],
+            assets_total: 0,
+            upstream_release_notes: None,
+            install_md: None,
+            installers_json: None,
+        }];
+        let mut g = Graph::new(vec![a], vec![]);
+        for n in g.nodes.iter_mut() {
+            for r in n.recent_releases.iter_mut() {
+                assert_eq!(r.description_sections.len(), 2, "new() fills sections");
+                r.description_sections.clear();
+            }
+        }
+        g.schema_version = 17;
+        let text = serde_json::to_string(&g).unwrap();
+        assert!(!text.contains("description_sections"), "old shape: {text}");
+        let back = Graph::from_json(&text).unwrap();
+        let sections = &back.nodes[0].recent_releases[0].description_sections;
+        assert_eq!(sections.len(), 2);
+        assert_eq!(sections[1].heading.as_deref(), Some("[1.0.0] - 2026-12-24"));
+        assert_eq!(sections[1].body, "- A thing.");
+        // And the sections pass the seal on the way back out.
+        back.validate_seal().unwrap();
     }
 }
