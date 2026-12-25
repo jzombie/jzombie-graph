@@ -32,7 +32,7 @@ export JZOMBIE_GRAPH_TOKEN=ghp_...
 cargo run -- --user jzombie
 ```
 
-Defaults to `--format json` into `data/portfolio-graph.json` (see `src/paths.rs` — one source of truth). The schema (`data/portfolio-graph-schema.json`) refreshes on the same run — one ingest, both copies, never a stale contract. Needs a token for API rate limits (5000/hr vs 60/hr without). Public repos need no scopes; private repos need `repo` scope and are stripped from default output. Takes a while (~24 API calls per repo). Never run with `--include-private` output committed — that flag is local-briefing only. `--stdout` prints instead of writing the file; `--output PATH` overrides the path.
+Defaults to `--format json` into `data/portfolio-graph.json` (see `src/paths.rs` — one source of truth). The seal schema (`schemas/portfolio-graph.v17.json`) refreshes on the same run — one ingest, both copies, never a stale contract. Needs a token for API rate limits (5000/hr vs 60/hr without). Public repos need no scopes; private repos need `repo` scope and are stripped from default output. Takes a while (~24 API calls per repo). Never run with `--include-private` output committed — that flag is local-briefing only. `--stdout` prints instead of writing the file; `--output PATH` overrides the path.
 
 ## Regenerate the graph
 
@@ -73,7 +73,7 @@ Assembles the committed `proof/README.md` — map fragment verbatim, all charts 
 cargo run -- --format schema
 ```
 
-Static, no API calls and no selector — derived from the Rust types. The nightly lands the regenerated copy automatically; locally, copy the lane output over the committed `data/portfolio-graph-schema.json` yourself. Either way the drift test fails CI if the types and the file disagree.
+Static, no API calls and no selector — written from `Graph::table_schema()`. The nightly lands the regenerated copy automatically; locally, commit the regenerated `schemas/portfolio-graph.v17.json` yourself (or run `cargo run --example dump_graph_schema`). Either way the drift test fails CI if the description and the file disagree.
 
 ## Nightly rebuild (CI only)
 

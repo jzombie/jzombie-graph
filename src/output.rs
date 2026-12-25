@@ -4,7 +4,11 @@ use anyhow::Context;
 /// JSON-first: stable schema, jq-queryable from day one.
 /// Documented recipes (README): who-depends-on-X, orphans,
 /// most depended-upon, what-changed (diff yesterday vs today).
+/// The graph is first checked against its schema-seal description
+/// (`Graph::validate_seal`); a graph that does not match errors
+/// instead of rendering.
 pub fn render_json(graph: &Graph) -> anyhow::Result<String> {
+    graph.validate_seal()?;
     Ok(serde_json::to_string_pretty(graph)?)
 }
 
@@ -19,20 +23,15 @@ pub fn write_file(path: &std::path::Path, contents: &str) -> anyhow::Result<()> 
     }
     std::fs::write(path, contents).with_context(|| format!("writing {}", path.display()))
 }
-/// `--format schema`: the JSON Schema for the graph contract, derived from
-/// the Rust types themselves via `schemars` — never hand-maintained, so
-/// there is no second copy of the contract to drift. Static: no graph data,
-/// no API, no selector.
-///
-/// This is the source of the committed `json/portfolio-graph-schema.json`
-/// (see the drift test): whatever this returns is what ships. Trailing
-/// newline included — it is a file asset, and the bytes written are the
-/// bytes compared.
-pub fn render_schema() -> String {
-    let schema = schemars::schema_for!(Graph);
+/// `--format schema`: the schema-seal description of the graph
+/// contract (see `Graph::table_schema`), written to
+/// `schemas/portfolio-graph.schema.json` (the stable rolling name). Static: no graph data,
+/// no API, no selector. Trailing newline included — it is a file
+/// asset, and the bytes written are the bytes compared.
+pub fn render_seal_schema() -> String {
     format!(
         "{}\n",
-        serde_json::to_string_pretty(&schema).expect("schema serializes")
+        serde_json::to_string_pretty(&Graph::table_schema()).expect("seal schema serializes")
     )
 }
 

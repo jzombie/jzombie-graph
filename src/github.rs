@@ -1386,6 +1386,11 @@ fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentR
                     .collect()
             })
             .unwrap_or_default();
+        let description = n
+            .get("description")
+            .and_then(|s| s.as_str())
+            .filter(|s| !s.trim().is_empty())
+            .map(|s| s.to_string());
         out.push(crate::graph::RecentRelease {
             tag_name: tag.to_string(),
             name: n
@@ -1393,11 +1398,11 @@ fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentR
                 .and_then(|s| s.as_str())
                 .filter(|s| !s.is_empty())
                 .map(|s| s.to_string()),
-            description: n
-                .get("description")
-                .and_then(|s| s.as_str())
-                .filter(|s| !s.trim().is_empty())
-                .map(|s| s.to_string()),
+            description_sections: description
+                .as_deref()
+                .map(crate::graph::split_markdown_sections)
+                .unwrap_or_default(),
+            description,
             published_at: n
                 .get("publishedAt")
                 .and_then(|s| s.as_str())
@@ -1771,6 +1776,7 @@ mod tests {
             tag_name: "v1".into(),
             name: None,
             description: Some("own notes".into()),
+            description_sections: vec![],
             published_at: None,
             is_draft: false,
             is_prerelease: false,
@@ -1798,6 +1804,10 @@ mod tests {
         assert!(
             !text.contains("\"installers_json\""),
             "None omits the key: {text}"
+        );
+        assert!(
+            !text.contains("description_sections"),
+            "empty sections omit the key: {text}"
         );
         let back: RecentRelease = serde_json::from_str(&text).unwrap();
         assert_eq!(back.upstream_release_notes, None);

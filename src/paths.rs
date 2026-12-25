@@ -21,6 +21,7 @@ pub const REPOS_URL: &str = "https://github.com/jzombie?tab=repositories";
 /// Directories: the only place a location is spelled out.
 pub const PROOF_DIR: &str = "proof";
 pub const DATA_DIR: &str = "data";
+pub const SCHEMAS_DIR: &str = "schemas";
 /// Single vendored bundle: everything the profile sync copies lives
 /// under here, so the sync wipes and replaces one directory — no
 /// dangling artifacts, no sibling dirs to reason about.
@@ -31,7 +32,6 @@ pub const INDICATORS_DIR: &str = "proof/dashboard/indicators";
 
 /// File names (no directories): the only place a file name is spelled out.
 pub const GRAPH_FILE: &str = "portfolio-graph.json";
-pub const SCHEMA_FILE: &str = "portfolio-graph-schema.json";
 pub const MAP_FRAG_FILE: &str = "portfolio-graph.md";
 pub const DATA_FRAG_FILE: &str = "commit-data.md";
 pub const FOOTER_FRAG_FILE: &str = "footer.md";
@@ -55,11 +55,18 @@ pub fn graph_json() -> String {
     format!("{DATA_DIR}/{GRAPH_FILE}")
 }
 
-/// Schema lane output: the generated contract, paired beside the data
-/// it validates. The drift test guards this file: whatever the types
-/// derive is what ships.
-pub fn schema_json() -> String {
-    format!("{DATA_DIR}/{SCHEMA_FILE}")
+/// Schema lane output: `schemas/portfolio-graph.schema.json`. Rolling
+/// name — no version in the filename (the version lives inside
+/// the spec), so a schema bump rewrites this same file and diffs
+/// in place. The filename comes from schema-seal's own
+/// `rolling_lockfile_path`, so there is one source for the name.
+/// The drift test guards this file: whatever
+/// `Graph::table_schema()` returns is what ships.
+pub fn seal_schema_json() -> String {
+    let dir = std::path::Path::new(SCHEMAS_DIR);
+    schema_seal::rolling_lockfile_path(dir, &crate::graph::Graph::table_schema())
+        .to_string_lossy()
+        .into_owned()
 }
 
 /// Cartographer output: the verbatim fragment.
