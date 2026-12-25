@@ -1,0 +1,805 @@
+{
+  "id": "portfolio-graph",
+  "version": "17",
+  "description": "Visibility-flagged portfolio graph: nodes/edges JSON (schema v17).",
+  "order_significant": false,
+  "columns": [
+    {
+      "name": "schema_version",
+      "logical_type": "uint32",
+      "nullable": false
+    },
+    {
+      "name": "generated_at",
+      "logical_type": "timestamp_millis_utc",
+      "nullable": false
+    },
+    {
+      "name": "velocity_scope",
+      "logical_type": "utf8",
+      "nullable": false
+    },
+    {
+      "name": "velocity_owner",
+      "logical_type": "utf8",
+      "nullable": true
+    },
+    {
+      "name": "nodes",
+      "logical_type": {
+        "list": {
+          "element": {
+            "table": {
+              "fields": [
+                {
+                  "name": "id",
+                  "logical_type": "utf8",
+                  "nullable": false
+                },
+                {
+                  "name": "owner",
+                  "logical_type": "utf8",
+                  "nullable": false
+                },
+                {
+                  "name": "name",
+                  "logical_type": "utf8",
+                  "nullable": false
+                },
+                {
+                  "name": "fork",
+                  "logical_type": "boolean",
+                  "nullable": false
+                },
+                {
+                  "name": "private",
+                  "logical_type": "boolean",
+                  "nullable": false
+                },
+                {
+                  "name": "upstream",
+                  "logical_type": "utf8",
+                  "nullable": true
+                },
+                {
+                  "name": "ahead_by",
+                  "logical_type": "uint32",
+                  "nullable": true
+                },
+                {
+                  "name": "pushed_at",
+                  "logical_type": "timestamp_millis_utc",
+                  "nullable": true
+                },
+                {
+                  "name": "description",
+                  "logical_type": "utf8",
+                  "nullable": true
+                },
+                {
+                  "name": "topics",
+                  "logical_type": {
+                    "list": {
+                      "element": "utf8"
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "language",
+                  "logical_type": "utf8",
+                  "nullable": true
+                },
+                {
+                  "name": "languages",
+                  "logical_type": {
+                    "map": {
+                      "value": "uint64"
+                    }
+                  },
+                  "nullable": true
+                },
+                {
+                  "name": "language_search_urls",
+                  "logical_type": {
+                    "map": {
+                      "value": "utf8"
+                    }
+                  },
+                  "nullable": true
+                },
+                {
+                  "name": "homepage",
+                  "logical_type": "utf8",
+                  "nullable": true
+                },
+                {
+                  "name": "stars",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "forks_count",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "open_issues",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "license",
+                  "logical_type": "utf8",
+                  "nullable": true
+                },
+                {
+                  "name": "archived",
+                  "logical_type": "boolean",
+                  "nullable": true
+                },
+                {
+                  "name": "disabled",
+                  "logical_type": "boolean",
+                  "nullable": true
+                },
+                {
+                  "name": "size_kb",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "has_readme",
+                  "logical_type": "boolean",
+                  "nullable": true
+                },
+                {
+                  "name": "has_llms_txt",
+                  "logical_type": "boolean",
+                  "nullable": true
+                },
+                {
+                  "name": "has_agents_md",
+                  "logical_type": "boolean",
+                  "nullable": true
+                },
+                {
+                  "name": "has_license_file",
+                  "logical_type": "boolean",
+                  "nullable": true
+                },
+                {
+                  "name": "commits_1d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "commits_5d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "commits_15d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "commits_30d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issues_open_1d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issues_open_5d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issues_open_15d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issues_open_30d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issues_closed_1d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issues_closed_5d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issues_closed_15d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issues_closed_30d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issue_comments_1d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issue_comments_5d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issue_comments_15d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issue_comments_30d",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "issue_labels",
+                  "logical_type": {
+                    "map": {
+                      "value": "uint32"
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "issue_label_colors",
+                  "logical_type": {
+                    "map": {
+                      "value": "utf8"
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "issue_heat",
+                  "logical_type": "float32",
+                  "nullable": true
+                },
+                {
+                  "name": "commit_heat",
+                  "logical_type": "float32",
+                  "nullable": true
+                },
+                {
+                  "name": "focus",
+                  "logical_type": "float32",
+                  "nullable": true
+                },
+                {
+                  "name": "last_commit_at",
+                  "logical_type": "timestamp_millis_utc",
+                  "nullable": true
+                },
+                {
+                  "name": "branch_heat",
+                  "logical_type": {
+                    "list": {
+                      "element": {
+                        "table": {
+                          "fields": [
+                            {
+                              "name": "branch",
+                              "logical_type": "utf8",
+                              "nullable": false
+                            },
+                            {
+                              "name": "is_default",
+                              "logical_type": "boolean",
+                              "nullable": false
+                            },
+                            {
+                              "name": "commits_1d",
+                              "logical_type": "uint32",
+                              "nullable": false
+                            },
+                            {
+                              "name": "commits_5d",
+                              "logical_type": "uint32",
+                              "nullable": false
+                            },
+                            {
+                              "name": "commits_15d",
+                              "logical_type": "uint32",
+                              "nullable": false
+                            },
+                            {
+                              "name": "commits_30d",
+                              "logical_type": "uint32",
+                              "nullable": false
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "recent_prs",
+                  "logical_type": {
+                    "list": {
+                      "element": {
+                        "table": {
+                          "fields": [
+                            {
+                              "name": "title",
+                              "logical_type": "utf8",
+                              "nullable": false
+                            },
+                            {
+                              "name": "branch",
+                              "logical_type": "utf8",
+                              "nullable": false
+                            },
+                            {
+                              "name": "base",
+                              "logical_type": "utf8",
+                              "nullable": false
+                            },
+                            {
+                              "name": "state",
+                              "logical_type": "utf8",
+                              "nullable": false
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "releases_total",
+                  "logical_type": "uint32",
+                  "nullable": false
+                },
+                {
+                  "name": "recent_releases",
+                  "logical_type": {
+                    "list": {
+                      "element": {
+                        "table": {
+                          "fields": [
+                            {
+                              "name": "tag_name",
+                              "logical_type": "utf8",
+                              "nullable": false
+                            },
+                            {
+                              "name": "name",
+                              "logical_type": "utf8",
+                              "nullable": true
+                            },
+                            {
+                              "name": "description",
+                              "logical_type": "utf8",
+                              "nullable": true
+                            },
+                            {
+                              "name": "published_at",
+                              "logical_type": "timestamp_millis_utc",
+                              "nullable": true
+                            },
+                            {
+                              "name": "is_draft",
+                              "logical_type": "boolean",
+                              "nullable": true
+                            },
+                            {
+                              "name": "is_prerelease",
+                              "logical_type": "boolean",
+                              "nullable": true
+                            },
+                            {
+                              "name": "url",
+                              "logical_type": "utf8",
+                              "nullable": true
+                            },
+                            {
+                              "name": "assets",
+                              "logical_type": {
+                                "list": {
+                                  "element": {
+                                    "table": {
+                                      "fields": [
+                                        {
+                                          "name": "name",
+                                          "logical_type": "utf8",
+                                          "nullable": false
+                                        },
+                                        {
+                                          "name": "size",
+                                          "logical_type": "uint64",
+                                          "nullable": false
+                                        },
+                                        {
+                                          "name": "content_type",
+                                          "logical_type": "utf8",
+                                          "nullable": true
+                                        },
+                                        {
+                                          "name": "download_url",
+                                          "logical_type": "utf8",
+                                          "nullable": true
+                                        },
+                                        {
+                                          "name": "download_count",
+                                          "logical_type": "uint32",
+                                          "nullable": false
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "nullable": false
+                            },
+                            {
+                              "name": "assets_total",
+                              "logical_type": "uint32",
+                              "nullable": false
+                            },
+                            {
+                              "name": "upstream_release_notes",
+                              "logical_type": "utf8",
+                              "nullable": true
+                            },
+                            {
+                              "name": "install_md",
+                              "logical_type": "utf8",
+                              "nullable": true
+                            },
+                            {
+                              "name": "installers_json",
+                              "logical_type": {
+                                "table": {
+                                  "fields": [
+                                    {
+                                      "name": "schema",
+                                      "logical_type": "uint32",
+                                      "nullable": false
+                                    },
+                                    {
+                                      "name": "product",
+                                      "logical_type": "utf8",
+                                      "nullable": false
+                                    },
+                                    {
+                                      "name": "variant",
+                                      "logical_type": "utf8",
+                                      "nullable": false
+                                    },
+                                    {
+                                      "name": "version",
+                                      "logical_type": "utf8",
+                                      "nullable": true
+                                    },
+                                    {
+                                      "name": "tag",
+                                      "logical_type": "utf8",
+                                      "nullable": true
+                                    },
+                                    {
+                                      "name": "generator",
+                                      "logical_type": {
+                                        "table": {
+                                          "fields": [
+                                            {
+                                              "name": "name",
+                                              "logical_type": "utf8",
+                                              "nullable": false
+                                            },
+                                            {
+                                              "name": "version",
+                                              "logical_type": "utf8",
+                                              "nullable": false
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      "nullable": false
+                                    },
+                                    {
+                                      "name": "products",
+                                      "logical_type": {
+                                        "list": {
+                                          "element": "utf8"
+                                        }
+                                      },
+                                      "nullable": false
+                                    },
+                                    {
+                                      "name": "installers",
+                                      "logical_type": {
+                                        "list": {
+                                          "element": {
+                                            "table": {
+                                              "fields": [
+                                                {
+                                                  "name": "file",
+                                                  "logical_type": "utf8",
+                                                  "nullable": false
+                                                },
+                                                {
+                                                  "name": "platforms",
+                                                  "logical_type": {
+                                                    "list": {
+                                                      "element": "utf8"
+                                                    }
+                                                  },
+                                                  "nullable": false
+                                                },
+                                                {
+                                                  "name": "url",
+                                                  "logical_type": "utf8",
+                                                  "nullable": false
+                                                },
+                                                {
+                                                  "name": "latest_url",
+                                                  "logical_type": "utf8",
+                                                  "nullable": false
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "nullable": false
+                                    },
+                                    {
+                                      "name": "commands",
+                                      "logical_type": {
+                                        "list": {
+                                          "element": {
+                                            "table": {
+                                              "fields": [
+                                                {
+                                                  "name": "product",
+                                                  "logical_type": "utf8",
+                                                  "nullable": false
+                                                },
+                                                {
+                                                  "name": "family",
+                                                  "logical_type": "utf8",
+                                                  "nullable": false
+                                                },
+                                                {
+                                                  "name": "platforms",
+                                                  "logical_type": {
+                                                    "list": {
+                                                      "element": "utf8"
+                                                    }
+                                                  },
+                                                  "nullable": false
+                                                },
+                                                {
+                                                  "name": "shell",
+                                                  "logical_type": "utf8",
+                                                  "nullable": true
+                                                },
+                                                {
+                                                  "name": "latest_shell",
+                                                  "logical_type": "utf8",
+                                                  "nullable": true
+                                                },
+                                                {
+                                                  "name": "powershell",
+                                                  "logical_type": "utf8",
+                                                  "nullable": true
+                                                },
+                                                {
+                                                  "name": "latest_powershell",
+                                                  "logical_type": "utf8",
+                                                  "nullable": true
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      },
+                                      "nullable": false
+                                    },
+                                    {
+                                      "name": "instructions",
+                                      "logical_type": "utf8",
+                                      "nullable": false
+                                    },
+                                    {
+                                      "name": "checksums",
+                                      "logical_type": "utf8",
+                                      "nullable": false
+                                    }
+                                  ]
+                                }
+                              },
+                              "nullable": true
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "ci_usage_30d",
+                  "logical_type": {
+                    "table": {
+                      "fields": [
+                        {
+                          "name": "runs_sampled",
+                          "logical_type": "uint32",
+                          "nullable": false,
+                          "description": "Completed runs sampled (capped, newest first)."
+                        },
+                        {
+                          "name": "jobs",
+                          "logical_type": "uint32",
+                          "nullable": false,
+                          "description": "Jobs seen across the sampled runs."
+                        },
+                        {
+                          "name": "minutes_by_label",
+                          "logical_type": {
+                            "map": {
+                              "value": "float32"
+                            }
+                          },
+                          "nullable": false,
+                          "description": "Minutes per label-set (`+`-joined raw runner labels)."
+                        }
+                      ]
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "recent_issues",
+                  "logical_type": {
+                    "list": {
+                      "element": {
+                        "table": {
+                          "fields": [
+                            {
+                              "name": "number",
+                              "logical_type": "uint64",
+                              "nullable": false
+                            },
+                            {
+                              "name": "title",
+                              "logical_type": "utf8",
+                              "nullable": false
+                            },
+                            {
+                              "name": "state",
+                              "logical_type": "utf8",
+                              "nullable": false
+                            },
+                            {
+                              "name": "status",
+                              "logical_type": "utf8",
+                              "nullable": true
+                            },
+                            {
+                              "name": "status_category",
+                              "logical_type": "utf8",
+                              "nullable": true
+                            },
+                            {
+                              "name": "labels",
+                              "logical_type": {
+                                "list": {
+                                  "element": "utf8"
+                                }
+                              },
+                              "nullable": false
+                            },
+                            {
+                              "name": "comments",
+                              "logical_type": "uint32",
+                              "nullable": false
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "has_default_binary",
+                  "logical_type": "boolean",
+                  "nullable": false
+                },
+                {
+                  "name": "layer",
+                  "logical_type": {
+                    "list": {
+                      "element": "utf8"
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "visible",
+                  "logical_type": "boolean",
+                  "nullable": false
+                },
+                {
+                  "name": "visible_reason",
+                  "logical_type": "utf8",
+                  "nullable": true
+                }
+              ]
+            }
+          }
+        }
+      },
+      "nullable": false
+    },
+    {
+      "name": "edges",
+      "logical_type": {
+        "list": {
+          "element": {
+            "table": {
+              "fields": [
+                {
+                  "name": "source",
+                  "logical_type": "utf8",
+                  "nullable": false
+                },
+                {
+                  "name": "target",
+                  "logical_type": "utf8",
+                  "nullable": false
+                },
+                {
+                  "name": "kind",
+                  "logical_type": "utf8",
+                  "nullable": false
+                },
+                {
+                  "name": "declaring_branches",
+                  "logical_type": {
+                    "list": {
+                      "element": "utf8"
+                    }
+                  },
+                  "nullable": false
+                },
+                {
+                  "name": "recency",
+                  "logical_type": "timestamp_millis_utc",
+                  "nullable": true
+                },
+                {
+                  "name": "version",
+                  "logical_type": "utf8",
+                  "nullable": true
+                }
+              ]
+            }
+          }
+        }
+      },
+      "nullable": false
+    }
+  ]
+}

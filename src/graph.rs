@@ -1,5 +1,5 @@
 use chrono::{DateTime, Utc};
-use schemars::JsonSchema;
+use schema_seal::{ColumnSpec, LogicalType, TableSchema};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -18,9 +18,7 @@ fn is_false(b: &bool) -> bool {
 
 /// Mechanically collected edge kinds. Dependence kinds count toward fan-in;
 /// association kinds display only (see plan: workflow/docs/xrefs).
-#[derive(
-    Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, PartialOrd, Ord, JsonSchema,
-)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, PartialOrd, Ord)]
 #[serde(rename_all = "lowercase")]
 pub enum EdgeKind {
     Manifest,
@@ -61,9 +59,7 @@ impl EdgeKind {
 /// `apply_layers` and never recomputed: identical in the briefing lane
 /// and the public file, regardless of render. Dependence edges
 /// (docs/workflow/xrefs) never count.
-#[derive(
-    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default, Serialize, Deserialize, JsonSchema,
-)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Layer {
     Foundation,
@@ -88,9 +84,7 @@ impl std::fmt::Display for Layer {
 /// Gauge scope: all branches or default-branch-only. CLI-selectable;
 /// frozen into the JSON so audits know what the headlines sum.
 /// `branch_heat` always carries every branch either way.
-#[derive(
-    Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, JsonSchema, clap::ValueEnum,
-)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "lowercase")]
 pub enum VelocityScope {
     #[default]
@@ -107,7 +101,7 @@ impl VelocityScope {
 
 /// Per-branch velocity, hottest first. Stored raw counts (same rule as
 /// the top-level gauges: inputs frozen, heat derivable on read).
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct BranchHeat {
     pub branch: String,
     pub is_default: bool,
@@ -119,7 +113,7 @@ pub struct BranchHeat {
 
 /// A recent pull request, branch-associated via the head ref name.
 /// Display only, never scored.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct RecentPr {
     pub title: String,
     pub branch: String,
@@ -130,7 +124,7 @@ pub struct RecentPr {
 /// A sampled planning thread: what it is, where it stands, how tagged
 /// and how discussed. Display plus agent roadmap signal — the plan
 /// outside the code, minable straight from the JSON. Never scored.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct RecentIssue {
     pub number: u64,
     pub title: String,
@@ -148,7 +142,7 @@ pub struct RecentIssue {
 /// One file attached to a GitHub release (binary tarball, installer,
 /// checksum, …). Display plus distribution signal — what ships as a
 /// downloadable artifact, minable straight from the JSON. Never scored.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ReleaseAsset {
     pub name: String,
     /// File size in bytes (GitHub `size`).
@@ -166,7 +160,7 @@ pub struct ReleaseAsset {
 /// A sampled release: what shipped, when, and as what artifacts.
 /// Display plus agent release signal — the distribution outside the
 /// code, minable straight from the JSON. Never scored.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct RecentRelease {
     pub tag_name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -224,7 +218,7 @@ pub struct RecentRelease {
 
 /// CI usage, trailing 30d: wall-clock minutes per raw runner
 /// label-set (`+`-joined).
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct CiUsage {
     /// Completed runs sampled (capped, newest first).
     #[serde(default)]
@@ -249,9 +243,50 @@ impl CiUsage {
     pub fn total_minutes(&self) -> f32 {
         self.minutes_by_label.values().sum()
     }
+
+    /// schema-seal description of this struct's JSON shape.
+    /// `minutes_by_label` maps runner labels to minutes. The labels are
+    /// open-ended, so they cannot be listed as fixed fields. `Map` means:
+    /// any label is allowed, and every value must be a number.
+    /// If a caller validates a `CiUsage` with `validate_struct`, a new or
+    /// renamed field that shows up in the JSON fails until this description
+    /// is updated. Fields that never appear in the JSON are not checked.
+    pub fn table_schema() -> TableSchema {
+        TableSchema {
+            id: "ci-usage".to_string(),
+            version: SCHEMA_VERSION.to_string(),
+            description: Some(
+                "CI usage, trailing 30d: wall-clock minutes per raw runner label-set.".to_string(),
+            ),
+            order_significant: false,
+            columns: vec![
+                ColumnSpec::new(
+                    "runs_sampled",
+                    LogicalType::UInt32,
+                    false,
+                    "Completed runs sampled (capped, newest first).",
+                ),
+                ColumnSpec::new(
+                    "jobs",
+                    LogicalType::UInt32,
+                    false,
+                    "Jobs seen across the sampled runs.",
+                ),
+                ColumnSpec::new(
+                    "minutes_by_label",
+                    LogicalType::Map {
+                        value: Box::new(LogicalType::Float32),
+                        nullable: false,
+                    },
+                    false,
+                    "Minutes per label-set (`+`-joined raw runner labels).",
+                ),
+            ],
+        }
+    }
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Node {
     /// Canonical id: `owner/repo` full name.
     pub id: String,
@@ -633,7 +668,7 @@ fn populate_language_search_urls(nodes: &mut [Node]) {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Edge {
     pub source: String,
     pub target: String,
@@ -646,7 +681,263 @@ pub struct Edge {
     pub version: Option<String>,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+// schema-seal description of the whole `Graph` JSON (see
+// `Graph::table_schema`). Each field below matches one JSON field.
+// `nullable: true` means the JSON field may be missing or null. That
+// matches Rust fields that are `Option`, or are left out when empty/false.
+
+fn spec_column(name: &'static str, logical_type: LogicalType, nullable: bool) -> ColumnSpec {
+    ColumnSpec::new_without_description(name, logical_type, nullable)
+}
+
+fn spec_table(fields: Vec<ColumnSpec>) -> LogicalType {
+    LogicalType::Table { fields }
+}
+
+fn spec_list(element: LogicalType) -> LogicalType {
+    LogicalType::List {
+        element: Box::new(element),
+    }
+}
+
+/// A map with required values: values may not be null.
+fn spec_map(value: LogicalType) -> LogicalType {
+    LogicalType::Map {
+        value: Box::new(value),
+        nullable: false,
+    }
+}
+
+/// Timestamps are written as RFC3339 strings (for example
+/// "2026-12-24T18:00:00Z"). The validator only checks that the value is
+/// a string or a number, so any timestamp type would pass; millis is
+/// used here.
+const SPEC_TIMESTAMP: LogicalType = LogicalType::TimestampMillisUtc;
+
+fn branch_heat_fields() -> Vec<ColumnSpec> {
+    use LogicalType::{Boolean, UInt32, Utf8};
+    vec![
+        spec_column("branch", Utf8, false),
+        spec_column("is_default", Boolean, false),
+        spec_column("commits_1d", UInt32, false),
+        spec_column("commits_5d", UInt32, false),
+        spec_column("commits_15d", UInt32, false),
+        spec_column("commits_30d", UInt32, false),
+    ]
+}
+
+fn recent_pr_fields() -> Vec<ColumnSpec> {
+    use LogicalType::Utf8;
+    vec![
+        spec_column("title", Utf8, false),
+        spec_column("branch", Utf8, false),
+        spec_column("base", Utf8, false),
+        spec_column("state", Utf8, false),
+    ]
+}
+
+fn recent_issue_fields() -> Vec<ColumnSpec> {
+    use LogicalType::{UInt32, UInt64, Utf8};
+    vec![
+        spec_column("number", UInt64, false),
+        spec_column("title", Utf8, false),
+        spec_column("state", Utf8, false),
+        spec_column("status", Utf8, true),
+        spec_column("status_category", Utf8, true),
+        spec_column("labels", spec_list(Utf8), false),
+        spec_column("comments", UInt32, false),
+    ]
+}
+
+fn release_asset_fields() -> Vec<ColumnSpec> {
+    use LogicalType::{UInt32, UInt64, Utf8};
+    vec![
+        spec_column("name", Utf8, false),
+        spec_column("size", UInt64, false),
+        spec_column("content_type", Utf8, true),
+        spec_column("download_url", Utf8, true),
+        spec_column("download_count", UInt32, false),
+    ]
+}
+
+/// The known shape of the producer's `installers.json` (version 1).
+/// This does not change how `pipeline` splices the file in; it only
+/// lists the fields version 1 is known to have.
+/// `version` and `tag` can be null. Unix commands have `shell` fields
+/// and Windows commands have `powershell` fields, so those four fields
+/// are optional: a command may be missing the other family's fields.
+fn installers_json_fields() -> Vec<ColumnSpec> {
+    use LogicalType::{UInt32, Utf8};
+    vec![
+        spec_column("schema", UInt32, false),
+        spec_column("product", Utf8, false),
+        spec_column("variant", Utf8, false),
+        spec_column("version", Utf8, true),
+        spec_column("tag", Utf8, true),
+        spec_column(
+            "generator",
+            spec_table(vec![
+                spec_column("name", Utf8, false),
+                spec_column("version", Utf8, false),
+            ]),
+            false,
+        ),
+        spec_column("products", spec_list(Utf8), false),
+        spec_column(
+            "installers",
+            spec_list(spec_table(vec![
+                spec_column("file", Utf8, false),
+                spec_column("platforms", spec_list(Utf8), false),
+                spec_column("url", Utf8, false),
+                spec_column("latest_url", Utf8, false),
+            ])),
+            false,
+        ),
+        spec_column(
+            "commands",
+            spec_list(spec_table(vec![
+                spec_column("product", Utf8, false),
+                spec_column("family", Utf8, false),
+                spec_column("platforms", spec_list(Utf8), false),
+                spec_column("shell", Utf8, true),
+                spec_column("latest_shell", Utf8, true),
+                spec_column("powershell", Utf8, true),
+                spec_column("latest_powershell", Utf8, true),
+            ])),
+            false,
+        ),
+        spec_column("instructions", Utf8, false),
+        spec_column("checksums", Utf8, false),
+    ]
+}
+
+fn recent_release_fields() -> Vec<ColumnSpec> {
+    use LogicalType::{Boolean, UInt32, Utf8};
+    vec![
+        spec_column("tag_name", Utf8, false),
+        spec_column("name", Utf8, true),
+        spec_column("description", Utf8, true),
+        spec_column("published_at", SPEC_TIMESTAMP, true),
+        spec_column("is_draft", Boolean, true),
+        spec_column("is_prerelease", Boolean, true),
+        spec_column("url", Utf8, true),
+        spec_column(
+            "assets",
+            spec_list(spec_table(release_asset_fields())),
+            false,
+        ),
+        spec_column("assets_total", UInt32, false),
+        spec_column("upstream_release_notes", Utf8, true),
+        spec_column("install_md", Utf8, true),
+        spec_column(
+            "installers_json",
+            spec_table(installers_json_fields()),
+            true,
+        ),
+    ]
+}
+
+fn node_fields() -> Vec<ColumnSpec> {
+    use LogicalType::{Boolean, Float32, UInt32, UInt64, Utf8};
+    vec![
+        spec_column("id", Utf8, false),
+        spec_column("owner", Utf8, false),
+        spec_column("name", Utf8, false),
+        spec_column("fork", Boolean, false),
+        spec_column("private", Boolean, false),
+        spec_column("upstream", Utf8, true),
+        spec_column("ahead_by", UInt32, true),
+        spec_column("pushed_at", SPEC_TIMESTAMP, true),
+        spec_column("description", Utf8, true),
+        spec_column("topics", spec_list(Utf8), false),
+        spec_column("language", Utf8, true),
+        // Left out of the JSON when empty, so optional here.
+        spec_column("languages", spec_map(UInt64), true),
+        spec_column("language_search_urls", spec_map(Utf8), true),
+        spec_column("homepage", Utf8, true),
+        spec_column("stars", UInt32, false),
+        spec_column("forks_count", UInt32, false),
+        spec_column("open_issues", UInt32, false),
+        spec_column("license", Utf8, true),
+        // Left out of the JSON when false, so optional here.
+        spec_column("archived", Boolean, true),
+        spec_column("disabled", Boolean, true),
+        spec_column("size_kb", UInt32, false),
+        spec_column("has_readme", Boolean, true),
+        spec_column("has_llms_txt", Boolean, true),
+        spec_column("has_agents_md", Boolean, true),
+        spec_column("has_license_file", Boolean, true),
+        spec_column("commits_1d", UInt32, false),
+        spec_column("commits_5d", UInt32, false),
+        spec_column("commits_15d", UInt32, false),
+        spec_column("commits_30d", UInt32, false),
+        spec_column("issues_open_1d", UInt32, false),
+        spec_column("issues_open_5d", UInt32, false),
+        spec_column("issues_open_15d", UInt32, false),
+        spec_column("issues_open_30d", UInt32, false),
+        spec_column("issues_closed_1d", UInt32, false),
+        spec_column("issues_closed_5d", UInt32, false),
+        spec_column("issues_closed_15d", UInt32, false),
+        spec_column("issues_closed_30d", UInt32, false),
+        spec_column("issue_comments_1d", UInt32, false),
+        spec_column("issue_comments_5d", UInt32, false),
+        spec_column("issue_comments_15d", UInt32, false),
+        spec_column("issue_comments_30d", UInt32, false),
+        spec_column("issue_labels", spec_map(UInt32), false),
+        spec_column("issue_label_colors", spec_map(Utf8), false),
+        spec_column("issue_heat", Float32, true),
+        spec_column("commit_heat", Float32, true),
+        spec_column("focus", Float32, true),
+        spec_column("last_commit_at", SPEC_TIMESTAMP, true),
+        spec_column(
+            "branch_heat",
+            spec_list(spec_table(branch_heat_fields())),
+            false,
+        ),
+        spec_column(
+            "recent_prs",
+            spec_list(spec_table(recent_pr_fields())),
+            false,
+        ),
+        spec_column("releases_total", UInt32, false),
+        spec_column(
+            "recent_releases",
+            spec_list(spec_table(recent_release_fields())),
+            false,
+        ),
+        // Uses the `CiUsage` description above.
+        spec_column(
+            "ci_usage_30d",
+            spec_table(CiUsage::table_schema().columns),
+            false,
+        ),
+        spec_column(
+            "recent_issues",
+            spec_list(spec_table(recent_issue_fields())),
+            false,
+        ),
+        spec_column("has_default_binary", Boolean, false),
+        // `layer` is written as an array of strings.
+        spec_column("layer", spec_list(Utf8), false),
+        spec_column("visible", Boolean, false),
+        spec_column("visible_reason", Utf8, true),
+    ]
+}
+
+fn edge_fields() -> Vec<ColumnSpec> {
+    use LogicalType::Utf8;
+    vec![
+        spec_column("source", Utf8, false),
+        spec_column("target", Utf8, false),
+        // `kind` is written as a lowercase string.
+        spec_column("kind", Utf8, false),
+        spec_column("declaring_branches", spec_list(Utf8), false),
+        spec_column("recency", SPEC_TIMESTAMP, true),
+        spec_column("version", Utf8, true),
+    ]
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Graph {
     pub schema_version: u32,
     pub generated_at: DateTime<Utc>,
@@ -665,6 +956,54 @@ pub struct Graph {
 }
 
 impl Graph {
+    /// schema-seal description of the whole graph JSON document.
+    /// `nodes` and `edges` are lists of objects. The per-node maps
+    /// (`languages`, `issue_labels`, `issue_label_colors`,
+    /// `language_search_urls`, and `ci_usage_30d.minutes_by_label`) use
+    /// `Map`, because their keys are data (language names, labels), not
+    /// fixed fields. `installers_json` uses the known version-1 shape
+    /// from `installers_json_fields`.
+    ///
+    /// Enum fields (`layer`, `kind`, `velocity_scope`) are plain strings
+    /// in JSON, so they are described as strings here; validation does
+    /// not check that the string is a known enum value.
+    ///
+    /// Strict validation rejects new fields inside `installers_json`.
+    /// Open validation allows them, matching how `pipeline` splices
+    /// future producer fields through. If a caller validates a `Graph`
+    /// with `validate_struct`, a new or renamed field that shows up in
+    /// the JSON fails until this description is updated.
+    pub fn table_schema() -> TableSchema {
+        use LogicalType::{UInt32, Utf8};
+        TableSchema {
+            id: "portfolio-graph".to_string(),
+            version: SCHEMA_VERSION.to_string(),
+            description: Some(
+                "Visibility-flagged portfolio graph: nodes/edges JSON (schema v17).".to_string(),
+            ),
+            order_significant: false,
+            columns: vec![
+                spec_column("schema_version", UInt32, false),
+                spec_column("generated_at", SPEC_TIMESTAMP, false),
+                spec_column("velocity_scope", Utf8, false),
+                spec_column("velocity_owner", Utf8, true),
+                spec_column("nodes", spec_list(spec_table(node_fields())), false),
+                spec_column("edges", spec_list(spec_table(edge_fields())), false),
+            ],
+        }
+    }
+
+    /// Check this graph against the schema-seal description above.
+    /// `from_json` calls this on every read, and `render_json` calls it
+    /// on every write, so a graph that does not match the description
+    /// fails instead of being read or written.
+    pub fn validate_seal(&self) -> anyhow::Result<()> {
+        let spec = Self::table_schema();
+        let validator = schema_seal::Validator::strict(&spec)?;
+        validator.validate_struct(self)?;
+        Ok(())
+    }
+
     /// Parse JSON metrics back into a `Graph` (downstream crates use this;
     /// same shape `render_json` emits). Older schemas load: every field
     /// added since carries `#[serde(default)]`, so missing keys fill in
@@ -687,6 +1026,7 @@ impl Graph {
         {
             populate_language_search_urls(&mut g.nodes);
         }
+        g.validate_seal()?;
         Ok(g)
     }
 

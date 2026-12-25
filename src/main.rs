@@ -13,7 +13,7 @@ enum Format {
     /// Developer Focus ranking from collected JSON: commit heat vs own baseline
     /// minus idle months. Offline — reads a file, no API calls.
     Focus,
-    /// JSON Schema for the graph contract, derived from the Rust types.
+    /// schema-seal description of the graph contract.
     /// Static — no selector, no API, no graph data.
     Schema,
     /// CI-only merge: read a stored graph, collect Actions usage per
@@ -49,14 +49,14 @@ struct Cli {
     input: Option<PathBuf>,
 
     /// Output format: json (default) | dump (full debug) | dot (dev
-    /// eyeballing) | focus (offline ranking) | schema (JSON Schema, no
-    /// selector needed) | ci (live CI-only merge into a stored graph).
+    /// eyeballing) | focus (offline ranking) | schema (schema-seal
+    /// description, no selector needed) | ci (live CI-only merge).
     #[arg(long, value_enum, default_value = "json")]
     format: Format,
 
     /// Write to file instead of stdout.
     /// Default per lane (`paths::*`): json -> graph_json,
-    /// schema -> schema_json; dump/dot/focus default to stdout.
+    /// schema -> seal_schema_json; dump/dot/focus default to stdout.
     /// Explicit `--output` beats the default; `--stdout` beats both.
     #[arg(long)]
     output: Option<PathBuf>,
@@ -92,14 +92,14 @@ struct Cli {
 async fn main() -> Result<()> {
     let cli = Cli::parse();
 
-    // `--format schema` short-circuits: it is derived from the Rust types
-    // alone, so it takes no selector, no token, and no graph data — and it
-    // is byte-identical to the copy the drift test guards (see
-    // json/portfolio-graph-schema.json).
+    // `--format schema` short-circuits: the description comes from
+    // `Graph::table_schema()` alone, so it takes no selector, no
+    // token, and no graph data — and it is byte-identical to the
+    // copy the drift test guards (schemas/portfolio-graph.v<version>.json).
     if cli.format == Format::Schema {
-        let schema = paths::schema_json();
+        let schema = paths::seal_schema_json();
         return write_out(
-            &output::render_schema(),
+            &output::render_seal_schema(),
             cli.output.as_deref(),
             Some(schema.as_str()),
             cli.stdout,
@@ -191,9 +191,9 @@ async fn main() -> Result<()> {
         // Handled by the early return above; stated as a real branch rather
         // than `unreachable!()` so the lane stays correct if that moves.
         Format::Schema => {
-            let schema = paths::schema_json();
+            let schema = paths::seal_schema_json();
             return write_out(
-                &output::render_schema(),
+                &output::render_seal_schema(),
                 cli.output.as_deref(),
                 Some(schema.as_str()),
                 cli.stdout,
@@ -202,22 +202,23 @@ async fn main() -> Result<()> {
     };
     // json is the collected artifact: default file, stdout only on request.
     // Dump/dot/focus are eyeballing lanes: stdout unless --output says file.
-    // The schema rides with json: one ingest refreshes both data copies,
-    // so the data tree never holds a stale contract. Explicit --output or
-    // --stdout means "exactly what I asked" — no side effects.
+    // The seal schema rides with json: one ingest refreshes both data
+    // copies, so the data tree never holds a stale contract. Explicit
+    // --output or --stdout means "exactly what I asked" — no side effects.
     let graph_path = paths::graph_json();
-    let schema_path = paths::schema_json();
+    let schema_path = paths::seal_schema_json();
     let default = match cli.format {
         Format::Json | Format::Ci => Some(graph_path.as_str()),
         Format::Dump | Format::Dot | Format::Focus => None,
         Format::Schema => Some(schema_path.as_str()),
     };
     if matches!(cli.format, Format::Json | Format::Ci) && !cli.stdout && cli.output.is_none() {
+        let seal_path = paths::seal_schema_json();
         output::write_file(
-            std::path::Path::new(schema_path.as_str()),
-            &output::render_schema(),
+            std::path::Path::new(seal_path.as_str()),
+            &output::render_seal_schema(),
         )?;
-        eprintln!("schema: refreshed {schema_path}");
+        eprintln!("seal schema: refreshed {seal_path}");
     }
     write_out(&text, cli.output.as_deref(), default, cli.stdout)
 }
