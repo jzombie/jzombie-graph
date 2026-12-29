@@ -1,6 +1,6 @@
 {
   "schema_version": 18,
-  "generated_at": "2026-12-28T04:34:55.982416169Z",
+  "generated_at": "2026-12-29T04:40:50.587176425Z",
   "velocity_scope": "all",
   "velocity_owner": "jzombie",
   "nodes": [
@@ -38,7 +38,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -88.1,
+      "focus": -88.13333,
       "branch_heat": [
         {
           "branch": "master",
@@ -111,7 +111,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -46.0,
+      "focus": -46.033333,
       "branch_heat": [
         {
           "branch": "main",
@@ -181,7 +181,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -110.7,
+      "focus": -110.73333,
       "last_commit_at": "2017-11-23T21:23:51Z",
       "branch_heat": [
         {
@@ -262,7 +262,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -49.266666,
+      "focus": -49.3,
       "branch_heat": [
         {
           "branch": "master",
@@ -335,7 +335,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -68.0,
+      "focus": -68.03333,
       "last_commit_at": "2021-05-28T00:44:18Z",
       "branch_heat": [
         {
@@ -459,7 +459,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -65.26667,
+      "focus": -65.3,
       "last_commit_at": "2021-08-17T23:44:16Z",
       "branch_heat": [
         {
@@ -610,7 +610,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -6.0333333,
+      "focus": -6.0666666,
       "branch_heat": [
         {
           "branch": "main",
@@ -680,7 +680,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -7.3333335,
+      "focus": -7.366667,
       "branch_heat": [
         {
           "branch": "main",
@@ -759,7 +759,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -59.333332,
+      "focus": -59.366665,
       "branch_heat": [
         {
           "branch": "dependabot/npm_and_yarn/ajv-6.12.6",
@@ -874,7 +874,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -14.9,
+      "focus": -14.933333,
       "last_commit_at": "2025-10-07T01:07:53Z",
       "branch_heat": [
         {
@@ -1001,7 +1001,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -58.9,
+      "focus": -58.933334,
       "branch_heat": [
         {
           "branch": "BrianMouncer-CG-fix",
@@ -1614,7 +1614,7 @@
         "bug": "d73a4a",
         "enhancement": "a2eeef"
       },
-      "focus": -1.5666667,
+      "focus": -1.6,
       "last_commit_at": "2026-11-11T01:48:58Z",
       "branch_heat": [
         {
@@ -1725,7 +1725,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -29.433332,
+      "focus": -29.466667,
       "last_commit_at": "2024-07-28T02:34:31Z",
       "branch_heat": [
         {
@@ -1798,7 +1798,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -36.233334,
+      "focus": -36.266666,
       "last_commit_at": "2024-01-05T22:08:10Z",
       "branch_heat": [
         {
@@ -1850,7 +1850,7 @@
       "size_kb": 951,
       "has_readme": true,
       "commits_1d": 0,
-      "commits_5d": 1,
+      "commits_5d": 0,
       "commits_15d": 2,
       "commits_30d": 2,
       "issues_open_1d": 0,
@@ -1871,15 +1871,15 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "commit_heat": 1.6666666,
-      "focus": 1.5333333,
+      "commit_heat": 0.6666667,
+      "focus": 0.5,
       "last_commit_at": "2026-12-23T15:02:59Z",
       "branch_heat": [
         {
           "branch": "workflow-permission-fix",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 1,
+          "commits_5d": 0,
           "commits_15d": 2,
           "commits_30d": 2
         },
@@ -2158,7 +2158,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -8.566667,
+      "focus": -8.6,
       "last_commit_at": "2026-04-14T14:42:45Z",
       "branch_heat": [
         {
@@ -2238,7 +2238,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -29.5,
+      "focus": -29.533333,
       "last_commit_at": "2024-07-26T02:17:55Z",
       "branch_heat": [
         {
@@ -2308,7 +2308,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -36.4,
+      "focus": -36.433334,
       "last_commit_at": "2024-01-01T01:13:12Z",
       "branch_heat": [
         {
@@ -2398,7 +2398,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -29.733334,
+      "focus": -29.766666,
       "last_commit_at": "2024-07-19T01:31:34Z",
       "branch_heat": [
         {
@@ -2513,7 +2513,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -37.433334,
+      "focus": -37.466667,
       "branch_heat": [
         {
           "branch": "main",
@@ -2580,7 +2580,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -84.26667,
+      "focus": -84.3,
       "last_commit_at": "2020-01-26T01:21:27Z",
       "branch_heat": [
         {
@@ -2616,7 +2616,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-27T05:21:03Z",
+      "pushed_at": "2026-12-28T05:22:37Z",
       "topics": [],
       "language": "Go Template",
       "languages": {
@@ -2628,7 +2628,7 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 2,
-      "size_kb": 546,
+      "size_kb": 560,
       "has_readme": true,
       "commits_1d": 0,
       "commits_5d": 0,
@@ -2648,7 +2648,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -1.1,
+      "focus": -1.1333333,
       "last_commit_at": "2026-11-24T16:52:28Z",
       "branch_heat": [
         {
@@ -2682,7 +2682,7 @@
         "runs_sampled": 10,
         "jobs": 10,
         "minutes_by_label": {
-          "ubuntu-latest": 4.3
+          "ubuntu-latest": 3.8
         }
       },
       "recent_issues": [
@@ -2716,7 +2716,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-27T04:31:28Z",
+      "pushed_at": "2026-12-28T08:46:16Z",
       "description": "Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.",
       "topics": [
         "automation",
@@ -2741,13 +2741,13 @@
       },
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 4,
+      "open_issues": 5,
       "license": "Apache-2.0",
-      "size_kb": 2737,
+      "size_kb": 2789,
       "has_readme": true,
       "has_license_file": true,
       "commits_1d": 0,
-      "commits_5d": 2,
+      "commits_5d": 1,
       "commits_15d": 2,
       "commits_30d": 10,
       "issues_open_1d": 0,
@@ -2768,20 +2768,34 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "commit_heat": 0.5333333,
-      "focus": 0.46666664,
+      "commit_heat": 0.33333334,
+      "focus": 0.23333335,
       "last_commit_at": "2026-12-25T22:20:40Z",
       "branch_heat": [
+        {
+          "branch": "dependabot/cargo/indoc-2.0.9",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 1,
+          "commits_15d": 2,
+          "commits_30d": 10
+        },
         {
           "branch": "main",
           "is_default": true,
           "commits_1d": 0,
-          "commits_5d": 2,
+          "commits_5d": 1,
           "commits_15d": 2,
           "commits_30d": 10
         }
       ],
       "recent_prs": [
+        {
+          "title": "Bump indoc from 2.0.8 to 2.0.9",
+          "branch": "dependabot/cargo/indoc-2.0.9",
+          "base": "main",
+          "state": "OPEN"
+        },
         {
           "title": "Migrate validation to schema-seal, add release description sections",
           "branch": "schema-seal",
@@ -2895,21 +2909,15 @@
           "branch": "dependabot/cargo/oxdock-0.49.0-alpha",
           "base": "bump-deps",
           "state": "CLOSED"
-        },
-        {
-          "title": "Add granular status and status category to graph data",
-          "branch": "backlog",
-          "base": "main",
-          "state": "MERGED"
         }
       ],
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 17,
+        "jobs": 16,
         "minutes_by_label": {
-          "ubuntu-latest": 69.7
+          "ubuntu-latest": 60.3
         }
       },
       "recent_issues": [
@@ -3001,7 +3009,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -50.366665,
+      "focus": -50.4,
       "last_commit_at": "2022-11-07T13:59:29Z",
       "branch_heat": [
         {
@@ -3070,7 +3078,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -104.63333,
+      "focus": -104.666664,
       "branch_heat": [
         {
           "branch": "master",
@@ -3105,7 +3113,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-27T20:17:00Z",
+      "pushed_at": "2026-12-28T07:28:43Z",
       "description": "Extract-and-run QEMU + wimlib (WHPX/KVM/HVF, no installer, headless-ready) plus virtio-win drivers.",
       "topics": [
         "emulation",
@@ -3135,8 +3143,8 @@
       "open_issues": 2,
       "size_kb": 430,
       "has_readme": true,
-      "commits_1d": 3,
-      "commits_5d": 14,
+      "commits_1d": 0,
+      "commits_5d": 12,
       "commits_15d": 14,
       "commits_30d": 18,
       "issues_open_1d": 0,
@@ -3156,14 +3164,14 @@
         "enhancement": "a2eeef"
       },
       "issue_heat": 2.6666667,
-      "commit_heat": 3.7407405,
-      "focus": 3.2037036,
+      "commit_heat": 1.8518518,
+      "focus": 2.225926,
       "last_commit_at": "2026-12-27T20:16:58Z",
       "branch_heat": [
         {
           "branch": "14-build-github-release-resolver-crate-with-lab-qemu-resolver-profile-and-cli",
           "is_default": false,
-          "commits_1d": 3,
+          "commits_1d": 0,
           "commits_5d": 12,
           "commits_15d": 12,
           "commits_30d": 16
@@ -3172,7 +3180,7 @@
           "branch": "oxdock-codebook",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 2,
+          "commits_5d": 0,
           "commits_15d": 2,
           "commits_30d": 6
         },
@@ -3253,8 +3261,56 @@
           "state": "MERGED"
         }
       ],
-      "releases_total": 34,
+      "releases_total": 35,
       "recent_releases": [
+        {
+          "tag_name": "drivers-20261228",
+          "name": "virtio-win driver pack (drivers-20261228)",
+          "description": "Verified mirror of the virtio-win driver ISO (`virtio-win.iso` + `virtio-win.iso.sha256` + `SOURCES.txt`) rsynced from fedorapeople `stable-virtio`.\nFor headless Windows installs: attach as a second cdrom alongside the installer ISO and your `Autounattend.xml` drive.\nDrop-in replacement for fetching from upstream at install time.\n\n---\n\n## Upstream virtio-win driver release notes\n\nStable virtio-win 0.1.302 (upstream build b302 / mm322).\n\nSource: https://github.com/virtio-win/kvm-guest-drivers-windows/releases/tag/mm322\n\n### What's Changed\n* stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601\n* RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605\n* Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n* Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610\n\n### New Contributors\n* `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n\nUntested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip\n\n**Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-windows/compare/mm321...mm322\n",
+          "description_sections": [
+            {
+              "body": "Verified mirror of the virtio-win driver ISO (`virtio-win.iso` + `virtio-win.iso.sha256` + `SOURCES.txt`) rsynced from fedorapeople `stable-virtio`.\nFor headless Windows installs: attach as a second cdrom alongside the installer ISO and your `Autounattend.xml` drive.\nDrop-in replacement for fetching from upstream at install time.\n\n---"
+            },
+            {
+              "heading": "Upstream virtio-win driver release notes",
+              "body": "Stable virtio-win 0.1.302 (upstream build b302 / mm322).\n\nSource: https://github.com/virtio-win/kvm-guest-drivers-windows/releases/tag/mm322\n\n### What's Changed\n* stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601\n* RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605\n* Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n* Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610\n\n### New Contributors\n* `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n\nUntested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip\n\n**Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-windows/compare/mm321...mm322"
+            }
+          ],
+          "published_at": "2026-12-28T07:28:43Z",
+          "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228",
+          "assets": [
+            {
+              "name": "upstream-release-notes.md",
+              "size": 1229,
+              "content_type": "text/markdown",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261228/upstream-release-notes.md",
+              "download_count": 0
+            },
+            {
+              "name": "SOURCES.txt",
+              "size": 376,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261228/SOURCES.txt",
+              "download_count": 1
+            },
+            {
+              "name": "virtio-win.iso.sha256",
+              "size": 81,
+              "content_type": "application/octet-stream",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261228/virtio-win.iso.sha256",
+              "download_count": 0
+            },
+            {
+              "name": "virtio-win.iso",
+              "size": 877373440,
+              "content_type": "application/x-iso9660-image",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261228/virtio-win.iso",
+              "download_count": 1
+            }
+          ],
+          "assets_total": 4,
+          "upstream_release_notes": "## What's Changed\n* stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601\n* RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605\n* Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n* Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610\n\n## New Contributors\n* `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n\nUntested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip\n\n**Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-windows/compare/mm321...mm322\n"
+        },
         {
           "tag_name": "drivers-20261221",
           "name": "virtio-win driver pack (drivers-20261221)",
@@ -3276,21 +3332,21 @@
               "size": 1229,
               "content_type": "text/markdown",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261221/upstream-release-notes.md",
-              "download_count": 12
+              "download_count": 13
             },
             {
               "name": "virtio-win.iso",
               "size": 877373440,
               "content_type": "application/x-iso9660-image",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261221/virtio-win.iso",
-              "download_count": 26
+              "download_count": 28
             },
             {
               "name": "virtio-win.iso.sha256",
               "size": 81,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261221/virtio-win.iso.sha256",
-              "download_count": 13
+              "download_count": 15
             },
             {
               "name": "SOURCES.txt",
@@ -3338,7 +3394,7 @@
               "size": 1229,
               "content_type": "text/markdown",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261214/upstream-release-notes.md",
-              "download_count": 20
+              "download_count": 21
             },
             {
               "name": "virtio-win.iso.sha256",
@@ -3348,8 +3404,7 @@
               "download_count": 6
             }
           ],
-          "assets_total": 4,
-          "upstream_release_notes": "## What's Changed\n* stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601\n* RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605\n* Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n* Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610\n\n## New Contributors\n* `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n\nUntested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip\n\n**Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-windows/compare/mm321...mm322\n"
+          "assets_total": 4
         },
         {
           "tag_name": "qemu-v11.1.4-77",
@@ -3384,7 +3439,7 @@
               "size": 1106,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/SHA256SUMS.txt",
-              "download_count": 226
+              "download_count": 239
             },
             {
               "name": "BUILD-INFO-linux-x64.txt",
@@ -3398,7 +3453,7 @@
               "size": 404,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/BUILD-INFO-win-x64-ucrt64.txt",
-              "download_count": 69
+              "download_count": 76
             },
             {
               "name": "upstream-release-notes.md",
@@ -3440,14 +3495,14 @@
               "size": 173874779,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/qemu-portable-win-x64-UCRT64-11.1.4.zip",
-              "download_count": 2830
+              "download_count": 3081
             },
             {
               "name": "qemu-portable-macos-arm64-11.1.4.tar.gz",
               "size": 35443989,
               "content_type": "application/gzip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/qemu-portable-macos-arm64-11.1.4.tar.gz",
-              "download_count": 177
+              "download_count": 179
             },
             {
               "name": "BUILD-INFO-macos-arm64.txt",
@@ -3494,7 +3549,7 @@
               "size": 3182432,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-62/wimlib-portable-win-x64-UCRT64-1.14.5.zip",
-              "download_count": 31
+              "download_count": 36
             },
             {
               "name": "wimlib-portable-linux-x86_64-1.14.5.tar.xz",
@@ -3515,7 +3570,7 @@
               "size": 1736529,
               "content_type": "application/gzip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-62/wimlib-portable-macos-arm64-1.14.5.tar.gz",
-              "download_count": 11
+              "download_count": 12
             },
             {
               "name": "wimlib-portable-linux-aarch64-1.14.5.tar.xz",
@@ -3658,7 +3713,7 @@
               "size": 173874770,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-75/qemu-portable-win-x64-UCRT64-11.1.4.zip",
-              "download_count": 165
+              "download_count": 178
             }
           ],
           "assets_total": 11
@@ -3809,14 +3864,14 @@
               "size": 1014,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/SHA256SUMS.txt",
-              "download_count": 118
+              "download_count": 122
             },
             {
               "name": "BUILD-INFO-win-x64-ucrt64.txt",
               "size": 404,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/BUILD-INFO-win-x64-ucrt64.txt",
-              "download_count": 24
+              "download_count": 26
             },
             {
               "name": "BUILD-INFO-linux-x64.txt",
@@ -3837,7 +3892,7 @@
               "size": 66164072,
               "content_type": "application/x-xz",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-linux-x86_64-11.1.4.tar.xz",
-              "download_count": 24
+              "download_count": 25
             },
             {
               "name": "qemu-portable-win-arm64-CLANGARM64-11.1.4.zip",
@@ -3858,7 +3913,7 @@
               "size": 173874771,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-win-x64-UCRT64-11.1.4.zip",
-              "download_count": 1170
+              "download_count": 1188
             },
             {
               "name": "BUILD-INFO-linux-arm64.txt",
@@ -3912,110 +3967,18 @@
             }
           ],
           "assets_total": 3
-        },
-        {
-          "tag_name": "qemu-v11.1.3-70",
-          "name": "QEMU 11.1.3 portable rebuild 70 (native)",
-          "description": "Pin MSYS2 mingw-w64 to 13.x for Windows ARM64 QEMU build (#11)\n\nPin the CRT and headers to the last 13.x release on the clangarm64 leg to restore the `__mingw_setjmp` symbol dropped in 14.x, fixing the TCG setjmp/longjmp build failure.\n\n---\nPortable zero-install QEMU 11.1.3 (native targets).\n\n- Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing.\n- Both (`targets=both`): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation).\n- Full (`targets=all`): all softmmu emulators (FreeBSD/other arches).\n- Accel: KVM (Linux) / HVF (macOS) / WHPX (Windows) + TCG fallback. Headless via `-display none -nographic`.\n- Layout: extract and run: Linux/macOS `./qemu-portable/bin/qemu-system-<arch> --version` (x86_64 on Intel, aarch64 on ARM); Windows `qemu-system-x86_64.exe` (x64) or `qemu-system-aarch64.exe` (ARM64) from the extracted folder root (exes sit at the top level, no `bin/`). No installer/admin needed.\n- Linux built on a digest-pinned container (glibc 2.35 floor; see BUILD-INFO-*.txt for the exact image digest and toolchain); macOS adhoc-signed for local HVF (`xattr -d com.apple.quarantine` may be needed after download); Windows is SDL-only (no GTK assets), exes + DLLs at the zip root.\n- Each archive is accompanied by a `BUILD-INFO-<platform>.txt` provenance record (commit, runner image, compiler, container digest).",
-          "description_sections": [
-            {
-              "body": "Pin MSYS2 mingw-w64 to 13.x for Windows ARM64 QEMU build (#11)\n\nPin the CRT and headers to the last 13.x release on the clangarm64 leg to restore the `__mingw_setjmp` symbol dropped in 14.x, fixing the TCG setjmp/longjmp build failure.\n\n---\nPortable zero-install QEMU 11.1.3 (native targets).\n\n- Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing.\n- Both (`targets=both`): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation).\n- Full (`targets=all`): all softmmu emulators (FreeBSD/other arches).\n- Accel: KVM (Linux) / HVF (macOS) / WHPX (Windows) + TCG fallback. Headless via `-display none -nographic`.\n- Layout: extract and run: Linux/macOS `./qemu-portable/bin/qemu-system-<arch> --version` (x86_64 on Intel, aarch64 on ARM); Windows `qemu-system-x86_64.exe` (x64) or `qemu-system-aarch64.exe` (ARM64) from the extracted folder root (exes sit at the top level, no `bin/`). No installer/admin needed.\n- Linux built on a digest-pinned container (glibc 2.35 floor; see BUILD-INFO-*.txt for the exact image digest and toolchain); macOS adhoc-signed for local HVF (`xattr -d com.apple.quarantine` may be needed after download); Windows is SDL-only (no GTK assets), exes + DLLs at the zip root.\n- Each archive is accompanied by a `BUILD-INFO-<platform>.txt` provenance record (commit, runner image, compiler, container digest)."
-            }
-          ],
-          "published_at": "2026-11-30T20:58:36Z",
-          "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.3-70",
-          "assets": [
-            {
-              "name": "BUILD-INFO-win-arm64-clangarm64.txt",
-              "size": 475,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/BUILD-INFO-win-arm64-clangarm64.txt",
-              "download_count": 2
-            },
-            {
-              "name": "BUILD-INFO-macos-arm64.txt",
-              "size": 398,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/BUILD-INFO-macos-arm64.txt",
-              "download_count": 12
-            },
-            {
-              "name": "BUILD-INFO-win-x64-ucrt64.txt",
-              "size": 404,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/BUILD-INFO-win-x64-ucrt64.txt",
-              "download_count": 23
-            },
-            {
-              "name": "BUILD-INFO-linux-arm64.txt",
-              "size": 421,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/BUILD-INFO-linux-arm64.txt",
-              "download_count": 5
-            },
-            {
-              "name": "qemu-portable-win-arm64-CLANGARM64-11.1.3.zip",
-              "size": 221205609,
-              "content_type": "application/zip",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-win-arm64-CLANGARM64-11.1.3.zip",
-              "download_count": 8
-            },
-            {
-              "name": "qemu-portable-win-x64-UCRT64-11.1.3.zip",
-              "size": 173766045,
-              "content_type": "application/zip",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-win-x64-UCRT64-11.1.3.zip",
-              "download_count": 1060
-            },
-            {
-              "name": "SHA256SUMS.txt",
-              "size": 1014,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/SHA256SUMS.txt",
-              "download_count": 67
-            },
-            {
-              "name": "BUILD-INFO-linux-x64.txt",
-              "size": 418,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/BUILD-INFO-linux-x64.txt",
-              "download_count": 8
-            },
-            {
-              "name": "qemu-portable-macos-arm64-11.1.3.tar.gz",
-              "size": 35436303,
-              "content_type": "application/gzip",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-macos-arm64-11.1.3.tar.gz",
-              "download_count": 45
-            },
-            {
-              "name": "qemu-portable-linux-aarch64-11.1.3.tar.xz",
-              "size": 71874940,
-              "content_type": "application/x-xz",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-linux-aarch64-11.1.3.tar.xz",
-              "download_count": 5
-            },
-            {
-              "name": "qemu-portable-linux-x86_64-11.1.3.tar.xz",
-              "size": 66647632,
-              "content_type": "application/x-xz",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.3-70/qemu-portable-linux-x86_64-11.1.3.tar.xz",
-              "download_count": 39
-            }
-          ],
-          "assets_total": 11
         }
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
         "jobs": 50,
         "minutes_by_label": {
-          "macos-15": 51.5,
-          "ubuntu-24.04": 36.7,
-          "ubuntu-24.04-arm": 38.9,
-          "ubuntu-latest": 9.7,
-          "windows-11-arm": 338.0,
-          "windows-latest": 166.1
+          "macos-15": 34.6,
+          "ubuntu-24.04": 13.7,
+          "ubuntu-24.04-arm": 11.5,
+          "ubuntu-latest": 8.8,
+          "windows-11-arm": 244.6,
+          "windows-latest": 127.7
         }
       },
       "recent_issues": [
@@ -4085,7 +4048,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -4.366667,
+      "focus": -4.4,
       "last_commit_at": "2026-08-18T21:23:41Z",
       "branch_heat": [
         {
@@ -4167,7 +4130,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -11.8,
+      "focus": -11.833333,
       "branch_heat": [
         {
           "branch": "master",
@@ -4240,7 +4203,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -64.13333,
+      "focus": -64.166664,
       "branch_heat": [
         {
           "branch": "master",
@@ -4317,7 +4280,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -48.233334,
+      "focus": -48.266666,
       "branch_heat": [
         {
           "branch": "master",
@@ -4387,7 +4350,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -70.13333,
+      "focus": -70.166664,
       "last_commit_at": "2021-03-24T15:14:57Z",
       "branch_heat": [
         {
@@ -4472,7 +4435,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -65.066666,
+      "focus": -65.1,
       "last_commit_at": "2021-08-23T18:49:32Z",
       "branch_heat": [
         {
@@ -4589,7 +4552,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -35.2,
+      "focus": -35.233334,
       "branch_heat": [
         {
           "branch": "main",
@@ -4660,7 +4623,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -35.233334,
+      "focus": -35.266666,
       "branch_heat": [
         {
           "branch": "master",
@@ -4746,7 +4709,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -22.8,
+      "focus": -22.833334,
       "last_commit_at": "2025-02-11T20:40:53Z",
       "branch_heat": [
         {
@@ -4964,7 +4927,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -51.366665,
+      "focus": -51.4,
       "branch_heat": [
         {
           "branch": "master",
@@ -5039,7 +5002,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -53.166668,
+      "focus": -53.2,
       "branch_heat": [
         {
           "branch": "master",
@@ -5122,7 +5085,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -33.2,
+      "focus": -33.233334,
       "last_commit_at": "2024-04-05T19:10:06Z",
       "branch_heat": [
         {
@@ -5281,7 +5244,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -29.733334,
+      "focus": -29.766666,
       "branch_heat": [
         {
           "branch": "master",
@@ -5355,7 +5318,7 @@
         "Discovery": "256704",
         "enhancement": "a2eeef"
       },
-      "focus": -58.866665,
+      "focus": -58.9,
       "last_commit_at": "2022-02-25T17:17:58Z",
       "branch_heat": [
         {
@@ -5446,7 +5409,7 @@
       "issue_labels": {},
       "issue_label_colors": {},
       "commit_heat": 0.0,
-      "focus": -0.73333335,
+      "focus": -0.76666665,
       "last_commit_at": "2026-12-06T03:46:44Z",
       "branch_heat": [
         {
@@ -5539,7 +5502,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.133333,
+      "focus": -22.166666,
       "last_commit_at": "2025-03-03T19:38:33Z",
       "branch_heat": [
         {
@@ -5634,7 +5597,7 @@
         "bug": "d73a4a",
         "enhancement": "a2eeef"
       },
-      "focus": -1.1333333,
+      "focus": -1.1666666,
       "last_commit_at": "2026-11-23T20:20:08Z",
       "branch_heat": [
         {
@@ -5997,7 +5960,7 @@
         "bug": "d73a4a",
         "enhancement": "a2eeef"
       },
-      "focus": -2.6666667,
+      "focus": -2.7,
       "last_commit_at": "2026-10-08T05:58:24Z",
       "branch_heat": [
         {
@@ -6110,10 +6073,10 @@
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
-        "runs_sampled": 6,
-        "jobs": 8,
+        "runs_sampled": 7,
+        "jobs": 9,
         "minutes_by_label": {
-          "ubuntu-latest": 9.2
+          "ubuntu-latest": 9.6
         }
       },
       "recent_issues": [
@@ -6205,7 +6168,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.566668,
+      "focus": -22.6,
       "last_commit_at": "2025-02-19T04:19:11Z",
       "branch_heat": [
         {
@@ -6328,15 +6291,15 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-28T04:16:55Z",
+      "pushed_at": "2026-12-29T04:15:37Z",
       "description": "(Early-stage development; not working in CI)",
       "topics": [],
       "language": "Rust",
       "languages": {
-        "Dockerfile": 974,
+        "Dockerfile": 3937,
         "Go Template": 14677,
         "HTML": 221,
-        "Rust": 158787
+        "Rust": 270399
       },
       "language_search_urls": {
         "Dockerfile": "https://github.com/search?q=user%3Ajzombie+language%3ADockerfile&type=repositories",
@@ -6346,19 +6309,20 @@
       },
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 3,
+      "open_issues": 2,
       "license": "Apache-2.0",
-      "size_kb": 985,
+      "size_kb": 854,
       "has_readme": true,
+      "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 53,
-      "commits_5d": 110,
-      "commits_15d": 110,
-      "commits_30d": 110,
-      "issues_open_1d": 0,
-      "issues_open_5d": 0,
-      "issues_open_15d": 0,
-      "issues_open_30d": 0,
+      "commits_1d": 6,
+      "commits_5d": 97,
+      "commits_15d": 97,
+      "commits_30d": 97,
+      "issues_open_1d": 1,
+      "issues_open_5d": 1,
+      "issues_open_15d": 1,
+      "issues_open_30d": 1,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 0,
@@ -6367,63 +6331,69 @@
       "issue_comments_5d": 0,
       "issue_comments_15d": 0,
       "issue_comments_30d": 0,
-      "issue_labels": {},
-      "issue_label_colors": {},
-      "commit_heat": 7.484848,
-      "focus": 7.484848,
-      "last_commit_at": "2026-12-28T04:16:53Z",
+      "issue_labels": {
+        "enhancement": 1
+      },
+      "issue_label_colors": {
+        "enhancement": "a2eeef"
+      },
+      "commit_heat": 3.2852232,
+      "focus": 3.2852232,
+      "last_commit_at": "2026-12-29T04:15:34Z",
       "branch_heat": [
         {
-          "branch": "configurable-ports",
+          "branch": "v0.2.0-alpha",
           "is_default": false,
-          "commits_1d": 51,
-          "commits_5d": 100,
-          "commits_15d": 100,
-          "commits_30d": 100
-        },
-        {
-          "branch": "dev-container",
-          "is_default": false,
-          "commits_1d": 53,
-          "commits_5d": 100,
-          "commits_15d": 100,
-          "commits_30d": 100
-        },
-        {
-          "branch": "python-download",
-          "is_default": false,
-          "commits_1d": 49,
-          "commits_5d": 100,
-          "commits_15d": 100,
-          "commits_30d": 100
+          "commits_1d": 6,
+          "commits_5d": 97,
+          "commits_15d": 97,
+          "commits_30d": 97
         },
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 34,
-          "commits_5d": 91,
-          "commits_15d": 91,
-          "commits_30d": 91
+          "commits_1d": 4,
+          "commits_5d": 95,
+          "commits_15d": 95,
+          "commits_30d": 95
         }
       ],
       "recent_prs": [
         {
-          "title": "Rename container directories to `embedded-app`",
-          "branch": "dev-container",
-          "base": "configurable-ports",
+          "title": "v0.2.0-alpha",
+          "branch": "v0.2.0-alpha",
+          "base": "main",
           "state": "OPEN"
         },
         {
-          "title": "Add runner endpoint mapping interface and CLI arguments",
+          "title": "Update release workflow and workspace release config for oxdock update",
+          "branch": "ci-pipeline",
+          "base": "main",
+          "state": "MERGED"
+        },
+        {
+          "title": "Draft product description and documentation",
+          "branch": "description",
+          "base": "main",
+          "state": "MERGED"
+        },
+        {
+          "title": "feat: Docker-style -p ports and user-configurable Python",
           "branch": "configurable-ports",
-          "base": "python-download",
-          "state": "OPEN"
+          "base": "main",
+          "state": "MERGED"
+        },
+        {
+          "title": "Rename container directories to `embedded-app`",
+          "branch": "dev-container",
+          "base": "configurable-ports",
+          "state": "MERGED"
         },
         {
           "title": "feat: User-supplied Python version",
           "branch": "python-download",
           "base": "main",
-          "state": "OPEN"
+          "state": "MERGED"
         },
         {
           "title": "Ci tests",
@@ -6436,17 +6406,28 @@
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 142,
+        "jobs": 147,
         "minutes_by_label": {
-          "macos-latest": 43.0,
-          "ubuntu-26.04-arm": 19.0,
-          "ubuntu-latest": 206.7,
-          "unlabeled": 0.0,
-          "windows-11-arm": 35.8,
-          "windows-latest": 67.1
+          "macos-latest": 28.5,
+          "ubuntu-26.04-arm": 9.2,
+          "ubuntu-latest": 222.6,
+          "windows-11-arm": 16.9,
+          "windows-latest": 50.3
         }
       },
-      "recent_issues": [],
+      "recent_issues": [
+        {
+          "number": 6,
+          "title": "Centralize CLI arg passing",
+          "state": "OPEN",
+          "status": "Backlog",
+          "status_category": "backlog",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        }
+      ],
       "has_default_binary": true,
       "layer": [
         "application"
@@ -6497,7 +6478,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.433332,
+      "focus": -22.466667,
       "last_commit_at": "2025-02-23T03:58:04Z",
       "branch_heat": [
         {
@@ -6606,7 +6587,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.966667,
+      "focus": -23.0,
       "last_commit_at": "2025-02-06T22:31:47Z",
       "branch_heat": [
         {
@@ -6705,7 +6686,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -2.0,
+      "focus": -2.0333333,
       "last_commit_at": "2026-10-28T16:04:08Z",
       "branch_heat": [
         {
@@ -6871,7 +6852,7 @@
         "question": "d876e3",
         "rust": "000000"
       },
-      "focus": -12.666667,
+      "focus": -12.7,
       "last_commit_at": "2025-12-12T19:19:30Z",
       "branch_heat": [
         {
@@ -7226,7 +7207,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-22T22:43:52Z",
+      "pushed_at": "2026-12-28T10:53:16Z",
       "description": "Rust toolkit for layered stream multiplexing and schemaless RPC communication.",
       "topics": [
         "rpc-framework",
@@ -7248,9 +7229,9 @@
       "homepage": "https://crates.io/crates/muxio",
       "stars": 38,
       "forks_count": 2,
-      "open_issues": 7,
+      "open_issues": 8,
       "license": "Apache-2.0",
-      "size_kb": 443,
+      "size_kb": 458,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
@@ -7280,9 +7261,17 @@
       },
       "issue_heat": 2.6666667,
       "commit_heat": 0.22222222,
-      "focus": 1.2777779,
+      "focus": 1.2444445,
       "last_commit_at": "2026-12-22T22:43:47Z",
       "branch_heat": [
+        {
+          "branch": "dependabot/cargo/tokio-1.55.0",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 0,
+          "commits_15d": 1,
+          "commits_30d": 3
+        },
         {
           "branch": "main",
           "is_default": true,
@@ -7301,6 +7290,12 @@
         }
       ],
       "recent_prs": [
+        {
+          "title": "Bump tokio from 1.54.2 to 1.55.0",
+          "branch": "dependabot/cargo/tokio-1.55.0",
+          "base": "main",
+          "state": "OPEN"
+        },
         {
           "title": "feat: Auto-disconnect silent peers",
           "branch": "141-transport-keepalive-detect-half-opensilent-peers-and-fire-clientdisconnected",
@@ -7414,23 +7409,17 @@
           "branch": "dependabot/cargo/interprocess-2.4.6",
           "base": "bump-deps",
           "state": "MERGED"
-        },
-        {
-          "title": "Bump interprocess from 2.4.4 to 2.4.5",
-          "branch": "dependabot/cargo/interprocess-2.4.5",
-          "base": "main",
-          "state": "CLOSED"
         }
       ],
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 40,
+        "jobs": 35,
         "minutes_by_label": {
-          "macos-latest": 3.8,
-          "ubuntu-latest": 199.0,
-          "windows-latest": 7.1
+          "macos-latest": 4.1,
+          "ubuntu-latest": 199.8,
+          "windows-latest": 7.2
         }
       },
       "recent_issues": [
@@ -7542,7 +7531,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-27T23:45:45Z",
+      "pushed_at": "2026-12-29T02:52:06Z",
       "description": "An experimental DSL used for building embeddable artifacts and orchestrating pipelines.",
       "topics": [
         "build-tools",
@@ -7575,31 +7564,31 @@
       "homepage": "https://crates.io/crates/oxdock",
       "stars": 1,
       "forks_count": 0,
-      "open_issues": 102,
+      "open_issues": 104,
       "license": "Apache-2.0",
-      "size_kb": 9308,
+      "size_kb": 8609,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 10,
-      "commits_5d": 29,
-      "commits_15d": 68,
+      "commits_1d": 5,
+      "commits_5d": 24,
+      "commits_15d": 67,
       "commits_30d": 77,
-      "issues_open_1d": 3,
-      "issues_open_5d": 19,
-      "issues_open_15d": 28,
-      "issues_open_30d": 32,
-      "issues_closed_1d": 3,
-      "issues_closed_5d": 10,
+      "issues_open_1d": 8,
+      "issues_open_5d": 20,
+      "issues_open_15d": 29,
+      "issues_open_30d": 35,
+      "issues_closed_1d": 0,
+      "issues_closed_5d": 7,
       "issues_closed_15d": 24,
       "issues_closed_30d": 33,
-      "issue_comments_1d": 2,
-      "issue_comments_5d": 8,
-      "issue_comments_15d": 8,
-      "issue_comments_30d": 8,
+      "issue_comments_1d": 1,
+      "issue_comments_5d": 4,
+      "issue_comments_15d": 4,
+      "issue_comments_30d": 4,
       "issue_labels": {
-        "bug": 2,
-        "enhancement": 3,
+        "bug": 1,
+        "enhancement": 6,
         "needs research": 1,
         "rust": 1
       },
@@ -7610,41 +7599,33 @@
         "rust": "000000"
       },
       "issue_heat": 5.1666665,
-      "commit_heat": 2.640693,
-      "focus": 3.9036798,
-      "last_commit_at": "2026-12-27T23:45:41Z",
+      "commit_heat": 1.8528138,
+      "focus": 3.50974,
+      "last_commit_at": "2026-12-29T02:52:03Z",
       "branch_heat": [
         {
-          "branch": "feat/release-hooks",
+          "branch": "pre-release",
           "is_default": false,
-          "commits_1d": 9,
-          "commits_5d": 25,
+          "commits_1d": 4,
+          "commits_5d": 21,
           "commits_15d": 60,
           "commits_30d": 68
         },
         {
-          "branch": "pre-release",
-          "is_default": false,
-          "commits_1d": 5,
-          "commits_5d": 20,
-          "commits_15d": 55,
-          "commits_30d": 63
-        },
-        {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 1,
-          "commits_5d": 4,
+          "commits_1d": 0,
+          "commits_5d": 3,
           "commits_15d": 13,
           "commits_30d": 21
         },
         {
           "branch": "badges",
           "is_default": false,
-          "commits_1d": 0,
+          "commits_1d": 1,
           "commits_5d": 3,
           "commits_15d": 7,
-          "commits_30d": 8
+          "commits_30d": 9
         },
         {
           "branch": "runbook",
@@ -7657,10 +7638,28 @@
       ],
       "recent_prs": [
         {
+          "title": "Ignore process and file capture integration tests under Miri",
+          "branch": "fix-miri",
+          "base": "pre-release",
+          "state": "MERGED"
+        },
+        {
+          "title": "v0.61.0-alpha",
+          "branch": "pre-release",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "feat: Group release config under cargo/github with `skip_verify`, sealed by `SEALED_VALIDATE`",
+          "branch": "467-release-add-cargo-publish-flags-and-group-cargogithub-config-in-workspacemetadatarelease",
+          "base": "pre-release",
+          "state": "MERGED"
+        },
+        {
           "title": "feat: Pre-release hooks",
           "branch": "feat/release-hooks",
           "base": "pre-release",
-          "state": "OPEN"
+          "state": "MERGED"
         },
         {
           "title": "v0.60.0-alpha",
@@ -7757,28 +7756,241 @@
           "branch": "dependabot/cargo/pre-release/russh-0.66.2",
           "base": "bump-deps",
           "state": "MERGED"
-        },
-        {
-          "title": "chore(deps): Bump indoc from 2.0.8 to 2.0.9",
-          "branch": "dependabot/cargo/pre-release/indoc-2.0.9",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "chore(deps): Bump libc from 0.2.191 to 0.2.192",
-          "branch": "dependabot/cargo/pre-release/libc-0.2.192",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "chore(deps): Bump rmcp from 3.15.0 to 3.16.0",
-          "branch": "dependabot/cargo/pre-release/rmcp-3.16.0",
-          "base": "bump-deps",
-          "state": "MERGED"
         }
       ],
-      "releases_total": 51,
+      "releases_total": 52,
       "recent_releases": [
+        {
+          "tag_name": "v0.61.0-alpha",
+          "name": "0.61.0-alpha",
+          "description": "## Install oxdock and oxdock-render v0.61.0-alpha\n\nSupported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).\n\n### Linux and macOS\n\n`oxdock`:\n\n```sh\ncurl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash\n```\n\n`oxdock-render`:\n\n```sh\n(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash)\n```\n\n### Windows\n\n`oxdock`:\n\n```sh\npowershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"\n```\n\n`oxdock-render`:\n\n```sh\npowershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"\n```\n\n### Cargo\n\n```sh\ncargo install --locked oxdock@0.61.0-alpha\ncargo install --locked oxdock-render@0.61.0-alpha\n```\n\n## Usage\n\n<sub>Captured on Linux (X64) by the release resolve job. Platform-specific wording or wrapping may differ on other operating systems.</sub>\n\n### oxdock\n\n```text\noxdock 0.61.0-alpha — CLI tooling for executing OxDock's Dockerfile-inspired DSL on native platforms.\n\nUsage: oxdock [OPTIONS] [--] [SCRIPT] [-- script-args...]\n  SCRIPT             script file path (same as `--script <file>`); `-` reads stdin\n  --script <file|->  script file (relative resolves under the OxDock workspace root), or `-` for stdin\n  --shell            run the script, then drop into an interactive shell (requires a TTY)\n  --dry-run          print the transitive import closure (file:line CMD) instead of running\n  --call <FUNC>      run top-level setup once, then invoke one EXPORTed FUNC (fails when missing or not EXPORTed)\n  --mcp              serve EXPORTed FUNCs as MCP tools over stdio (requires the `mcp` feature)\n  --listen <addr>    expose a logical service port ([host:]port, repeatable)\n  -p <[host:]outer:inner>  map outer port to an inner service port or name (repeatable; outer 0 is ephemeral; bare outer binds loopback, prefix 0.0.0.0: for all interfaces)\n  --offline          open no sockets (conflicts with --listen/-p)\n  --remote TARGET=CMD    bind a REMOTE target to a stdio transport command (repeatable)\n  --help, -h         print this help and exit\n  --version, -V, -v   print the version and exit\n\nWith no script given, reads the script from stdin (must be piped unless `--shell`).\nEverything after SCRIPT is a verbatim script arg (read via `STD::ARGV()`); one leading `--` there is a separator and dropped, so `--dry-run` after the script stays data.\nScripts declare logical endpoints (a port like 2251); the flags above map them to interfaces.\n```\n\n### oxdock-render\n\n```text\noxdock-render 0.61.0-alpha: Generate text files from templates and data: READMEs, installers, and other release artifacts, rendered deterministically from a single pipeline config.\n\nUsage: oxdock-render [OPTIONS]\n\nOptions:\n  --root <path>     workspace root (default: discovered)\n  --config <path>   pipeline config (default: .oxdock-render.json)\n  --print-child     print the generated script, skip the run\n  --interpret       read a script from stdin and run it (pipe stage mode)\n  --init            write a template .oxdock-render.json, then stop\n  --help, -h        print this help and exit\n  --version, -V, -v print the version and exit\n```\n\n## [0.61.0-alpha] - 2026-12-28\n\n### Added\n\n- Optional caller pre-build hook in the generic release pipeline: a leg shipping `.oxdock/hooks/pre-build.oxfile` runs it after engine bootstrap and before the build script. The new `pre_build_artifact` input (on `generic-release.yml` and `generic-prepare-release.yml`) names a caller-produced artifact staged for the hook as `OXDOCK_PRE_BUILD_ARTIFACT_DIR` (workspace-relative, removed after the hook, unset when the input is empty). Setting the input without shipping the hook, a malformed artifact name, a symlinked hook path, a non-regular hook entry, or a git-tracked `.oxdock-pre-build-artifact` path under any casing fails the leg closed.\n- Cargo publish verify skip (#467): `[workspace.metadata.release.cargo] skip_verify = true` appends `--no-verify` to the `cargo publish` dry-run probe and to every live publish convergence round, so a pipeline dry run proves the same packaging the live publish will run. Unset or false preserves the verify-by-default behavior exactly. Custom release scripts calling `RUST::PUBLISH_WORKSPACE` pass the resolved boolean as its new second argument.\n- `VALIDATE_OXDOCK_ENGINE_SCHEMA` STD builtin: `VALIDATE_OXDOCK_ENGINE_SCHEMA($schema_id, $value, $prefix)` validates a script value closed-world against an OxDock engine schema from the registry shipped with the engine, for tools and CI pipelines built on engine componentry rather than caller-supplied schemas (a `schema-seal` spec in Rust code plus a committed rolling lock) and returns every problem found, rooted at `$prefix`, as a `LIST<STRING>` (empty when the value conforms), so callers render one diagnostic naming them all, multiple problems inside one subtable or list element included. Every call re-verifies the embedded lock fingerprint before validating, so a spec edit that skips lock regeneration fails closed. Unknown schema ids, lock drift, and values with no JSON form (non-finite floats, handles) are hard diagnostic errors, never problem-list entries. The first shipped schema is `oxdock.release`, which `ASSERT_RELEASE_SCHEMA` delegates to (see Changed). Locks regenerate with `cargo run -p oxdock-core --example dump_sealed_schemas`.\n- `NORMALIZE_DIR` STD builtin: `NORMALIZE_DIR($path)` normalizes a directory spelling for comparison as pure lexical string surgery with no filesystem access. Backslashes become slashes first, then empty and `.` segments drop, so Windows spellings compare like POSIX ones and trailing or repeated slashes, a leading `./`, and interior `a/./b` collapse. Empty, all-slash, and all-dot spellings bind `\"\"`, and `..` segments stay verbatim. Leading roots drop with the empty segments (`/a/b` binds `a/b`, `//server/share/a` binds `server/share/a`), while a drive segment stays ordinary text (`C:/foo` binds `C:/foo`, bare `C:/` binds `C:`). The segment rule is shared with `oxdock_fs::normalized_path` through one core in `oxdock-fs`.\n\n### Changed\n\n- [breaking] Release manifest config grouped by concern (#467): `[workspace.metadata.release]` keys moved under `cargo` (`build_args`, `publish_crates_io`, `skip_verify`: the keys passed to the cargo CLI) and `github` (`release`, `bins`, `targets`, `artifacts`, `first_leg_assets`, `installer_variant`, `installer_latest_base`, `installer_tag_base`, `installer_product`: the build matrix and assets the GitHub release ships) subtables, with `release_branch`, `release_notes_addendum`, and `release_usage_commands` staying flat. The schema is closed: unknown keys (outdated flat keys included, simply as unknowns) fail at resolve with one diagnostic listing every unknown key, before any staging or build work. There is no alias path; migrate manifests to the grouped keys. Custom release scripts importing `rust-helpers.oxfile` must call `RUST::ASSERT_RELEASE_SCHEMA($manifest)` in their resolve, build, and publish entrypoints so unmigrated manifests fail closed instead of defaulting to empty notes-only behavior. Enforcement is owned by the OxDock engine `oxdock.release` schema (rolling lock in `crates/oxdock-core/schemas/oxdock.release.schema.json`) that `ASSERT_RELEASE_SCHEMA` delegates to, so wrong-typed values (for example string spellings of the boolean toggles, or a bare string where `github.bins` expects a list) now fail at the same resolve gate naming the offending path.\n\n<sub>Release notes assembled by <a href=\"https://github.com/jzombie/rust-oxdock\">OxDock</a> v0.61.0-alpha.</sub>\n",
+          "description_sections": [
+            {
+              "heading": "Install oxdock and oxdock-render v0.61.0-alpha",
+              "body": "Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).\n\n### Linux and macOS\n\n`oxdock`:\n\n```sh\ncurl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash\n```\n\n`oxdock-render`:\n\n```sh\n(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash)\n```\n\n### Windows\n\n`oxdock`:\n\n```sh\npowershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"\n```\n\n`oxdock-render`:\n\n```sh\npowershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"\n```\n\n### Cargo\n\n```sh\ncargo install --locked oxdock@0.61.0-alpha\ncargo install --locked oxdock-render@0.61.0-alpha\n```"
+            },
+            {
+              "heading": "Usage",
+              "body": "<sub>Captured on Linux (X64) by the release resolve job. Platform-specific wording or wrapping may differ on other operating systems.</sub>\n\n### oxdock\n\n```text\noxdock 0.61.0-alpha — CLI tooling for executing OxDock's Dockerfile-inspired DSL on native platforms.\n\nUsage: oxdock [OPTIONS] [--] [SCRIPT] [-- script-args...]\n  SCRIPT             script file path (same as `--script <file>`); `-` reads stdin\n  --script <file|->  script file (relative resolves under the OxDock workspace root), or `-` for stdin\n  --shell            run the script, then drop into an interactive shell (requires a TTY)\n  --dry-run          print the transitive import closure (file:line CMD) instead of running\n  --call <FUNC>      run top-level setup once, then invoke one EXPORTed FUNC (fails when missing or not EXPORTed)\n  --mcp              serve EXPORTed FUNCs as MCP tools over stdio (requires the `mcp` feature)\n  --listen <addr>    expose a logical service port ([host:]port, repeatable)\n  -p <[host:]outer:inner>  map outer port to an inner service port or name (repeatable; outer 0 is ephemeral; bare outer binds loopback, prefix 0.0.0.0: for all interfaces)\n  --offline          open no sockets (conflicts with --listen/-p)\n  --remote TARGET=CMD    bind a REMOTE target to a stdio transport command (repeatable)\n  --help, -h         print this help and exit\n  --version, -V, -v   print the version and exit\n\nWith no script given, reads the script from stdin (must be piped unless `--shell`).\nEverything after SCRIPT is a verbatim script arg (read via `STD::ARGV()`); one leading `--` there is a separator and dropped, so `--dry-run` after the script stays data.\nScripts declare logical endpoints (a port like 2251); the flags above map them to interfaces.\n```\n\n### oxdock-render\n\n```text\noxdock-render 0.61.0-alpha: Generate text files from templates and data: READMEs, installers, and other release artifacts, rendered deterministically from a single pipeline config.\n\nUsage: oxdock-render [OPTIONS]\n\nOptions:\n  --root <path>     workspace root (default: discovered)\n  --config <path>   pipeline config (default: .oxdock-render.json)\n  --print-child     print the generated script, skip the run\n  --interpret       read a script from stdin and run it (pipe stage mode)\n  --init            write a template .oxdock-render.json, then stop\n  --help, -h        print this help and exit\n  --version, -V, -v print the version and exit\n```"
+            },
+            {
+              "heading": "[0.61.0-alpha] - 2026-12-28",
+              "body": "### Added\n\n- Optional caller pre-build hook in the generic release pipeline: a leg shipping `.oxdock/hooks/pre-build.oxfile` runs it after engine bootstrap and before the build script. The new `pre_build_artifact` input (on `generic-release.yml` and `generic-prepare-release.yml`) names a caller-produced artifact staged for the hook as `OXDOCK_PRE_BUILD_ARTIFACT_DIR` (workspace-relative, removed after the hook, unset when the input is empty). Setting the input without shipping the hook, a malformed artifact name, a symlinked hook path, a non-regular hook entry, or a git-tracked `.oxdock-pre-build-artifact` path under any casing fails the leg closed.\n- Cargo publish verify skip (#467): `[workspace.metadata.release.cargo] skip_verify = true` appends `--no-verify` to the `cargo publish` dry-run probe and to every live publish convergence round, so a pipeline dry run proves the same packaging the live publish will run. Unset or false preserves the verify-by-default behavior exactly. Custom release scripts calling `RUST::PUBLISH_WORKSPACE` pass the resolved boolean as its new second argument.\n- `VALIDATE_OXDOCK_ENGINE_SCHEMA` STD builtin: `VALIDATE_OXDOCK_ENGINE_SCHEMA($schema_id, $value, $prefix)` validates a script value closed-world against an OxDock engine schema from the registry shipped with the engine, for tools and CI pipelines built on engine componentry rather than caller-supplied schemas (a `schema-seal` spec in Rust code plus a committed rolling lock) and returns every problem found, rooted at `$prefix`, as a `LIST<STRING>` (empty when the value conforms), so callers render one diagnostic naming them all, multiple problems inside one subtable or list element included. Every call re-verifies the embedded lock fingerprint before validating, so a spec edit that skips lock regeneration fails closed. Unknown schema ids, lock drift, and values with no JSON form (non-finite floats, handles) are hard diagnostic errors, never problem-list entries. The first shipped schema is `oxdock.release`, which `ASSERT_RELEASE_SCHEMA` delegates to (see Changed). Locks regenerate with `cargo run -p oxdock-core --example dump_sealed_schemas`.\n- `NORMALIZE_DIR` STD builtin: `NORMALIZE_DIR($path)` normalizes a directory spelling for comparison as pure lexical string surgery with no filesystem access. Backslashes become slashes first, then empty and `.` segments drop, so Windows spellings compare like POSIX ones and trailing or repeated slashes, a leading `./`, and interior `a/./b` collapse. Empty, all-slash, and all-dot spellings bind `\"\"`, and `..` segments stay verbatim. Leading roots drop with the empty segments (`/a/b` binds `a/b`, `//server/share/a` binds `server/share/a`), while a drive segment stays ordinary text (`C:/foo` binds `C:/foo`, bare `C:/` binds `C:`). The segment rule is shared with `oxdock_fs::normalized_path` through one core in `oxdock-fs`.\n\n### Changed\n\n- [breaking] Release manifest config grouped by concern (#467): `[workspace.metadata.release]` keys moved under `cargo` (`build_args`, `publish_crates_io`, `skip_verify`: the keys passed to the cargo CLI) and `github` (`release`, `bins`, `targets`, `artifacts`, `first_leg_assets`, `installer_variant`, `installer_latest_base`, `installer_tag_base`, `installer_product`: the build matrix and assets the GitHub release ships) subtables, with `release_branch`, `release_notes_addendum`, and `release_usage_commands` staying flat. The schema is closed: unknown keys (outdated flat keys included, simply as unknowns) fail at resolve with one diagnostic listing every unknown key, before any staging or build work. There is no alias path; migrate manifests to the grouped keys. Custom release scripts importing `rust-helpers.oxfile` must call `RUST::ASSERT_RELEASE_SCHEMA($manifest)` in their resolve, build, and publish entrypoints so unmigrated manifests fail closed instead of defaulting to empty notes-only behavior. Enforcement is owned by the OxDock engine `oxdock.release` schema (rolling lock in `crates/oxdock-core/schemas/oxdock.release.schema.json`) that `ASSERT_RELEASE_SCHEMA` delegates to, so wrong-typed values (for example string spellings of the boolean toggles, or a bare string where `github.bins` expects a list) now fail at the same resolve gate naming the offending path.\n\n<sub>Release notes assembled by <a href=\"https://github.com/jzombie/rust-oxdock\">OxDock</a> v0.61.0-alpha.</sub>"
+            }
+          ],
+          "published_at": "2026-12-29T01:44:38Z",
+          "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.61.0-alpha",
+          "assets": [
+            {
+              "name": "install.ps1",
+              "size": 31924,
+              "content_type": "application/x-powershell",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1",
+              "download_count": 264
+            },
+            {
+              "name": "install.sh",
+              "size": 26568,
+              "content_type": "application/x-shellscript",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh",
+              "download_count": 438
+            },
+            {
+              "name": "install.oxfile",
+              "size": 10889,
+              "content_type": "application/octet-stream",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.oxfile",
+              "download_count": 235
+            },
+            {
+              "name": "INSTALL.md",
+              "size": 912,
+              "content_type": "text/markdown; charset=utf-8",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/INSTALL.md",
+              "download_count": 1
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 1472,
+              "content_type": "application/octet-stream",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/SHA256SUMS",
+              "download_count": 261
+            },
+            {
+              "name": "oxdock-aarch64-apple-darwin.tar.gz",
+              "size": 4102497,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-aarch64-apple-darwin.tar.gz",
+              "download_count": 24
+            },
+            {
+              "name": "installers.json",
+              "size": 3433,
+              "content_type": "application/json",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/installers.json",
+              "download_count": 1
+            },
+            {
+              "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
+              "size": 4446022,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-aarch64-unknown-linux-musl.tar.gz",
+              "download_count": 16
+            },
+            {
+              "name": "oxdock-aarch64-pc-windows-msvc.tar.gz",
+              "size": 4371352,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-aarch64-pc-windows-msvc.tar.gz",
+              "download_count": 11
+            },
+            {
+              "name": "oxdock-render-aarch64-apple-darwin.tar.gz",
+              "size": 3542496,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-render-aarch64-apple-darwin.tar.gz",
+              "download_count": 4
+            },
+            {
+              "name": "oxdock-render-aarch64-pc-windows-msvc.tar.gz",
+              "size": 3746669,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-render-aarch64-pc-windows-msvc.tar.gz",
+              "download_count": 4
+            },
+            {
+              "name": "oxdock-render-aarch64-unknown-linux-musl.tar.gz",
+              "size": 3849549,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-render-aarch64-unknown-linux-musl.tar.gz",
+              "download_count": 4
+            },
+            {
+              "name": "oxdock-render-x86_64-pc-windows-msvc.tar.gz",
+              "size": 3998543,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-render-x86_64-pc-windows-msvc.tar.gz",
+              "download_count": 4
+            },
+            {
+              "name": "oxdock-render-x86_64-unknown-linux-musl.tar.gz",
+              "size": 4226385,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
+              "download_count": 9
+            },
+            {
+              "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
+              "size": 4648654,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-x86_64-pc-windows-msvc.tar.gz",
+              "download_count": 34
+            },
+            {
+              "name": "oxdock-x86_64-unknown-linux-musl.tar.gz",
+              "size": 4842185,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
+              "download_count": 184
+            }
+          ],
+          "assets_total": 16,
+          "install_md": "## Install oxdock and oxdock-render v0.61.0-alpha\n\nSupported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).\n\n### Linux and macOS\n\n`oxdock`:\n\n```sh\ncurl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash\n```\n\n`oxdock-render`:\n\n```sh\n(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash)\n```\n\n### Windows\n\n`oxdock`:\n\n```sh\npowershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"\n```\n\n`oxdock-render`:\n\n```sh\npowershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"\n```\n\n### Cargo\n\n```sh\ncargo install --locked oxdock@0.61.0-alpha\ncargo install --locked oxdock-render@0.61.0-alpha\n```\n",
+          "installers_json": {
+            "checksums": "SHA256SUMS",
+            "commands": [
+              {
+                "family": "unix",
+                "latest_shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash",
+                "platforms": [
+                  "x86_64-unknown-linux-musl",
+                  "aarch64-unknown-linux-musl",
+                  "aarch64-apple-darwin"
+                ],
+                "product": "oxdock",
+                "shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash"
+              },
+              {
+                "family": "windows",
+                "latest_powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\"",
+                "platforms": [
+                  "x86_64-pc-windows-msvc",
+                  "aarch64-pc-windows-msvc"
+                ],
+                "powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"",
+                "product": "oxdock"
+              },
+              {
+                "family": "unix",
+                "latest_shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash)",
+                "platforms": [
+                  "x86_64-unknown-linux-musl",
+                  "aarch64-unknown-linux-musl",
+                  "aarch64-apple-darwin"
+                ],
+                "product": "oxdock-render",
+                "shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash)"
+              },
+              {
+                "family": "windows",
+                "latest_powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\"",
+                "platforms": [
+                  "x86_64-pc-windows-msvc",
+                  "aarch64-pc-windows-msvc"
+                ],
+                "powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"",
+                "product": "oxdock-render"
+              }
+            ],
+            "generator": {
+              "name": "OxDock",
+              "version": "0.61.0-alpha"
+            },
+            "installers": [
+              {
+                "file": "install.sh",
+                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh",
+                "platforms": [
+                  "x86_64-unknown-linux-musl",
+                  "aarch64-unknown-linux-musl",
+                  "aarch64-apple-darwin"
+                ],
+                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh"
+              },
+              {
+                "file": "install.ps1",
+                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1",
+                "platforms": [
+                  "x86_64-pc-windows-msvc",
+                  "aarch64-pc-windows-msvc"
+                ],
+                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1"
+              },
+              {
+                "file": "install.oxfile",
+                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.oxfile",
+                "platforms": [
+                  "x86_64-unknown-linux-musl",
+                  "aarch64-unknown-linux-musl",
+                  "aarch64-apple-darwin",
+                  "x86_64-pc-windows-msvc",
+                  "aarch64-pc-windows-msvc"
+                ],
+                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.oxfile"
+              }
+            ],
+            "instructions": "INSTALL.md",
+            "product": "oxdock",
+            "products": [
+              "oxdock",
+              "oxdock-render"
+            ],
+            "schema": 1,
+            "tag": "v0.61.0-alpha",
+            "variant": "oxdock",
+            "version": "0.61.0-alpha"
+          }
+        },
         {
           "tag_name": "v0.60.0-alpha",
           "name": "0.60.0-alpha",
@@ -7805,112 +8017,112 @@
               "size": 31924,
               "content_type": "application/x-powershell",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/install.ps1",
-              "download_count": 423
+              "download_count": 1400
             },
             {
               "name": "install.sh",
               "size": 26568,
               "content_type": "application/x-shellscript",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/install.sh",
-              "download_count": 692
+              "download_count": 2352
             },
             {
               "name": "SHA256SUMS",
               "size": 1472,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/SHA256SUMS",
-              "download_count": 392
+              "download_count": 1332
             },
             {
               "name": "install.oxfile",
               "size": 10889,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/install.oxfile",
-              "download_count": 373
+              "download_count": 1261
             },
             {
               "name": "INSTALL.md",
               "size": 912,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/INSTALL.md",
-              "download_count": 1
+              "download_count": 2
             },
             {
               "name": "installers.json",
               "size": 3433,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/installers.json",
-              "download_count": 1
+              "download_count": 2
             },
             {
               "name": "oxdock-aarch64-apple-darwin.tar.gz",
               "size": 4058631,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-aarch64-apple-darwin.tar.gz",
-              "download_count": 37
+              "download_count": 106
             },
             {
               "name": "oxdock-aarch64-pc-windows-msvc.tar.gz",
               "size": 4325553,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 10
+              "download_count": 47
             },
             {
               "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
               "size": 4398021,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 15
+              "download_count": 56
             },
             {
               "name": "oxdock-render-aarch64-apple-darwin.tar.gz",
               "size": 3496929,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-render-aarch64-apple-darwin.tar.gz",
-              "download_count": 4
+              "download_count": 18
             },
             {
               "name": "oxdock-render-aarch64-pc-windows-msvc.tar.gz",
               "size": 3696018,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-render-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 4
+              "download_count": 18
             },
             {
               "name": "oxdock-render-aarch64-unknown-linux-musl.tar.gz",
               "size": 3795148,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-render-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 4
+              "download_count": 19
             },
             {
               "name": "oxdock-render-x86_64-pc-windows-msvc.tar.gz",
               "size": 3948481,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-render-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 4
+              "download_count": 18
             },
             {
               "name": "oxdock-render-x86_64-unknown-linux-musl.tar.gz",
               "size": 4173888,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 4
+              "download_count": 23
             },
             {
               "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
               "size": 4599662,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 54
+              "download_count": 136
             },
             {
               "name": "oxdock-x86_64-unknown-linux-musl.tar.gz",
               "size": 4786502,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.60.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 284
+              "download_count": 948
             }
           ],
           "assets_total": 16,
@@ -8036,42 +8248,42 @@
               "size": 1472,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/SHA256SUMS",
-              "download_count": 418
+              "download_count": 450
             },
             {
               "name": "install.oxfile",
               "size": 10889,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.oxfile",
-              "download_count": 337
+              "download_count": 369
             },
             {
               "name": "install.ps1",
               "size": 31924,
               "content_type": "application/x-powershell",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.ps1",
-              "download_count": 406
+              "download_count": 438
             },
             {
               "name": "INSTALL.md",
               "size": 912,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/INSTALL.md",
-              "download_count": 3
+              "download_count": 4
             },
             {
               "name": "install.sh",
               "size": 26568,
               "content_type": "application/x-shellscript",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.sh",
-              "download_count": 567
+              "download_count": 631
             },
             {
               "name": "installers.json",
               "size": 3433,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/installers.json",
-              "download_count": 3
+              "download_count": 4
             },
             {
               "name": "oxdock-aarch64-apple-darwin.tar.gz",
@@ -8127,7 +8339,7 @@
               "size": 4144807,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 39
+              "download_count": 71
             },
             {
               "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
@@ -8141,105 +8353,10 @@
               "size": 4758519,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 125
+              "download_count": 157
             }
           ],
-          "assets_total": 16,
-          "install_md": "## Install oxdock and oxdock-render v0.59.0-alpha\n\nSupported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).\n\n### Linux and macOS\n\n`oxdock`:\n\n```sh\ncurl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.sh | bash\n```\n\n`oxdock-render`:\n\n```sh\n(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.sh | bash)\n```\n\n### Windows\n\n`oxdock`:\n\n```sh\npowershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.ps1) | iex\"\n```\n\n`oxdock-render`:\n\n```sh\npowershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.ps1) | iex\"\n```\n\n### Cargo\n\n```sh\ncargo install --locked oxdock@0.59.0-alpha\ncargo install --locked oxdock-render@0.59.0-alpha\n```\n",
-          "installers_json": {
-            "checksums": "SHA256SUMS",
-            "commands": [
-              {
-                "family": "unix",
-                "latest_shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash",
-                "platforms": [
-                  "x86_64-unknown-linux-musl",
-                  "aarch64-unknown-linux-musl",
-                  "aarch64-apple-darwin"
-                ],
-                "product": "oxdock",
-                "shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.sh | bash"
-              },
-              {
-                "family": "windows",
-                "latest_powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\"",
-                "platforms": [
-                  "x86_64-pc-windows-msvc",
-                  "aarch64-pc-windows-msvc"
-                ],
-                "powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.ps1) | iex\"",
-                "product": "oxdock"
-              },
-              {
-                "family": "unix",
-                "latest_shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash)",
-                "platforms": [
-                  "x86_64-unknown-linux-musl",
-                  "aarch64-unknown-linux-musl",
-                  "aarch64-apple-darwin"
-                ],
-                "product": "oxdock-render",
-                "shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.sh | bash)"
-              },
-              {
-                "family": "windows",
-                "latest_powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\"",
-                "platforms": [
-                  "x86_64-pc-windows-msvc",
-                  "aarch64-pc-windows-msvc"
-                ],
-                "powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.ps1) | iex\"",
-                "product": "oxdock-render"
-              }
-            ],
-            "generator": {
-              "name": "OxDock",
-              "version": "0.59.0-alpha"
-            },
-            "installers": [
-              {
-                "file": "install.sh",
-                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh",
-                "platforms": [
-                  "x86_64-unknown-linux-musl",
-                  "aarch64-unknown-linux-musl",
-                  "aarch64-apple-darwin"
-                ],
-                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.sh"
-              },
-              {
-                "file": "install.ps1",
-                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1",
-                "platforms": [
-                  "x86_64-pc-windows-msvc",
-                  "aarch64-pc-windows-msvc"
-                ],
-                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.ps1"
-              },
-              {
-                "file": "install.oxfile",
-                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.oxfile",
-                "platforms": [
-                  "x86_64-unknown-linux-musl",
-                  "aarch64-unknown-linux-musl",
-                  "aarch64-apple-darwin",
-                  "x86_64-pc-windows-msvc",
-                  "aarch64-pc-windows-msvc"
-                ],
-                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.59.0-alpha/install.oxfile"
-              }
-            ],
-            "instructions": "INSTALL.md",
-            "product": "oxdock",
-            "products": [
-              "oxdock",
-              "oxdock-render"
-            ],
-            "schema": 1,
-            "tag": "v0.59.0-alpha",
-            "variant": "oxdock",
-            "version": "0.59.0-alpha"
-          }
+          "assets_total": 16
         },
         {
           "tag_name": "v0.58.0-alpha",
@@ -8267,7 +8384,7 @@
               "size": 10889,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.58.0-alpha/install.oxfile",
-              "download_count": 144
+              "download_count": 146
             },
             {
               "name": "INSTALL.md",
@@ -8281,21 +8398,21 @@
               "size": 31924,
               "content_type": "application/x-powershell",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.58.0-alpha/install.ps1",
-              "download_count": 165
+              "download_count": 167
             },
             {
               "name": "SHA256SUMS",
               "size": 1472,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.58.0-alpha/SHA256SUMS",
-              "download_count": 174
+              "download_count": 176
             },
             {
               "name": "install.sh",
               "size": 26568,
               "content_type": "application/x-shellscript",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.58.0-alpha/install.sh",
-              "download_count": 257
+              "download_count": 261
             },
             {
               "name": "installers.json",
@@ -8358,7 +8475,7 @@
               "size": 4136989,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.58.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 39
+              "download_count": 41
             },
             {
               "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
@@ -8372,7 +8489,7 @@
               "size": 4746788,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.58.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 119
+              "download_count": 121
             }
           ],
           "assets_total": 16
@@ -9078,134 +9195,31 @@
             }
           ],
           "assets_total": 14
-        },
-        {
-          "tag_name": "v0.52.1-alpha",
-          "name": "0.52.1-alpha",
-          "description": "## [0.52.1-alpha] - 2026-12-15\n\n### Added\n\n- Staging-branch release flow (#214): version bumps and `CHANGELOG.md` finalization land on a persistent staging branch (default `pre-release`) instead of `main`. Real publishes dispatch only from `refs/heads/<branch>` (full-ref comparison, so tags cannot pass); dry runs skip the gate so PRs prove the pipeline from anywhere. Branch pick is `staging_branch:` input, else `workspace.metadata.oxdock.release_branch` in the root `Cargo.toml`, else `pre-release`. The `resolve` job exposes the pick as its `staging_branch` output, and the `release` job enforces it in a workflow-level `Enforce staging branch for real publishes` step before the release script runs. Green releases merge back to `main` by hand; failed publishes leave `main` untouched.\n- Single-owner staging-branch gate (`CI_HELPERS::ENFORCE_STAGING_BRANCH`) enforced in the validate job (pre-matrix, seconds-fast), surfaced through the `resolve` job's `staging_branch` output, re-checked by the `release` job's workflow-level `Enforce staging branch for real publishes` step, and enforced again inside the release script itself (standalone runs stay gated).\n\n### Changed\n\n- [breaking] Strict `RELEASE_DRY_RUN` parsing shared by the validate job and the release script (`CI_HELPERS::PARSE_DRY_RUN`): only `true`/`false` pass; unset or unrecognized values now fail closed rather than defaulting to `true`.\n- `rust-checks` and `install-smoke` trigger on pushes to `main` and `pre-release` (PRs already covered every target), so post-merge CI certifies the branch head being released as well as the merge-back. `install-smoke` gains the same per-ref `concurrency` cancel block `rust-checks` already had.\n",
-          "description_sections": [
-            {
-              "heading": "[0.52.1-alpha] - 2026-12-15",
-              "body": "### Added\n\n- Staging-branch release flow (#214): version bumps and `CHANGELOG.md` finalization land on a persistent staging branch (default `pre-release`) instead of `main`. Real publishes dispatch only from `refs/heads/<branch>` (full-ref comparison, so tags cannot pass); dry runs skip the gate so PRs prove the pipeline from anywhere. Branch pick is `staging_branch:` input, else `workspace.metadata.oxdock.release_branch` in the root `Cargo.toml`, else `pre-release`. The `resolve` job exposes the pick as its `staging_branch` output, and the `release` job enforces it in a workflow-level `Enforce staging branch for real publishes` step before the release script runs. Green releases merge back to `main` by hand; failed publishes leave `main` untouched.\n- Single-owner staging-branch gate (`CI_HELPERS::ENFORCE_STAGING_BRANCH`) enforced in the validate job (pre-matrix, seconds-fast), surfaced through the `resolve` job's `staging_branch` output, re-checked by the `release` job's workflow-level `Enforce staging branch for real publishes` step, and enforced again inside the release script itself (standalone runs stay gated).\n\n### Changed\n\n- [breaking] Strict `RELEASE_DRY_RUN` parsing shared by the validate job and the release script (`CI_HELPERS::PARSE_DRY_RUN`): only `true`/`false` pass; unset or unrecognized values now fail closed rather than defaulting to `true`.\n- `rust-checks` and `install-smoke` trigger on pushes to `main` and `pre-release` (PRs already covered every target), so post-merge CI certifies the branch head being released as well as the merge-back. `install-smoke` gains the same per-ref `concurrency` cancel block `rust-checks` already had."
-            }
-          ],
-          "published_at": "2026-12-15T03:31:13Z",
-          "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.52.1-alpha",
-          "assets": [
-            {
-              "name": "oxdock-aarch64-apple-darwin.tar.gz",
-              "size": 3967300,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-aarch64-apple-darwin.tar.gz",
-              "download_count": 77
-            },
-            {
-              "name": "oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "size": 4692220,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 93
-            },
-            {
-              "name": "oxdock-aarch64-pc-windows-msvc.tar.gz",
-              "size": 4224213,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 77
-            },
-            {
-              "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
-              "size": 4303373,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 79
-            },
-            {
-              "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
-              "size": 4495186,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 77
-            },
-            {
-              "name": "oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "size": 4079369,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 44
-            },
-            {
-              "name": "oxdock-render-aarch64-unknown-linux-musl.tar.gz",
-              "size": 3713294,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-render-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 29
-            },
-            {
-              "name": "oxdock-render-x86_64-pc-windows-msvc.tar.gz",
-              "size": 3848780,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-render-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 29
-            },
-            {
-              "name": "oxdock-render-aarch64-pc-windows-msvc.tar.gz",
-              "size": 3608984,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-render-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 29
-            },
-            {
-              "name": "oxdock-render-aarch64-apple-darwin.tar.gz",
-              "size": 3417280,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/oxdock-render-aarch64-apple-darwin.tar.gz",
-              "download_count": 29
-            },
-            {
-              "name": "install.sh",
-              "size": 18157,
-              "content_type": "application/x-shellscript",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/install.sh",
-              "download_count": 391
-            },
-            {
-              "name": "install.ps1",
-              "size": 19372,
-              "content_type": "application/x-powershell",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/install.ps1",
-              "download_count": 391
-            },
-            {
-              "name": "SHA256SUMS",
-              "size": 1333,
-              "content_type": "application/octet-stream",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/SHA256SUMS",
-              "download_count": 392
-            },
-            {
-              "name": "install.oxfile",
-              "size": 10287,
-              "content_type": "application/octet-stream",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.52.1-alpha/install.oxfile",
-              "download_count": 389
-            }
-          ],
-          "assets_total": 14
         }
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 184,
+        "jobs": 182,
         "minutes_by_label": {
-          "macos-latest": 171.0,
-          "ubuntu-26.04-arm": 102.6,
-          "ubuntu-latest": 228.6,
-          "windows-11-arm": 108.6,
-          "windows-latest": 227.4
+          "macos-latest": 181.4,
+          "ubuntu-26.04-arm": 109.3,
+          "ubuntu-latest": 219.5,
+          "windows-11-arm": 113.7,
+          "windows-latest": 232.6
         }
       },
       "recent_issues": [
+        {
+          "number": 467,
+          "title": "release: Add cargo publish flags and group cargo/github config in workspace.metadata.release",
+          "state": "OPEN",
+          "status": "In review",
+          "status_category": "started",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
         {
           "number": 478,
           "title": "RUN with a list variable shell-flattens argv unquoted (spaces/metachars break execution)",
@@ -9218,11 +9232,63 @@
           "comments": 0
         },
         {
-          "number": 477,
-          "title": "std: Add Cargo workspace resolution (members, excludes, package lookup)",
+          "number": 427,
+          "title": "Explore coverage-guided fuzzing (cargo-fuzz) for parser, remote-proto, and MCP input surfaces",
           "state": "OPEN",
           "status": "Backlog",
           "status_category": "backlog",
+          "labels": [
+            "enhancement",
+            "needs research"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 9,
+          "title": "Implement path fuzzing in oxdock-fs to secure guarded paths",
+          "state": "OPEN",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 481,
+          "title": "core: RUN $list (LIST<STRING>) must use direct argv, not shell join",
+          "state": "OPEN",
+          "status": "Todo",
+          "status_category": "planned",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 480,
+          "title": "std: Add MAP_DIG for nested map lookup and rename GET to MAP_GET",
+          "state": "OPEN",
+          "status": "Todo",
+          "status_category": "planned",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 437,
+          "title": "Add schema-seal support to installers.json",
+          "state": "OPEN",
+          "status": "Todo",
+          "status_category": "planned",
+          "labels": [],
+          "comments": 1
+        },
+        {
+          "number": 477,
+          "title": "std: Add Cargo workspace resolution (members, excludes, package lookup)",
+          "state": "OPEN",
+          "status": "Todo",
+          "status_category": "planned",
           "labels": [
             "enhancement",
             "rust"
@@ -9248,71 +9314,6 @@
           "status_category": "completed",
           "labels": [],
           "comments": 0
-        },
-        {
-          "number": 472,
-          "title": "feat: Kill supervised spawned process trees when the parent dies",
-          "state": "CLOSED",
-          "status": "Done",
-          "status_category": "completed",
-          "labels": [
-            "enhancement"
-          ],
-          "comments": 0
-        },
-        {
-          "number": 474,
-          "title": "feat[separate-downstream-product]: Extract SSH proxy prototype into a distributable binary for ephemeral SSH users",
-          "state": "OPEN",
-          "status": "Backlog",
-          "status_category": "backlog",
-          "labels": [],
-          "comments": 1
-        },
-        {
-          "number": 467,
-          "title": "release: add cargo publish flags and group cargo/github config in workspace.metadata.release",
-          "state": "OPEN",
-          "status": "Todo",
-          "status_category": "planned",
-          "labels": [
-            "enhancement"
-          ],
-          "comments": 0
-        },
-        {
-          "number": 342,
-          "title": "TYPE: literal-union syntax for closed string sets",
-          "state": "CLOSED",
-          "status": "Done",
-          "status_category": "completed",
-          "labels": [
-            "enhancement"
-          ],
-          "comments": 0
-        },
-        {
-          "number": 463,
-          "title": "Research: let basic file ops optionally write to a handle for programmable backends",
-          "state": "OPEN",
-          "status": "Backlog",
-          "status_category": "backlog",
-          "labels": [
-            "enhancement",
-            "needs research"
-          ],
-          "comments": 3
-        },
-        {
-          "number": 461,
-          "title": "Trailing comma in multi-line bracket lists fails with unrelated errors (INHERIT_ENV, IMPORT, literals, RUN, WITH_IO)",
-          "state": "OPEN",
-          "status": "Backlog",
-          "status_category": "backlog",
-          "labels": [
-            "bug"
-          ],
-          "comments": 1
         }
       ],
       "has_default_binary": true,
@@ -9376,7 +9377,7 @@
       "issue_labels": {},
       "issue_label_colors": {},
       "commit_heat": 1.3333334,
-      "focus": 1.2333333,
+      "focus": 1.2,
       "last_commit_at": "2026-12-24T21:33:44Z",
       "branch_heat": [
         {
@@ -9563,7 +9564,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-25T21:23:22Z",
+      "pushed_at": "2026-12-28T22:09:29Z",
       "description": "Versioned data schemas with compatibility diffing, JSON validation, and optional signing.",
       "topics": [
         "compatibility",
@@ -9587,9 +9588,9 @@
       "homepage": "https://crates.io/crates/schema-seal",
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 4,
+      "open_issues": 7,
       "license": "Apache-2.0",
-      "size_kb": 220,
+      "size_kb": 238,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
@@ -9597,10 +9598,10 @@
       "commits_5d": 4,
       "commits_15d": 9,
       "commits_30d": 9,
-      "issues_open_1d": 0,
-      "issues_open_5d": 3,
-      "issues_open_15d": 4,
-      "issues_open_30d": 4,
+      "issues_open_1d": 1,
+      "issues_open_5d": 4,
+      "issues_open_15d": 5,
+      "issues_open_30d": 5,
       "issues_closed_1d": 0,
       "issues_closed_5d": 1,
       "issues_closed_15d": 1,
@@ -9610,7 +9611,7 @@
       "issue_comments_15d": 1,
       "issue_comments_30d": 1,
       "issue_labels": {
-        "enhancement": 4,
+        "enhancement": 5,
         "needs research": 2
       },
       "issue_label_colors": {
@@ -9619,9 +9620,25 @@
       },
       "issue_heat": 2.6666667,
       "commit_heat": 1.5555557,
-      "focus": 2.0444446,
+      "focus": 2.0111113,
       "last_commit_at": "2026-12-25T21:19:38Z",
       "branch_heat": [
+        {
+          "branch": "dependabot/cargo/thiserror-2.0.24",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 4,
+          "commits_15d": 9,
+          "commits_30d": 9
+        },
+        {
+          "branch": "dependabot/github_actions/taiki-e/install-action-2.91.9",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 4,
+          "commits_15d": 9,
+          "commits_30d": 9
+        },
         {
           "branch": "main",
           "is_default": true,
@@ -9632,6 +9649,18 @@
         }
       ],
       "recent_prs": [
+        {
+          "title": "build(deps): Bump thiserror from 2.0.21 to 2.0.24",
+          "branch": "dependabot/cargo/thiserror-2.0.24",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "build(deps): Bump taiki-e/install-action from 2.91.4 to 2.91.9",
+          "branch": "dependabot/github_actions/taiki-e/install-action-2.91.9",
+          "base": "main",
+          "state": "OPEN"
+        },
         {
           "title": "feat: Optional rolling release support",
           "branch": "feat/opt-rolling-releases",
@@ -9746,7 +9775,7 @@
               "size": 463,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.5.0/INSTALL.md",
-              "download_count": 5
+              "download_count": 6
             },
             {
               "name": "SHA256SUMS",
@@ -9760,7 +9789,7 @@
               "size": 1929,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.5.0/installers.json",
-              "download_count": 5
+              "download_count": 6
             },
             {
               "name": "install.ps1",
@@ -9894,7 +9923,7 @@
               "size": 1929,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.4.1/installers.json",
-              "download_count": 6
+              "download_count": 7
             },
             {
               "name": "install.sh",
@@ -9915,7 +9944,7 @@
               "size": 463,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.4.1/INSTALL.md",
-              "download_count": 6
+              "download_count": 7
             },
             {
               "name": "install.ps1",
@@ -10120,16 +10149,27 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 40,
+        "jobs": 39,
         "minutes_by_label": {
-          "macos-latest": 4.8,
+          "macos-latest": 4.2,
           "ubuntu-26.04-arm": 1.4,
-          "ubuntu-latest": 36.2,
+          "ubuntu-latest": 51.5,
           "windows-11-arm": 1.4,
-          "windows-latest": 8.0
+          "windows-latest": 8.4
         }
       },
       "recent_issues": [
+        {
+          "number": 21,
+          "title": "Export is_portable_segment for downstream lockfile path audits",
+          "state": "OPEN",
+          "status": "Backlog",
+          "status_category": "backlog",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
         {
           "number": 18,
           "title": "Research: sniff data files into a TableSchema and generate Rust structs",
@@ -10247,7 +10287,7 @@
       "issue_labels": {},
       "issue_label_colors": {},
       "commit_heat": 0.53333336,
-      "focus": 0.16666669,
+      "focus": 0.13333336,
       "last_commit_at": "2026-12-16T20:57:27Z",
       "branch_heat": [
         {
@@ -10457,7 +10497,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-24T20:42:26Z",
+      "pushed_at": "2026-12-28T10:13:57Z",
       "description": "Zero-copy access, schema-less, append-only, SIMD-optimized binary storage engine for Rust.",
       "topics": [
         "append-only",
@@ -10484,9 +10524,9 @@
       "homepage": "https://crates.io/crates/simd-r-drive",
       "stars": 13,
       "forks_count": 0,
-      "open_issues": 5,
+      "open_issues": 9,
       "license": "Apache-2.0",
-      "size_kb": 437,
+      "size_kb": 517,
       "has_readme": true,
       "has_license_file": true,
       "commits_1d": 0,
@@ -10516,9 +10556,41 @@
       },
       "issue_heat": 1.7777778,
       "commit_heat": 1.3333334,
-      "focus": 1.4555556,
+      "focus": 1.4222223,
       "last_commit_at": "2026-12-24T20:22:04Z",
       "branch_heat": [
+        {
+          "branch": "dependabot/cargo/indoc-2.0.9",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 1,
+          "commits_15d": 1,
+          "commits_30d": 2
+        },
+        {
+          "branch": "dependabot/cargo/tokio-1.55.0",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 1,
+          "commits_15d": 1,
+          "commits_30d": 2
+        },
+        {
+          "branch": "dependabot/cargo/tracing-0.1.45",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 1,
+          "commits_15d": 1,
+          "commits_30d": 2
+        },
+        {
+          "branch": "dependabot/cargo/tracing-subscriber-0.3.24",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 1,
+          "commits_15d": 1,
+          "commits_30d": 2
+        },
         {
           "branch": "main",
           "is_default": true,
@@ -10537,6 +10609,30 @@
         }
       ],
       "recent_prs": [
+        {
+          "title": "Bump indoc from 2.0.8 to 2.0.9",
+          "branch": "dependabot/cargo/indoc-2.0.9",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump tokio from 1.54.1 to 1.55.0",
+          "branch": "dependabot/cargo/tokio-1.55.0",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump tracing from 0.1.44 to 0.1.45",
+          "branch": "dependabot/cargo/tracing-0.1.45",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump tracing-subscriber from 0.3.23 to 0.3.24",
+          "branch": "dependabot/cargo/tracing-subscriber-0.3.24",
+          "base": "main",
+          "state": "OPEN"
+        },
         {
           "title": "feat: Add file locking for multi-process read-write safety",
           "branch": "78-add-file-locking-for-multi-process-readwrite-safety",
@@ -10632,30 +10728,6 @@
           "branch": "dependabot/cargo/arrow-60.1.0",
           "base": "bump-deps",
           "state": "MERGED"
-        },
-        {
-          "title": "Bump tokio from 1.53.3 to 1.54.1",
-          "branch": "dependabot/cargo/tokio-1.54.1",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "Bump memmap2 from 0.9.11 to 0.9.12",
-          "branch": "dependabot/cargo/memmap2-0.9.12",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "Bump crc32fast from 1.5.1 to 1.5.4",
-          "branch": "dependabot/cargo/crc32fast-1.5.4",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "Bump crc32fast from 1.5.1 to 1.5.3",
-          "branch": "dependabot/cargo/crc32fast-1.5.3",
-          "base": "main",
-          "state": "CLOSED"
         }
       ],
       "releases_total": 1,
@@ -10682,7 +10754,7 @@
               "size": 1983,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/installers.json",
-              "download_count": 7
+              "download_count": 8
             },
             {
               "name": "SHA256SUMS",
@@ -10710,7 +10782,7 @@
               "size": 495,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/INSTALL.md",
-              "download_count": 7
+              "download_count": 8
             },
             {
               "name": "simd-r-drive-aarch64-unknown-linux-musl.tar.gz",
@@ -10814,13 +10886,11 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 34,
+        "jobs": 19,
         "minutes_by_label": {
-          "macos-latest": 16.6,
-          "ubuntu-26.04-arm": 1.8,
-          "ubuntu-latest": 44.0,
-          "windows-11-arm": 3.7,
-          "windows-latest": 29.0
+          "macos-latest": 378.6,
+          "ubuntu-latest": 42.0,
+          "windows-latest": 32.7
         }
       },
       "recent_issues": [
@@ -10962,7 +11032,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -97.53333,
+      "focus": -97.566666,
       "branch_heat": [
         {
           "branch": "master",
@@ -11041,7 +11111,7 @@
       "issue_label_colors": {
         "bug": "d73a4a"
       },
-      "focus": -21.8,
+      "focus": -21.833334,
       "last_commit_at": "2025-03-13T04:54:14Z",
       "branch_heat": [
         {
@@ -11166,7 +11236,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.133333,
+      "focus": -22.166666,
       "last_commit_at": "2025-03-03T19:22:55Z",
       "branch_heat": [
         {
@@ -11271,7 +11341,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.133333,
+      "focus": -22.166666,
       "last_commit_at": "2025-03-03T19:33:58Z",
       "branch_heat": [
         {
@@ -11368,7 +11438,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.1,
+      "focus": -22.133333,
       "last_commit_at": "2025-03-04T21:39:30Z",
       "branch_heat": [
         {
@@ -11571,7 +11641,7 @@
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
-      "issues_open_30d": 1,
+      "issues_open_30d": 0,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 0,
@@ -11590,7 +11660,7 @@
         "needs research": "fbca04"
       },
       "commit_heat": 0.0,
-      "focus": -0.93333334,
+      "focus": -0.96666664,
       "last_commit_at": "2026-11-30T01:15:19Z",
       "branch_heat": [
         {
@@ -11920,7 +11990,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -69.13333,
+      "focus": -69.166664,
       "last_commit_at": "2021-04-23T16:59:59Z",
       "branch_heat": [
         {
@@ -12006,7 +12076,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -66.36667,
+      "focus": -66.4,
       "branch_heat": [
         {
           "branch": "master",
@@ -12076,7 +12146,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -69.066666,
+      "focus": -69.1,
       "last_commit_at": "2021-04-26T02:54:59Z",
       "branch_heat": [
         {
@@ -12519,7 +12589,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -94.433334,
+      "focus": -94.46667,
       "branch_heat": [
         {
           "branch": "master",
@@ -12593,7 +12663,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -13.766666,
+      "focus": -13.8,
       "last_commit_at": "2025-11-09T12:20:22Z",
       "branch_heat": [
         {
@@ -12616,10 +12686,10 @@
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
-        "runs_sampled": 4,
-        "jobs": 4,
+        "runs_sampled": 5,
+        "jobs": 5,
         "minutes_by_label": {
-          "ubuntu-latest": 7.3
+          "ubuntu-latest": 9.3
         }
       },
       "recent_issues": [],
@@ -12680,7 +12750,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -14.5,
+      "focus": -14.533334,
       "last_commit_at": "2025-10-18T18:29:38Z",
       "branch_heat": [
         {
@@ -12754,7 +12824,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -1.5,
+      "focus": -1.5333333,
       "last_commit_at": "2026-11-12T14:36:07Z",
       "branch_heat": [
         {
@@ -12827,7 +12897,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -2.8,
+      "focus": -2.8333333,
       "branch_heat": [
         {
           "branch": "main",
@@ -12878,7 +12948,7 @@
       "size_kb": 34,
       "has_readme": true,
       "commits_1d": 0,
-      "commits_5d": 4,
+      "commits_5d": 3,
       "commits_15d": 26,
       "commits_30d": 26,
       "issues_open_1d": 0,
@@ -12897,15 +12967,15 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "commit_heat": 0.974359,
-      "focus": 0.87435895,
+      "commit_heat": 0.8974359,
+      "focus": 0.7641026,
       "last_commit_at": "2026-12-25T02:47:57Z",
       "branch_heat": [
         {
           "branch": "main",
           "is_default": true,
           "commits_1d": 0,
-          "commits_5d": 4,
+          "commits_5d": 3,
           "commits_15d": 26,
           "commits_30d": 26
         }
@@ -12955,7 +13025,7 @@
               "size": 442,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.12/INSTALL.md",
-              "download_count": 7
+              "download_count": 8
             },
             {
               "name": "hello-world-aarch64-pc-windows-msvc.tar.gz",
@@ -13018,7 +13088,7 @@
               "size": 2093,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.12/installers.json",
-              "download_count": 7
+              "download_count": 8
             }
           ],
           "assets_total": 11,
@@ -13115,7 +13185,7 @@
               "size": 442,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.10/INSTALL.md",
-              "download_count": 12
+              "download_count": 13
             },
             {
               "name": "SHA256SUMS",
@@ -13178,7 +13248,7 @@
               "size": 2093,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.10/installers.json",
-              "download_count": 12
+              "download_count": 13
             }
           ],
           "assets_total": 11,
@@ -13858,7 +13928,7 @@
         "Discovery": "fef2c0",
         "enhancement": "a2eeef"
       },
-      "focus": -64.933334,
+      "focus": -64.96667,
       "last_commit_at": "2021-08-27T15:15:51Z",
       "branch_heat": [
         {
@@ -13959,7 +14029,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -4.133333,
+      "focus": -4.1666665,
       "last_commit_at": "2026-08-25T16:24:49Z",
       "branch_heat": [
         {
@@ -14042,15 +14112,15 @@
       "has_agents_md": true,
       "has_license_file": true,
       "commits_1d": 0,
-      "commits_5d": 12,
+      "commits_5d": 0,
       "commits_15d": 28,
       "commits_30d": 31,
       "issues_open_1d": 0,
-      "issues_open_5d": 13,
+      "issues_open_5d": 9,
       "issues_open_15d": 15,
       "issues_open_30d": 17,
       "issues_closed_1d": 0,
-      "issues_closed_5d": 7,
+      "issues_closed_5d": 0,
       "issues_closed_15d": 13,
       "issues_closed_30d": 13,
       "issue_comments_1d": 0,
@@ -14070,15 +14140,15 @@
         "needs research": "fbca04"
       },
       "issue_heat": 2.2666667,
-      "commit_heat": 1.3763441,
-      "focus": 1.688172,
+      "commit_heat": 0.6021505,
+      "focus": 1.2677419,
       "last_commit_at": "2026-12-24T03:08:05Z",
       "branch_heat": [
         {
           "branch": "dependabot/cargo/pre-release/console-0.16.8",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 10,
+          "commits_5d": 0,
           "commits_15d": 26,
           "commits_30d": 27
         },
@@ -14086,7 +14156,7 @@
           "branch": "dependabot/cargo/pre-release/smallvec-1.16.7",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 10,
+          "commits_5d": 0,
           "commits_15d": 26,
           "commits_30d": 27
         },
@@ -14094,7 +14164,7 @@
           "branch": "dependabot/cargo/pre-release/tokio-1.55.0",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 10,
+          "commits_5d": 0,
           "commits_15d": 26,
           "commits_30d": 27
         },
@@ -14102,7 +14172,7 @@
           "branch": "dependabot/cargo/pre-release/tracing-0.1.45",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 10,
+          "commits_5d": 0,
           "commits_15d": 26,
           "commits_30d": 27
         },
@@ -14110,7 +14180,7 @@
           "branch": "dependabot/cargo/pre-release/webbrowser-1.2.8",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 10,
+          "commits_5d": 0,
           "commits_15d": 26,
           "commits_30d": 27
         },
@@ -14118,7 +14188,7 @@
           "branch": "pre-release",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 10,
+          "commits_5d": 0,
           "commits_15d": 26,
           "commits_30d": 27
         },
@@ -14126,7 +14196,7 @@
           "branch": "341-ui-initial-open-doesnt-always-detect-full-terminal-size",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 5,
+          "commits_5d": 0,
           "commits_15d": 21,
           "commits_30d": 22
         },
@@ -14134,7 +14204,7 @@
           "branch": "415-ci-coverage-single-test-run-with---no-report-report-only-passes-match-rust-triplets",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 5,
+          "commits_5d": 0,
           "commits_15d": 21,
           "commits_30d": 22
         },
@@ -14142,7 +14212,7 @@
           "branch": "main",
           "is_default": true,
           "commits_1d": 0,
-          "commits_5d": 1,
+          "commits_5d": 0,
           "commits_15d": 11,
           "commits_30d": 12
         },
@@ -14301,14 +14371,14 @@
               "size": 469,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/INSTALL.md",
-              "download_count": 10
+              "download_count": 11
             },
             {
               "name": "installers.json",
               "size": 1889,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/installers.json",
-              "download_count": 9
+              "download_count": 10
             },
             {
               "name": "SHA256SUMS",
@@ -14909,11 +14979,11 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 31,
+        "jobs": 24,
         "minutes_by_label": {
-          "macos-latest": 42.1,
-          "ubuntu-latest": 60.6,
-          "windows-latest": 31.0
+          "macos-latest": 41.3,
+          "ubuntu-latest": 62.3,
+          "windows-latest": 14.9
         }
       },
       "recent_issues": [
@@ -15069,7 +15139,7 @@
       "has_readme": true,
       "has_license_file": true,
       "commits_1d": 0,
-      "commits_5d": 1,
+      "commits_5d": 0,
       "commits_15d": 3,
       "commits_30d": 3,
       "issues_open_1d": 0,
@@ -15091,15 +15161,15 @@
         "enhancement": "a2eeef"
       },
       "issue_heat": 0.6666667,
-      "commit_heat": 1.3333334,
-      "focus": 0.8666667,
+      "commit_heat": 0.6666667,
+      "focus": 0.5,
       "last_commit_at": "2026-12-23T16:09:45Z",
       "branch_heat": [
         {
           "branch": "main",
           "is_default": true,
           "commits_1d": 0,
-          "commits_5d": 1,
+          "commits_5d": 0,
           "commits_15d": 3,
           "commits_30d": 3
         }
@@ -15333,7 +15403,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -12.2,
+      "focus": -12.233334,
       "last_commit_at": "2025-12-27T03:57:25Z",
       "branch_heat": [
         {
@@ -15435,7 +15505,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -61.733334,
+      "focus": -61.766666,
       "last_commit_at": "2021-12-01T14:22:03Z",
       "branch_heat": [
         {
@@ -15507,7 +15577,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -110.46667,
+      "focus": -110.5,
       "last_commit_at": "2017-12-01T03:01:14Z",
       "branch_heat": [
         {
@@ -15586,7 +15656,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -49.6,
+      "focus": -49.633335,
       "branch_heat": [
         {
           "branch": "master",
@@ -15621,7 +15691,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-27T03:26:28Z",
+      "pushed_at": "2026-12-28T19:22:05Z",
       "description": "Provision an SSH-ready headless Windows 11 VM from a retail installer ISO in one command. Unattended setup, portable QEMU, no Docker.",
       "topics": [
         "command-line-utilities",
@@ -15643,26 +15713,26 @@
       "homepage": "https://crates.io/crates/windows-headless",
       "stars": 3,
       "forks_count": 0,
-      "open_issues": 4,
+      "open_issues": 8,
       "license": "Apache-2.0",
-      "size_kb": 5781,
+      "size_kb": 5924,
       "has_readme": true,
       "has_license_file": true,
       "commits_1d": 0,
-      "commits_5d": 2,
-      "commits_15d": 4,
-      "commits_30d": 6,
+      "commits_5d": 1,
+      "commits_15d": 3,
+      "commits_30d": 5,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
       "issues_open_30d": 2,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
-      "issues_closed_15d": 1,
+      "issues_closed_15d": 0,
       "issues_closed_30d": 2,
       "issue_comments_1d": 0,
       "issue_comments_5d": 0,
-      "issue_comments_15d": 1,
+      "issue_comments_15d": 0,
       "issue_comments_30d": 1,
       "issue_labels": {
         "bug": 1,
@@ -15673,18 +15743,50 @@
         "enhancement": "a2eeef",
         "needs-research": "f5d750"
       },
-      "issue_heat": 0.6666667,
-      "commit_heat": 1.1111112,
-      "focus": 0.8555556,
-      "last_commit_at": "2026-12-27T03:26:27Z",
+      "issue_heat": 0.0,
+      "commit_heat": 0.8,
+      "focus": 0.3,
+      "last_commit_at": "2026-12-26T02:31:30Z",
       "branch_heat": [
         {
-          "branch": "canary-proof-52042713016",
+          "branch": "dependabot/cargo/quick-xml-0.43.0",
           "is_default": false,
           "commits_1d": 0,
-          "commits_5d": 2,
-          "commits_15d": 4,
-          "commits_30d": 6
+          "commits_5d": 1,
+          "commits_15d": 3,
+          "commits_30d": 5
+        },
+        {
+          "branch": "dependabot/cargo/russh-0.67.1",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 1,
+          "commits_15d": 3,
+          "commits_30d": 5
+        },
+        {
+          "branch": "dependabot/cargo/tar-0.4.47",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 1,
+          "commits_15d": 3,
+          "commits_30d": 5
+        },
+        {
+          "branch": "dependabot/cargo/tokio-1.55.0",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 1,
+          "commits_15d": 3,
+          "commits_30d": 5
+        },
+        {
+          "branch": "dependabot/cargo/tracing-subscriber-0.3.24",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 1,
+          "commits_15d": 3,
+          "commits_30d": 5
         },
         {
           "branch": "main",
@@ -15707,6 +15809,36 @@
         {
           "title": "Canary proof: latest Windows ISO installs unattended",
           "branch": "canary-proof-52042713016",
+          "base": "main",
+          "state": "CLOSED"
+        },
+        {
+          "title": "build(deps): bump russh from 0.66.1 to 0.67.1",
+          "branch": "dependabot/cargo/russh-0.67.1",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "build(deps): bump tracing-subscriber from 0.3.23 to 0.3.24",
+          "branch": "dependabot/cargo/tracing-subscriber-0.3.24",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "build(deps): bump quick-xml from 0.42.0 to 0.43.0",
+          "branch": "dependabot/cargo/quick-xml-0.43.0",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "build(deps): bump tar from 0.4.46 to 0.4.47",
+          "branch": "dependabot/cargo/tar-0.4.47",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "build(deps): bump tokio from 1.54.1 to 1.55.0",
+          "branch": "dependabot/cargo/tokio-1.55.0",
           "base": "main",
           "state": "OPEN"
         },
@@ -15793,36 +15925,6 @@
           "branch": "canary-proof-49055394809",
           "base": "main",
           "state": "CLOSED"
-        },
-        {
-          "title": "v0.3.8-alpha (Bump deps)",
-          "branch": "bump-deps",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Canary proof: latest Windows ISO installs unattended",
-          "branch": "canary-proof-48618418761",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "build(deps): bump anyhow from 1.0.104 to 1.0.105",
-          "branch": "dependabot/cargo/anyhow-1.0.105",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "build(deps): bump interprocess from 2.4.9 to 2.4.10",
-          "branch": "dependabot/cargo/interprocess-2.4.10",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "build(deps): bump crc32fast from 1.5.5 to 1.5.6",
-          "branch": "dependabot/cargo/crc32fast-1.5.6",
-          "base": "bump-deps",
-          "state": "MERGED"
         }
       ],
       "releases_total": 1,
@@ -15867,14 +15969,14 @@
               "size": 1991,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/windows-headless/releases/download/v0.3.10-alpha/installers.json",
-              "download_count": 4
+              "download_count": 5
             },
             {
               "name": "INSTALL.md",
               "size": 501,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/windows-headless/releases/download/v0.3.10-alpha/INSTALL.md",
-              "download_count": 4
+              "download_count": 5
             },
             {
               "name": "install.ps1",
@@ -15985,14 +16087,10 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 34,
+        "jobs": 25,
         "minutes_by_label": {
-          "macos-latest": 3.6,
-          "ubuntu-26.04-arm": 1.5,
-          "ubuntu-latest": 116.2,
-          "unlabeled": 0.0,
-          "windows-11-arm": 4.8,
-          "windows-latest": 9.0
+          "ubuntu-latest": 56.7,
+          "windows-latest": 13.1
         }
       },
       "recent_issues": [
@@ -16059,15 +16157,15 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-14T23:02:43Z",
+      "pushed_at": "2026-12-29T02:05:57Z",
       "topics": [],
       "language": "Python",
       "languages": {
-        "CSS": 19697,
+        "CSS": 19754,
         "Dockerfile": 530,
-        "HTML": 17468,
+        "HTML": 20513,
         "JavaScript": 10262,
-        "Python": 52883
+        "Python": 65576
       },
       "language_search_urls": {
         "CSS": "https://github.com/search?q=user%3Ajzombie+language%3ACSS&type=code",
@@ -16080,17 +16178,17 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 5,
-      "size_kb": 1919,
+      "size_kb": 1946,
       "has_readme": true,
       "has_agents_md": true,
-      "commits_1d": 0,
-      "commits_5d": 0,
-      "commits_15d": 1,
-      "commits_30d": 18,
+      "commits_1d": 1,
+      "commits_5d": 1,
+      "commits_15d": 2,
+      "commits_30d": 17,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
-      "issues_open_30d": 2,
+      "issues_open_30d": 1,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 0,
@@ -16098,27 +16196,32 @@
       "issue_comments_1d": 0,
       "issue_comments_5d": 0,
       "issue_comments_15d": 0,
-      "issue_comments_30d": 1,
+      "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {
         "documentation": "0075ca",
         "enhancement": "a2eeef"
       },
-      "issue_heat": 0.0,
-      "commit_heat": 0.037037037,
-      "focus": -0.41481483,
-      "last_commit_at": "2026-12-14T22:58:46Z",
+      "commit_heat": 0.78431374,
+      "focus": 0.78431374,
+      "last_commit_at": "2026-12-29T01:57:56Z",
       "branch_heat": [
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 1,
-          "commits_30d": 18
+          "commits_1d": 1,
+          "commits_5d": 1,
+          "commits_15d": 2,
+          "commits_30d": 17
         }
       ],
       "recent_prs": [
+        {
+          "title": "Add post hero image support",
+          "branch": "post-hero-image",
+          "base": "main",
+          "state": "MERGED"
+        },
         {
           "title": "Fix dev.to syndication links",
           "branch": "fix/devto-syndication-links",
@@ -16232,12 +16335,6 @@
           "branch": "qemu-portable",
           "base": "main",
           "state": "MERGED"
-        },
-        {
-          "title": "Fix heading hierarchy in posts and add style guide",
-          "branch": "style",
-          "base": "main",
-          "state": "MERGED"
         }
       ],
       "releases_total": 0,
@@ -16246,7 +16343,7 @@
         "runs_sampled": 10,
         "jobs": 23,
         "minutes_by_label": {
-          "ubuntu-latest": 16.5
+          "ubuntu-latest": 16.8
         }
       },
       "recent_issues": [
@@ -16330,13 +16427,13 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-27T05:20:52Z",
+      "pushed_at": "2026-12-29T01:15:01Z",
       "topics": [],
       "language": "TypeScript",
       "languages": {
         "CSS": 39775,
         "HTML": 1813,
-        "TypeScript": 253953
+        "TypeScript": 257661
       },
       "language_search_urls": {
         "CSS": "https://github.com/search?q=user%3Ajzombie+language%3ACSS&type=code",
@@ -16346,12 +16443,12 @@
       "homepage": "https://zenosmosis.com",
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 5,
-      "size_kb": 1346,
+      "open_issues": 10,
+      "size_kb": 1433,
       "has_readme": true,
       "commits_1d": 0,
       "commits_5d": 3,
-      "commits_15d": 7,
+      "commits_15d": 5,
       "commits_30d": 23,
       "issues_open_1d": 0,
       "issues_open_5d": 1,
@@ -16375,20 +16472,90 @@
         "enhancement": "a2eeef",
         "needs research": "e8e432"
       },
-      "commit_heat": 0.4637681,
-      "focus": 0.39710143,
+      "commit_heat": 0.4057971,
+      "focus": 0.3057971,
       "last_commit_at": "2026-12-25T23:32:42Z",
       "branch_heat": [
+        {
+          "branch": "dependabot/npm_and_yarn/oxlint-1.99.0",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 3,
+          "commits_15d": 5,
+          "commits_30d": 23
+        },
+        {
+          "branch": "dependabot/npm_and_yarn/tanstack/query-async-storage-persister-5.108.10",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 3,
+          "commits_15d": 5,
+          "commits_30d": 23
+        },
+        {
+          "branch": "dependabot/npm_and_yarn/tanstack/react-query-persist-client-5.108.10",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 3,
+          "commits_15d": 5,
+          "commits_30d": 23
+        },
+        {
+          "branch": "dependabot/npm_and_yarn/vite-8.4.6",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 3,
+          "commits_15d": 5,
+          "commits_30d": 23
+        },
+        {
+          "branch": "dependabot/npm_and_yarn/vitejs/plugin-react-6.4.0",
+          "is_default": false,
+          "commits_1d": 0,
+          "commits_5d": 3,
+          "commits_15d": 5,
+          "commits_30d": 23
+        },
         {
           "branch": "main",
           "is_default": true,
           "commits_1d": 0,
           "commits_5d": 3,
-          "commits_15d": 7,
+          "commits_15d": 5,
           "commits_30d": 23
         }
       ],
       "recent_prs": [
+        {
+          "title": "Bump @tanstack/query-async-storage-persister from 5.108.9 to 5.108.10",
+          "branch": "dependabot/npm_and_yarn/tanstack/query-async-storage-persister-5.108.10",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump @tanstack/react-query-persist-client from 5.108.9 to 5.108.10",
+          "branch": "dependabot/npm_and_yarn/tanstack/react-query-persist-client-5.108.10",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump @vitejs/plugin-react from 6.3.1 to 6.4.0",
+          "branch": "dependabot/npm_and_yarn/vitejs/plugin-react-6.4.0",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump oxlint from 1.98.0 to 1.99.0",
+          "branch": "dependabot/npm_and_yarn/oxlint-1.99.0",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump vite from 8.4.4 to 8.4.6",
+          "branch": "dependabot/npm_and_yarn/vite-8.4.6",
+          "base": "main",
+          "state": "OPEN"
+        },
         {
           "title": "Add rust-schema-seal project and refresh snapshot",
           "branch": "schema-seal",
@@ -16478,45 +16645,15 @@
           "branch": "updates",
           "base": "main",
           "state": "MERGED"
-        },
-        {
-          "title": "Add workflow_dispatch and workflow_call triggers",
-          "branch": "arb-callable-deploy",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Render upstream release notes",
-          "branch": "upstream-release",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Bump the npm_and_yarn group across 1 directory with 14 updates",
-          "branch": "dependabot/npm_and_yarn/npm_and_yarn-8c603bdb6b",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "Bump @vitejs/plugin-react from 5.1.0 to 6.3.1",
-          "branch": "dependabot/npm_and_yarn/vitejs/plugin-react-6.3.1",
-          "base": "bump-deps",
-          "state": "MERGED"
-        },
-        {
-          "title": "Bump deps",
-          "branch": "bump-deps",
-          "base": "main",
-          "state": "MERGED"
         }
       ],
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 17,
+        "jobs": 18,
         "minutes_by_label": {
-          "ubuntu-latest": 9.3
+          "ubuntu-latest": 5.5
         }
       },
       "recent_issues": [
@@ -16657,6 +16794,16 @@
     {
       "source": "jzombie/jzombie",
       "target": "jzombie/rust-cache-manager",
+      "kind": "docs",
+      "declaring_branches": [
+        "main"
+      ],
+      "recency": null,
+      "version": null
+    },
+    {
+      "source": "jzombie/jzombie",
+      "target": "jzombie/rust-docker-embed",
       "kind": "docs",
       "declaring_branches": [
         "main"
@@ -16831,7 +16978,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-27T04:31:28Z",
+      "recency": "2026-12-28T08:46:16Z",
       "version": "0.5.2"
     },
     {
@@ -16841,7 +16988,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-27T04:31:28Z",
+      "recency": "2026-12-28T08:46:16Z",
       "version": "0.58.0-alpha"
     },
     {
@@ -16871,7 +17018,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-27T04:31:28Z",
+      "recency": "2026-12-28T08:46:16Z",
       "version": "0.13.5-alpha.3"
     },
     {
@@ -16881,7 +17028,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-27T04:31:28Z",
+      "recency": "2026-12-28T08:46:16Z",
       "version": "0.5.0"
     },
     {
@@ -16946,12 +17093,22 @@
     },
     {
       "source": "jzombie/rust-docker-embed",
+      "target": "jzombie/rust-line-ending",
+      "kind": "manifest",
+      "declaring_branches": [
+        "main"
+      ],
+      "recency": "2026-12-29T04:15:37Z",
+      "version": "1.6.0"
+    },
+    {
+      "source": "jzombie/rust-docker-embed",
       "target": "jzombie/rust-muxio",
       "kind": "manifest",
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-28T04:16:55Z",
+      "recency": "2026-12-29T04:15:37Z",
       "version": "0.18.0-alpha"
     },
     {
@@ -16961,8 +17118,8 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-28T04:16:55Z",
-      "version": "0.60.0-alpha"
+      "recency": "2026-12-29T04:15:37Z",
+      "version": "0.61.0-alpha"
     },
     {
       "source": "jzombie/rust-docker-embed",
@@ -17011,7 +17168,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-27T23:45:45Z",
+      "recency": "2026-12-29T02:52:06Z",
       "version": "0.6.0"
     },
     {
@@ -17021,7 +17178,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-27T23:45:45Z",
+      "recency": "2026-12-29T02:52:06Z",
       "version": "1.6.0"
     },
     {
@@ -17031,7 +17188,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-27T23:45:45Z",
+      "recency": "2026-12-29T02:52:06Z",
       "version": "0.18.0-alpha"
     },
     {
@@ -17121,7 +17278,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-24T20:42:26Z",
+      "recency": "2026-12-28T10:13:57Z",
       "version": "0.18.0-alpha"
     },
     {
@@ -17311,7 +17468,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-27T03:26:28Z",
+      "recency": "2026-12-28T19:22:05Z",
       "version": "0.6.0"
     },
     {
@@ -17331,7 +17488,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-27T03:26:28Z",
+      "recency": "2026-12-28T19:22:05Z",
       "version": "0.5.0"
     },
     {
