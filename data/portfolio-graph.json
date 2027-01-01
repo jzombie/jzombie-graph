@@ -1,6 +1,6 @@
 {
   "schema_version": 18,
-  "generated_at": "2026-12-31T04:32:54.116175323Z",
+  "generated_at": "2027-01-01T04:31:34.775278525Z",
   "velocity_scope": "all",
   "velocity_owner": "jzombie",
   "nodes": [
@@ -38,7 +38,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -88.2,
+      "focus": -88.23333,
       "branch_heat": [
         {
           "branch": "master",
@@ -111,7 +111,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -46.1,
+      "focus": -46.133335,
       "branch_heat": [
         {
           "branch": "main",
@@ -195,7 +195,7 @@
       "issue_labels": {},
       "issue_label_colors": {},
       "commit_heat": 2.6666667,
-      "focus": 2.6333334,
+      "focus": 2.6000001,
       "last_commit_at": "2026-12-30T01:41:11Z",
       "branch_heat": [
         {
@@ -283,7 +283,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -110.8,
+      "focus": -110.833336,
       "last_commit_at": "2017-11-23T21:23:51Z",
       "branch_heat": [
         {
@@ -364,7 +364,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -49.366665,
+      "focus": -49.4,
       "branch_heat": [
         {
           "branch": "master",
@@ -437,7 +437,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -68.1,
+      "focus": -68.13333,
       "last_commit_at": "2021-05-28T00:44:18Z",
       "branch_heat": [
         {
@@ -561,7 +561,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -65.36667,
+      "focus": -65.4,
       "last_commit_at": "2021-08-17T23:44:16Z",
       "branch_heat": [
         {
@@ -712,7 +712,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -6.133333,
+      "focus": -6.1666665,
       "branch_heat": [
         {
           "branch": "main",
@@ -782,7 +782,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -7.4333334,
+      "focus": -7.4666667,
       "branch_heat": [
         {
           "branch": "main",
@@ -861,7 +861,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -59.433334,
+      "focus": -59.466667,
       "branch_heat": [
         {
           "branch": "dependabot/npm_and_yarn/ajv-6.12.6",
@@ -976,7 +976,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -15.0,
+      "focus": -15.033334,
       "last_commit_at": "2025-10-07T01:07:53Z",
       "branch_heat": [
         {
@@ -1103,7 +1103,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -59.0,
+      "focus": -59.033333,
       "branch_heat": [
         {
           "branch": "BrianMouncer-CG-fix",
@@ -1716,7 +1716,7 @@
         "bug": "d73a4a",
         "enhancement": "a2eeef"
       },
-      "focus": -1.6666666,
+      "focus": -1.7,
       "last_commit_at": "2026-11-11T01:48:58Z",
       "branch_heat": [
         {
@@ -1827,7 +1827,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -29.533333,
+      "focus": -29.566668,
       "last_commit_at": "2024-07-28T02:34:31Z",
       "branch_heat": [
         {
@@ -1900,7 +1900,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -36.333332,
+      "focus": -36.366665,
       "last_commit_at": "2024-01-05T22:08:10Z",
       "branch_heat": [
         {
@@ -1974,7 +1974,7 @@
         "enhancement": "a2eeef"
       },
       "commit_heat": 0.6666667,
-      "focus": 0.43333334,
+      "focus": 0.4,
       "last_commit_at": "2026-12-23T15:02:59Z",
       "branch_heat": [
         {
@@ -2260,7 +2260,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -8.666667,
+      "focus": -8.7,
       "last_commit_at": "2026-04-14T14:42:45Z",
       "branch_heat": [
         {
@@ -2340,7 +2340,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -29.6,
+      "focus": -29.633333,
       "last_commit_at": "2024-07-26T02:17:55Z",
       "branch_heat": [
         {
@@ -2410,7 +2410,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -36.5,
+      "focus": -36.533333,
       "last_commit_at": "2024-01-01T01:13:12Z",
       "branch_heat": [
         {
@@ -2500,7 +2500,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -29.833334,
+      "focus": -29.866667,
       "last_commit_at": "2024-07-19T01:31:34Z",
       "branch_heat": [
         {
@@ -2615,7 +2615,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -37.533333,
+      "focus": -37.566666,
       "branch_heat": [
         {
           "branch": "main",
@@ -2682,7 +2682,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -84.36667,
+      "focus": -84.4,
       "last_commit_at": "2020-01-26T01:21:27Z",
       "branch_heat": [
         {
@@ -2718,7 +2718,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-30T05:21:12Z",
+      "pushed_at": "2026-12-31T05:30:46Z",
       "topics": [],
       "language": "Go Template",
       "languages": {
@@ -2730,7 +2730,7 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 2,
-      "size_kb": 587,
+      "size_kb": 598,
       "has_readme": true,
       "commits_1d": 0,
       "commits_5d": 0,
@@ -2750,7 +2750,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -1.2,
+      "focus": -1.2333333,
       "last_commit_at": "2026-11-24T16:52:28Z",
       "branch_heat": [
         {
@@ -2784,7 +2784,7 @@
         "runs_sampled": 10,
         "jobs": 10,
         "minutes_by_label": {
-          "ubuntu-latest": 3.9
+          "ubuntu-latest": 4.0
         }
       },
       "recent_issues": [
@@ -2818,7 +2818,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-30T04:32:22Z",
+      "pushed_at": "2026-12-31T04:33:09Z",
       "description": "Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.",
       "topics": [
         "automation",
@@ -2845,7 +2845,7 @@
       "forks_count": 0,
       "open_issues": 5,
       "license": "Apache-2.0",
-      "size_kb": 2824,
+      "size_kb": 2835,
       "has_readme": true,
       "has_license_file": true,
       "commits_1d": 0,
@@ -2871,7 +2871,7 @@
         "enhancement": "a2eeef"
       },
       "commit_heat": 0.14814815,
-      "focus": -0.018518522,
+      "focus": -0.051851854,
       "last_commit_at": "2026-12-25T22:20:40Z",
       "branch_heat": [
         {
@@ -3019,7 +3019,7 @@
         "runs_sampled": 10,
         "jobs": 16,
         "minutes_by_label": {
-          "ubuntu-latest": 62.0
+          "ubuntu-latest": 63.2
         }
       },
       "recent_issues": [
@@ -3111,7 +3111,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -50.466667,
+      "focus": -50.5,
       "last_commit_at": "2022-11-07T13:59:29Z",
       "branch_heat": [
         {
@@ -3180,7 +3180,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -104.73333,
+      "focus": -104.76667,
       "branch_heat": [
         {
           "branch": "master",
@@ -3215,7 +3215,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-28T07:28:43Z",
+      "pushed_at": "2027-01-01T02:17:30Z",
       "description": "Extract-and-run QEMU + wimlib (WHPX/KVM/HVF, no installer, headless-ready) plus virtio-win drivers.",
       "topics": [
         "emulation",
@@ -3233,8 +3233,8 @@
       ],
       "language": "Shell",
       "languages": {
-        "Python": 45558,
-        "Shell": 129176
+        "Python": 51794,
+        "Shell": 136904
       },
       "language_search_urls": {
         "Python": "https://github.com/search?q=user%3Ajzombie+language%3APython&type=repositories",
@@ -3243,40 +3243,48 @@
       "stars": 6,
       "forks_count": 0,
       "open_issues": 2,
-      "size_kb": 430,
+      "size_kb": 522,
       "has_readme": true,
-      "commits_1d": 0,
-      "commits_5d": 3,
-      "commits_15d": 14,
-      "commits_30d": 16,
-      "issues_open_1d": 0,
-      "issues_open_5d": 0,
-      "issues_open_15d": 1,
-      "issues_open_30d": 1,
+      "commits_1d": 10,
+      "commits_5d": 13,
+      "commits_15d": 24,
+      "commits_30d": 26,
+      "issues_open_1d": 1,
+      "issues_open_5d": 1,
+      "issues_open_15d": 2,
+      "issues_open_30d": 2,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 0,
       "issues_closed_30d": 0,
-      "issue_comments_1d": 0,
-      "issue_comments_5d": 0,
-      "issue_comments_15d": 7,
-      "issue_comments_30d": 7,
+      "issue_comments_1d": 1,
+      "issue_comments_5d": 1,
+      "issue_comments_15d": 8,
+      "issue_comments_30d": 8,
       "issue_labels": {},
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "issue_heat": 0.6666667,
-      "commit_heat": 0.9583333,
-      "focus": 0.7125,
-      "last_commit_at": "2026-12-27T20:16:58Z",
+      "issue_heat": 2.1666667,
+      "commit_heat": 5.4615383,
+      "focus": 3.8141026,
+      "last_commit_at": "2027-01-01T00:06:31Z",
       "branch_heat": [
         {
           "branch": "14-build-github-release-resolver-crate-with-lab-qemu-resolver-profile-and-cli",
           "is_default": false,
-          "commits_1d": 0,
-          "commits_5d": 3,
-          "commits_15d": 12,
-          "commits_30d": 14
+          "commits_1d": 10,
+          "commits_5d": 13,
+          "commits_15d": 22,
+          "commits_30d": 24
+        },
+        {
+          "branch": "main",
+          "is_default": true,
+          "commits_1d": 2,
+          "commits_5d": 2,
+          "commits_15d": 2,
+          "commits_30d": 4
         },
         {
           "branch": "oxdock-codebook",
@@ -3285,17 +3293,21 @@
           "commits_5d": 0,
           "commits_15d": 2,
           "commits_30d": 4
-        },
-        {
-          "branch": "main",
-          "is_default": true,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 0,
-          "commits_30d": 2
         }
       ],
       "recent_prs": [
+        {
+          "title": "Backfill missing edk2-i386-vars.fd in QEMU packaging",
+          "branch": "fix/qemu-11.2-edk2-i386-vars",
+          "base": "main",
+          "state": "MERGED"
+        },
+        {
+          "title": "Add pinned CPython 3.12 source build for QEMU 11.2+",
+          "branch": "debug-qemu-linux-builds",
+          "base": "main",
+          "state": "MERGED"
+        },
         {
           "title": "Add bare upstream release notes generation and publishing",
           "branch": "release-notes-data-structure",
@@ -3363,8 +3375,214 @@
           "state": "MERGED"
         }
       ],
-      "releases_total": 35,
+      "releases_total": 37,
       "recent_releases": [
+        {
+          "tag_name": "qemu-v11.2.0",
+          "name": "QEMU 11.2.0 portable (native)",
+          "description": "Backfill missing edk2-i386-vars.fd in QEMU packaging (#16)\n\n### Fixed\n\n- Fixed broken x86_64 UEFI boot in QEMU 11.2 based packages: upstream dropped `edk2-i386-vars.fd` but the x86_64 firmware descriptors still reference it as their NVRAM template, so guests failed firmware lookup. Packaging now backfills the exact QEMU 11.1.4 file (carried in `config/qemu/`) whenever a shipped descriptor references it.\n- Smoke tests now fail closed: every firmware descriptor must resolve its executable and NVRAM template to a real file, and the x86_64 boot probe actually boots the EDK2 CODE/VARS pair instead of only SeaBIOS.\n\n---\n\nPortable zero-install QEMU 11.2.0 (native targets).\n\n- Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing.\n- Both (`targets=both`): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation).\n- Full (`targets=all`): all softmmu emulators (FreeBSD/other arches).\n- Accel: KVM (Linux) / HVF (macOS) / WHPX (Windows) + TCG fallback. Headless via `-display none -nographic`.\n- Layout: extract and run: Linux/macOS `./qemu-portable/bin/qemu-system-<arch> --version` (x86_64 on Intel, aarch64 on ARM); Windows `qemu-system-x86_64.exe` (x64) or `qemu-system-aarch64.exe` (ARM64) from the extracted folder root (exes sit at the top level, no `bin/`). No installer/admin needed.\n- Linux built on a digest-pinned container (glibc 2.35 floor; see BUILD-INFO-*.txt for the exact image digest and toolchain); macOS adhoc-signed for local HVF (`xattr -d com.apple.quarantine` may be needed after download); Windows is SDL-only (no GTK assets), exes + DLLs at the zip root.\n- Each archive is accompanied by a `BUILD-INFO-<platform>.txt` provenance record (commit, runner image, compiler, container digest).\n\n---\n\n## Upstream QEMU 11.2.0 release notes\n\nSource: https://wiki.qemu.org/ChangeLog/11.2 (ChangeLog/11.2 covers the 11.2.x series)\n\nRelease schedule: Planning/11.2. \n\n## System emulation\n### Removed features and incompatible changes\n- The 32-bit edk2 firmware builds (arm and i386) have been removed, following upstream not supporting these architectures any more in edk2-stable202511 and newer.\n\n### New deprecated options and features\n- Support for using AF_ALG as a cipher backend accelerator has been deprecated and will be removed with no replacement. Linux has deprecated the AF_ALG interface and userspace crypto libraries are sufficiently fast for typical usage.\n- virtio-blk: The device accepted an arbitrary length for the 'serial' property, while it could expose only the first 20 bytes of it to the guest. This silent truncation is deprecated and too long serials will be turned into a hard error in the future.\n\n### Security status\nTo aid [security bug reporting](https://qemu-project.gitlab.io/qemu/system/security.html#security-status-reporting) '`-compat`' gains a new option '`insecure-input=reject|warn|accept|crash`'. Machine types, accelerators and user creatable devices which are considered to provide a security boundary have also been explicitly marked as such. Using '`-compat insecure-input=warn`' should be used to identify usage of code which is ineligible for security handling / CVE assignment under QEMU's current triage policy.\n\n### Guest CPUs\nIn this release machine types which intend to provide a security boundary to protect against untrusted guest workloads are explicitly marked as 'secure'. This can be see with annotations in the output of '--machine help'. Only machines targeting a virtualization use case get this declaration. Other machines are not eligible for CVE assignment if security bugs affect them.\n\n#### 68k\n#### Alpha\n#### Arm\n- The 'virt' and 'xenpvh' machines are marked as secure\n- New CPU architectural features emulated:\n  - FEAT_SME_TMOP\n  - FEAT_FGWTE3\n  - FEAT_SVE2p2\n  - FEAT_SME2p2\n  - FEAT_SVE_BFSCALE\n  - FEAT_SSVE_BitPerm\n  - FEAT_SVE_AES2\n  - FEAT_UINJ\n  - FEAT_IDTE3\n- The Allwinner A10 SoC now implements the GPIO\n- New CPU type: \"cortex-m85\" (note that we do not currently implement PACBTI on this CPU)\n- New board model: Axiado EVK SCM3003 (\"axiado-scm3003\")\n- New board model: \"mps3-an555\"\n- The \"musicpal\" board model has been removed without a deprecation period, because we accidentally broke it in 2024 and nobody noticed\n- The raspi4b machine now emulates the RNG, thermal sensor, PCI controller and ethernet devices\n- New CPU types: \"max-v8\" and \"max-v9\", which are similar to the existing \"max\" CPU. \"max-v8\" enables all Armv8-A architecture extensions that QEMU supports; \"max-v9\" enables all Armv9-A extensions. \"max\" remains and is an alias for \"max-v9\" under AArch64 TCG emulation, an alias for \"max-v8\" under AArch32 TCG emulation, or an alias for \"host\" under hardware virtualization. Since Armv9-A forbids AArch32 at EL1, EL2 or EL3, some use cases like \"boot an emulated 64-bit guest at EL2 which runs a nested 32-bit guest at EL1\" will need to select \"max-v8\" if they were previously using \"max\", but most users of \"max\" should be unaffected.\n\n#### AVR\n#### Hexagon\n- New CPU models: [v75](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-57_v75_prm.html), [v79](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-60_v79_prm.html), [v81](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-64_v81_prm.html), [v83](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-69_v83_prm.html), [v85](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-71_v85_prm.html)\n- HVX, HLX support\n- MTTCG support\n- New simulator-compatible machines: `V68N_1024`, `V73NC_1`, `V79NA_1`, `V81DGB_1`, `V81QA_1`, `V85QA_1`, `V85NA_1` (`sim` aliases `V81QA_1`)\n- New SoC DSP subsystem machines:\n  - `qcs6490-cdsp`: [QCS6490](https://www.qualcomm.com/internet-of-things/products/q6-series/qcs6490)\n  - `sa8775p-cdsp`: [SA8775P](https://thundercomm.com/product/sa8255p-sa8775p-automotive-development-platform)\n  - `sc8480xp-nsp0`: [SC8480XP](https://www.qualcomm.com/laptops/products/snapdragon-x2-elite) (Snapdragon X2 Elite)\n  - `sa8797p-nsp0`: [SA8797P](https://www.qualcomm.com/automotive/products/qam8797p)\n  - `sm8975-nsp`: [SM8975](https://www.qualcomm.com/news/releases/2026/09/snapdragon-leads-the-agentic-ai-age-with-two-of-the-world-s-fast) (Snapdragon 8 Elite Extreme Gen 6)\n- `virt` machine\n- [Semihosting](https://docs.qualcomm.com/doc/80-N2040-101/) support, for running SDK standalone and QuRT programs\n\n#### HPPA\n- Emulation of 715/64 improved and HP-UX 9, Linux, NetBSD and OpenBSD boots\n- Replaced emulation of NCR53c710 SCSI chip with a new driver\n- Added emulation for National Semiconductor 87560 SuperIO chip. This chip provides one FDC, two serial ports, one parallel port, an IDE controller and one OHCI USB port and helps improving emulation of HP C3700 workstation.\n- Elroy PCI fixes in A400 emulation\n- New SeaBIOS-hppa version 27 with many fixes and enhancements, e.g. fix potential deadlock of serial output, SuperIO chip support, many PDC call fixes in narrow mode, initial SCSI tape support, support for monarch CPU at given address, enhanced 715/64 support\n- Emulation of FREM assembler instruction added\n- Improve emulation of FMPYADD, FMPYSUB and FMPY assembler instructions\n\n#### LoongArch\n- The 'virt' machine is marked as secure\n\n#### Microblaze\n#### MIPS\n#### OpenRISC\n#### PowerPC\n- The 'spapr' machine is marked as secure\n- TCG Improvements (decodetree migrations and ISA 2.07 flag updates)\n- Compat mode fixes for pseries nested guests\n- PowerNV: Add initial support for PHB5\n- Enabled booting OpenBSD on POWER9, mac99.\n- XIVE fix for pending interrupts post migration\n- Fix for CVE-2026-132127, misc fixes and func test improvements.\n\n#### Renesas RX\n#### Renesas SH (sh4)\n#### RISC-V\n##### ISA and Extensions\n- Support the true Zicclsm extension\n- Add initial sdext support\n- Make s-mode IMSIC stride explicit\n- Stop translating after WFI\n- Make MIP accesses atomic and BQL-safe\n- Add initial sdext support\n- Add SiFive Xsfvqmaccdod/Xsfvqmaccqoq int8 matmul extensions\n- Add experimental Zvabd extension support\n\n##### Machines\n- The 'virt' machine is marked as secure\n- Add K230 DDR controller and PHY models\n- Add optional UART1 to virt machine\n- Add gsdma and decomp_gzip to K230\n- Document Atlantis QEMU-only I2C device tree nodes\n- Add support for Milk-V Duo board\n- Add the Server Platform Reference Board\n- Add Tenstorrent Atlantis PRCM model\n- Improve modeling of the Atlantis UART\n\n##### Fixes and Misc\n- Synchronize KVM privilege mode\n- Preserve KVM MP state across migration\n- Fix PC sync in trans_sspopchk for CFI exception handling\n- Use SXL instead of MXL for read_sstatus\n- Fix memory leak in riscv_trigger_unrealize()\n- Do not count ECALL in minstret\n- Fix seed CSR sign extension\n- Fix immediate decoding and extraction\n- Fix U-bit check to apply only to leaf S/VS-stage PTEs for IOMMU\n- Preserve requested perm in spa_fetch() for IOMMU\n- Allow menvcfg/henvcfg LPE and SSE bits on RV32\n- Dix reserved/illegal instruction encodings\n- Restore register dump zero padding\n- Handle [ms]status updates for rv128\n- Do not drop C bit on misa write\n- Make Zcmt JVT loads endian-aware\n- Correct dasm for cbo and lq\n- Preserve vl on element-zero fault\n- Prevent abrupt abortion on unassigned value write to tdata\n- Check G-stage write permission for VS-stage A/D updates\n- Restore LCOFI handling in interrupt CSRs\n- Raise virtual instruction exception on svinval instructions\n- Fix some KVM migration issues\n- Fix the UART register width in SPCR\n- Check Svnapot PTE before updating A/D bits\n- Fix RV32 fixed counter accesses\n- Write back fsgnjn.h and fsgnjx.h results\n- Ensure Zcmt jvt.mode is WARL\n- Mask vsepc according to IALIGN\n- Reset vCPU on VM reset via MP_STATE_INIT_RECEIVED\n- Use TSO barriers instead of full barriers for Ztso\n- Make mnstatus.MNPELP writable with Zicfilp\n- Fix stale PMP state across reset\n- Fix CPU state access on big-endian hosts\n\n#### s390x\n- The 's390x-virtio-ccw' machine is marked as secure\n- Enable secure boot for virtio-blk-(ccw|pci) devices\n- Enable boot from virtio-net-pci and virtio-scsi-pci devices\n- Extend CPACF support for testing across platforms\n- Enable migration of emulated zpci devices\n- Implement resizable vt220 SCLP consoles\n- Improved deprecated feature relationships\n- Fixes\n  - Allow guests to be backed by 2GB hugepages\n  - Improved error recovery of passthrough zpci devices\n  - Small regular and hardening fixes throughout\n\n#### SPARC\n#### Tricore\n#### x86\n- The 'pc', 'q35', 'microvm', 'xenpv', 'xenpvh', 'xenfv' and 'nitro' machines are marked as secure\n- TCG supports emulation of APX instructions, including NCI/NDD/NF.\n- SEV virtual machines now support the debug-swap and secure TSC features\n- The DiamondRapids CPU model does not include AMX-TF32; this feature is not being included in Diamond Rapids processors.\n\n#### Xtensa\n### Accelerators\nAccelerators are now classified according to whether they claim to provide a security boundary against untrusted guest code. The '-accel help' option lists which accelerators are classed as secure, and thus eligible for CVE assignment for vulnerabilities.\n\n#### Hyper-V\n#### KVM\n- The 'kvm' accelerator is marked as secure\n\n#### TCG\n#### Xen\n- The 'xen accelerator is marked as secure\n\n#### Other accelerators\n- The 'nitro' accelerator is marked as secure\n- The 'mshv' supports live migration on x86 hosts\n\n\n### Device emulation and assignment\n#### 9pfs\n- Fix FID-path race (CVE-2026-93834, [commit fe9e3089](https://gitlab.com/qemu/qemu/-/commit/fe9e30899ffceef25cf345ec83f76546afca19dd)).\n\n#### ACPI / SMBIOS\n#### Audio\n#### Block devices\n- virtio-blk: Added support for FUA write requests as a performance optimisation for workloads that involve a significant amount of synchronised I/O (e.g. commonly in databases)\n\n#### Graphics\n#### I2C\n#### Input devices\n#### IPMI\n#### Network devices\n#### NVDIMM\n#### NVMe\n#### PCI/PCIe\n#### SCSI\n#### SD card\n#### SMBIOS\n#### TPM\n#### UFS\n- Added Task Management Request (TMR) support for QUERY_TASK and ABORT_TASK in both legacy and MCQ modes.\n- Added experimental fault injection capabilities for testing host driver error recovery, including request timeouts, task aborts, and Start Stop Unit (SSU) timeout scenarios.\n\n\n#### USB\n- Use after free is resolved in the MTP device\n\n#### VFIO\n#### virtio\n#### vDPA\n### Other QEMU sub-systems\n#### Audio\n#### Authorization subsystem\n#### Block subsystem\n- NBD Server now supports NBD_CMD_CACHE requests with no length limit (like NBD_CMD_TRIM and NBD_CMD_WRITE_ZEROES - commands without payload)\n- The mirror block job does not require a root block node any more, but can now be run on any block node\n- host_device: Add 'accept-read-only-device' option\n- vmdk: Several fixes for creating streamOptimized images\n\n#### Character devices\n#### Crypto subsystem\n#### GDBStub\n#### GUI\n- -display dbus: new [UIInfo](https://www.qemu.org/docs/master/interop/dbus-display.html#org.qemu.Display1.UIInfo-section) interface to return and set console UI properties\n- VNC clipboard: implement ClipboardAvailability\n- dbus & vnc stale update fixes\n\n#### fw_cfg\n- Confidential guests now have ability to change their initial launch state by passing a new IGVM file to the hypervisor using the VmLaunchUpdate fw-cfg interface/device and then subsequently resetting the guest.\n\n#### I/O subsystem\n- The websockets channel has had a denial of service flaw fixed.\n- The websockets channel has unbounded memory usage security flaw resolved (CVE-2026-101291)\n- The TLS channel performance is improved by corking output when appropriate to ensure bigger packets on the network.\n\n#### Memory\n- Ram device regions now will be directly accessible (skip bounce buffers, correctly) on DMAs\n- Basic support for guest-memfd init-shared mode with memory-backend-memfd objects\n\n#### Migration\n#### Monitor\n##### QMP\n##### HMP\n- HMP monitor support can now be disabled at compile time with `--disable-hmp` configure option\n- Supports cpr-transfer in migrations\n\n#### Network\n#### Record/Replay\n#### Seccomp\n- Filtering execveat/setns/unshare is now correctly handled with a graceful error rather than hard terminating the thread\n\n#### Semihosting\n#### TCG Plugins\n- uftrace plugin added support for Hexagon\n\n#### Tracing\n- The 'unavailable' state for trace events is never reported any longer. Events are unconditionally available.\n- The 'ignore-unavailable' flag to `trace-event-set-state' is deprecated. It no longer has any functional effect since events are unconditionally available.\n- The overhead of the log backend is reduced when trace events are disabled by avoiding qemu_log() function calls in favour of an integer bit check.\n\n## User-mode emulation\n- Add mlock2() syscall\n- Add mount_setattr() syscall\n- Various madvise() syscall fixes\n- Improved parameter checking for setsockopt(), getsockopt() and mincore() syscalls\n- Improved emulation of getrandom(), sysinfo() and getitimer() when used with uncommon parameters\n- Avoid emulating PI futexes if endianess of host and guest differs\n- Add floating-point registers to a core dumps on x86, alpha, mips, hppa, riscv and sh4\n- x86: fix sigcontext to show correct trap number\n- riscv: do not bypass the zicntr feature gate\n- riscv: fix AMO and ordinary integer stores to not invalidate load reservations held by another hart\n- loongarch64: Fix LSX/LASX stores in the LoongArch host signal handler\n- hexagon: add HWCAP support\n- sparc: Report HWCAP_SPARC_CRYPTO for crypto CPU feature\n- sh4: various fixes in signal delivery\n- sh4: fixed a race in atomic variables\n- sh4: fixed unwinding through vdso signal trampolines\n\n## Tools and other binaries\n### Block tools\n- qemu-nbd: Added an --all-bitmaps option\n\n### Guest agent\n- BSD: guest-get-fsinfo, guest-get-diskstats, guest-network-get-route support + fixes\n- win32/vss: various fixes and hardening\n\n_Truncated for length — full notes: https://wiki.qemu.org/ChangeLog/11.2_\n",
+          "description_sections": [
+            {
+              "body": "Backfill missing edk2-i386-vars.fd in QEMU packaging (#16)\n\n### Fixed\n\n- Fixed broken x86_64 UEFI boot in QEMU 11.2 based packages: upstream dropped `edk2-i386-vars.fd` but the x86_64 firmware descriptors still reference it as their NVRAM template, so guests failed firmware lookup. Packaging now backfills the exact QEMU 11.1.4 file (carried in `config/qemu/`) whenever a shipped descriptor references it.\n- Smoke tests now fail closed: every firmware descriptor must resolve its executable and NVRAM template to a real file, and the x86_64 boot probe actually boots the EDK2 CODE/VARS pair instead of only SeaBIOS.\n\n---\n\nPortable zero-install QEMU 11.2.0 (native targets).\n\n- Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing.\n- Both (`targets=both`): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation).\n- Full (`targets=all`): all softmmu emulators (FreeBSD/other arches).\n- Accel: KVM (Linux) / HVF (macOS) / WHPX (Windows) + TCG fallback. Headless via `-display none -nographic`.\n- Layout: extract and run: Linux/macOS `./qemu-portable/bin/qemu-system-<arch> --version` (x86_64 on Intel, aarch64 on ARM); Windows `qemu-system-x86_64.exe` (x64) or `qemu-system-aarch64.exe` (ARM64) from the extracted folder root (exes sit at the top level, no `bin/`). No installer/admin needed.\n- Linux built on a digest-pinned container (glibc 2.35 floor; see BUILD-INFO-*.txt for the exact image digest and toolchain); macOS adhoc-signed for local HVF (`xattr -d com.apple.quarantine` may be needed after download); Windows is SDL-only (no GTK assets), exes + DLLs at the zip root.\n- Each archive is accompanied by a `BUILD-INFO-<platform>.txt` provenance record (commit, runner image, compiler, container digest).\n\n---"
+            },
+            {
+              "heading": "Upstream QEMU 11.2.0 release notes",
+              "body": "Source: https://wiki.qemu.org/ChangeLog/11.2 (ChangeLog/11.2 covers the 11.2.x series)\n\nRelease schedule: Planning/11.2."
+            },
+            {
+              "heading": "System emulation",
+              "body": "### Removed features and incompatible changes\n- The 32-bit edk2 firmware builds (arm and i386) have been removed, following upstream not supporting these architectures any more in edk2-stable202511 and newer.\n\n### New deprecated options and features\n- Support for using AF_ALG as a cipher backend accelerator has been deprecated and will be removed with no replacement. Linux has deprecated the AF_ALG interface and userspace crypto libraries are sufficiently fast for typical usage.\n- virtio-blk: The device accepted an arbitrary length for the 'serial' property, while it could expose only the first 20 bytes of it to the guest. This silent truncation is deprecated and too long serials will be turned into a hard error in the future.\n\n### Security status\nTo aid [security bug reporting](https://qemu-project.gitlab.io/qemu/system/security.html#security-status-reporting) '`-compat`' gains a new option '`insecure-input=reject|warn|accept|crash`'. Machine types, accelerators and user creatable devices which are considered to provide a security boundary have also been explicitly marked as such. Using '`-compat insecure-input=warn`' should be used to identify usage of code which is ineligible for security handling / CVE assignment under QEMU's current triage policy.\n\n### Guest CPUs\nIn this release machine types which intend to provide a security boundary to protect against untrusted guest workloads are explicitly marked as 'secure'. This can be see with annotations in the output of '--machine help'. Only machines targeting a virtualization use case get this declaration. Other machines are not eligible for CVE assignment if security bugs affect them.\n\n#### 68k\n#### Alpha\n#### Arm\n- The 'virt' and 'xenpvh' machines are marked as secure\n- New CPU architectural features emulated:\n  - FEAT_SME_TMOP\n  - FEAT_FGWTE3\n  - FEAT_SVE2p2\n  - FEAT_SME2p2\n  - FEAT_SVE_BFSCALE\n  - FEAT_SSVE_BitPerm\n  - FEAT_SVE_AES2\n  - FEAT_UINJ\n  - FEAT_IDTE3\n- The Allwinner A10 SoC now implements the GPIO\n- New CPU type: \"cortex-m85\" (note that we do not currently implement PACBTI on this CPU)\n- New board model: Axiado EVK SCM3003 (\"axiado-scm3003\")\n- New board model: \"mps3-an555\"\n- The \"musicpal\" board model has been removed without a deprecation period, because we accidentally broke it in 2024 and nobody noticed\n- The raspi4b machine now emulates the RNG, thermal sensor, PCI controller and ethernet devices\n- New CPU types: \"max-v8\" and \"max-v9\", which are similar to the existing \"max\" CPU. \"max-v8\" enables all Armv8-A architecture extensions that QEMU supports; \"max-v9\" enables all Armv9-A extensions. \"max\" remains and is an alias for \"max-v9\" under AArch64 TCG emulation, an alias for \"max-v8\" under AArch32 TCG emulation, or an alias for \"host\" under hardware virtualization. Since Armv9-A forbids AArch32 at EL1, EL2 or EL3, some use cases like \"boot an emulated 64-bit guest at EL2 which runs a nested 32-bit guest at EL1\" will need to select \"max-v8\" if they were previously using \"max\", but most users of \"max\" should be unaffected.\n\n#### AVR\n#### Hexagon\n- New CPU models: [v75](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-57_v75_prm.html), [v79](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-60_v79_prm.html), [v81](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-64_v81_prm.html), [v83](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-69_v83_prm.html), [v85](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-71_v85_prm.html)\n- HVX, HLX support\n- MTTCG support\n- New simulator-compatible machines: `V68N_1024`, `V73NC_1`, `V79NA_1`, `V81DGB_1`, `V81QA_1`, `V85QA_1`, `V85NA_1` (`sim` aliases `V81QA_1`)\n- New SoC DSP subsystem machines:\n  - `qcs6490-cdsp`: [QCS6490](https://www.qualcomm.com/internet-of-things/products/q6-series/qcs6490)\n  - `sa8775p-cdsp`: [SA8775P](https://thundercomm.com/product/sa8255p-sa8775p-automotive-development-platform)\n  - `sc8480xp-nsp0`: [SC8480XP](https://www.qualcomm.com/laptops/products/snapdragon-x2-elite) (Snapdragon X2 Elite)\n  - `sa8797p-nsp0`: [SA8797P](https://www.qualcomm.com/automotive/products/qam8797p)\n  - `sm8975-nsp`: [SM8975](https://www.qualcomm.com/news/releases/2026/09/snapdragon-leads-the-agentic-ai-age-with-two-of-the-world-s-fast) (Snapdragon 8 Elite Extreme Gen 6)\n- `virt` machine\n- [Semihosting](https://docs.qualcomm.com/doc/80-N2040-101/) support, for running SDK standalone and QuRT programs\n\n#### HPPA\n- Emulation of 715/64 improved and HP-UX 9, Linux, NetBSD and OpenBSD boots\n- Replaced emulation of NCR53c710 SCSI chip with a new driver\n- Added emulation for National Semiconductor 87560 SuperIO chip. This chip provides one FDC, two serial ports, one parallel port, an IDE controller and one OHCI USB port and helps improving emulation of HP C3700 workstation.\n- Elroy PCI fixes in A400 emulation\n- New SeaBIOS-hppa version 27 with many fixes and enhancements, e.g. fix potential deadlock of serial output, SuperIO chip support, many PDC call fixes in narrow mode, initial SCSI tape support, support for monarch CPU at given address, enhanced 715/64 support\n- Emulation of FREM assembler instruction added\n- Improve emulation of FMPYADD, FMPYSUB and FMPY assembler instructions\n\n#### LoongArch\n- The 'virt' machine is marked as secure\n\n#### Microblaze\n#### MIPS\n#### OpenRISC\n#### PowerPC\n- The 'spapr' machine is marked as secure\n- TCG Improvements (decodetree migrations and ISA 2.07 flag updates)\n- Compat mode fixes for pseries nested guests\n- PowerNV: Add initial support for PHB5\n- Enabled booting OpenBSD on POWER9, mac99.\n- XIVE fix for pending interrupts post migration\n- Fix for CVE-2026-132127, misc fixes and func test improvements.\n\n#### Renesas RX\n#### Renesas SH (sh4)\n#### RISC-V\n##### ISA and Extensions\n- Support the true Zicclsm extension\n- Add initial sdext support\n- Make s-mode IMSIC stride explicit\n- Stop translating after WFI\n- Make MIP accesses atomic and BQL-safe\n- Add initial sdext support\n- Add SiFive Xsfvqmaccdod/Xsfvqmaccqoq int8 matmul extensions\n- Add experimental Zvabd extension support\n\n##### Machines\n- The 'virt' machine is marked as secure\n- Add K230 DDR controller and PHY models\n- Add optional UART1 to virt machine\n- Add gsdma and decomp_gzip to K230\n- Document Atlantis QEMU-only I2C device tree nodes\n- Add support for Milk-V Duo board\n- Add the Server Platform Reference Board\n- Add Tenstorrent Atlantis PRCM model\n- Improve modeling of the Atlantis UART\n\n##### Fixes and Misc\n- Synchronize KVM privilege mode\n- Preserve KVM MP state across migration\n- Fix PC sync in trans_sspopchk for CFI exception handling\n- Use SXL instead of MXL for read_sstatus\n- Fix memory leak in riscv_trigger_unrealize()\n- Do not count ECALL in minstret\n- Fix seed CSR sign extension\n- Fix immediate decoding and extraction\n- Fix U-bit check to apply only to leaf S/VS-stage PTEs for IOMMU\n- Preserve requested perm in spa_fetch() for IOMMU\n- Allow menvcfg/henvcfg LPE and SSE bits on RV32\n- Dix reserved/illegal instruction encodings\n- Restore register dump zero padding\n- Handle [ms]status updates for rv128\n- Do not drop C bit on misa write\n- Make Zcmt JVT loads endian-aware\n- Correct dasm for cbo and lq\n- Preserve vl on element-zero fault\n- Prevent abrupt abortion on unassigned value write to tdata\n- Check G-stage write permission for VS-stage A/D updates\n- Restore LCOFI handling in interrupt CSRs\n- Raise virtual instruction exception on svinval instructions\n- Fix some KVM migration issues\n- Fix the UART register width in SPCR\n- Check Svnapot PTE before updating A/D bits\n- Fix RV32 fixed counter accesses\n- Write back fsgnjn.h and fsgnjx.h results\n- Ensure Zcmt jvt.mode is WARL\n- Mask vsepc according to IALIGN\n- Reset vCPU on VM reset via MP_STATE_INIT_RECEIVED\n- Use TSO barriers instead of full barriers for Ztso\n- Make mnstatus.MNPELP writable with Zicfilp\n- Fix stale PMP state across reset\n- Fix CPU state access on big-endian hosts\n\n#### s390x\n- The 's390x-virtio-ccw' machine is marked as secure\n- Enable secure boot for virtio-blk-(ccw|pci) devices\n- Enable boot from virtio-net-pci and virtio-scsi-pci devices\n- Extend CPACF support for testing across platforms\n- Enable migration of emulated zpci devices\n- Implement resizable vt220 SCLP consoles\n- Improved deprecated feature relationships\n- Fixes\n  - Allow guests to be backed by 2GB hugepages\n  - Improved error recovery of passthrough zpci devices\n  - Small regular and hardening fixes throughout\n\n#### SPARC\n#### Tricore\n#### x86\n- The 'pc', 'q35', 'microvm', 'xenpv', 'xenpvh', 'xenfv' and 'nitro' machines are marked as secure\n- TCG supports emulation of APX instructions, including NCI/NDD/NF.\n- SEV virtual machines now support the debug-swap and secure TSC features\n- The DiamondRapids CPU model does not include AMX-TF32; this feature is not being included in Diamond Rapids processors.\n\n#### Xtensa\n### Accelerators\nAccelerators are now classified according to whether they claim to provide a security boundary against untrusted guest code. The '-accel help' option lists which accelerators are classed as secure, and thus eligible for CVE assignment for vulnerabilities.\n\n#### Hyper-V\n#### KVM\n- The 'kvm' accelerator is marked as secure\n\n#### TCG\n#### Xen\n- The 'xen accelerator is marked as secure\n\n#### Other accelerators\n- The 'nitro' accelerator is marked as secure\n- The 'mshv' supports live migration on x86 hosts\n\n\n### Device emulation and assignment\n#### 9pfs\n- Fix FID-path race (CVE-2026-93834, [commit fe9e3089](https://gitlab.com/qemu/qemu/-/commit/fe9e30899ffceef25cf345ec83f76546afca19dd)).\n\n#### ACPI / SMBIOS\n#### Audio\n#### Block devices\n- virtio-blk: Added support for FUA write requests as a performance optimisation for workloads that involve a significant amount of synchronised I/O (e.g. commonly in databases)\n\n#### Graphics\n#### I2C\n#### Input devices\n#### IPMI\n#### Network devices\n#### NVDIMM\n#### NVMe\n#### PCI/PCIe\n#### SCSI\n#### SD card\n#### SMBIOS\n#### TPM\n#### UFS\n- Added Task Management Request (TMR) support for QUERY_TASK and ABORT_TASK in both legacy and MCQ modes.\n- Added experimental fault injection capabilities for testing host driver error recovery, including request timeouts, task aborts, and Start Stop Unit (SSU) timeout scenarios.\n\n\n#### USB\n- Use after free is resolved in the MTP device\n\n#### VFIO\n#### virtio\n#### vDPA\n### Other QEMU sub-systems\n#### Audio\n#### Authorization subsystem\n#### Block subsystem\n- NBD Server now supports NBD_CMD_CACHE requests with no length limit (like NBD_CMD_TRIM and NBD_CMD_WRITE_ZEROES - commands without payload)\n- The mirror block job does not require a root block node any more, but can now be run on any block node\n- host_device: Add 'accept-read-only-device' option\n- vmdk: Several fixes for creating streamOptimized images\n\n#### Character devices\n#### Crypto subsystem\n#### GDBStub\n#### GUI\n- -display dbus: new [UIInfo](https://www.qemu.org/docs/master/interop/dbus-display.html#org.qemu.Display1.UIInfo-section) interface to return and set console UI properties\n- VNC clipboard: implement ClipboardAvailability\n- dbus & vnc stale update fixes\n\n#### fw_cfg\n- Confidential guests now have ability to change their initial launch state by passing a new IGVM file to the hypervisor using the VmLaunchUpdate fw-cfg interface/device and then subsequently resetting the guest.\n\n#### I/O subsystem\n- The websockets channel has had a denial of service flaw fixed.\n- The websockets channel has unbounded memory usage security flaw resolved (CVE-2026-101291)\n- The TLS channel performance is improved by corking output when appropriate to ensure bigger packets on the network.\n\n#### Memory\n- Ram device regions now will be directly accessible (skip bounce buffers, correctly) on DMAs\n- Basic support for guest-memfd init-shared mode with memory-backend-memfd objects\n\n#### Migration\n#### Monitor\n##### QMP\n##### HMP\n- HMP monitor support can now be disabled at compile time with `--disable-hmp` configure option\n- Supports cpr-transfer in migrations\n\n#### Network\n#### Record/Replay\n#### Seccomp\n- Filtering execveat/setns/unshare is now correctly handled with a graceful error rather than hard terminating the thread\n\n#### Semihosting\n#### TCG Plugins\n- uftrace plugin added support for Hexagon\n\n#### Tracing\n- The 'unavailable' state for trace events is never reported any longer. Events are unconditionally available.\n- The 'ignore-unavailable' flag to `trace-event-set-state' is deprecated. It no longer has any functional effect since events are unconditionally available.\n- The overhead of the log backend is reduced when trace events are disabled by avoiding qemu_log() function calls in favour of an integer bit check."
+            },
+            {
+              "heading": "User-mode emulation",
+              "body": "- Add mlock2() syscall\n- Add mount_setattr() syscall\n- Various madvise() syscall fixes\n- Improved parameter checking for setsockopt(), getsockopt() and mincore() syscalls\n- Improved emulation of getrandom(), sysinfo() and getitimer() when used with uncommon parameters\n- Avoid emulating PI futexes if endianess of host and guest differs\n- Add floating-point registers to a core dumps on x86, alpha, mips, hppa, riscv and sh4\n- x86: fix sigcontext to show correct trap number\n- riscv: do not bypass the zicntr feature gate\n- riscv: fix AMO and ordinary integer stores to not invalidate load reservations held by another hart\n- loongarch64: Fix LSX/LASX stores in the LoongArch host signal handler\n- hexagon: add HWCAP support\n- sparc: Report HWCAP_SPARC_CRYPTO for crypto CPU feature\n- sh4: various fixes in signal delivery\n- sh4: fixed a race in atomic variables\n- sh4: fixed unwinding through vdso signal trampolines"
+            },
+            {
+              "heading": "Tools and other binaries",
+              "body": "### Block tools\n- qemu-nbd: Added an --all-bitmaps option\n\n### Guest agent\n- BSD: guest-get-fsinfo, guest-get-diskstats, guest-network-get-route support + fixes\n- win32/vss: various fixes and hardening\n\n_Truncated for length — full notes: https://wiki.qemu.org/ChangeLog/11.2_"
+            }
+          ],
+          "published_at": "2027-01-01T02:17:30Z",
+          "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0",
+          "assets": [
+            {
+              "name": "BUILD-INFO-macos-arm64.txt",
+              "size": 398,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/BUILD-INFO-macos-arm64.txt",
+              "download_count": 1
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "size": 1106,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/SHA256SUMS.txt",
+              "download_count": 8
+            },
+            {
+              "name": "BUILD-INFO-win-x64-ucrt64.txt",
+              "size": 404,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/BUILD-INFO-win-x64-ucrt64.txt",
+              "download_count": 1
+            },
+            {
+              "name": "BUILD-INFO-win-arm64-clangarm64.txt",
+              "size": 475,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/BUILD-INFO-win-arm64-clangarm64.txt",
+              "download_count": 1
+            },
+            {
+              "name": "qemu-portable-linux-x86_64-11.2.0.tar.xz",
+              "size": 63050840,
+              "content_type": "application/x-xz",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/qemu-portable-linux-x86_64-11.2.0.tar.xz",
+              "download_count": 3
+            },
+            {
+              "name": "qemu-portable-linux-aarch64-11.2.0.tar.xz",
+              "size": 68347836,
+              "content_type": "application/x-xz",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/qemu-portable-linux-aarch64-11.2.0.tar.xz",
+              "download_count": 1
+            },
+            {
+              "name": "BUILD-INFO-linux-x64.txt",
+              "size": 418,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/BUILD-INFO-linux-x64.txt",
+              "download_count": 2
+            },
+            {
+              "name": "qemu-portable-win-x64-UCRT64-11.2.0.zip",
+              "size": 173373299,
+              "content_type": "application/zip",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/qemu-portable-win-x64-UCRT64-11.2.0.zip",
+              "download_count": 3
+            },
+            {
+              "name": "upstream-release-notes.md",
+              "size": 14557,
+              "content_type": "text/markdown",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/upstream-release-notes.md",
+              "download_count": 0
+            },
+            {
+              "name": "BUILD-INFO-linux-arm64.txt",
+              "size": 421,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/BUILD-INFO-linux-arm64.txt",
+              "download_count": 1
+            },
+            {
+              "name": "qemu-portable-win-arm64-CLANGARM64-11.2.0.zip",
+              "size": 221851359,
+              "content_type": "application/zip",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/qemu-portable-win-arm64-CLANGARM64-11.2.0.zip",
+              "download_count": 1
+            },
+            {
+              "name": "qemu-portable-macos-arm64-11.2.0.tar.gz",
+              "size": 32229424,
+              "content_type": "application/gzip",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/qemu-portable-macos-arm64-11.2.0.tar.gz",
+              "download_count": 3
+            }
+          ],
+          "assets_total": 12,
+          "upstream_release_notes": "Release schedule: Planning/11.2. \n\n# System emulation\n## Removed features and incompatible changes\n- The 32-bit edk2 firmware builds (arm and i386) have been removed, following upstream not supporting these architectures any more in edk2-stable202511 and newer.\n\n## New deprecated options and features\n- Support for using AF_ALG as a cipher backend accelerator has been deprecated and will be removed with no replacement. Linux has deprecated the AF_ALG interface and userspace crypto libraries are sufficiently fast for typical usage.\n- virtio-blk: The device accepted an arbitrary length for the 'serial' property, while it could expose only the first 20 bytes of it to the guest. This silent truncation is deprecated and too long serials will be turned into a hard error in the future.\n\n## Security status\nTo aid [security bug reporting](https://qemu-project.gitlab.io/qemu/system/security.html#security-status-reporting) '`-compat`' gains a new option '`insecure-input=reject|warn|accept|crash`'. Machine types, accelerators and user creatable devices which are considered to provide a security boundary have also been explicitly marked as such. Using '`-compat insecure-input=warn`' should be used to identify usage of code which is ineligible for security handling / CVE assignment under QEMU's current triage policy.\n\n## Guest CPUs\nIn this release machine types which intend to provide a security boundary to protect against untrusted guest workloads are explicitly marked as 'secure'. This can be see with annotations in the output of '--machine help'. Only machines targeting a virtualization use case get this declaration. Other machines are not eligible for CVE assignment if security bugs affect them.\n\n### 68k\n### Alpha\n### Arm\n- The 'virt' and 'xenpvh' machines are marked as secure\n- New CPU architectural features emulated:\n  - FEAT_SME_TMOP\n  - FEAT_FGWTE3\n  - FEAT_SVE2p2\n  - FEAT_SME2p2\n  - FEAT_SVE_BFSCALE\n  - FEAT_SSVE_BitPerm\n  - FEAT_SVE_AES2\n  - FEAT_UINJ\n  - FEAT_IDTE3\n- The Allwinner A10 SoC now implements the GPIO\n- New CPU type: \"cortex-m85\" (note that we do not currently implement PACBTI on this CPU)\n- New board model: Axiado EVK SCM3003 (\"axiado-scm3003\")\n- New board model: \"mps3-an555\"\n- The \"musicpal\" board model has been removed without a deprecation period, because we accidentally broke it in 2024 and nobody noticed\n- The raspi4b machine now emulates the RNG, thermal sensor, PCI controller and ethernet devices\n- New CPU types: \"max-v8\" and \"max-v9\", which are similar to the existing \"max\" CPU. \"max-v8\" enables all Armv8-A architecture extensions that QEMU supports; \"max-v9\" enables all Armv9-A extensions. \"max\" remains and is an alias for \"max-v9\" under AArch64 TCG emulation, an alias for \"max-v8\" under AArch32 TCG emulation, or an alias for \"host\" under hardware virtualization. Since Armv9-A forbids AArch32 at EL1, EL2 or EL3, some use cases like \"boot an emulated 64-bit guest at EL2 which runs a nested 32-bit guest at EL1\" will need to select \"max-v8\" if they were previously using \"max\", but most users of \"max\" should be unaffected.\n\n### AVR\n### Hexagon\n- New CPU models: [v75](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-57_v75_prm.html), [v79](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-60_v79_prm.html), [v81](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-64_v81_prm.html), [v83](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-69_v83_prm.html), [v85](https://docs.qualcomm.com/doc/80-N3040-23/topic/index_80-n2040-71_v85_prm.html)\n- HVX, HLX support\n- MTTCG support\n- New simulator-compatible machines: `V68N_1024`, `V73NC_1`, `V79NA_1`, `V81DGB_1`, `V81QA_1`, `V85QA_1`, `V85NA_1` (`sim` aliases `V81QA_1`)\n- New SoC DSP subsystem machines:\n  - `qcs6490-cdsp`: [QCS6490](https://www.qualcomm.com/internet-of-things/products/q6-series/qcs6490)\n  - `sa8775p-cdsp`: [SA8775P](https://thundercomm.com/product/sa8255p-sa8775p-automotive-development-platform)\n  - `sc8480xp-nsp0`: [SC8480XP](https://www.qualcomm.com/laptops/products/snapdragon-x2-elite) (Snapdragon X2 Elite)\n  - `sa8797p-nsp0`: [SA8797P](https://www.qualcomm.com/automotive/products/qam8797p)\n  - `sm8975-nsp`: [SM8975](https://www.qualcomm.com/news/releases/2026/09/snapdragon-leads-the-agentic-ai-age-with-two-of-the-world-s-fast) (Snapdragon 8 Elite Extreme Gen 6)\n- `virt` machine\n- [Semihosting](https://docs.qualcomm.com/doc/80-N2040-101/) support, for running SDK standalone and QuRT programs\n\n### HPPA\n- Emulation of 715/64 improved and HP-UX 9, Linux, NetBSD and OpenBSD boots\n- Replaced emulation of NCR53c710 SCSI chip with a new driver\n- Added emulation for National Semiconductor 87560 SuperIO chip. This chip provides one FDC, two serial ports, one parallel port, an IDE controller and one OHCI USB port and helps improving emulation of HP C3700 workstation.\n- Elroy PCI fixes in A400 emulation\n- New SeaBIOS-hppa version 27 with many fixes and enhancements, e.g. fix potential deadlock of serial output, SuperIO chip support, many PDC call fixes in narrow mode, initial SCSI tape support, support for monarch CPU at given address, enhanced 715/64 support\n- Emulation of FREM assembler instruction added\n- Improve emulation of FMPYADD, FMPYSUB and FMPY assembler instructions\n\n### LoongArch\n- The 'virt' machine is marked as secure\n\n### Microblaze\n### MIPS\n### OpenRISC\n### PowerPC\n- The 'spapr' machine is marked as secure\n- TCG Improvements (decodetree migrations and ISA 2.07 flag updates)\n- Compat mode fixes for pseries nested guests\n- PowerNV: Add initial support for PHB5\n- Enabled booting OpenBSD on POWER9, mac99.\n- XIVE fix for pending interrupts post migration\n- Fix for CVE-2026-132127, misc fixes and func test improvements.\n\n### Renesas RX\n### Renesas SH (sh4)\n### RISC-V\n#### ISA and Extensions\n- Support the true Zicclsm extension\n- Add initial sdext support\n- Make s-mode IMSIC stride explicit\n- Stop translating after WFI\n- Make MIP accesses atomic and BQL-safe\n- Add initial sdext support\n- Add SiFive Xsfvqmaccdod/Xsfvqmaccqoq int8 matmul extensions\n- Add experimental Zvabd extension support\n\n#### Machines\n- The 'virt' machine is marked as secure\n- Add K230 DDR controller and PHY models\n- Add optional UART1 to virt machine\n- Add gsdma and decomp_gzip to K230\n- Document Atlantis QEMU-only I2C device tree nodes\n- Add support for Milk-V Duo board\n- Add the Server Platform Reference Board\n- Add Tenstorrent Atlantis PRCM model\n- Improve modeling of the Atlantis UART\n\n#### Fixes and Misc\n- Synchronize KVM privilege mode\n- Preserve KVM MP state across migration\n- Fix PC sync in trans_sspopchk for CFI exception handling\n- Use SXL instead of MXL for read_sstatus\n- Fix memory leak in riscv_trigger_unrealize()\n- Do not count ECALL in minstret\n- Fix seed CSR sign extension\n- Fix immediate decoding and extraction\n- Fix U-bit check to apply only to leaf S/VS-stage PTEs for IOMMU\n- Preserve requested perm in spa_fetch() for IOMMU\n- Allow menvcfg/henvcfg LPE and SSE bits on RV32\n- Dix reserved/illegal instruction encodings\n- Restore register dump zero padding\n- Handle [ms]status updates for rv128\n- Do not drop C bit on misa write\n- Make Zcmt JVT loads endian-aware\n- Correct dasm for cbo and lq\n- Preserve vl on element-zero fault\n- Prevent abrupt abortion on unassigned value write to tdata\n- Check G-stage write permission for VS-stage A/D updates\n- Restore LCOFI handling in interrupt CSRs\n- Raise virtual instruction exception on svinval instructions\n- Fix some KVM migration issues\n- Fix the UART register width in SPCR\n- Check Svnapot PTE before updating A/D bits\n- Fix RV32 fixed counter accesses\n- Write back fsgnjn.h and fsgnjx.h results\n- Ensure Zcmt jvt.mode is WARL\n- Mask vsepc according to IALIGN\n- Reset vCPU on VM reset via MP_STATE_INIT_RECEIVED\n- Use TSO barriers instead of full barriers for Ztso\n- Make mnstatus.MNPELP writable with Zicfilp\n- Fix stale PMP state across reset\n- Fix CPU state access on big-endian hosts\n\n### s390x\n- The 's390x-virtio-ccw' machine is marked as secure\n- Enable secure boot for virtio-blk-(ccw|pci) devices\n- Enable boot from virtio-net-pci and virtio-scsi-pci devices\n- Extend CPACF support for testing across platforms\n- Enable migration of emulated zpci devices\n- Implement resizable vt220 SCLP consoles\n- Improved deprecated feature relationships\n- Fixes\n  - Allow guests to be backed by 2GB hugepages\n  - Improved error recovery of passthrough zpci devices\n  - Small regular and hardening fixes throughout\n\n### SPARC\n### Tricore\n### x86\n- The 'pc', 'q35', 'microvm', 'xenpv', 'xenpvh', 'xenfv' and 'nitro' machines are marked as secure\n- TCG supports emulation of APX instructions, including NCI/NDD/NF.\n- SEV virtual machines now support the debug-swap and secure TSC features\n- The DiamondRapids CPU model does not include AMX-TF32; this feature is not being included in Diamond Rapids processors.\n\n### Xtensa\n## Accelerators\nAccelerators are now classified according to whether they claim to provide a security boundary against untrusted guest code. The '-accel help' option lists which accelerators are classed as secure, and thus eligible for CVE assignment for vulnerabilities.\n\n### Hyper-V\n### KVM\n- The 'kvm' accelerator is marked as secure\n\n### TCG\n### Xen\n- The 'xen accelerator is marked as secure\n\n### Other accelerators\n- The 'nitro' accelerator is marked as secure\n- The 'mshv' supports live migration on x86 hosts\n\n\n## Device emulation and assignment\n### 9pfs\n- Fix FID-path race (CVE-2026-93834, [commit fe9e3089](https://gitlab.com/qemu/qemu/-/commit/fe9e30899ffceef25cf345ec83f76546afca19dd)).\n\n### ACPI / SMBIOS\n### Audio\n### Block devices\n- virtio-blk: Added support for FUA write requests as a performance optimisation for workloads that involve a significant amount of synchronised I/O (e.g. commonly in databases)\n\n### Graphics\n### I2C\n### Input devices\n### IPMI\n### Network devices\n### NVDIMM\n### NVMe\n### PCI/PCIe\n### SCSI\n### SD card\n### SMBIOS\n### TPM\n### UFS\n- Added Task Management Request (TMR) support for QUERY_TASK and ABORT_TASK in both legacy and MCQ modes.\n- Added experimental fault injection capabilities for testing host driver error recovery, including request timeouts, task aborts, and Start Stop Unit (SSU) timeout scenarios.\n\n\n### USB\n- Use after free is resolved in the MTP device\n\n### VFIO\n### virtio\n### vDPA\n## Other QEMU sub-systems\n### Audio\n### Authorization subsystem\n### Block subsystem\n- NBD Server now supports NBD_CMD_CACHE requests with no length limit (like NBD_CMD_TRIM and NBD_CMD_WRITE_ZEROES - commands without payload)\n- The mirror block job does not require a root block node any more, but can now be run on any block node\n- host_device: Add 'accept-read-only-device' option\n- vmdk: Several fixes for creating streamOptimized images\n\n### Character devices\n### Crypto subsystem\n### GDBStub\n### GUI\n- -display dbus: new [UIInfo](https://www.qemu.org/docs/master/interop/dbus-display.html#org.qemu.Display1.UIInfo-section) interface to return and set console UI properties\n- VNC clipboard: implement ClipboardAvailability\n- dbus & vnc stale update fixes\n\n### fw_cfg\n- Confidential guests now have ability to change their initial launch state by passing a new IGVM file to the hypervisor using the VmLaunchUpdate fw-cfg interface/device and then subsequently resetting the guest.\n\n### I/O subsystem\n- The websockets channel has had a denial of service flaw fixed.\n- The websockets channel has unbounded memory usage security flaw resolved (CVE-2026-101291)\n- The TLS channel performance is improved by corking output when appropriate to ensure bigger packets on the network.\n\n### Memory\n- Ram device regions now will be directly accessible (skip bounce buffers, correctly) on DMAs\n- Basic support for guest-memfd init-shared mode with memory-backend-memfd objects\n\n### Migration\n### Monitor\n#### QMP\n#### HMP\n- HMP monitor support can now be disabled at compile time with `--disable-hmp` configure option\n- Supports cpr-transfer in migrations\n\n### Network\n### Record/Replay\n### Seccomp\n- Filtering execveat/setns/unshare is now correctly handled with a graceful error rather than hard terminating the thread\n\n### Semihosting\n### TCG Plugins\n- uftrace plugin added support for Hexagon\n\n### Tracing\n- The 'unavailable' state for trace events is never reported any longer. Events are unconditionally available.\n- The 'ignore-unavailable' flag to `trace-event-set-state' is deprecated. It no longer has any functional effect since events are unconditionally available.\n- The overhead of the log backend is reduced when trace events are disabled by avoiding qemu_log() function calls in favour of an integer bit check.\n\n# User-mode emulation\n- Add mlock2() syscall\n- Add mount_setattr() syscall\n- Various madvise() syscall fixes\n- Improved parameter checking for setsockopt(), getsockopt() and mincore() syscalls\n- Improved emulation of getrandom(), sysinfo() and getitimer() when used with uncommon parameters\n- Avoid emulating PI futexes if endianess of host and guest differs\n- Add floating-point registers to a core dumps on x86, alpha, mips, hppa, riscv and sh4\n- x86: fix sigcontext to show correct trap number\n- riscv: do not bypass the zicntr feature gate\n- riscv: fix AMO and ordinary integer stores to not invalidate load reservations held by another hart\n- loongarch64: Fix LSX/LASX stores in the LoongArch host signal handler\n- hexagon: add HWCAP support\n- sparc: Report HWCAP_SPARC_CRYPTO for crypto CPU feature\n- sh4: various fixes in signal delivery\n- sh4: fixed a race in atomic variables\n- sh4: fixed unwinding through vdso signal trampolines\n\n# Tools and other binaries\n## Block tools\n- qemu-nbd: Added an --all-bitmaps option\n\n## Guest agent\n- BSD: guest-get-fsinfo, guest-get-diskstats, guest-network-get-route support + fixes\n- win32/vss: various fixes and hardening\n\n# Project related changes\n## Documentation\n- Added section to explain the boundary for migration security issues.\n- Document that the policy for assigning CVEs, assumes that QEMU is built with a compiler supporting -ftrivial-auto-var-init=zero (GCC >= 12.0 / CLang >= 17.0).\n\n## Build Information\n### Dependencies\n### Host support\n### Rust usage\n- Building QEMU  with --enable-rust now requires Meson 1.12. Rust usage in QEMU remains experimental.\n\n### Testing and CI\n- the check-tcg tests are now integrated into meson and tests can be run directly from there - `./run meson test --suite tcg`\n- the gdbstub is now tested with KVM guests as well\n\n## Known issues\n- See https://gitlab.com/qemu-project/qemu/-/milestones/\n"
+        },
+        {
+          "tag_name": "wimlib-v1.14.5-67",
+          "name": "wimlib 1.14.5 portable rebuild 67",
+          "description": "Add pinned CPython 3.12 source build for QEMU 11.2+ (#15)\n\nBuild CPython 3.12 from source against the Ubuntu 22.04 sysroot during the Linux QEMU build to satisfy QEMU 11.2+'s requirement for Python >= 3.12, avoiding a base image upgrade that would raise the glibc floor.\n\n---\n\nPortable zero-install wimlib 1.14.5 (wimlib-imagex + bundled libs).\nOverlays onto qemu-portable: copy `bin/wimlib-imagex` (Linux/macOS) or `wimlib-imagex.exe` (Windows, extracted folder root with no `bin/`) next to the qemu binaries.\nBuilt from pinned source (https://wimlib.net/downloads); no admin/install needed.\nmacOS adhoc-signed (`xattr -cr` may be needed after download).\nEach archive ships with a `BUILD-INFO-wimlib-<platform>.txt` provenance record.\n\n---\n\n## Upstream wimlib 1.14.5 release notes\n\nSource: wimlib-1.14.5.tar.gz NEWS.md (pinned build source; also at https://wimlib.net/downloads/)\n\n- Fixed excessive progress messages from `wimlib-imagex`.  It now prints the\n  progress updates at a more reasonable rate, improving performance.\n\n- Fixed build error with the latest version of Mingw-w64.\n\n- Fixed build error in `mount_image.c` on some old Linux distros.\n\n- Changed the NTFS-3G image capture mode to no longer mark absolute symlink\n  targets as having been fixed.  This improves compatibility with DISM.\n\n- Removed unhelpful warning messages when capturing hard-linked symlinks to\n  directories on Linux.\n\n- The license for the library has been relaxed from LGPLv3+ to LGPLv2.1+.\n",
+          "description_sections": [
+            {
+              "body": "Add pinned CPython 3.12 source build for QEMU 11.2+ (#15)\n\nBuild CPython 3.12 from source against the Ubuntu 22.04 sysroot during the Linux QEMU build to satisfy QEMU 11.2+'s requirement for Python >= 3.12, avoiding a base image upgrade that would raise the glibc floor.\n\n---\n\nPortable zero-install wimlib 1.14.5 (wimlib-imagex + bundled libs).\nOverlays onto qemu-portable: copy `bin/wimlib-imagex` (Linux/macOS) or `wimlib-imagex.exe` (Windows, extracted folder root with no `bin/`) next to the qemu binaries.\nBuilt from pinned source (https://wimlib.net/downloads); no admin/install needed.\nmacOS adhoc-signed (`xattr -cr` may be needed after download).\nEach archive ships with a `BUILD-INFO-wimlib-<platform>.txt` provenance record.\n\n---"
+            },
+            {
+              "heading": "Upstream wimlib 1.14.5 release notes",
+              "body": "Source: wimlib-1.14.5.tar.gz NEWS.md (pinned build source; also at https://wimlib.net/downloads/)\n\n- Fixed excessive progress messages from `wimlib-imagex`.  It now prints the\n  progress updates at a more reasonable rate, improving performance.\n\n- Fixed build error with the latest version of Mingw-w64.\n\n- Fixed build error in `mount_image.c` on some old Linux distros.\n\n- Changed the NTFS-3G image capture mode to no longer mark absolute symlink\n  targets as having been fixed.  This improves compatibility with DISM.\n\n- Removed unhelpful warning messages when capturing hard-linked symlinks to\n  directories on Linux.\n\n- The license for the library has been relaxed from LGPLv3+ to LGPLv2.1+."
+            }
+          ],
+          "published_at": "2026-12-31T19:21:38Z",
+          "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67",
+          "assets": [
+            {
+              "name": "upstream-release-notes.md",
+              "size": 616,
+              "content_type": "text/markdown",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/upstream-release-notes.md",
+              "download_count": 0
+            },
+            {
+              "name": "wimlib-portable-linux-aarch64-1.14.5.tar.xz",
+              "size": 1246888,
+              "content_type": "application/x-xz",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/wimlib-portable-linux-aarch64-1.14.5.tar.xz",
+              "download_count": 2
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "size": 928,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/SHA256SUMS.txt",
+              "download_count": 16
+            },
+            {
+              "name": "BUILD-INFO-wimlib-win-x64-ucrt64.txt",
+              "size": 386,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/BUILD-INFO-wimlib-win-x64-ucrt64.txt",
+              "download_count": 2
+            },
+            {
+              "name": "wimlib-portable-win-x64-UCRT64-1.14.5.zip",
+              "size": 3173115,
+              "content_type": "application/zip",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/wimlib-portable-win-x64-UCRT64-1.14.5.zip",
+              "download_count": 3
+            },
+            {
+              "name": "BUILD-INFO-wimlib-linux-x64.txt",
+              "size": 400,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/BUILD-INFO-wimlib-linux-x64.txt",
+              "download_count": 1
+            },
+            {
+              "name": "wimlib-portable-linux-x86_64-1.14.5.tar.xz",
+              "size": 1365220,
+              "content_type": "application/x-xz",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/wimlib-portable-linux-x86_64-1.14.5.tar.xz",
+              "download_count": 5
+            },
+            {
+              "name": "BUILD-INFO-wimlib-linux-arm64.txt",
+              "size": 403,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/BUILD-INFO-wimlib-linux-arm64.txt",
+              "download_count": 1
+            },
+            {
+              "name": "wimlib-portable-macos-arm64-1.14.5.tar.gz",
+              "size": 1736537,
+              "content_type": "application/gzip",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/wimlib-portable-macos-arm64-1.14.5.tar.gz",
+              "download_count": 2
+            },
+            {
+              "name": "BUILD-INFO-wimlib-macos-arm64.txt",
+              "size": 380,
+              "content_type": "text/plain",
+              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/BUILD-INFO-wimlib-macos-arm64.txt",
+              "download_count": 1
+            }
+          ],
+          "assets_total": 10,
+          "upstream_release_notes": "## Version 1.14.5\n\n- Fixed excessive progress messages from `wimlib-imagex`.  It now prints the\n  progress updates at a more reasonable rate, improving performance.\n\n- Fixed build error with the latest version of Mingw-w64.\n\n- Fixed build error in `mount_image.c` on some old Linux distros.\n\n- Changed the NTFS-3G image capture mode to no longer mark absolute symlink\n  targets as having been fixed.  This improves compatibility with DISM.\n\n- Removed unhelpful warning messages when capturing hard-linked symlinks to\n  directories on Linux.\n\n- The license for the library has been relaxed from LGPLv3+ to LGPLv2.1+.\n"
+        },
         {
           "tag_name": "drivers-20261228",
           "name": "virtio-win driver pack (drivers-20261228)",
@@ -3386,32 +3604,31 @@
               "size": 1229,
               "content_type": "text/markdown",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261228/upstream-release-notes.md",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "SOURCES.txt",
               "size": 376,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261228/SOURCES.txt",
-              "download_count": 2
+              "download_count": 4
             },
             {
               "name": "virtio-win.iso.sha256",
               "size": 81,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261228/virtio-win.iso.sha256",
-              "download_count": 3
+              "download_count": 20
             },
             {
               "name": "virtio-win.iso",
               "size": 877373440,
               "content_type": "application/x-iso9660-image",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261228/virtio-win.iso",
-              "download_count": 7
+              "download_count": 15
             }
           ],
-          "assets_total": 4,
-          "upstream_release_notes": "## What's Changed\n* stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601\n* RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605\n* Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n* Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610\n\n## New Contributors\n* `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n\nUntested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip\n\n**Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-windows/compare/mm321...mm322\n"
+          "assets_total": 4
         },
         {
           "tag_name": "drivers-20261221",
@@ -3434,7 +3651,7 @@
               "size": 1229,
               "content_type": "text/markdown",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261221/upstream-release-notes.md",
-              "download_count": 15
+              "download_count": 16
             },
             {
               "name": "virtio-win.iso",
@@ -3458,8 +3675,7 @@
               "download_count": 4
             }
           ],
-          "assets_total": 4,
-          "upstream_release_notes": "## What's Changed\n* stdvga: Comment out unused code that causes warning C4505/error C2220 [NO-SDV] by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1601\n* RHEL-211166: viofs: Misc fixes by `@alexfs` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* RHEL-192599: netkvm: fix iSCSI connectivity problem by MDL length adjustment by `@ybendito` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1605\n* Add GetVirtioWinInfo.ps1 - Fast virtio-win version diagnostic tool by `@jamepark4` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n* Update status.txt with release mm322 by `@kostyanf14` in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1610\n\n## New Contributors\n* `@alexfs` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1604\n* `@jamepark4` made their first contribution in https://github.com/virtio-win/kvm-guest-drivers-windows/pull/1606\n\nUntested binary: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/upstream-virtio/attestation-virtio-win-prewhql-0.1-302.zip\n\n**Full Changelog**: https://github.com/virtio-win/kvm-guest-drivers-windows/compare/mm321...mm322\n"
+          "assets_total": 4
         },
         {
           "tag_name": "drivers-20261214",
@@ -3541,7 +3757,7 @@
               "size": 1106,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/SHA256SUMS.txt",
-              "download_count": 299
+              "download_count": 311
             },
             {
               "name": "BUILD-INFO-linux-x64.txt",
@@ -3555,7 +3771,7 @@
               "size": 404,
               "content_type": "text/plain",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/BUILD-INFO-win-x64-ucrt64.txt",
-              "download_count": 94
+              "download_count": 97
             },
             {
               "name": "upstream-release-notes.md",
@@ -3583,7 +3799,7 @@
               "size": 66195832,
               "content_type": "application/x-xz",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/qemu-portable-linux-x86_64-11.1.4.tar.xz",
-              "download_count": 69
+              "download_count": 72
             },
             {
               "name": "BUILD-INFO-win-arm64-clangarm64.txt",
@@ -3597,14 +3813,14 @@
               "size": 173874779,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/qemu-portable-win-x64-UCRT64-11.1.4.zip",
-              "download_count": 3555
+              "download_count": 3704
             },
             {
               "name": "qemu-portable-macos-arm64-11.1.4.tar.gz",
               "size": 35443989,
               "content_type": "application/gzip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4-77/qemu-portable-macos-arm64-11.1.4.tar.gz",
-              "download_count": 183
+              "download_count": 185
             },
             {
               "name": "BUILD-INFO-macos-arm64.txt",
@@ -3941,149 +4157,28 @@
             }
           ],
           "assets_total": 3
-        },
-        {
-          "tag_name": "qemu-v11.1.4",
-          "name": "QEMU 11.1.4 portable (native)",
-          "description": "Portable zero-install QEMU 11.1.4 (native targets).\n\n- Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing.\n- Both (`targets=both`): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation).\n- Full (`targets=all`): all softmmu emulators (FreeBSD/other arches).\n- Accel: KVM (Linux) / HVF (macOS) / WHPX (Windows) + TCG fallback. Headless via `-display none -nographic`.\n- Layout: extract and run: Linux/macOS `./qemu-portable/bin/qemu-system-<arch> --version` (x86_64 on Intel, aarch64 on ARM); Windows `qemu-system-x86_64.exe` (x64) or `qemu-system-aarch64.exe` (ARM64) from the extracted folder root (exes sit at the top level, no `bin/`). No installer/admin needed.\n- Linux built on a digest-pinned container (glibc 2.35 floor; see BUILD-INFO-*.txt for the exact image digest and toolchain); macOS adhoc-signed for local HVF (`xattr -d com.apple.quarantine` may be needed after download); Windows is SDL-only (no GTK assets), exes + DLLs at the zip root.\n- Each archive is accompanied by a `BUILD-INFO-<platform>.txt` provenance record (commit, runner image, compiler, container digest).",
-          "description_sections": [
-            {
-              "body": "Portable zero-install QEMU 11.1.4 (native targets).\n\n- Native: host-arch emulator only (x86_64 on Intel, aarch64 on ARM) + qemu-img + SeaBIOS/EDK2 firmware. No arch mixing.\n- Both (`targets=both`): x86_64 + aarch64 emulators on every host (run foreign-arch guests via software emulation).\n- Full (`targets=all`): all softmmu emulators (FreeBSD/other arches).\n- Accel: KVM (Linux) / HVF (macOS) / WHPX (Windows) + TCG fallback. Headless via `-display none -nographic`.\n- Layout: extract and run: Linux/macOS `./qemu-portable/bin/qemu-system-<arch> --version` (x86_64 on Intel, aarch64 on ARM); Windows `qemu-system-x86_64.exe` (x64) or `qemu-system-aarch64.exe` (ARM64) from the extracted folder root (exes sit at the top level, no `bin/`). No installer/admin needed.\n- Linux built on a digest-pinned container (glibc 2.35 floor; see BUILD-INFO-*.txt for the exact image digest and toolchain); macOS adhoc-signed for local HVF (`xattr -d com.apple.quarantine` may be needed after download); Windows is SDL-only (no GTK assets), exes + DLLs at the zip root.\n- Each archive is accompanied by a `BUILD-INFO-<platform>.txt` provenance record (commit, runner image, compiler, container digest)."
-            }
-          ],
-          "published_at": "2026-12-07T07:56:31Z",
-          "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.1.4",
-          "assets": [
-            {
-              "name": "qemu-portable-macos-arm64-11.1.4.tar.gz",
-              "size": 35442130,
-              "content_type": "application/gzip",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-macos-arm64-11.1.4.tar.gz",
-              "download_count": 92
-            },
-            {
-              "name": "SHA256SUMS.txt",
-              "size": 1014,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/SHA256SUMS.txt",
-              "download_count": 130
-            },
-            {
-              "name": "BUILD-INFO-win-x64-ucrt64.txt",
-              "size": 404,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/BUILD-INFO-win-x64-ucrt64.txt",
-              "download_count": 30
-            },
-            {
-              "name": "BUILD-INFO-linux-x64.txt",
-              "size": 418,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/BUILD-INFO-linux-x64.txt",
-              "download_count": 2
-            },
-            {
-              "name": "BUILD-INFO-macos-arm64.txt",
-              "size": 398,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/BUILD-INFO-macos-arm64.txt",
-              "download_count": 5
-            },
-            {
-              "name": "qemu-portable-linux-x86_64-11.1.4.tar.xz",
-              "size": 66164072,
-              "content_type": "application/x-xz",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-linux-x86_64-11.1.4.tar.xz",
-              "download_count": 25
-            },
-            {
-              "name": "qemu-portable-win-arm64-CLANGARM64-11.1.4.zip",
-              "size": 221314170,
-              "content_type": "application/zip",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-win-arm64-CLANGARM64-11.1.4.zip",
-              "download_count": 5
-            },
-            {
-              "name": "qemu-portable-linux-aarch64-11.1.4.tar.xz",
-              "size": 71842244,
-              "content_type": "application/x-xz",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-linux-aarch64-11.1.4.tar.xz",
-              "download_count": 1
-            },
-            {
-              "name": "qemu-portable-win-x64-UCRT64-11.1.4.zip",
-              "size": 173874771,
-              "content_type": "application/zip",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/qemu-portable-win-x64-UCRT64-11.1.4.zip",
-              "download_count": 1250
-            },
-            {
-              "name": "BUILD-INFO-linux-arm64.txt",
-              "size": 421,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/BUILD-INFO-linux-arm64.txt",
-              "download_count": 2
-            },
-            {
-              "name": "BUILD-INFO-win-arm64-clangarm64.txt",
-              "size": 475,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.1.4/BUILD-INFO-win-arm64-clangarm64.txt",
-              "download_count": 1
-            }
-          ],
-          "assets_total": 11
-        },
-        {
-          "tag_name": "drivers-20261207",
-          "name": "virtio-win driver pack (drivers-20261207)",
-          "description": "Verified mirror of the virtio-win driver ISO (`virtio-win.iso` + `virtio-win.iso.sha256` + `SOURCES.txt`) rsynced from fedorapeople `stable-virtio`.\nFor headless Windows installs: attach as a second cdrom alongside the installer ISO and your `Autounattend.xml` drive.\nDrop-in replacement for fetching from upstream at install time.",
-          "description_sections": [
-            {
-              "body": "Verified mirror of the virtio-win driver ISO (`virtio-win.iso` + `virtio-win.iso.sha256` + `SOURCES.txt`) rsynced from fedorapeople `stable-virtio`.\nFor headless Windows installs: attach as a second cdrom alongside the installer ISO and your `Autounattend.xml` drive.\nDrop-in replacement for fetching from upstream at install time."
-            }
-          ],
-          "published_at": "2026-12-07T07:07:31Z",
-          "url": "https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261207",
-          "assets": [
-            {
-              "name": "virtio-win.iso.sha256",
-              "size": 81,
-              "content_type": "application/octet-stream",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261207/virtio-win.iso.sha256",
-              "download_count": 0
-            },
-            {
-              "name": "SOURCES.txt",
-              "size": 359,
-              "content_type": "text/plain",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261207/SOURCES.txt",
-              "download_count": 1
-            },
-            {
-              "name": "virtio-win.iso",
-              "size": 877373440,
-              "content_type": "application/x-iso9660-image",
-              "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/drivers-20261207/virtio-win.iso",
-              "download_count": 4
-            }
-          ],
-          "assets_total": 3
         }
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 50,
+        "jobs": 54,
         "minutes_by_label": {
-          "macos-15": 34.6,
-          "ubuntu-24.04": 13.7,
-          "ubuntu-24.04-arm": 11.5,
-          "ubuntu-latest": 8.8,
-          "windows-11-arm": 244.6,
-          "windows-latest": 127.7
+          "macos-15": 56.5,
+          "ubuntu-24.04": 72.7,
+          "ubuntu-24.04-arm": 72.1,
+          "ubuntu-latest": 8.6,
+          "windows-11-arm": 471.7,
+          "windows-latest": 226.1
         }
       },
       "recent_issues": [
+        {
+          "number": 1,
+          "title": "Post-green polish: release-body Windows paths + pristine-machine validation",
+          "state": "OPEN",
+          "labels": [],
+          "comments": 1
+        },
         {
           "number": 14,
           "title": "Build github-release-resolver crate with lab-qemu-resolver profile and CLI",
@@ -4100,13 +4195,6 @@
           "labels": [
             "enhancement"
           ],
-          "comments": 0
-        },
-        {
-          "number": 1,
-          "title": "Post-green polish: release-body Windows paths + pristine-machine validation",
-          "state": "OPEN",
-          "labels": [],
           "comments": 0
         }
       ],
@@ -4150,7 +4238,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -4.4666667,
+      "focus": -4.5,
       "last_commit_at": "2026-08-18T21:23:41Z",
       "branch_heat": [
         {
@@ -4232,7 +4320,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -11.9,
+      "focus": -11.933333,
       "branch_heat": [
         {
           "branch": "master",
@@ -4305,7 +4393,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -64.23333,
+      "focus": -64.26667,
       "branch_heat": [
         {
           "branch": "master",
@@ -4382,7 +4470,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -48.333332,
+      "focus": -48.366665,
       "branch_heat": [
         {
           "branch": "master",
@@ -4452,7 +4540,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -70.23333,
+      "focus": -70.26667,
       "last_commit_at": "2021-03-24T15:14:57Z",
       "branch_heat": [
         {
@@ -4537,7 +4625,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -65.166664,
+      "focus": -65.2,
       "last_commit_at": "2021-08-23T18:49:32Z",
       "branch_heat": [
         {
@@ -4654,7 +4742,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -35.3,
+      "focus": -35.333332,
       "branch_heat": [
         {
           "branch": "main",
@@ -4725,7 +4813,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -35.333332,
+      "focus": -35.366665,
       "branch_heat": [
         {
           "branch": "master",
@@ -4811,7 +4899,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -22.9,
+      "focus": -22.933332,
       "last_commit_at": "2025-02-11T20:40:53Z",
       "branch_heat": [
         {
@@ -5029,7 +5117,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -51.466667,
+      "focus": -51.5,
       "branch_heat": [
         {
           "branch": "master",
@@ -5104,7 +5192,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -53.266666,
+      "focus": -53.3,
       "branch_heat": [
         {
           "branch": "master",
@@ -5187,7 +5275,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -33.3,
+      "focus": -33.333332,
       "last_commit_at": "2024-04-05T19:10:06Z",
       "branch_heat": [
         {
@@ -5346,7 +5434,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -29.833334,
+      "focus": -29.866667,
       "branch_heat": [
         {
           "branch": "master",
@@ -5420,7 +5508,7 @@
         "Discovery": "256704",
         "enhancement": "a2eeef"
       },
-      "focus": -58.966667,
+      "focus": -59.0,
       "last_commit_at": "2022-02-25T17:17:58Z",
       "branch_heat": [
         {
@@ -5511,7 +5599,7 @@
       "issue_labels": {},
       "issue_label_colors": {},
       "commit_heat": 0.0,
-      "focus": -0.8333333,
+      "focus": -0.8666667,
       "last_commit_at": "2026-12-06T03:46:44Z",
       "branch_heat": [
         {
@@ -5604,7 +5692,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.233334,
+      "focus": -22.266666,
       "last_commit_at": "2025-03-03T19:38:33Z",
       "branch_heat": [
         {
@@ -5699,7 +5787,7 @@
         "bug": "d73a4a",
         "enhancement": "a2eeef"
       },
-      "focus": -1.2333333,
+      "focus": -1.2666667,
       "last_commit_at": "2026-11-23T20:20:08Z",
       "branch_heat": [
         {
@@ -6060,7 +6148,7 @@
         "bug": "d73a4a",
         "enhancement": "a2eeef"
       },
-      "focus": -2.7666667,
+      "focus": -2.8,
       "last_commit_at": "2026-10-08T05:58:24Z",
       "branch_heat": [
         {
@@ -6268,7 +6356,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.666666,
+      "focus": -22.7,
       "last_commit_at": "2025-02-19T04:19:11Z",
       "branch_heat": [
         {
@@ -6391,7 +6479,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-29T21:32:26Z",
+      "pushed_at": "2027-01-01T02:05:38Z",
       "description": "Embed what Docker builds in your Cargo toolchain: build a Dockerfile at compile time, connect its output to embedded services, and ditch Docker at runtime.",
       "topics": [
         "assets",
@@ -6419,16 +6507,16 @@
       "homepage": "https://crates.io/crates/docker-embed",
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 1,
+      "open_issues": 2,
       "license": "Apache-2.0",
-      "size_kb": 882,
+      "size_kb": 948,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 0,
-      "commits_5d": 96,
-      "commits_15d": 100,
-      "commits_30d": 100,
+      "commits_1d": 5,
+      "commits_5d": 48,
+      "commits_15d": 105,
+      "commits_30d": 105,
       "issues_open_1d": 0,
       "issues_open_5d": 1,
       "issues_open_15d": 1,
@@ -6447,20 +6535,34 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "commit_heat": 2.5866668,
-      "focus": 2.5533335,
-      "last_commit_at": "2026-12-29T21:05:03Z",
+      "commit_heat": 2.057143,
+      "focus": 2.057143,
+      "last_commit_at": "2027-01-01T02:05:36Z",
       "branch_heat": [
+        {
+          "branch": "python-prune",
+          "is_default": false,
+          "commits_1d": 5,
+          "commits_5d": 48,
+          "commits_15d": 100,
+          "commits_30d": 100
+        },
         {
           "branch": "main",
           "is_default": true,
           "commits_1d": 0,
-          "commits_5d": 96,
+          "commits_5d": 43,
           "commits_15d": 100,
           "commits_30d": 100
         }
       ],
       "recent_prs": [
+        {
+          "title": "Add `exclude` field to embed_python macro",
+          "branch": "python-prune",
+          "base": "main",
+          "state": "OPEN"
+        },
         {
           "title": "Migrate workspace resolution to OxDock STD builtins",
           "branch": "feat/native-cargo-walk",
@@ -6562,7 +6664,7 @@
               "size": 2555,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-docker-embed/releases/download/v0.2.1-alpha/INSTALL.md",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "docker-embed-chat-example-aarch64-apple-darwin.tar.gz",
@@ -6676,13 +6778,11 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 147,
+        "jobs": 111,
         "minutes_by_label": {
-          "macos-latest": 27.2,
-          "ubuntu-26.04-arm": 12.5,
-          "ubuntu-latest": 223.2,
-          "windows-11-arm": 18.6,
-          "windows-latest": 50.4
+          "macos-latest": 8.5,
+          "ubuntu-latest": 211.8,
+          "windows-latest": 19.8
         }
       },
       "recent_issues": [
@@ -6748,7 +6848,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.533333,
+      "focus": -22.566668,
       "last_commit_at": "2025-02-23T03:58:04Z",
       "branch_heat": [
         {
@@ -6857,7 +6957,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -23.066668,
+      "focus": -23.1,
       "last_commit_at": "2025-02-06T22:31:47Z",
       "branch_heat": [
         {
@@ -6956,7 +7056,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -2.1,
+      "focus": -2.1333334,
       "last_commit_at": "2026-10-28T16:04:08Z",
       "branch_heat": [
         {
@@ -7039,10 +7139,10 @@
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
-        "runs_sampled": 8,
-        "jobs": 11,
+        "runs_sampled": 7,
+        "jobs": 10,
         "minutes_by_label": {
-          "ubuntu-latest": 10.7
+          "ubuntu-latest": 10.2
         }
       },
       "recent_issues": [
@@ -7122,7 +7222,7 @@
         "question": "d876e3",
         "rust": "000000"
       },
-      "focus": -12.766666,
+      "focus": -12.8,
       "last_commit_at": "2025-12-12T19:19:30Z",
       "branch_heat": [
         {
@@ -7531,7 +7631,7 @@
       },
       "issue_heat": 2.3809526,
       "commit_heat": 0.6666667,
-      "focus": 1.257143,
+      "focus": 1.2238097,
       "last_commit_at": "2026-12-22T22:43:47Z",
       "branch_heat": [
         {
@@ -7807,7 +7907,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-30T16:27:42Z",
+      "pushed_at": "2027-01-01T04:02:45Z",
       "description": "An experimental DSL used for building embeddable artifacts and orchestrating pipelines.",
       "topics": [
         "build-tools",
@@ -7840,77 +7940,84 @@
       "homepage": "https://crates.io/crates/oxdock",
       "stars": 1,
       "forks_count": 0,
-      "open_issues": 103,
+      "open_issues": 107,
       "license": "Apache-2.0",
-      "size_kb": 9410,
+      "size_kb": 11858,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 3,
-      "commits_5d": 23,
-      "commits_15d": 73,
-      "commits_30d": 85,
-      "issues_open_1d": 4,
-      "issues_open_5d": 10,
-      "issues_open_15d": 28,
-      "issues_open_30d": 33,
-      "issues_closed_1d": 1,
-      "issues_closed_5d": 8,
+      "commits_1d": 12,
+      "commits_5d": 33,
+      "commits_15d": 82,
+      "commits_30d": 95,
+      "issues_open_1d": 9,
+      "issues_open_5d": 16,
+      "issues_open_15d": 31,
+      "issues_open_30d": 36,
+      "issues_closed_1d": 0,
+      "issues_closed_5d": 7,
       "issues_closed_15d": 27,
-      "issues_closed_30d": 35,
-      "issue_comments_1d": 1,
-      "issue_comments_5d": 2,
-      "issue_comments_15d": 5,
-      "issue_comments_30d": 5,
+      "issues_closed_30d": 30,
+      "issue_comments_1d": 3,
+      "issue_comments_5d": 4,
+      "issue_comments_15d": 4,
+      "issue_comments_30d": 4,
       "issue_labels": {
-        "bug": 2,
-        "enhancement": 4,
-        "github_actions": 1,
-        "needs research": 1
+        "bug": 1,
+        "enhancement": 7,
+        "github_actions": 2,
+        "needs research": 2
       },
       "issue_label_colors": {
         "bug": "d73a4a",
         "enhancement": "a2eeef",
         "github_actions": "000000",
-        "needs research": "fbca04",
-        "rust": "000000"
+        "needs research": "fbca04"
       },
-      "issue_heat": 3.4666665,
-      "commit_heat": 1.4666667,
-      "focus": 2.4666667,
-      "last_commit_at": "2026-12-30T16:27:40Z",
+      "issue_heat": 10.166666,
+      "commit_heat": 2.533333,
+      "focus": 6.3499994,
+      "last_commit_at": "2027-01-01T04:27:05Z",
       "branch_heat": [
         {
-          "branch": "481-core-run-list-liststring-must-use-direct-argv-not-shell-join",
+          "branch": "480-improve-type-usage",
           "is_default": false,
-          "commits_1d": 2,
-          "commits_5d": 19,
-          "commits_15d": 66,
-          "commits_30d": 74
+          "commits_1d": 10,
+          "commits_5d": 28,
+          "commits_15d": 73,
+          "commits_30d": 82
+        },
+        {
+          "branch": "480-std-add-map_dig-for-nested-map-lookup-and-rename-get-to-map_get",
+          "is_default": false,
+          "commits_1d": 8,
+          "commits_5d": 26,
+          "commits_15d": 71,
+          "commits_30d": 80
+        },
+        {
+          "branch": "pre-release",
+          "is_default": false,
+          "commits_1d": 3,
+          "commits_5d": 18,
+          "commits_15d": 63,
+          "commits_30d": 72
         },
         {
           "branch": "main",
           "is_default": true,
           "commits_1d": 0,
-          "commits_5d": 17,
-          "commits_15d": 64,
-          "commits_30d": 72
-        },
-        {
-          "branch": "pre-release",
-          "is_default": false,
-          "commits_1d": 0,
           "commits_5d": 16,
-          "commits_15d": 63,
-          "commits_30d": 71
+          "commits_15d": 61,
+          "commits_30d": 70
         },
         {
           "branch": "badges",
           "is_default": false,
           "commits_1d": 1,
           "commits_5d": 4,
-          "commits_15d": 7,
-          "commits_30d": 11
+          "commits_15d": 8,
+          "commits_30d": 12
         },
         {
           "branch": "runbook",
@@ -7923,10 +8030,70 @@
       ],
       "recent_prs": [
         {
+          "title": "feat: Add `pretty` option to `TO_JSON` (#339)",
+          "branch": "339-std-json-optional-pretty-print-for-stdto_json",
+          "base": "pre-release",
+          "state": "MERGED"
+        },
+        {
+          "title": "480 improve type usage",
+          "branch": "480-improve-type-usage",
+          "base": "480-std-add-map_dig-for-nested-map-lookup-and-rename-get-to-map_get",
+          "state": "OPEN"
+        },
+        {
+          "title": "Rename `STD::GET` to `STD::MAP_GET` and support nested paths",
+          "branch": "480-std-add-map_dig-for-nested-map-lookup-and-rename-get-to-map_get",
+          "base": "pre-release",
+          "state": "OPEN"
+        },
+        {
+          "title": "Bump deps (Dependabot rollup)",
+          "branch": "bump-deps",
+          "base": "pre-release",
+          "state": "MERGED"
+        },
+        {
+          "title": "chore(deps): bump taiki-e/install-action from 2.91.6 to 2.91.11",
+          "branch": "dependabot/github_actions/pre-release/taiki-e/install-action-2.91.11",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "chore(deps): bump signal-hook from 0.4.6 to 0.4.7",
+          "branch": "dependabot/cargo/pre-release/signal-hook-0.4.7",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "chore(deps): bump proc-macro2 from 1.0.107 to 1.0.113",
+          "branch": "dependabot/cargo/pre-release/proc-macro2-1.0.113",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "chore(deps): bump flate2 from 1.1.11 to 1.2.0",
+          "branch": "dependabot/cargo/pre-release/flate2-1.2.0",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "chore(deps): bump russh from 0.66.2 to 0.67.1",
+          "branch": "dependabot/cargo/pre-release/russh-0.67.1",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "chore(deps): bump tokio from 1.55.0 to 1.55.1",
+          "branch": "dependabot/cargo/pre-release/tokio-1.55.1",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
           "title": "feat: Support `RUN` $list direct argv execution",
           "branch": "481-core-run-list-liststring-must-use-direct-argv-not-shell-join",
           "base": "pre-release",
-          "state": "OPEN"
+          "state": "MERGED"
         },
         {
           "title": "v0.62.0-alpha",
@@ -7981,66 +8148,6 @@
           "branch": "pre-release",
           "base": "main",
           "state": "MERGED"
-        },
-        {
-          "title": "Prepare for v0.60.0-alpha",
-          "branch": "468-cleanup",
-          "base": "pre-release",
-          "state": "MERGED"
-        },
-        {
-          "title": "468 core unarchive safely creates in tree symlink members",
-          "branch": "468-core-unarchive-safely-creates-in-tree-symlink-members",
-          "base": "main",
-          "state": "CLOSED"
-        },
-        {
-          "title": "feat: Kill supervised spawned process trees when the parent dies",
-          "branch": "468-supervised-processes",
-          "base": "pre-release",
-          "state": "MERGED"
-        },
-        {
-          "title": "feat: Materialize symlinks and hardlinks in ARCHIVE and UNARCHIVE",
-          "branch": "468-core-unarchive-safely-creates-in-tree-symlink-members",
-          "base": "pre-release",
-          "state": "MERGED"
-        },
-        {
-          "title": "feat: Add oxdock_exec!/oxdock_spawn! captured-run macros",
-          "branch": "465-macros-add-oxdock_exec-to-run-oxdock-steps-without-runner-boilerplate",
-          "base": "pre-release",
-          "state": "MERGED"
-        },
-        {
-          "title": "v0.59.0-alpha",
-          "branch": "pre-release",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "feat: Add type literal union syntax for closed string sets",
-          "branch": "342-type-literal-union-syntax-for-closed-string-sets",
-          "base": "pre-release",
-          "state": "MERGED"
-        },
-        {
-          "title": "v0.58.0-alpha",
-          "branch": "pre-release",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "feat: Add captured usage section to release notes and preview only release dispatch",
-          "branch": "453-add-captured-usage-section-to-release-notes-and-preview-only-release-dispatch",
-          "base": "pre-release",
-          "state": "MERGED"
-        },
-        {
-          "title": "feat: Add support for open record shapes with trailing `...` syntax (#254)",
-          "branch": "254-feattypes-trailing-permits-extra-fields-in-record-shapes",
-          "base": "pre-release",
-          "state": "MERGED"
         }
       ],
       "releases_total": 53,
@@ -8071,112 +8178,112 @@
               "size": 31924,
               "content_type": "application/x-powershell",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/install.ps1",
-              "download_count": 170
+              "download_count": 735
             },
             {
               "name": "install.sh",
               "size": 26568,
               "content_type": "application/x-shellscript",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/install.sh",
-              "download_count": 283
+              "download_count": 1084
             },
             {
               "name": "install.oxfile",
               "size": 10889,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/install.oxfile",
-              "download_count": 152
+              "download_count": 629
             },
             {
               "name": "SHA256SUMS",
               "size": 1472,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/SHA256SUMS",
-              "download_count": 166
+              "download_count": 728
             },
             {
               "name": "INSTALL.md",
               "size": 929,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/INSTALL.md",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "installers.json",
               "size": 3433,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/installers.json",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "oxdock-aarch64-apple-darwin.tar.gz",
               "size": 4112719,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-aarch64-apple-darwin.tar.gz",
-              "download_count": 19
+              "download_count": 93
             },
             {
               "name": "oxdock-aarch64-pc-windows-msvc.tar.gz",
               "size": 4383156,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 7
+              "download_count": 68
             },
             {
               "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
               "size": 4456449,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 12
+              "download_count": 77
             },
             {
               "name": "oxdock-render-aarch64-apple-darwin.tar.gz",
               "size": 3552422,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-render-aarch64-apple-darwin.tar.gz",
-              "download_count": 4
+              "download_count": 26
             },
             {
               "name": "oxdock-render-aarch64-pc-windows-msvc.tar.gz",
               "size": 3758853,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-render-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 3
+              "download_count": 25
             },
             {
               "name": "oxdock-render-aarch64-unknown-linux-musl.tar.gz",
               "size": 3854652,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-render-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 3
+              "download_count": 25
             },
             {
               "name": "oxdock-render-x86_64-pc-windows-msvc.tar.gz",
               "size": 4010317,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-render-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 3
+              "download_count": 25
             },
             {
               "name": "oxdock-render-x86_64-unknown-linux-musl.tar.gz",
               "size": 4233808,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 7
+              "download_count": 34
             },
             {
               "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
               "size": 4655361,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 26
+              "download_count": 95
             },
             {
               "name": "oxdock-x86_64-unknown-linux-musl.tar.gz",
               "size": 4847901,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 122
+              "download_count": 332
             }
           ],
           "assets_total": 16,
@@ -8323,7 +8430,7 @@
               "size": 912,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/INSTALL.md",
-              "download_count": 3
+              "download_count": 4
             },
             {
               "name": "SHA256SUMS",
@@ -8344,7 +8451,7 @@
               "size": 3433,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/installers.json",
-              "download_count": 3
+              "download_count": 4
             },
             {
               "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
@@ -9506,27 +9613,101 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 294,
+        "jobs": 342,
         "minutes_by_label": {
-          "macos-latest": 160.3,
-          "ubuntu-26.04-arm": 86.8,
-          "ubuntu-latest": 5005.5,
-          "unlabeled": 0.0,
-          "windows-11-arm": 124.7,
-          "windows-latest": 195.5
+          "macos-latest": 335.3,
+          "ubuntu-26.04-arm": 211.7,
+          "ubuntu-latest": 394.3,
+          "windows-11-arm": 227.7,
+          "windows-latest": 436.3
         }
       },
       "recent_issues": [
         {
-          "number": 491,
-          "title": "ci: add targeted path triggers so non-code changes don't run the full pipeline",
+          "number": 335,
+          "title": "debug: Don't auto-dump filesystem snapshot contents on failure (gate behind a flag)",
+          "state": "OPEN",
+          "status": "Todo",
+          "status_category": "planned",
+          "labels": [
+            "enhancement",
+            "needs research"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 339,
+          "title": "std-json: Optional pretty-print for STD::TO_JSON",
+          "state": "OPEN",
+          "status": "In review",
+          "status_category": "started",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 502,
+          "title": "UNARCHIVE 1 GiB expansion cap blocks legitimate embedded-Python extraction (no --max-bytes path from docker-embed python service)",
+          "state": "OPEN",
+          "status": "Backlog",
+          "status_category": "backlog",
+          "labels": [],
+          "comments": 0
+        },
+        {
+          "number": 501,
+          "title": "oxdock-render: Investigate generating build wiring from an evaluated dir_tree_info (workflows, script links, descriptions)",
           "state": "OPEN",
           "status": "Backlog",
           "status_category": "backlog",
           "labels": [
             "enhancement",
+            "needs research",
             "github_actions"
           ],
+          "comments": 2
+        },
+        {
+          "number": 481,
+          "title": "core: RUN $list (LIST<STRING>) must use direct argv, not shell join",
+          "state": "OPEN",
+          "status": "In review",
+          "status_category": "started",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 478,
+          "title": "RUN with a list variable shell-flattens argv unquoted (spaces/metachars break execution)",
+          "state": "OPEN",
+          "status": "In review",
+          "status_category": "started",
+          "labels": [
+            "bug"
+          ],
+          "comments": 1
+        },
+        {
+          "number": 336,
+          "title": "COPY should respect .gitignore and .oxdockignore (opt-in or default)",
+          "state": "OPEN",
+          "status": "Todo",
+          "status_category": "planned",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 436,
+          "title": "Use PATH_JOIN/PATH ops instead of manual string path manipulation in release helpers",
+          "state": "OPEN",
+          "status": "Todo",
+          "status_category": "planned",
+          "labels": [],
           "comments": 0
         },
         {
@@ -9538,96 +9719,17 @@
           "labels": [
             "enhancement"
           ],
-          "comments": 0
-        },
-        {
-          "number": 461,
-          "title": "Trailing comma in multi-line bracket lists fails with unrelated errors (INHERIT_ENV, IMPORT, literals, RUN, WITH_IO)",
-          "state": "OPEN",
-          "status": "Todo",
-          "status_category": "planned",
-          "labels": [
-            "bug"
-          ],
           "comments": 1
         },
         {
-          "number": 440,
-          "title": "Recursive FUNC RETURN yields ANY: mutual recursion (IS_EVEN/IS_ODD) fails static check",
-          "state": "CLOSED",
-          "status": "Done",
-          "status_category": "completed",
-          "labels": [
-            "bug",
-            "enhancement"
-          ],
-          "comments": 2
-        },
-        {
-          "number": 478,
-          "title": "RUN with a list variable shell-flattens argv unquoted (spaces/metachars break execution)",
-          "state": "OPEN",
-          "status": "In progress",
-          "status_category": "started",
-          "labels": [
-            "bug"
-          ],
-          "comments": 1
-        },
-        {
-          "number": 489,
-          "title": "Explore StoreString support (storestring crate) for OxDock data parsing",
+          "number": 491,
+          "title": "ci: add targeted path triggers so non-code changes don't run the full pipeline",
           "state": "OPEN",
           "status": "Backlog",
           "status_category": "backlog",
           "labels": [
             "enhancement",
-            "needs research"
-          ],
-          "comments": 0
-        },
-        {
-          "number": 481,
-          "title": "core: RUN $list (LIST<STRING>) must use direct argv, not shell join",
-          "state": "OPEN",
-          "status": "In progress",
-          "status_category": "started",
-          "labels": [
-            "enhancement"
-          ],
-          "comments": 0
-        },
-        {
-          "number": 486,
-          "title": "installer: collapse multi-binary install instructions (main product plus n others, secondary blocks in a dropdown)",
-          "state": "CLOSED",
-          "status": "Done",
-          "status_category": "completed",
-          "labels": [
-            "enhancement"
-          ],
-          "comments": 0
-        },
-        {
-          "number": 477,
-          "title": "std: Add Cargo workspace resolution (members, excludes, package lookup)",
-          "state": "CLOSED",
-          "status": "Done",
-          "status_category": "completed",
-          "labels": [
-            "enhancement",
-            "rust"
-          ],
-          "comments": 1
-        },
-        {
-          "number": 467,
-          "title": "release: Add cargo publish flags and group cargo/github config in workspace.metadata.release",
-          "state": "CLOSED",
-          "status": "Done",
-          "status_category": "completed",
-          "labels": [
-            "enhancement"
+            "github_actions"
           ],
           "comments": 0
         }
@@ -9679,7 +9781,7 @@
       "commits_15d": 1,
       "commits_30d": 1,
       "issues_open_1d": 0,
-      "issues_open_5d": 1,
+      "issues_open_5d": 0,
       "issues_open_15d": 1,
       "issues_open_30d": 1,
       "issues_closed_1d": 0,
@@ -9693,7 +9795,7 @@
       "issue_labels": {},
       "issue_label_colors": {},
       "commit_heat": 0.6666667,
-      "focus": 0.4666667,
+      "focus": 0.43333334,
       "last_commit_at": "2026-12-24T21:33:44Z",
       "branch_heat": [
         {
@@ -9831,10 +9933,10 @@
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 32,
+        "jobs": 34,
         "minutes_by_label": {
           "macos-latest": 6.9,
-          "ubuntu-latest": 23.8,
+          "ubuntu-latest": 29.8,
           "windows-latest": 16.0
         }
       },
@@ -9912,11 +10014,11 @@
       "has_license_file": true,
       "commits_1d": 0,
       "commits_5d": 0,
-      "commits_15d": 5,
+      "commits_15d": 4,
       "commits_30d": 9,
       "issues_open_1d": 0,
       "issues_open_5d": 1,
-      "issues_open_15d": 5,
+      "issues_open_15d": 4,
       "issues_open_30d": 5,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
@@ -9935,8 +10037,8 @@
         "needs research": "e3f301"
       },
       "issue_heat": 0.6666667,
-      "commit_heat": 0.3703704,
-      "focus": 0.35185188,
+      "commit_heat": 0.2962963,
+      "focus": 0.2814815,
       "last_commit_at": "2026-12-25T21:19:38Z",
       "branch_heat": [
         {
@@ -9944,7 +10046,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 5,
+          "commits_15d": 4,
           "commits_30d": 9
         },
         {
@@ -9952,7 +10054,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 5,
+          "commits_15d": 4,
           "commits_30d": 9
         },
         {
@@ -9960,7 +10062,7 @@
           "is_default": true,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 5,
+          "commits_15d": 4,
           "commits_30d": 9
         }
       ],
@@ -10091,7 +10193,7 @@
               "size": 463,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.5.0/INSTALL.md",
-              "download_count": 8
+              "download_count": 9
             },
             {
               "name": "SHA256SUMS",
@@ -10105,7 +10207,7 @@
               "size": 1929,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.5.0/installers.json",
-              "download_count": 8
+              "download_count": 9
             },
             {
               "name": "install.ps1",
@@ -10239,7 +10341,7 @@
               "size": 1929,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.4.1/installers.json",
-              "download_count": 9
+              "download_count": 10
             },
             {
               "name": "install.sh",
@@ -10260,7 +10362,7 @@
               "size": 463,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.4.1/INSTALL.md",
-              "download_count": 9
+              "download_count": 10
             },
             {
               "name": "install.ps1",
@@ -10584,7 +10686,7 @@
       "has_license_file": true,
       "commits_1d": 0,
       "commits_5d": 0,
-      "commits_15d": 2,
+      "commits_15d": 0,
       "commits_30d": 4,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
@@ -10600,8 +10702,8 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "commit_heat": 0.33333334,
-      "focus": -0.13333333,
+      "commit_heat": 0.0,
+      "focus": -0.5,
       "last_commit_at": "2026-12-16T20:57:27Z",
       "branch_heat": [
         {
@@ -10609,7 +10711,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 2,
+          "commits_15d": 0,
           "commits_30d": 4
         },
         {
@@ -10870,7 +10972,7 @@
       },
       "issue_heat": 0.6666667,
       "commit_heat": 0.6666667,
-      "focus": 0.4666667,
+      "focus": 0.43333334,
       "last_commit_at": "2026-12-24T20:22:04Z",
       "branch_heat": [
         {
@@ -11068,7 +11170,7 @@
               "size": 1983,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/installers.json",
-              "download_count": 10
+              "download_count": 11
             },
             {
               "name": "SHA256SUMS",
@@ -11096,7 +11198,7 @@
               "size": 495,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/INSTALL.md",
-              "download_count": 10
+              "download_count": 11
             },
             {
               "name": "simd-r-drive-aarch64-unknown-linux-musl.tar.gz",
@@ -11346,7 +11448,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -97.63333,
+      "focus": -97.666664,
       "branch_heat": [
         {
           "branch": "master",
@@ -11425,7 +11527,7 @@
       "issue_label_colors": {
         "bug": "d73a4a"
       },
-      "focus": -21.9,
+      "focus": -21.933332,
       "last_commit_at": "2025-03-13T04:54:14Z",
       "branch_heat": [
         {
@@ -11550,7 +11652,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.233334,
+      "focus": -22.266666,
       "last_commit_at": "2025-03-03T19:22:55Z",
       "branch_heat": [
         {
@@ -11655,7 +11757,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.233334,
+      "focus": -22.266666,
       "last_commit_at": "2025-03-03T19:33:58Z",
       "branch_heat": [
         {
@@ -11752,7 +11854,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -22.2,
+      "focus": -22.233334,
       "last_commit_at": "2025-03-04T21:39:30Z",
       "branch_heat": [
         {
@@ -11973,7 +12075,7 @@
         "enhancement": "a2eeef",
         "needs research": "fbca04"
       },
-      "focus": -1.0333333,
+      "focus": -1.0666667,
       "last_commit_at": "2026-11-30T01:15:19Z",
       "branch_heat": [
         {
@@ -12303,7 +12405,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -69.23333,
+      "focus": -69.26667,
       "last_commit_at": "2021-04-23T16:59:59Z",
       "branch_heat": [
         {
@@ -12389,7 +12491,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -66.46667,
+      "focus": -66.5,
       "branch_heat": [
         {
           "branch": "master",
@@ -12459,7 +12561,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -69.166664,
+      "focus": -69.2,
       "last_commit_at": "2021-04-26T02:54:59Z",
       "branch_heat": [
         {
@@ -12902,7 +13004,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -94.53333,
+      "focus": -94.566666,
       "branch_heat": [
         {
           "branch": "master",
@@ -12976,7 +13078,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -13.866667,
+      "focus": -13.9,
       "last_commit_at": "2025-11-09T12:20:22Z",
       "branch_heat": [
         {
@@ -13063,7 +13165,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -14.6,
+      "focus": -14.633333,
       "last_commit_at": "2025-10-18T18:29:38Z",
       "branch_heat": [
         {
@@ -13137,7 +13239,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -1.6,
+      "focus": -1.6333333,
       "last_commit_at": "2026-11-12T14:36:07Z",
       "branch_heat": [
         {
@@ -13210,7 +13312,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -2.9,
+      "focus": -2.9333334,
       "branch_heat": [
         {
           "branch": "main",
@@ -13281,7 +13383,7 @@
         "enhancement": "a2eeef"
       },
       "commit_heat": 0.6666667,
-      "focus": 0.4666667,
+      "focus": 0.43333334,
       "last_commit_at": "2026-12-25T02:47:57Z",
       "branch_heat": [
         {
@@ -13338,7 +13440,7 @@
               "size": 442,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.12/INSTALL.md",
-              "download_count": 10
+              "download_count": 11
             },
             {
               "name": "hello-world-aarch64-pc-windows-msvc.tar.gz",
@@ -13401,7 +13503,7 @@
               "size": 2093,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.12/installers.json",
-              "download_count": 10
+              "download_count": 11
             }
           ],
           "assets_total": 11,
@@ -13498,7 +13600,7 @@
               "size": 442,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.10/INSTALL.md",
-              "download_count": 15
+              "download_count": 16
             },
             {
               "name": "SHA256SUMS",
@@ -13561,7 +13663,7 @@
               "size": 2093,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.10/installers.json",
-              "download_count": 15
+              "download_count": 16
             }
           ],
           "assets_total": 11,
@@ -14241,7 +14343,7 @@
         "Discovery": "fef2c0",
         "enhancement": "a2eeef"
       },
-      "focus": -65.03333,
+      "focus": -65.066666,
       "last_commit_at": "2021-08-27T15:15:51Z",
       "branch_heat": [
         {
@@ -14342,7 +14444,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -4.233333,
+      "focus": -4.266667,
       "last_commit_at": "2026-08-25T16:24:49Z",
       "branch_heat": [
         {
@@ -14429,7 +14531,7 @@
       "commits_15d": 27,
       "commits_30d": 31,
       "issues_open_1d": 0,
-      "issues_open_5d": 3,
+      "issues_open_5d": 0,
       "issues_open_15d": 15,
       "issues_open_30d": 17,
       "issues_closed_1d": 0,
@@ -14454,7 +14556,7 @@
       },
       "issue_heat": 0.6666667,
       "commit_heat": 0.58064514,
-      "focus": 0.39032257,
+      "focus": 0.35698923,
       "last_commit_at": "2026-12-24T03:08:05Z",
       "branch_heat": [
         {
@@ -14684,14 +14786,14 @@
               "size": 469,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/INSTALL.md",
-              "download_count": 13
+              "download_count": 14
             },
             {
               "name": "installers.json",
               "size": 1889,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/installers.json",
-              "download_count": 12
+              "download_count": 13
             },
             {
               "name": "SHA256SUMS",
@@ -15292,11 +15394,10 @@
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 19,
+        "jobs": 18,
         "minutes_by_label": {
-          "macos-latest": 49.0,
-          "ubuntu-latest": 64.5,
-          "windows-latest": 2.0
+          "macos-latest": 57.2,
+          "ubuntu-latest": 68.8
         }
       },
       "recent_issues": [
@@ -15475,7 +15576,7 @@
       },
       "issue_heat": 0.6666667,
       "commit_heat": 0.6666667,
-      "focus": 0.43333334,
+      "focus": 0.4,
       "last_commit_at": "2026-12-23T16:09:45Z",
       "branch_heat": [
         {
@@ -15613,10 +15714,10 @@
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 27,
+        "jobs": 25,
         "minutes_by_label": {
-          "ubuntu-latest": 32.4,
-          "windows-latest": 8.0
+          "ubuntu-latest": 30.1,
+          "windows-latest": 7.3
         }
       },
       "recent_issues": [
@@ -15716,7 +15817,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -12.3,
+      "focus": -12.333333,
       "last_commit_at": "2025-12-27T03:57:25Z",
       "branch_heat": [
         {
@@ -15818,7 +15919,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -61.833332,
+      "focus": -61.866665,
       "last_commit_at": "2021-12-01T14:22:03Z",
       "branch_heat": [
         {
@@ -15890,7 +15991,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -110.566666,
+      "focus": -110.6,
       "last_commit_at": "2017-12-01T03:01:14Z",
       "branch_heat": [
         {
@@ -15969,7 +16070,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -49.7,
+      "focus": -49.733334,
       "branch_heat": [
         {
           "branch": "master",
@@ -16004,7 +16105,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-28T19:22:05Z",
+      "pushed_at": "2027-01-01T04:09:17Z",
       "description": "Provision an SSH-ready headless Windows 11 VM from a retail installer ISO in one command. Unattended setup, portable QEMU, no Docker.",
       "topics": [
         "command-line-utilities",
@@ -16026,19 +16127,19 @@
       "homepage": "https://crates.io/crates/windows-headless",
       "stars": 3,
       "forks_count": 0,
-      "open_issues": 8,
+      "open_issues": 5,
       "license": "Apache-2.0",
-      "size_kb": 5924,
+      "size_kb": 5939,
       "has_readme": true,
       "has_license_file": true,
-      "commits_1d": 0,
-      "commits_5d": 0,
-      "commits_15d": 3,
-      "commits_30d": 4,
-      "issues_open_1d": 0,
-      "issues_open_5d": 0,
-      "issues_open_15d": 0,
-      "issues_open_30d": 2,
+      "commits_1d": 7,
+      "commits_5d": 7,
+      "commits_15d": 9,
+      "commits_30d": 11,
+      "issues_open_1d": 4,
+      "issues_open_5d": 4,
+      "issues_open_15d": 4,
+      "issues_open_30d": 4,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
       "issues_closed_15d": 0,
@@ -16049,7 +16150,7 @@
       "issue_comments_30d": 1,
       "issue_labels": {
         "bug": 1,
-        "enhancement": 1
+        "enhancement": 2
       },
       "issue_label_colors": {
         "bug": "d73a4a",
@@ -16057,56 +16158,24 @@
         "needs-research": "f5d750"
       },
       "issue_heat": 0.0,
-      "commit_heat": 0.5,
-      "focus": 0.08333333,
-      "last_commit_at": "2026-12-26T02:31:30Z",
+      "commit_heat": 8.181818,
+      "focus": 4.090909,
+      "last_commit_at": "2027-01-01T04:09:14Z",
       "branch_heat": [
         {
-          "branch": "dependabot/cargo/quick-xml-0.43.0",
+          "branch": "bump-deps",
           "is_default": false,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 3,
-          "commits_30d": 4
-        },
-        {
-          "branch": "dependabot/cargo/russh-0.67.1",
-          "is_default": false,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 3,
-          "commits_30d": 4
-        },
-        {
-          "branch": "dependabot/cargo/tar-0.4.47",
-          "is_default": false,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 3,
-          "commits_30d": 4
-        },
-        {
-          "branch": "dependabot/cargo/tokio-1.55.0",
-          "is_default": false,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 3,
-          "commits_30d": 4
-        },
-        {
-          "branch": "dependabot/cargo/tracing-subscriber-0.3.24",
-          "is_default": false,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 3,
-          "commits_30d": 4
+          "commits_1d": 7,
+          "commits_5d": 7,
+          "commits_15d": 9,
+          "commits_30d": 11
         },
         {
           "branch": "main",
           "is_default": true,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 3,
+          "commits_15d": 2,
           "commits_30d": 4
         },
         {
@@ -16120,40 +16189,52 @@
       ],
       "recent_prs": [
         {
+          "title": "qemu-v11.2.0",
+          "branch": "bump-deps",
+          "base": "main",
+          "state": "OPEN"
+        },
+        {
           "title": "Canary proof: latest Windows ISO installs unattended",
-          "branch": "canary-proof-52042713016",
-          "base": "main",
-          "state": "CLOSED"
-        },
-        {
-          "title": "build(deps): bump russh from 0.66.1 to 0.67.1",
-          "branch": "dependabot/cargo/russh-0.67.1",
-          "base": "main",
-          "state": "OPEN"
-        },
-        {
-          "title": "build(deps): bump tracing-subscriber from 0.3.23 to 0.3.24",
-          "branch": "dependabot/cargo/tracing-subscriber-0.3.24",
-          "base": "main",
-          "state": "OPEN"
-        },
-        {
-          "title": "build(deps): bump quick-xml from 0.42.0 to 0.43.0",
-          "branch": "dependabot/cargo/quick-xml-0.43.0",
-          "base": "main",
-          "state": "OPEN"
-        },
-        {
-          "title": "build(deps): bump tar from 0.4.46 to 0.4.47",
-          "branch": "dependabot/cargo/tar-0.4.47",
-          "base": "main",
-          "state": "OPEN"
+          "branch": "canary-proof-53076449683",
+          "base": "bump-deps",
+          "state": "MERGED"
         },
         {
           "title": "build(deps): bump tokio from 1.54.1 to 1.55.0",
           "branch": "dependabot/cargo/tokio-1.55.0",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "build(deps): bump tar from 0.4.46 to 0.4.47",
+          "branch": "dependabot/cargo/tar-0.4.47",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "build(deps): bump quick-xml from 0.42.0 to 0.43.0",
+          "branch": "dependabot/cargo/quick-xml-0.43.0",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "build(deps): bump russh from 0.66.1 to 0.67.1",
+          "branch": "dependabot/cargo/russh-0.67.1",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "build(deps): bump tracing-subscriber from 0.3.23 to 0.3.24",
+          "branch": "dependabot/cargo/tracing-subscriber-0.3.24",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "Canary proof: latest Windows ISO installs unattended",
+          "branch": "canary-proof-52042713016",
           "base": "main",
-          "state": "OPEN"
+          "state": "CLOSED"
         },
         {
           "title": "v0.3.10-alpha (Bump deps)",
@@ -16226,18 +16307,6 @@
           "branch": "dependabot/cargo/interprocess-2.4.11",
           "base": "schema-seal",
           "state": "MERGED"
-        },
-        {
-          "title": "build(deps): bump russh from 0.65.4 to 0.66.1",
-          "branch": "dependabot/cargo/russh-0.66.1",
-          "base": "schema-seal",
-          "state": "MERGED"
-        },
-        {
-          "title": "Canary proof: latest Windows ISO installs unattended",
-          "branch": "canary-proof-49055394809",
-          "base": "main",
-          "state": "CLOSED"
         }
       ],
       "releases_total": 1,
@@ -16282,14 +16351,14 @@
               "size": 1991,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/windows-headless/releases/download/v0.3.10-alpha/installers.json",
-              "download_count": 7
+              "download_count": 8
             },
             {
               "name": "INSTALL.md",
               "size": 501,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/windows-headless/releases/download/v0.3.10-alpha/INSTALL.md",
-              "download_count": 7
+              "download_count": 8
             },
             {
               "name": "install.ps1",
@@ -16402,11 +16471,49 @@
         "runs_sampled": 10,
         "jobs": 25,
         "minutes_by_label": {
-          "ubuntu-latest": 56.7,
-          "windows-latest": 13.1
+          "ubuntu-latest": 115.6,
+          "windows-latest": 10.7
         }
       },
       "recent_issues": [
+        {
+          "number": 22,
+          "title": "Stall watchdog misdiagnoses frozen installer progress as parked-at-input-screen",
+          "state": "OPEN",
+          "labels": [
+            "bug"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 58,
+          "title": "Consider adding an optional MCP server",
+          "state": "OPEN",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
+        {
+          "number": 71,
+          "title": "Auto re-pin binary deps",
+          "state": "OPEN",
+          "status": "Backlog",
+          "status_category": "backlog",
+          "labels": [],
+          "comments": 0
+        },
+        {
+          "number": 95,
+          "title": "Simplify usage/help output",
+          "state": "OPEN",
+          "status": "Backlog",
+          "status_category": "backlog",
+          "labels": [
+            "enhancement"
+          ],
+          "comments": 0
+        },
         {
           "number": 74,
           "title": "Investigate windows-nano-server",
@@ -16425,33 +16532,6 @@
           "status": "Done",
           "status_category": "completed",
           "labels": [],
-          "comments": 0
-        },
-        {
-          "number": 71,
-          "title": "Auto re-pin binary deps",
-          "state": "OPEN",
-          "status": "Backlog",
-          "status_category": "backlog",
-          "labels": [],
-          "comments": 0
-        },
-        {
-          "number": 22,
-          "title": "Stall watchdog misdiagnoses frozen installer progress as parked-at-input-screen",
-          "state": "OPEN",
-          "labels": [
-            "bug"
-          ],
-          "comments": 0
-        },
-        {
-          "number": 58,
-          "title": "Consider adding an optional MCP server",
-          "state": "OPEN",
-          "labels": [
-            "enhancement"
-          ],
           "comments": 0
         }
       ],
@@ -16516,7 +16596,7 @@
         "enhancement": "a2eeef"
       },
       "commit_heat": 0.47058824,
-      "focus": 0.4372549,
+      "focus": 0.40392157,
       "last_commit_at": "2026-12-30T02:39:59Z",
       "branch_heat": [
         {
@@ -16740,13 +16820,13 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2026-12-30T05:21:15Z",
+      "pushed_at": "2026-12-31T16:59:29Z",
       "topics": [],
       "language": "TypeScript",
       "languages": {
         "CSS": 39775,
         "HTML": 1813,
-        "TypeScript": 254068
+        "TypeScript": 252970
       },
       "language_search_urls": {
         "CSS": "https://github.com/search?q=user%3Ajzombie+language%3ACSS&type=code",
@@ -16756,13 +16836,13 @@
       "homepage": "https://zenosmosis.com",
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 10,
-      "size_kb": 1477,
+      "open_issues": 5,
+      "size_kb": 1557,
       "has_readme": true,
-      "commits_1d": 0,
-      "commits_5d": 0,
-      "commits_15d": 4,
-      "commits_30d": 23,
+      "commits_1d": 7,
+      "commits_5d": 7,
+      "commits_15d": 10,
+      "commits_30d": 30,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 1,
@@ -16785,16 +16865,24 @@
         "enhancement": "a2eeef",
         "needs research": "e8e432"
       },
-      "commit_heat": 0.11594203,
-      "focus": -0.05072464,
-      "last_commit_at": "2026-12-25T23:32:42Z",
+      "commit_heat": 3.0222223,
+      "focus": 3.0222223,
+      "last_commit_at": "2026-12-31T16:59:26Z",
       "branch_heat": [
+        {
+          "branch": "main",
+          "is_default": true,
+          "commits_1d": 7,
+          "commits_5d": 7,
+          "commits_15d": 10,
+          "commits_30d": 30
+        },
         {
           "branch": "dependabot/npm_and_yarn/oxlint-1.99.0",
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 4,
+          "commits_15d": 3,
           "commits_30d": 23
         },
         {
@@ -16802,23 +16890,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 4,
-          "commits_30d": 23
-        },
-        {
-          "branch": "dependabot/npm_and_yarn/tanstack/react-query-persist-client-5.108.10",
-          "is_default": false,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 4,
-          "commits_30d": 23
-        },
-        {
-          "branch": "dependabot/npm_and_yarn/vite-8.4.6",
-          "is_default": false,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 4,
+          "commits_15d": 3,
           "commits_30d": 23
         },
         {
@@ -16826,48 +16898,52 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 4,
-          "commits_30d": 23
-        },
-        {
-          "branch": "main",
-          "is_default": true,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 4,
+          "commits_15d": 3,
           "commits_30d": 23
         }
       ],
       "recent_prs": [
         {
-          "title": "Bump @tanstack/query-async-storage-persister from 5.108.9 to 5.108.10",
-          "branch": "dependabot/npm_and_yarn/tanstack/query-async-storage-persister-5.108.10",
+          "title": "Bump dependencies",
+          "branch": "bump-deps",
           "base": "main",
-          "state": "OPEN"
+          "state": "MERGED"
         },
         {
           "title": "Bump @tanstack/react-query-persist-client from 5.108.9 to 5.108.10",
           "branch": "dependabot/npm_and_yarn/tanstack/react-query-persist-client-5.108.10",
-          "base": "main",
-          "state": "OPEN"
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "Bump @tanstack/query-async-storage-persister from 5.108.9 to 5.108.10",
+          "branch": "dependabot/npm_and_yarn/tanstack/query-async-storage-persister-5.108.10",
+          "base": "bump-deps",
+          "state": "MERGED"
         },
         {
           "title": "Bump @vitejs/plugin-react from 6.3.1 to 6.4.0",
           "branch": "dependabot/npm_and_yarn/vitejs/plugin-react-6.4.0",
-          "base": "main",
-          "state": "OPEN"
-        },
-        {
-          "title": "Bump oxlint from 1.98.0 to 1.99.0",
-          "branch": "dependabot/npm_and_yarn/oxlint-1.99.0",
-          "base": "main",
-          "state": "OPEN"
+          "base": "bump-deps",
+          "state": "MERGED"
         },
         {
           "title": "Bump vite from 8.4.4 to 8.4.6",
           "branch": "dependabot/npm_and_yarn/vite-8.4.6",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "Bump oxlint from 1.98.0 to 1.99.0",
+          "branch": "dependabot/npm_and_yarn/oxlint-1.99.0",
+          "base": "bump-deps",
+          "state": "MERGED"
+        },
+        {
+          "title": "Remove dev.to link and configuration",
+          "branch": "remove-devto",
           "base": "main",
-          "state": "OPEN"
+          "state": "MERGED"
         },
         {
           "title": "Add rust-schema-seal project and refresh snapshot",
@@ -16946,27 +17022,15 @@
           "branch": "recent-sort",
           "base": "main",
           "state": "MERGED"
-        },
-        {
-          "title": "Add smooth scrolling and header offset for anchor jumps",
-          "branch": "anchor-header-overlap",
-          "base": "main",
-          "state": "MERGED"
-        },
-        {
-          "title": "Add missing crate projects and crate pills to project cards",
-          "branch": "updates",
-          "base": "main",
-          "state": "MERGED"
         }
       ],
       "releases_total": 0,
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 18,
+        "jobs": 20,
         "minutes_by_label": {
-          "ubuntu-latest": 8.0
+          "ubuntu-latest": 10.4
         }
       },
       "recent_issues": [
@@ -17301,7 +17365,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-30T04:32:22Z",
+      "recency": "2026-12-31T04:33:09Z",
       "version": "0.5.2"
     },
     {
@@ -17311,7 +17375,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-30T04:32:22Z",
+      "recency": "2026-12-31T04:33:09Z",
       "version": "0.58.0-alpha"
     },
     {
@@ -17341,7 +17405,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-30T04:32:22Z",
+      "recency": "2026-12-31T04:33:09Z",
       "version": "0.13.5-alpha.3"
     },
     {
@@ -17351,7 +17415,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-30T04:32:22Z",
+      "recency": "2026-12-31T04:33:09Z",
       "version": "0.5.0"
     },
     {
@@ -17421,7 +17485,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-29T21:32:26Z",
+      "recency": "2027-01-01T02:05:38Z",
       "version": "1.6.0"
     },
     {
@@ -17431,7 +17495,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-29T21:32:26Z",
+      "recency": "2027-01-01T02:05:38Z",
       "version": "0.18.0-alpha"
     },
     {
@@ -17441,7 +17505,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-29T21:32:26Z",
+      "recency": "2027-01-01T02:05:38Z",
       "version": "0.62.0-alpha"
     },
     {
@@ -17491,7 +17555,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-30T16:27:42Z",
+      "recency": "2027-01-01T04:02:45Z",
       "version": "0.6.0"
     },
     {
@@ -17501,7 +17565,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-30T16:27:42Z",
+      "recency": "2027-01-01T04:02:45Z",
       "version": "1.6.0"
     },
     {
@@ -17511,7 +17575,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-30T16:27:42Z",
+      "recency": "2027-01-01T04:02:45Z",
       "version": "0.18.0-alpha"
     },
     {
@@ -17521,7 +17585,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-30T16:27:42Z",
+      "recency": "2027-01-01T04:02:45Z",
       "version": "0.5.0"
     },
     {
@@ -17801,7 +17865,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-28T19:22:05Z",
+      "recency": "2027-01-01T04:09:17Z",
       "version": "0.6.0"
     },
     {
@@ -17821,7 +17885,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2026-12-28T19:22:05Z",
+      "recency": "2027-01-01T04:09:17Z",
       "version": "0.5.0"
     },
     {
