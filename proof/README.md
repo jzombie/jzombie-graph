@@ -31,9 +31,9 @@
   </a>
   <a href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-aec303b6.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-95816dae.svg">
-      <img alt="rust-oxdock v0.63.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-95816dae.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-9f435139.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-2eb447ed.svg">
+      <img alt="rust-oxdock v0.63.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-2eb447ed.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0">
@@ -99,7 +99,7 @@ Repos in this portfolio that other repos depend on. These are the projects under
 
 ## Top languages
 
-[![languages](dashboard/charts/portfolio-graph-languages.svg?v=202701020215)](https://github.com/jzombie?tab=repositories)
+[![languages](dashboard/charts/portfolio-graph-languages.svg?v=202701020429)](https://github.com/jzombie?tab=repositories)
 
 <sub>Share of portfolio repos by detected language; repos without one stay out.</sub>
 
