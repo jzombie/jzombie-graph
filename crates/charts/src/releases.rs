@@ -891,8 +891,12 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             }
             list.push_str(&format!("  - also ships: {text}\n"));
         }
+        // GitHub strips inline styles, so use a zero-height empty
+        // paragraph as the spacer: Primer's block margin gives a
+        // small top gap above the drawer summary (a <br> line is a
+        // full line-height taller).
         let mut drawer = format!(
-            "<details>\n<summary>Show installation instructions for <code>{}</code> <code>{}</code></summary>\n\n",
+            "<p></p>\n<details>\n<summary>Show installation instructions for <code>{}</code> <code>{}</code></summary>\n\n",
             row.name, row.tag,
         );
         match &row.install_md {
@@ -908,8 +912,9 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             }
         }
         drawer.push_str("</details>\n");
-        // Indented into this bullet's list item, blank line first
-        // so GitHub renders the drawer as part of the item.
+        // Indented into this bullet's list item, blank line and
+        // empty-paragraph spacer first so GitHub renders the drawer
+        // as part of the item with a little top margin.
         list.push('\n');
         for line in drawer.lines() {
             if line.is_empty() {
