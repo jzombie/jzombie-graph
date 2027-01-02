@@ -102,14 +102,7 @@
   - also ships: [wimlib-v1.14.5-67](https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67) · [drivers-20261228](https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228)
 
   <p></p>
-  <details>
-  <summary>Show installation instructions for <code>lab-qemu-portable</code> <code>qemu-v11.2.0</code></summary>
-
-  <p></p>
-
-  No installation instructions ship with this release. The archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
-
-  </details>
+  <div align="center"><sub>[Release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0)</sub></div>
   <div align="center"><sub>lab-qemu-portable · <a href="https://github.com/jzombie/lab-qemu-portable/releases">all releases</a> · <img src="dashboard/indicators/atom.svg" width="14" align="absmiddle" alt=""> <a href="https://github.com/jzombie/lab-qemu-portable/releases.atom">atom</a></sub></div>
 
 - **[windows-headless](https://github.com/jzombie/windows-headless)**: A real Windows 11 command line on Apple Silicon or Linux: unattended install from a Windows 11 ISO, then scriptable over SSH.

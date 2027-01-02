@@ -426,35 +426,42 @@ fn fragment_pairs_cards_with_native_download_plane() {
         !md.contains("LATEST"),
         "installers_json commands never render"
     );
-    // No INSTALL.md on gamma: fallback links the tag page instead.
-    assert!(md.contains("No installation instructions ship with this release")); // (gamma drawer)
+    // No INSTALL.md on gamma: no empty drawer, just a direct
+    // release-page link in its place.
+    assert!(md.contains(
+        "<div align=\"center\"><sub>[Release page](https://example.invalid/gamma-app/releases/v0.3.0)</sub></div>"
+    ));
+    assert!(!md.contains("No installation instructions ship with this release"));
+    assert!(!md.contains("<summary>Show installation instructions for <code>gamma-app</code>"));
     // Delta-tool ranks past the card cap but is carried in the
-    // Latest releases list and drawers, with no card.
+    // Latest releases list (no INSTALL.md there either: release-page
+    // link, no drawer), with no card.
     assert!(md.contains("[delta-tool](https://github.com/me/delta-tool)"));
     assert!(md.contains("[v0.1.0](https://example.invalid/delta-tool/releases/v0.1.0)"));
     assert!(
-        md.contains("<summary>Show installation instructions for <code>delta-tool</code>"),
-        "delta drawer renders: {md}"
+        !md.contains("<summary>Show installation instructions for <code>delta-tool</code>"),
+        "delta has no installer drawer: {md}"
     );
     assert!(
         !md.contains("charts/cards/me-delta-tool"),
         "no delta card referenced anywhere"
     );
-    // Each drawer is nested under its own bullet, not a trailing
-    // separate list: delta's summary sits between delta's bullet
-    // and the next bullet (gamma's), indented into the list item.
-    let delta_summary = list
-        .find("<summary>Show installation instructions for <code>delta-tool</code>")
-        .expect("delta drawer");
+    // Each drawer or release-page link is nested under its own
+    // bullet, not a trailing separate list: delta's link sits
+    // between delta's bullet and the next bullet (gamma's),
+    // indented into the list item.
+    let delta_link = list
+        .find("[Release page](https://example.invalid/delta-tool/releases/v0.1.0)")
+        .expect("delta release page link");
     assert!(
-        delta_i < delta_summary && delta_summary < gamma_i,
-        "drawer nests under delta bullet"
+        delta_i < delta_link && delta_link < gamma_i,
+        "link nests under delta bullet"
     );
     assert!(
         list.contains(
-            "\n  <details>\n  <summary>Show installation instructions for <code>delta-tool</code>"
+            "\n  <div align=\"center\"><sub>[Release page](https://example.invalid/delta-tool/releases/v0.1.0)</sub></div>"
         ),
-        "drawer indented into item"
+        "link indented into item"
     );
     // Foundation: beta-lib (depended-upon, unshipped), crates.io
     // link from its graph homepage.

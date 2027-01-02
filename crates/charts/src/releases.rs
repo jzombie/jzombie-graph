@@ -908,27 +908,25 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
         // paragraph as the spacer: Primer's block margin gives a
         // small top gap above the drawer summary (a <br> line is a
         // full line-height taller).
-        let mut drawer = format!(
-            "<p></p>\n<details>\n<summary>Show installation instructions for <code>{}</code> <code>{}</code></summary>\n\n",
-            row.name, row.tag,
-        );
+        let mut drawer = String::new();
         match &row.install_md {
             Some(md) => {
+                drawer.push_str(&format!(
+                    "<p></p>\n<details>\n<summary>Show installation instructions for <code>{}</code> <code>{}</code></summary>\n\n",
+                    row.name, row.tag,
+                ));
                 drawer.push_str(&demote_headings(md));
-                drawer.push('\n');
+                drawer.push_str("\n</details>\n");
             }
             None => {
-                // Zero-height spacer so the fallback text gets the
-                // same small gap below the summary that headings
-                // get in real install guides.
-                drawer.push_str("<p></p>\n\n");
+                // No guide to expand: link straight to the release
+                // page instead of an empty drawer.
                 drawer.push_str(&format!(
-                    "No installation instructions ship with this release. The archives are on its [release page]({}).\n\n",
+                    "<p></p>\n<div align=\"center\"><sub>[Release page]({})</sub></div>\n",
                     row.release_url,
                 ));
             }
         }
-        drawer.push_str("</details>\n");
         // Indented into this bullet's list item, blank line and
         // empty-paragraph spacer first so GitHub renders the drawer
         // as part of the item with a little top margin.
