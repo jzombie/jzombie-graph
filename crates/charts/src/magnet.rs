@@ -23,7 +23,7 @@
 //! accounting keeps its home below the fold in the proof sections.
 
 use sha2::{Digest, Sha256};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use jzombie_graph::graph::{Graph, Node, RecentRelease};
 
@@ -253,15 +253,60 @@ fn primary_release(node: &Node) -> Option<&RecentRelease> {
         .find(|r| !r.is_draft && r.assets.iter().any(|a| a.platform.is_some()))
 }
 
-/// Flagship rows, ranked purely from the graph: stars descending
-/// first — the cards lead with whichever tools drew the most
-/// outside attention — then dependence fan-in and release count
-/// as tiebreaks, then name for determinism. Accents cycle the
-/// shared palette by rank; blurbs are the nodes' own descriptions.
-/// `temp-*` fixtures and repos without a binary release never
-/// qualify.
+/// Card ranking weights (`score.toml`): one weight per term.
+#[derive(Debug, Clone, serde::Deserialize)]
+struct ScoreConfig {
+    weights: ScoreWeights,
+}
+
+#[derive(Debug, Clone, serde::Deserialize)]
+struct ScoreWeights {
+    stars: f64,
+    downloads: f64,
+    releases: f64,
+}
+
+fn load_score_weights() -> anyhow::Result<ScoreWeights> {
+    let cfg: ScoreConfig = toml::from_str(include_str!("../score.toml"))
+        .map_err(|e| anyhow::anyhow!("score.toml: {e}"))?;
+    for (name, weight) in [
+        ("stars", cfg.weights.stars),
+        ("downloads", cfg.weights.downloads),
+        ("releases", cfg.weights.releases),
+    ] {
+        anyhow::ensure!(
+            weight.is_finite() && weight >= 0.0,
+            "score.toml: {name} weight must be finite and >= 0"
+        );
+    }
+    Ok(cfg.weights)
+}
+
+/// Flagship rows, ranked from stored graph fields (weights in
+/// `score.toml`):
+/// - terms: stars, sampled downloads, releases_total
+/// - transforms: stars linear; downloads and releases log1p
+/// - combination: weighted sum; ties by downloads, stars, name
+///
+/// Accents cycle the shared palette by rank; blurbs are the
+/// nodes' own descriptions. `temp-*` fixtures and repos without
+/// a binary release never qualify.
 fn flagship_rows(graph: &Graph, limit: Option<usize>) -> Vec<FlagshipRow> {
-    let fan_in = graph.node_fan_in();
+    let weights = load_score_weights().expect("score.toml parses; weights finite and >= 0");
+    // Per-node sampled download totals, keyed by node id.
+    let downloads: BTreeMap<String, u64> = graph
+        .nodes
+        .iter()
+        .map(|nd| {
+            let total = nd
+                .recent_releases
+                .iter()
+                .flat_map(|r| &r.assets)
+                .map(|a| u64::from(a.download_count))
+                .sum();
+            (nd.id.clone(), total)
+        })
+        .collect();
     let mut candidates: Vec<(&Node, &RecentRelease)> = graph
         .nodes
         .iter()
@@ -269,11 +314,17 @@ fn flagship_rows(graph: &Graph, limit: Option<usize>) -> Vec<FlagshipRow> {
         .filter_map(|nd| primary_release(nd).map(|r| (nd, r)))
         .collect();
     candidates.sort_by(|(a, _), (b, _)| {
-        let fan = |n: &Node| fan_in.get(n.id.as_str()).copied().unwrap_or(0);
-        b.stars
-            .cmp(&a.stars)
-            .then_with(|| fan(b).cmp(&fan(a)))
-            .then_with(|| b.releases_total.cmp(&a.releases_total))
+        let dl = |n: &Node| downloads.get(n.id.as_str()).copied().unwrap_or(0);
+        let score = |n: &Node| {
+            weights.stars * f64::from(n.stars)
+                + weights.downloads * ((dl(n) + 1) as f64).ln()
+                + weights.releases * (f64::from(n.releases_total) + 1.0).ln()
+        };
+        score(b)
+            .partial_cmp(&score(a))
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| dl(b).cmp(&dl(a)))
+            .then_with(|| b.stars.cmp(&a.stars))
             .then_with(|| a.name.cmp(&b.name))
     });
     if let Some(limit) = limit {
@@ -697,7 +748,7 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
         );
     }
     let flagship_ids: BTreeSet<String> = rows.iter().map(|r| r.id.clone()).collect();
-    // Cards keep the stars ranking above; the Latest releases list
+    // Cards keep the ranking above; the Latest releases list
     // and its drawers re-sort by primary release date, newest
     // first (undated last, name as tiebreak).
     let card_rows = &rows[..rows.len().min(MAGNET_TOPN)];
@@ -876,6 +927,14 @@ mod tests {
         assert!(joined.contains("Linux x64/ARM64"), "{joined}");
         assert!(joined.contains("os-macos.svg"), "{joined}");
         assert!(!joined.contains("os-windows.svg"), "{joined}");
+    }
+
+    #[test]
+    fn score_weights_parse_positive() {
+        let weights = load_score_weights().expect("score.toml parses");
+        assert!(weights.stars > 0.0 && weights.stars.is_finite());
+        assert!(weights.downloads > 0.0 && weights.downloads.is_finite());
+        assert!(weights.releases > 0.0 && weights.releases.is_finite());
     }
 
     #[test]

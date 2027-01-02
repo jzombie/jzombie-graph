@@ -152,15 +152,20 @@ fn fixture() -> String {
             }
         ]
     }));
+    // Downloads decide card rank: alpha's assets carry counts,
+    // gamma's carry none (its 2 stars only break score ties).
+    for asset in &mut alpha_rel.assets {
+        asset.download_count = 100;
+    }
     alpha_rel.install_md = Some(
         "## Install alpha-tool v1.2.0 (2 other binaries also available)\n\nSupported platforms: Linux (x86_64), Linux (ARM64).\n\n### Linux and macOS\n\n```sh\ncurl -fsSL https://downloads.example/alpha-tool/install.sh | bash\n```\n\n### Cargo\n\n```sh\ncargo install --locked alpha-tool@1.2.0\n```\n".into(),
     );
     alpha.recent_releases = vec![alpha_rel];
 
-    // gamma-app: fan-in 0 but 42 stars — stars outrank fan-in.
+    // gamma-app: fan-in 0, 2 stars, zero downloads.
     // One leg only, no INSTALL.md, no license.
     let mut gamma = node("gamma-app");
-    gamma.stars = 42;
+    gamma.stars = 2;
     gamma.releases_total = 9;
     let mut gamma_rel = release(
         "gamma-app",
@@ -365,11 +370,10 @@ fn fragment_pairs_cards_with_native_download_plane() {
     assert!(md.contains(
         "[gamma-extra-v2.0](https://example.invalid/gamma-app/releases/gamma-extra-v2.0)"
     ));
-    // Rank: gamma (42 stars) before alpha (7 stars), even though
-    // alpha has the fan-in edge.
+    // Card rank: alpha's score beats gamma's.
     let alpha_at = md.find("alpha-tool").expect("alpha row");
     let gamma_at = md.find("gamma-app").expect("gamma row");
-    assert!(gamma_at < alpha_at, "stars rank before fan-in");
+    assert!(alpha_at < gamma_at, "composite score ranks the cards");
     // ...but the Latest releases list re-sorts by release date:
     // delta (Dec 25) before gamma (Dec 20) before alpha (Dec 1),
     // while the cards above keep the stars order.
@@ -431,6 +435,65 @@ fn fragment_pairs_cards_with_native_download_plane() {
     assert!(!md.contains("CI/30d"));
     assert!(!md.contains("issue heat"));
     assert!(!md.contains('★'));
+}
+
+#[test]
+fn volume_can_beat_moderate_stars_but_stars_still_count() {
+    // Oxdock archetype: 1 star, heavy downloads, long release history.
+    let mut volume = node("volume-tool");
+    volume.stars = 1;
+    volume.releases_total = 50;
+    let mut volume_rel = release(
+        "volume-tool",
+        "v9.0.0",
+        &["volume-tool-aarch64-unknown-linux-musl.tar.gz"],
+    );
+    for asset in &mut volume_rel.assets {
+        asset.download_count = 5000;
+    }
+    volume.recent_releases = vec![volume_rel];
+
+    // Windows-headless archetype: more stars, no downloads.
+    let mut star = node("star-tool");
+    star.stars = 3;
+    star.releases_total = 2;
+    star.recent_releases = vec![release(
+        "star-tool",
+        "v1.0.0",
+        &["star-tool-aarch64-unknown-linux-musl.tar.gz"],
+    )];
+
+    // Control: 4 stars, no downloads — must still beat volume-tool,
+    // so stars are not swamped by volume either.
+    let mut mid = node("mid-tool");
+    mid.stars = 4;
+    mid.releases_total = 2;
+    mid.recent_releases = vec![release(
+        "mid-tool",
+        "v1.0.0",
+        &["mid-tool-aarch64-unknown-linux-musl.tar.gz"],
+    )];
+
+    let g = Graph::new(vec![volume, star, mid], vec![]);
+    let json = jzombie_graph::output::render_json(&g).unwrap();
+    let md = charts::magnet::render_magnet_md(&json).unwrap();
+    let card_at = |name: &str| {
+        md.find(&format!("href=\"https://example.invalid/{name}/releases/"))
+            .expect("card link")
+    };
+    let (mid_at, volume_at, star_at) = (
+        card_at("mid-tool"),
+        card_at("volume-tool"),
+        card_at("star-tool"),
+    );
+    assert!(
+        volume_at < star_at,
+        "volume (1 star, 5000 downloads, 50 releases) beats moderate stars (3, none)"
+    );
+    assert!(
+        mid_at < volume_at,
+        "but 4 bare stars still beat volume — stars are not swamped"
+    );
 }
 
 #[test]
