@@ -12,7 +12,13 @@ use std::collections::{BTreeMap, BTreeSet};
 /// spliced verbatim as a JSON object when attached).
 /// v18: `RecentRelease.description_sections` (`description` split at
 /// its top-level headings into heading/body entries).
-pub const SCHEMA_VERSION: u32 = 18;
+/// v19: `ReleaseAsset.product` / `ReleaseAsset.platform` (product and
+/// platform leg derived from the asset name) and
+/// `RecentRelease.products` / `RecentRelease.primary_product`
+/// (distinct products in the release, declared first). All filled
+/// at ingestion and backfilled on read, so renderers consume stored
+/// facts instead of re-deriving them from file names.
+pub const SCHEMA_VERSION: u32 = 19;
 
 fn is_false(b: &bool) -> bool {
     !*b
@@ -157,6 +163,17 @@ pub struct ReleaseAsset {
     /// Times this asset was downloaded (GitHub `downloadCount`).
     #[serde(default)]
     pub download_count: u32,
+    /// Binary product this asset belongs to (`oxdock-render` in
+    /// `oxdock-render-aarch64-...tar.gz`), derived from the name by
+    /// `release_asset_product`. `None` for non-binary assets
+    /// (installers, checksums, docs).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub product: Option<String>,
+    /// Platform leg this asset ships for (`Linux x64`, `macOS
+    /// ARM64`, …), derived from the name by
+    /// `release_asset_platform`. `None` for non-binary assets.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub platform: Option<String>,
 }
 
 /// One slice of a markdown body: the heading it starts under and
@@ -236,6 +253,17 @@ pub struct RecentRelease {
     /// machine-readable install surface. Never scored.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub installers_json: Option<serde_json::Value>,
+    /// Distinct binary products this release ships: declared
+    /// `installers_json.products` first (in declared order), then
+    /// products derived from binary asset names. Empty when the
+    /// release ships no legible binary asset. Backfilled on read.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub products: Vec<String>,
+    /// The primary product: the declared `installers_json.product`
+    /// when present in `products`, else the shortest product name.
+    /// `None` exactly when `products` is empty. Backfilled on read.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub primary_product: Option<String>,
 }
 
 /// CI usage, trailing 30d: wall-clock minutes per raw runner
@@ -778,6 +806,146 @@ fn populate_release_sections(nodes: &mut [Node]) {
     }
 }
 
+/// OS × arch tokens naming a binary asset's platform leg, as
+/// display words (`Linux`, `ARM64`). `None` for anything that is
+/// not a binary archive naming both — installers, checksums,
+/// build-info and docs never become a leg, and an archive naming
+/// neither token is left unmapped rather than guessed at.
+fn asset_leg_tokens(name: &str) -> Option<(&'static str, &'static str)> {
+    let lower = name.to_lowercase();
+    let binary = [".tar.gz", ".tar.xz", ".tgz", ".tar", ".zip", ".7z"]
+        .iter()
+        .any(|ext| lower.ends_with(ext));
+    if !binary {
+        return None;
+    }
+    let arch =
+        if lower.contains("aarch64") || lower.contains("arm64") || lower.contains("clangarm64") {
+            "ARM64"
+        } else if lower.contains("x86_64") || lower.contains("x64") || lower.contains("amd64") {
+            "x64"
+        } else {
+            return None;
+        };
+    let os = if lower.contains("linux") {
+        "Linux"
+    } else if lower.contains("macos") || lower.contains("apple-darwin") || lower.contains("darwin")
+    {
+        "macOS"
+    } else if lower.contains("windows") || lower.contains("-win-") || lower.starts_with("win-") {
+        "Windows"
+    } else {
+        return None;
+    };
+    Some((os, arch))
+}
+
+/// Platform leg label for a binary asset name (`Linux x64`,
+/// `macOS ARM64`, …). The graph carries this so renderers group
+/// by a stored fact instead of re-parsing file names.
+pub fn release_asset_platform(name: &str) -> Option<String> {
+    let (os, arch) = asset_leg_tokens(name)?;
+    Some(format!("{os} {arch}"))
+}
+
+/// Product a binary asset belongs to: the file name cut at the
+/// first platform-leg separator after stripping the archive
+/// extension. `None` for non-binary assets.
+pub fn release_asset_product(name: &str) -> Option<String> {
+    asset_leg_tokens(name)?;
+    let lower = name.to_lowercase();
+    let stem = [".tar.gz", ".tar.xz", ".tgz", ".tar", ".zip", ".7z"]
+        .iter()
+        .find_map(|ext| lower.strip_suffix(ext))
+        .unwrap_or(&lower);
+    const SEPARATORS: [&str; 10] = [
+        "-linux",
+        "-macos",
+        "-apple-darwin",
+        "-darwin",
+        "-windows",
+        "-win-",
+        "-aarch64",
+        "-x86_64",
+        "-arm64",
+        "-x64",
+    ];
+    let cut = SEPARATORS
+        .iter()
+        .filter_map(|sep| stem.find(sep))
+        .min()
+        .filter(|at| *at > 0)?;
+    Some(name[..cut].to_string())
+}
+
+/// Fill per-asset product/platform facts and per-release
+/// `products` / `primary_product` wherever missing. Same
+/// backfill-on-read rule as the language links and release
+/// sections: older graph files gain the facts without a sweep,
+/// and ingestion (`Graph::new`) stores them from the start.
+fn populate_release_asset_facts(nodes: &mut [Node]) {
+    for node in nodes.iter_mut() {
+        for release in node.recent_releases.iter_mut() {
+            for asset in release.assets.iter_mut() {
+                if asset.product.is_none() {
+                    asset.product = release_asset_product(&asset.name);
+                }
+                if asset.platform.is_none() {
+                    asset.platform = release_asset_platform(&asset.name);
+                }
+            }
+            if release.products.is_empty() {
+                let mut products: Vec<String> = vec![];
+                if let Some(declared) = release
+                    .installers_json
+                    .as_ref()
+                    .and_then(|json| json.get("products"))
+                    .and_then(|v| v.as_array())
+                {
+                    for entry in declared {
+                        if let Some(name) = entry.as_str()
+                            && !products.iter().any(|p| p == name)
+                        {
+                            products.push(name.to_string());
+                        }
+                    }
+                }
+                let mut derived: Vec<String> = release
+                    .assets
+                    .iter()
+                    .filter_map(|a| a.product.clone())
+                    .collect();
+                derived.sort();
+                derived.dedup();
+                for product in derived {
+                    if !products.contains(&product) {
+                        products.push(product);
+                    }
+                }
+                release.products = products;
+            }
+            if release.primary_product.is_none()
+                && let Some(primary) = release
+                    .installers_json
+                    .as_ref()
+                    .and_then(|json| json.get("product"))
+                    .and_then(|v| v.as_str())
+                    .filter(|declared| release.products.iter().any(|p| p == declared))
+                    .map(str::to_string)
+                    .or_else(|| {
+                        release
+                            .products
+                            .iter()
+                            .min_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)))
+                            .cloned()
+                    })
+            {
+                release.primary_product = Some(primary);
+            }
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Edge {
     pub source: String,
@@ -867,6 +1035,9 @@ fn release_asset_fields() -> Vec<ColumnSpec> {
         spec_column("content_type", Utf8, true),
         spec_column("download_url", Utf8, true),
         spec_column("download_count", UInt32, false),
+        // Left out for non-binary assets, so optional here.
+        spec_column("product", Utf8, true),
+        spec_column("platform", Utf8, true),
     ]
 }
 
@@ -959,6 +1130,10 @@ fn recent_release_fields() -> Vec<ColumnSpec> {
             spec_table(installers_json_fields()),
             true,
         ),
+        // Left out when the release ships no legible binary, so
+        // optional here.
+        spec_column("products", spec_list(Utf8), true),
+        spec_column("primary_product", Utf8, true),
     ]
 }
 
@@ -1104,7 +1279,7 @@ impl Graph {
             id: "portfolio-graph".to_string(),
             version: SCHEMA_VERSION.to_string(),
             description: Some(
-                "Visibility-flagged portfolio graph: nodes/edges JSON (schema v18).".to_string(),
+                "Visibility-flagged portfolio graph: nodes/edges JSON (schema v19).".to_string(),
             ),
             order_significant: false,
             columns: vec![
@@ -1155,6 +1330,10 @@ impl Graph {
         // split is derived from `description`, so old JSON gains it
         // here without a re-sweep.
         populate_release_sections(&mut g.nodes);
+        // Backfill pre-v19 graphs (no stored asset facts): derived
+        // from the asset names themselves, so old files gain them
+        // without a new sweep.
+        populate_release_asset_facts(&mut g.nodes);
         g.validate_seal()?;
         Ok(g)
     }
@@ -1166,6 +1345,7 @@ impl Graph {
         edges.sort_by(|a, b| (&a.source, &a.target, a.kind).cmp(&(&b.source, &b.target, b.kind)));
         populate_language_search_urls(&mut nodes);
         populate_release_sections(&mut nodes);
+        populate_release_asset_facts(&mut nodes);
         Self {
             schema_version: SCHEMA_VERSION,
             generated_at: Utc::now(),
@@ -2023,6 +2203,8 @@ mod tests {
             upstream_release_notes: None,
             install_md: None,
             installers_json: None,
+            products: vec![],
+            primary_product: None,
         }];
         let mut g = Graph::new(vec![a], vec![]);
         for n in g.nodes.iter_mut() {
@@ -2040,6 +2222,152 @@ mod tests {
         assert_eq!(sections[1].heading.as_deref(), Some("[1.0.0] - 2026-12-24"));
         assert_eq!(sections[1].body, "- A thing.");
         // And the sections pass the seal on the way back out.
+        back.validate_seal().unwrap();
+    }
+
+    #[test]
+    fn release_asset_facts_derive_from_names() {
+        assert_eq!(
+            release_asset_platform("oxdock-render-aarch64-apple-darwin.tar.gz").as_deref(),
+            Some("macOS ARM64")
+        );
+        assert_eq!(
+            release_asset_product("oxdock-render-aarch64-apple-darwin.tar.gz").as_deref(),
+            Some("oxdock-render")
+        );
+        assert_eq!(
+            release_asset_product("docker-embed-chat-example-x86_64-pc-windows-msvc.tar.gz")
+                .as_deref(),
+            Some("docker-embed-chat-example")
+        );
+        assert_eq!(
+            release_asset_platform("qemu-portable-win-x64-UCRT64-11.2.0.zip").as_deref(),
+            Some("Windows x64")
+        );
+        assert_eq!(
+            release_asset_product("qemu-portable-win-arm64-CLANGARM64-11.2.0.zip").as_deref(),
+            Some("qemu-portable")
+        );
+        assert_eq!(release_asset_product("install.sh"), None);
+        assert_eq!(release_asset_platform("SHA256SUMS"), None);
+        assert_eq!(release_asset_product("tool.tar.gz"), None);
+    }
+
+    fn release_with_assets(
+        names: &[&str],
+        installers_json: Option<serde_json::Value>,
+    ) -> RecentRelease {
+        RecentRelease {
+            tag_name: "v1".into(),
+            name: None,
+            description: None,
+            description_sections: vec![],
+            published_at: None,
+            is_draft: false,
+            is_prerelease: false,
+            url: None,
+            assets: names
+                .iter()
+                .map(|name| ReleaseAsset {
+                    name: (*name).into(),
+                    size: 1,
+                    content_type: None,
+                    download_url: None,
+                    download_count: 0,
+                    product: None,
+                    platform: None,
+                })
+                .collect(),
+            assets_total: names.len() as u32,
+            upstream_release_notes: None,
+            install_md: None,
+            installers_json,
+            products: vec![],
+            primary_product: None,
+        }
+    }
+
+    #[test]
+    fn release_asset_facts_backfilled_on_new_and_old_json() {
+        // No installers_json (docker-embed shape): products come
+        // from the asset names alone, primary is the shortest.
+        let mut a = node("me/rust-docker-embed", false, false, None);
+        a.recent_releases = vec![release_with_assets(
+            &[
+                "docker-embed-aarch64-unknown-linux-musl.tar.gz",
+                "docker-embed-chat-example-aarch64-unknown-linux-musl.tar.gz",
+                "SHA256SUMS",
+            ],
+            None,
+        )];
+        let mut g = Graph::new(vec![a], vec![]);
+        let release = &g.nodes[0].recent_releases[0];
+        assert_eq!(release.assets[0].product.as_deref(), Some("docker-embed"));
+        assert_eq!(release.assets[0].platform.as_deref(), Some("Linux ARM64"));
+        assert_eq!(release.assets[2].product, None);
+        assert_eq!(
+            release.products,
+            vec![
+                "docker-embed".to_string(),
+                "docker-embed-chat-example".to_string()
+            ]
+        );
+        assert_eq!(release.primary_product.as_deref(), Some("docker-embed"));
+
+        // Declared products keep declared order and win primary.
+        let declared = serde_json::json!({
+            "schema": 1,
+            "product": "oxdock",
+            "variant": "generic",
+            "version": "0.62.0-alpha",
+            "tag": "v0.62.0-alpha",
+            "generator": {"name": "fixture", "version": "0"},
+            "products": ["oxdock", "oxdock-render"],
+            "installers": [],
+            "commands": [],
+            "instructions": "INSTALL.md",
+            "checksums": "SHA256SUMS",
+        });
+        let mut b = node("me/rust-oxdock", false, false, None);
+        b.recent_releases = vec![release_with_assets(
+            &[
+                "oxdock-render-x86_64-unknown-linux-musl.tar.gz",
+                "oxdock-x86_64-unknown-linux-musl.tar.gz",
+            ],
+            Some(declared),
+        )];
+        g.nodes.push(b);
+        let mut g2 = Graph::new(g.nodes, vec![]);
+        // Old-shape JSON (no stored facts, schema 18) backfills on read.
+        for n in g2.nodes.iter_mut() {
+            for r in n.recent_releases.iter_mut() {
+                r.products.clear();
+                r.primary_product = None;
+                for a in r.assets.iter_mut() {
+                    a.product = None;
+                    a.platform = None;
+                }
+            }
+        }
+        g2.schema_version = 18;
+        let text = serde_json::to_string(&g2).unwrap();
+        assert!(
+            !text.contains("primary_product") && !text.contains("\"platform\""),
+            "old shape: {text}"
+        );
+        let back = Graph::from_json(&text).unwrap();
+        let ox = back
+            .nodes
+            .iter()
+            .find(|n| n.name == "rust-oxdock")
+            .expect("oxdock node");
+        let release = &ox.recent_releases[0];
+        assert_eq!(
+            release.products,
+            vec!["oxdock".to_string(), "oxdock-render".to_string()]
+        );
+        assert_eq!(release.primary_product.as_deref(), Some("oxdock"));
+        assert_eq!(release.assets[0].product.as_deref(), Some("oxdock-render"));
         back.validate_seal().unwrap();
     }
 }

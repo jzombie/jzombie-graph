@@ -1381,6 +1381,9 @@ fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentR
                                 .and_then(|v| v.as_u64())
                                 .map(|v| v.min(u32::MAX as u64) as u32)
                                 .unwrap_or(0),
+                            // Filled by Graph::new's backfill.
+                            product: None,
+                            platform: None,
                         })
                     })
                     .collect()
@@ -1425,6 +1428,8 @@ fn parse_recent_releases(value: &serde_json::Value) -> Vec<crate::graph::RecentR
             upstream_release_notes: None,
             install_md: None,
             installers_json: None,
+            products: vec![],
+            primary_product: None,
             assets,
         });
     }
@@ -1789,11 +1794,15 @@ mod tests {
                     "https://github.com/o/r/releases/download/v1/upstream-release-notes.md".into(),
                 ),
                 download_count: 0,
+                product: None,
+                platform: None,
             }],
             assets_total: 1,
             upstream_release_notes: None,
             install_md: None,
             installers_json: None,
+            products: vec![],
+            primary_product: None,
         };
         let text = serde_json::to_string(&base).unwrap();
         assert!(

@@ -1389,6 +1389,8 @@ mod tests {
             content_type: None,
             download_url: url.map(str::to_string),
             download_count: 0,
+            product: None,
+            platform: None,
         };
         let url = "https://github.com/o/r/releases/download/v1/INSTALL.md";
         // Exact conventional name lands, among other assets.

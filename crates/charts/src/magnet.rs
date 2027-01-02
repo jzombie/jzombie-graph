@@ -40,11 +40,27 @@ pub struct Leg {
 }
 
 impl Leg {
-    fn new(os_rank: u8, os: &str, arch_rank: u8, arch: &str) -> Self {
+    /// Order a graph-stored platform label (`asset.platform`,
+    /// schema v19) for display: OS-major (Linux, macOS, Windows),
+    /// x64 before ARM64. Ordering only — the label itself comes
+    /// from the graph, never from file-name parsing here.
+    fn from_platform(label: &str) -> Self {
+        let (os, arch) = label.split_once(' ').unwrap_or((label, ""));
+        let os_rank = match os {
+            "Linux" => 0,
+            "macOS" => 1,
+            "Windows" => 2,
+            _ => 3,
+        };
+        let arch_rank = match arch {
+            "x64" => 0,
+            "ARM64" => 1,
+            _ => 2,
+        };
         Self {
             os_rank,
             arch_rank,
-            label: format!("{os} {arch}"),
+            label: label.to_string(),
         }
     }
 }
@@ -101,6 +117,17 @@ const LIGHT: Theme = Theme {
     muted: "#656D76",
 };
 
+/// One other thing a flagship repo ships, however the graph spells
+/// it: a second release-tooling stream (qemu's wimlib / drivers
+/// tags, linked to their tag pages) or a second product inside the
+/// primary release (oxdock-render; docker-embed's examples —
+/// linked to the primary release page, never to an asset).
+#[derive(Debug, Clone, PartialEq)]
+struct AlsoShip {
+    label: String,
+    url: String,
+}
+
 /// One flagship row: everything the card, list, and drawer print,
 /// shaped once from the graph.
 #[derive(Debug, Clone)]
@@ -125,9 +152,10 @@ struct FlagshipRow {
     /// graph. `None` when the release ships none — the drawer
     /// then links the tag page instead of inventing a guide.
     install_md: Option<String>,
-    /// Newest tag of each *other* release series (qemu's wimlib /
-    /// drivers streams), `(tag, release url)`.
-    other_series: Vec<(String, String)>,
+    /// Everything else this repo ships, one derivation for both
+    /// shapes (other tag series + other products in the primary
+    /// release) — see `also_ships`.
+    also_ships: Vec<AlsoShip>,
 }
 
 /// Test-fixture repos (`temp-*` in the sweep) never lead a storefront.
@@ -137,50 +165,65 @@ fn is_temp_repo(name: &str) -> bool {
     name.starts_with("temp-")
 }
 
-/// Extract a platform leg from an asset file name in the graph:
-/// an OS token (linux / macos|darwin / windows|win) crossed with an
-/// arch token (x86_64|x64|amd64, aarch64|arm64|clangarm64).
-/// `None` for anything that is not a binary archive naming both —
-/// installers, checksums, build-info and docs never become a leg,
-/// and an archive naming neither token is left unmapped rather
-/// than guessed at.
-fn leg_of_asset(name: &str) -> Option<Leg> {
-    let lower = name.to_lowercase();
-    let binary = [".tar.gz", ".tar.xz", ".tgz", ".tar", ".zip", ".7z"]
-        .iter()
-        .any(|ext| lower.ends_with(ext));
-    if !binary {
-        return None;
+/// Everything else a flagship repo ships, derived one way for both
+/// shapes the graph carries:
+///
+/// - Other tag series: newest sampled tag per series key, linked
+///   to its tag page (lab-qemu-portable's wimlib / drivers streams).
+/// - Other products in the primary release: the graph's stored
+///   `products` minus `primary_product` (schema v19 — ingestion
+///   derives them from `installers_json` and asset names, so this
+///   renderer only reads them).
+///
+/// Sorted, deduplicated, capped — a pure function of the graph.
+fn also_ships(node: &Node, release: &RecentRelease, release_url: &str) -> Vec<AlsoShip> {
+    let mut out: Vec<AlsoShip> = vec![];
+
+    let mut seen_series = BTreeSet::new();
+    seen_series.insert(crate::release_series_key(&release.tag_name).to_string());
+    for other in &node.recent_releases {
+        if other.is_draft || other.tag_name == release.tag_name {
+            continue;
+        }
+        if seen_series.insert(crate::release_series_key(&other.tag_name).to_string()) {
+            let url = other.url.clone().unwrap_or_else(|| {
+                format!(
+                    "https://github.com/{}/releases/tag/{}",
+                    node.id, other.tag_name
+                )
+            });
+            out.push(AlsoShip {
+                label: other.tag_name.clone(),
+                url,
+            });
+        }
+        if out.len() >= 3 {
+            break;
+        }
     }
-    let arch =
-        if lower.contains("aarch64") || lower.contains("arm64") || lower.contains("clangarm64") {
-            Some((1, "ARM64"))
-        } else if lower.contains("x86_64") || lower.contains("x64") || lower.contains("amd64") {
-            Some((0, "x64"))
-        } else {
-            None
-        }?;
-    let (os_rank, os) = if lower.contains("linux") {
-        (0, "Linux")
-    } else if lower.contains("macos") || lower.contains("apple-darwin") || lower.contains("darwin")
-    {
-        (1, "macOS")
-    } else if lower.contains("windows") || lower.contains("-win-") || lower.starts_with("win-") {
-        (2, "Windows")
-    } else {
-        return None;
-    };
-    Some(Leg::new(os_rank, os, arch.0, arch.1))
+
+    // Other products inside the primary release, from the graph's
+    // stored facts (schema v19): `products` minus `primary_product`.
+    // No file-name parsing happens here.
+    for product in &release.products {
+        if Some(product) != release.primary_product.as_ref() {
+            out.push(AlsoShip {
+                label: product.clone(),
+                url: release_url.to_string(),
+            });
+        }
+    }
+    out
 }
 
 /// The release a flagship card leads with: newest sampled non-draft
 /// carrying at least one binary leg asset. Multi-stream repos
 /// (qemu-v* / wimlib-v* / drivers-*) sample newest-first, so the
-/// first match is the flagship stream; the rest ride `other_series`.
+/// first match is the flagship stream; the rest ride `also_ships`.
 fn primary_release(node: &Node) -> Option<&RecentRelease> {
     node.recent_releases
         .iter()
-        .find(|r| !r.is_draft && r.assets.iter().any(|a| leg_of_asset(&a.name).is_some()))
+        .find(|r| !r.is_draft && r.assets.iter().any(|a| a.platform.is_some()))
 }
 
 /// Flagship rows, ranked purely from the graph: dependence fan-in
@@ -212,10 +255,11 @@ fn flagship_rows(graph: &Graph) -> Vec<FlagshipRow> {
         .map(|(rank, (node, release))| {
             let mut legs: Vec<Leg> = vec![];
             for asset in &release.assets {
-                if let Some(leg) = leg_of_asset(&asset.name)
-                    && !legs.contains(&leg)
-                {
-                    legs.push(leg);
+                if let Some(platform) = &asset.platform {
+                    let leg = Leg::from_platform(platform);
+                    if !legs.contains(&leg) {
+                        legs.push(leg);
+                    }
                 }
             }
             legs.sort();
@@ -229,26 +273,7 @@ fn flagship_rows(graph: &Graph) -> Vec<FlagshipRow> {
                     node.id, release.tag_name
                 )
             });
-            let mut seen_series = BTreeSet::new();
-            seen_series.insert(crate::release_series_key(&release.tag_name).to_string());
-            let mut other_series = vec![];
-            for other in &node.recent_releases {
-                if other.is_draft || other.tag_name == release.tag_name {
-                    continue;
-                }
-                if seen_series.insert(crate::release_series_key(&other.tag_name).to_string()) {
-                    let url = other.url.clone().unwrap_or_else(|| {
-                        format!(
-                            "https://github.com/{}/releases/tag/{}",
-                            node.id, other.tag_name
-                        )
-                    });
-                    other_series.push((other.tag_name.clone(), url));
-                }
-                if other_series.len() >= 3 {
-                    break;
-                }
-            }
+            let also_ships = also_ships(node, release, &release_url);
             FlagshipRow {
                 id: node.id.clone(),
                 name: node.name.clone(),
@@ -273,7 +298,7 @@ fn flagship_rows(graph: &Graph) -> Vec<FlagshipRow> {
                     .install_md
                     .clone()
                     .filter(|md| !md.trim().is_empty()),
-                other_series,
+                also_ships,
             }
         })
         .collect()
@@ -577,13 +602,13 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
             row.url,
             row.url,
         ));
-        if !row.other_series.is_empty() {
+        if !row.also_ships.is_empty() {
             let links: Vec<String> = row
-                .other_series
+                .also_ships
                 .iter()
-                .map(|(tag, url)| format!("[{tag}]({url})"))
+                .map(|entry| format!("[{}]({})", entry.label, entry.url))
                 .collect();
-            list.push_str(&format!("  - also: {}\n", links.join(" · ")));
+            list.push_str(&format!("  - also ships: {}\n", links.join(" · ")));
         }
     }
     list.push('\n');
@@ -662,51 +687,6 @@ mod tests {
         assert!(is_temp_repo("temp-hello-world-autorelease"));
         assert!(!is_temp_repo("term-wm"));
         assert!(!is_temp_repo("temperature"));
-    }
-
-    #[test]
-    fn leg_extraction_covers_rust_and_qemu_naming() {
-        let label = |name: &str| leg_of_asset(name).map(|leg| leg.label);
-        assert_eq!(
-            label("oxdock-x86_64-unknown-linux-musl.tar.gz").as_deref(),
-            Some("Linux x64")
-        );
-        assert_eq!(
-            label("oxdock-aarch64-apple-darwin.tar.gz").as_deref(),
-            Some("macOS ARM64")
-        );
-        assert_eq!(
-            label("oxdock-aarch64-pc-windows-msvc.tar.gz").as_deref(),
-            Some("Windows ARM64")
-        );
-        assert_eq!(
-            label("qemu-portable-linux-x86_64-11.2.0.tar.xz").as_deref(),
-            Some("Linux x64")
-        );
-        assert_eq!(
-            label("qemu-portable-macos-arm64-11.2.0.tar.gz").as_deref(),
-            Some("macOS ARM64")
-        );
-        assert_eq!(
-            label("qemu-portable-win-x64-UCRT64-11.2.0.zip").as_deref(),
-            Some("Windows x64")
-        );
-        assert_eq!(
-            label("qemu-portable-win-arm64-CLANGARM64-11.2.0.zip").as_deref(),
-            Some("Windows ARM64")
-        );
-        // A leg nobody declared: macOS x64 is extracted from the
-        // asset name alone, no list entry required.
-        assert_eq!(
-            label("tool-x86_64-apple-darwin.tar.gz").as_deref(),
-            Some("macOS x64")
-        );
-        // Non-binaries never become a leg.
-        assert_eq!(leg_of_asset("SHA256SUMS"), None);
-        assert_eq!(leg_of_asset("SHA256SUMS.txt"), None);
-        assert_eq!(leg_of_asset("install.sh"), None);
-        assert_eq!(leg_of_asset("BUILD-INFO-linux-x64.txt"), None);
-        assert_eq!(leg_of_asset("tool.tar.gz"), None);
     }
 
     #[test]

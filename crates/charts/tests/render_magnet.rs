@@ -77,6 +77,8 @@ fn asset(repo: &str, name: &str) -> ReleaseAsset {
         content_type: None,
         download_url: Some(format!("https://downloads.example/{repo}/{name}")),
         download_count: 0,
+        product: None,
+        platform: None,
     }
 }
 
@@ -95,6 +97,8 @@ fn release(repo: &str, tag: &str, names: &[&str]) -> RecentRelease {
         upstream_release_notes: None,
         install_md: None,
         installers_json: None,
+        products: vec![],
+        primary_product: None,
     }
 }
 
@@ -107,11 +111,12 @@ fn fixture() -> String {
         "alpha-tool",
         "v1.2.0",
         &[
-            "alpha-x86_64-unknown-linux-musl.tar.gz",
-            "alpha-aarch64-unknown-linux-musl.tar.gz",
-            "alpha-aarch64-apple-darwin.tar.gz",
-            "alpha-x86_64-pc-windows-msvc.tar.gz",
-            "alpha-aarch64-pc-windows-msvc.tar.gz",
+            "alpha-tool-x86_64-unknown-linux-musl.tar.gz",
+            "alpha-tool-aarch64-unknown-linux-musl.tar.gz",
+            "alpha-tool-aarch64-apple-darwin.tar.gz",
+            "alpha-tool-x86_64-pc-windows-msvc.tar.gz",
+            "alpha-tool-aarch64-pc-windows-msvc.tar.gz",
+            "alpha-tool-render-x86_64-unknown-linux-musl.tar.gz",
             "SHA256SUMS",
             "install.sh",
             "installers.json",
@@ -125,7 +130,7 @@ fn fixture() -> String {
         "version": "1.2.0",
         "tag": "v1.2.0",
         "generator": {"name": "fixture", "version": "0"},
-        "products": ["alpha-tool"],
+        "products": ["alpha-tool", "alpha-tool-render"],
         "installers": [],
         "instructions": "INSTALL.md",
         "checksums": "SHA256SUMS",
@@ -160,7 +165,12 @@ fn fixture() -> String {
         "v0.3.0",
         &["gamma-aarch64-unknown-linux-musl.tar.gz", "SHA256SUMS.txt"],
     );
-    gamma.recent_releases = vec![gamma_rel];
+    let gamma_extra = release(
+        "gamma-app",
+        "gamma-extra-v2.0",
+        &["gamma-extra-aarch64-unknown-linux-musl.tar.gz"],
+    );
+    gamma.recent_releases = vec![gamma_rel, gamma_extra];
 
     // beta-lib: no releases, depended on by alpha and gamma.
     let mut beta = node("beta-lib");
@@ -274,6 +284,14 @@ fn fragment_pairs_cards_with_native_download_plane() {
         "checksums reached via release page"
     );
     assert!(md.contains("Verify downloads against the checksums file attached to the release."));
+    // Centralized also-ships: alpha's second in-release product and
+    // gamma's second tag series render through the same line.
+    assert!(md.contains(
+        "also ships: [alpha-tool-render](https://example.invalid/alpha-tool/releases/v1.2.0)"
+    ));
+    assert!(md.contains(
+        "[gamma-extra-v2.0](https://example.invalid/gamma-app/releases/gamma-extra-v2.0)"
+    ));
     // Rank: alpha (fan-in 1) before gamma (fan-in 0, more releases).
     let alpha_at = md.find("alpha-tool").expect("alpha row");
     let gamma_at = md.find("gamma-app").expect("gamma row");

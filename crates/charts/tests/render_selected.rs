@@ -611,11 +611,15 @@ fn selected_fragment_links_newest_release() {
             content_type: None,
             download_url: None,
             download_count: 0,
+            product: None,
+            platform: None,
         }],
         assets_total: 14,
         upstream_release_notes: None,
         install_md: None,
         installers_json: None,
+        products: vec![],
+        primary_product: None,
     }];
     let g = jzombie_graph::output::render_json(&Graph::new(nodes, vec![])).unwrap();
     let md = charts::render_selected_md(&g).unwrap();
@@ -658,11 +662,15 @@ fn selected_fragment_links_each_release_series() {
             content_type: None,
             download_url: None,
             download_count: 0,
+            product: None,
+            platform: None,
         }],
         assets_total: 11,
         upstream_release_notes: None,
         install_md: None,
         installers_json: None,
+        products: vec![],
+        primary_product: None,
     };
     nodes[0].releases_total = 27;
     nodes[0].recent_releases = vec![

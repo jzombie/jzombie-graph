@@ -55,6 +55,7 @@ Latest binary releases — each tag links its release page, where the archives a
 - **[rust-oxdock](https://github.com/jzombie/rust-oxdock)**: An experimental DSL used for building embeddable artifacts and orchestrating pipelines.
   - [v0.62.0-alpha](https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha) · 2026-12-29 · platforms: Linux x64 · Linux ARM64 · macOS ARM64 · Windows x64 · Windows ARM64
   - [all releases](https://github.com/jzombie/rust-oxdock/releases) · [atom](https://github.com/jzombie/rust-oxdock/releases.atom)
+  - also ships: [oxdock-render](https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha)
 - **[rust-schema-seal](https://github.com/jzombie/rust-schema-seal)**: Versioned data schemas with compatibility diffing, JSON validation, and optional signing.
   - [v0.5.0](https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0) · 2026-12-25 · platforms: Linux x64 · Linux ARM64 · macOS ARM64 · Windows x64 · Windows ARM64
   - [all releases](https://github.com/jzombie/rust-schema-seal/releases) · [atom](https://github.com/jzombie/rust-schema-seal/releases.atom)
@@ -64,7 +65,7 @@ Latest binary releases — each tag links its release page, where the archives a
 - **[lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable)**: Extract-and-run QEMU + wimlib (WHPX/KVM/HVF, no installer, headless-ready) plus virtio-win drivers.
   - [qemu-v11.2.0](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0) · 2027-01-01 · platforms: Linux x64 · Linux ARM64 · macOS ARM64 · Windows x64 · Windows ARM64
   - [all releases](https://github.com/jzombie/lab-qemu-portable/releases) · [atom](https://github.com/jzombie/lab-qemu-portable/releases.atom)
-  - also: [wimlib-v1.14.5-67](https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67) · [drivers-20261228](https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228)
+  - also ships: [wimlib-v1.14.5-67](https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67) · [drivers-20261228](https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228)
 - **[windows-headless](https://github.com/jzombie/windows-headless)**: A real Windows 11 command line on Apple Silicon or Linux: unattended install from a Windows 11 ISO, then scriptable over SSH.
   - [v0.4.0-alpha](https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha) · 2027-01-01 · platforms: Linux x64 · Linux ARM64 · macOS ARM64 · Windows x64 · Windows ARM64
   - [all releases](https://github.com/jzombie/windows-headless/releases) · [atom](https://github.com/jzombie/windows-headless/releases.atom)
