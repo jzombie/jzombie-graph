@@ -1,11 +1,10 @@
-# Chart tokens + shared CSS. Edit here, never in .rs.
+# Chart tokens. Edit here, never in .rs.
 #
-# Single-sourced as module CONSTs ($TOKEN_MAP, $STYLE): deeply immutable,
-# visible inside every FUNC of this file, and exported for DSL importers
-# (`$ALIAS::TOKEN_MAP` alias reads, no CALL overhead). The FUNC wrappers stay
-# for the host-registered `CHARTS::CHART_STYLE()` call path in
-# `crates/charts` — they return the CONSTs, so both spellings serve one
-# definition. Rust (`palette.rs`, `lib.rs`) parses the CONST payloads.
+# Single-sourced as a module CONST ($TOKEN_MAP): deeply immutable,
+# visible inside every FUNC of this file, and exported for DSL
+# importers. Rust (`palette.rs`) parses the CONST payload — the
+# token map is the whole file now that every chart sharing the old
+# stylesheet block has been removed.
 WORKSPACE LOCAL
 
 TYPE TOKENS = MAP<
@@ -42,91 +41,7 @@ CONST $TOKEN_MAP: TOKENS = {
     "family": "Helvetica, Arial, sans-serif"
 }
 
-CONST $STYLE: STRING = """
-        <style>
-            .bar {
-                stroke: #fff;
-                stroke-width: 2;
-                rx: 4;
-            }
-            .lbl {
-                fill: #fff;
-                font-size: 13px;
-                font-weight: 600;
-            }
-            .sub {
-                fill: #fff;
-                font-size: 11px;
-                opacity: .92;
-            }
-            .dim {
-                fill: #333;
-                font-size: 12px;
-            }
-            .wht {
-                fill: #fff;
-                font-size: 10px;
-                paint-order: stroke;
-                stroke: rgba(0, 0, 0, .45);
-                stroke-width: 3px;
-                stroke-linejoin: round;
-            }
-            .muted {
-                fill: #666;
-                font-size: 11px;
-            }
-            .pulse {
-                animation: breathe 2.2s ease-in-out infinite;
-            }
-            .slow {
-                animation-duration: 3.4s;
-            }
-            @keyframes breathe {
-                0%, 100% { opacity: .95; }
-                50% { opacity: .62; }
-            }
-            .halo {
-                transform-box: fill-box;
-                transform-origin: center;
-                animation: halo 2.2s ease-out infinite;
-            }
-            @keyframes halo {
-                0% { opacity: .75; transform: scale(1); }
-                100% { opacity: 0; transform: scale(2.4); }
-            }
-            .card {
-                opacity: 0;
-                animation: whisk ease-in-out infinite;
-                animation-iteration-count: infinite;
-            }
-            .deck .card#r0 {
-                opacity: 1;
-            }
-            @keyframes whisk {
-                0% { opacity: 0; transform: translateX(60px); }
-                3% { opacity: 1; transform: translateX(0); }
-                10% { opacity: 1; transform: translateX(0); }
-                13% { opacity: 0; transform: translateX(-60px); }
-                100% { opacity: 0; transform: translateX(-60px); }
-            }
-            @media (prefers-reduced-motion: reduce) {
-                .pulse, .halo, .card { animation: none; }
-            }
-        </style>
-        """
-
-FUNC CHART_TOKENS(): TOKENS {
-    RETURN $TOKEN_MAP
-}
-
-FUNC CHART_STYLE(): STRING {
-    RETURN $STYLE
-}
-
 EXPORT [
     TYPE TOKENS,
-    FUNC CHART_TOKENS,
-    FUNC CHART_STYLE,
-    CONST $TOKEN_MAP,
-    CONST $STYLE
+    CONST $TOKEN_MAP
 ]

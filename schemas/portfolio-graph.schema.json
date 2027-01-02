@@ -1,7 +1,7 @@
 {
   "id": "portfolio-graph",
-  "version": "18",
-  "description": "Visibility-flagged portfolio graph: nodes/edges JSON (schema v18).",
+  "version": "19",
+  "description": "Visibility-flagged portfolio graph: nodes/edges JSON (schema v19).",
   "order_significant": false,
   "columns": [
     {
@@ -466,6 +466,16 @@
                                           "name": "download_count",
                                           "logical_type": "uint32",
                                           "nullable": false
+                                        },
+                                        {
+                                          "name": "product",
+                                          "logical_type": "utf8",
+                                          "nullable": true
+                                        },
+                                        {
+                                          "name": "platform",
+                                          "logical_type": "utf8",
+                                          "nullable": true
                                         }
                                       ]
                                     }
@@ -652,6 +662,20 @@
                                   ]
                                 }
                               },
+                              "nullable": true
+                            },
+                            {
+                              "name": "products",
+                              "logical_type": {
+                                "list": {
+                                  "element": "utf8"
+                                }
+                              },
+                              "nullable": true
+                            },
+                            {
+                              "name": "primary_product",
+                              "logical_type": "utf8",
                               "nullable": true
                             }
                           ]

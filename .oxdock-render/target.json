@@ -6,18 +6,11 @@
       "values": ".oxdock-render/values-readme.json",
       "template": ".oxdock-render/README.md.tmpl",
       "fragments": {
-        "map": [
-          "proof/dashboard/fragments/portfolio-graph.md"
-        ],
         "sections": [
-          "proof/dashboard/fragments/languages.md",
-          "proof/dashboard/fragments/commit-share.md",
-          "proof/dashboard/fragments/developer-focus.md",
-          "proof/dashboard/fragments/heat-flame.md"
+          "proof/dashboard/fragments/languages.md"
         ],
         "data": [
-          "proof/dashboard/fragments/commit-data.md",
-          "proof/dashboard/fragments/selected.md",
+          "proof/dashboard/fragments/releases.md",
           "proof/dashboard/fragments/footer.md"
         ]
       }

@@ -1,10 +1,10 @@
-//! `charts` binary: chart SVGs out.
+//! `charts` binary: languages strip + releases cards out.
 //!
 //! One artifact family per invocation — no bundles, no sequencing.
-//! The lanes own order (`BUILD_PROOF_INPUTS` runs all five); this binary
-//! only computes. Input is always the `paths::graph_json` working copy
-//! (single source, never a duplicated path). Output defaults per chart
-//! (`paths::share_svg`, `paths::developer_focus_svg`).
+//! The lanes own order (`BUILD_PROOF_INPUTS` runs languages, then
+//! releases); this binary only computes. Input is always the
+//! `paths::graph_json` working copy (single source, never a
+//! duplicated path).
 
 use clap::Parser;
 use std::path::PathBuf;
@@ -20,42 +20,42 @@ struct Cli {
     #[arg(long)]
     input: Option<PathBuf>,
 
-    /// Write to file instead of stdout.
-    /// Default per chart (`paths::share_svg`, `paths::developer_focus_svg`).
+    /// Write to file instead of stdout (languages only; releases
+    /// writes its fixed family + fragment paths).
     #[arg(long)]
     output: Option<PathBuf>,
 
-    /// Print to stdout even though the lane has a default file path.
+    /// Print to stdout even though the lane has a default file path
+    /// (languages only; releases has no stdout mode).
     #[arg(long, default_value_t = false)]
     stdout: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, clap::ValueEnum)]
 enum Chart {
-    Share,
-    Focus,
-    Flame,
-    Selected,
-    Radar,
-    Indicators,
-    Data,
     Languages,
+    Releases,
 }
 
-/// One radar SVG per selected repo, then sweep the ones the new
-/// selection dropped: axes and pool come from config, so the file set
-/// moves without a code change. Write first, sweep second — an
-/// interrupted run never leaves the fragment pointing at a missing
-/// file.
-fn write_radars(text: &str) -> anyhow::Result<()> {
-    let radars = charts::render_radars(text)?;
-    let mut keep = std::collections::BTreeSet::new();
-    for (stem, svg) in &radars {
-        let dest = jzombie_graph::paths::radar_file(stem);
+/// Release cards + OS badges: badges first (the fragment embeds
+/// them), then hashed card pairs, sweeping orphaned hashes —
+/// write first, sweep second, so an interrupted run never leaves
+/// the fragment pointing at a deleted file.
+fn write_releases_cards(text: &str) -> anyhow::Result<()> {
+    let badges = charts::releases::render_os_badges()?;
+    for (stem, svg) in &badges {
+        let dest = jzombie_graph::paths::indicator_badge(stem);
         jzombie_graph::output::write_file(std::path::Path::new(&dest), svg)?;
-        keep.insert(format!("{stem}.svg"));
     }
-    let dir = std::path::Path::new(jzombie_graph::paths::RADAR_DIR);
+    eprintln!("os badges: {} files", badges.len());
+    let cards = charts::releases::render_releases_cards(text)?;
+    let mut keep = std::collections::BTreeSet::new();
+    for card in &cards {
+        let dest = jzombie_graph::paths::card_file(&card.file_name);
+        jzombie_graph::output::write_file(std::path::Path::new(&dest), &card.svg)?;
+        keep.insert(card.file_name.clone());
+    }
+    let dir = std::path::Path::new(jzombie_graph::paths::CARDS_DIR);
     if let Ok(entries) = std::fs::read_dir(dir) {
         for entry in entries {
             let entry = entry?;
@@ -67,22 +67,10 @@ fn write_radars(text: &str) -> anyhow::Result<()> {
         }
     }
     eprintln!(
-        "radars: {} files in {}",
-        radars.len(),
-        jzombie_graph::paths::RADAR_DIR
+        "releases cards: {} files in {}",
+        cards.len(),
+        jzombie_graph::paths::CARDS_DIR
     );
-    Ok(())
-}
-
-/// Badge files for the heat bands. Written atomically with the strip
-/// SVG below: table cells embed the badge files, so splitting them
-/// across invocations risks a half-written family.
-fn write_indicator_badges() -> anyhow::Result<()> {
-    for name in charts::indicator_names() {
-        let svg = charts::render_indicator_svg(&name)?;
-        let dest = jzombie_graph::paths::indicator_badge(&name);
-        jzombie_graph::output::write_file(std::path::Path::new(&dest), &svg)?;
-    }
     Ok(())
 }
 
@@ -99,177 +87,67 @@ fn main() {
             std::process::exit(1);
         }
     };
-    // Data emits the machine-readable commit table fragment — one
-    // artifact, like every other selection. Bundling lives in the
-    // lanes (`BUILD_PROOF_INPUTS`), never here.
-    // Fixed layout: no --stdout/--output.
-    if cli.chart == Chart::Data {
+
+    // Releases writes the card family plus its fragment — hashed
+    // filenames, so the fragment must render from the same sweep
+    // the cards were written from. Fixed layout.
+    if cli.chart == Chart::Releases {
         if cli.stdout || cli.output.is_some() {
-            eprintln!("--chart data writes the fixed fragment path; no --stdout/--output");
+            eprintln!("--chart releases writes the card family + fragment; no --stdout/--output");
             std::process::exit(1);
         }
-        let md = match charts::render_data_table_md(&text) {
+        if let Err(e) = write_releases_cards(&text) {
+            eprintln!("render error: {e:#}");
+            std::process::exit(1);
+        }
+        let md = match charts::releases::render_releases_md(&text) {
             Ok(m) => m,
             Err(e) => {
                 eprintln!("render error: {e:#}");
                 std::process::exit(1);
             }
         };
-        let dest = jzombie_graph::paths::commit_data_fragment();
+        let dest = jzombie_graph::paths::releases_fragment();
         if let Err(e) = jzombie_graph::output::write_file(std::path::Path::new(&dest), &md) {
             eprintln!("writing {dest}: {e:#}");
             std::process::exit(1);
         }
-        let foot = match charts::render_footer_md(&text) {
-            Ok(m) => m,
-            Err(e) => {
-                eprintln!("render error: {e:#}");
-                std::process::exit(1);
-            }
-        };
-        let foot_dest = jzombie_graph::paths::footer_fragment();
-        if let Err(e) = jzombie_graph::output::write_file(std::path::Path::new(&foot_dest), &foot) {
-            eprintln!("writing {foot_dest}: {e:#}");
-            std::process::exit(1);
-        }
         return;
     }
-    // Selected work emits one markdown fragment — no SVG family, so no
-    // stale files to clear: text re-renders with the commit. Fixed
-    // layout: no --stdout/--output.
-    if cli.chart == Chart::Selected {
-        if cli.stdout || cli.output.is_some() {
-            eprintln!("--chart selected writes the fixed fragment path; no --stdout/--output");
-            std::process::exit(1);
-        }
-        let md = match charts::render_selected_md(&text) {
-            Ok(m) => m,
-            Err(e) => {
-                eprintln!("render error: {e:#}");
-                std::process::exit(1);
-            }
-        };
-        let dest = jzombie_graph::paths::selected_fragment();
-        if let Err(e) = jzombie_graph::output::write_file(std::path::Path::new(&dest), &md) {
-            eprintln!("writing {dest}: {e:#}");
-            std::process::exit(1);
-        }
-        // Language pills the fragment embeds: one badge per distinct
-        // primary language in the selection. Same lane so the fragment
-        // can never point at a file the lane didn't write.
-        match charts::render_language_badges(&text) {
-            Ok(badges) => {
-                for (stem, svg) in &badges {
-                    let dest = jzombie_graph::paths::language_badge(stem);
-                    if let Err(e) =
-                        jzombie_graph::output::write_file(std::path::Path::new(&dest), svg)
-                    {
-                        eprintln!("writing {dest}: {e:#}");
-                        std::process::exit(1);
-                    }
-                }
-                eprintln!("language pills: {} files", badges.len());
-            }
-            Err(e) => {
-                eprintln!("render error: {e:#}");
-                std::process::exit(1);
-            }
-        }
-        return;
-    }
-    // Radar writes a family of SVGs — one per selected repo — and
-    // sweeps orphans. Fixed layout: no --stdout/--output.
-    if cli.chart == Chart::Radar {
-        if cli.stdout || cli.output.is_some() {
-            eprintln!("--chart radar writes the radar family; no --stdout/--output");
-            std::process::exit(1);
-        }
-        if let Err(e) = write_radars(&text) {
-            eprintln!("render error: {e:#}");
-            std::process::exit(1);
-        }
-        return;
-    }
-    // Indicators also drop one-off badge files beside the proof strip
-    // plus the committed render proof (table + badges) — the strip
-    // is the look-check, the files are what tables embed.
-    if cli.chart == Chart::Indicators && !cli.stdout && cli.output.is_none() {
-        if let Err(e) = write_indicator_badges() {
-            eprintln!("render error: {e:#}");
-            std::process::exit(1);
-        }
-        eprintln!("badges: files in {}", jzombie_graph::paths::INDICATORS_DIR);
-    }
-    let svg = match cli.chart {
-        Chart::Share => charts::render_share_svg(&text),
-        Chart::Focus => charts::render_focus_svg(&text),
-        Chart::Flame => charts::render_flame_svg(&text),
-        Chart::Selected => unreachable!("handled by the early return above"),
-        Chart::Radar => unreachable!("handled by the early return above"),
-        Chart::Indicators => charts::render_indicators_svg(),
-        Chart::Data => unreachable!("handled by the early return above"),
-        Chart::Languages => charts::render_languages_svg(&text),
-    };
-    let svg = match svg {
+
+    // Languages: strip SVG (stdout/file per flags), plus its
+    // section fragment whenever writing to the fixed path.
+    let svg = match charts::render_languages_svg(&text) {
         Ok(s) => s,
         Err(e) => {
             eprintln!("render error: {e:#}");
             std::process::exit(1);
         }
     };
-    let default = match cli.chart {
-        Chart::Focus => jzombie_graph::paths::developer_focus_svg(),
-        Chart::Flame => jzombie_graph::paths::flame_svg(),
-        Chart::Selected => unreachable!("handled by the early return above"),
-        Chart::Radar => unreachable!("handled by the early return above"),
-        Chart::Indicators => jzombie_graph::paths::indicators_svg(),
-        Chart::Share => jzombie_graph::paths::share_svg(),
-        Chart::Data => unreachable!("handled by the early return above"),
-        Chart::Languages => jzombie_graph::paths::languages_svg(),
-    };
     if cli.stdout {
         print!("{svg}");
         return;
     }
-    let dest = cli.output.unwrap_or_else(|| PathBuf::from(default));
+    let dest = cli
+        .output
+        .unwrap_or_else(|| PathBuf::from(jzombie_graph::paths::languages_svg()));
     if let Err(e) = jzombie_graph::output::write_file(&dest, &svg) {
         eprintln!("writing {}: {e:#}", dest.display());
         std::process::exit(1);
     }
-    // Section fragments carry the same bust token as the charts, so the
-    // assembled page refetches these SVGs after every nightly rebuild.
-    // Fixed layout: no --stdout/--output.
-    let frag: Option<(String, anyhow::Result<String>)> = match cli.chart {
-        Chart::Share => Some((
-            jzombie_graph::paths::share_fragment(),
-            charts::render_share_md(&text),
-        )),
-        Chart::Focus => Some((
-            jzombie_graph::paths::focus_fragment(),
-            charts::render_focus_md(&text),
-        )),
-        Chart::Flame => Some((
-            jzombie_graph::paths::flame_fragment(),
-            charts::render_flame_md(&text),
-        )),
-        Chart::Languages => Some((
-            jzombie_graph::paths::languages_fragment(),
-            charts::render_languages_md(&text),
-        )),
-        _ => None,
-    };
-    if let Some((rel, md)) = frag {
-        match md {
-            Ok(m) => {
-                if let Err(e) = jzombie_graph::output::write_file(std::path::Path::new(&rel), &m) {
-                    eprintln!("writing {rel}: {e:#}");
-                    std::process::exit(1);
-                }
-            }
-            Err(e) => {
-                eprintln!("render error: {e:#}");
+    // Section fragment carries the same bust token as the chart,
+    // so the assembled page refetches the SVG after every rebuild.
+    match charts::render_languages_md(&text) {
+        Ok(md) => {
+            let rel = jzombie_graph::paths::languages_fragment();
+            if let Err(e) = jzombie_graph::output::write_file(std::path::Path::new(&rel), &md) {
+                eprintln!("writing {rel}: {e:#}");
                 std::process::exit(1);
             }
+        }
+        Err(e) => {
+            eprintln!("render error: {e:#}");
+            std::process::exit(1);
         }
     }
 }

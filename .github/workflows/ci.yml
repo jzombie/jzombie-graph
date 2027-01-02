@@ -17,13 +17,13 @@ jobs:
         with:
           components: clippy, rustfmt
       # OxDock owns the check sequence via an inline script (no .oxfile
-      # file to keep in sync for three lines). Unified action on the
-      # default branch (stub fetch authenticated).
-      - uses: jzombie/rust-oxdock@main
+      # file to keep in sync for three lines). Unified action pinned
+      # to v0.63.0-alpha (stub fetch authenticated).
+      - uses: jzombie/rust-oxdock@v0.63.0-alpha
         with:
           product: oxdock
       # Workspace-wide: plain `cargo test`/`clippy` at the root package skip
-      # crates/cartographer's render suite and the snapshot contract.
+      # the charts crate's render suites.
       - shell: oxdock --script {0}
         run: |
           WORKSPACE LOCAL
@@ -45,12 +45,12 @@ jobs:
       # (GATE_PROOF_DRIFT: git diff --exit-code -- proof/ data/) fires
       # on any hand-edit or stale artifact. Tokenless: renders whatever
       # data/ holds, never collects.
-      # Engine + renderer installs: unified action on the default branch.
+      # Engine + renderer installs: unified action pinned to v0.63.0-alpha.
       # (The old @feat/render-action ref never existed.)
-      - uses: jzombie/rust-oxdock@main
+      - uses: jzombie/rust-oxdock@v0.63.0-alpha
         with:
           product: oxdock
-      - uses: jzombie/rust-oxdock@main
+      - uses: jzombie/rust-oxdock@v0.63.0-alpha
         with:
           product: oxdock-render
       - run: oxdock .github/scripts/render-check.oxfile

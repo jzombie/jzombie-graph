@@ -1,0 +1,22 @@
+# Card ranking score weights.
+#
+# This file is data, not code — edit it and re-run `oxdock-render`.
+# The ranking in `releases.rs` (`flagship_rows`) combines stored
+# graph fields per node:
+#
+#   score = w_stars * stars
+#         + w_downloads * log1p(sampled asset downloads)
+#         + w_releases * log1p(releases_total)
+#
+# Terms:
+# - stars: linear, the primary weight.
+# - downloads: total `download_count` summed over the node's
+#   sampled releases' assets, log-compressed.
+# - releases: the node's total release count, log-compressed.
+# Ties break by downloads, then stars, then name.
+# All weights must be finite and >= 0.
+
+[weights]
+stars = 5.0
+downloads = 1.0
+releases = 1.0
