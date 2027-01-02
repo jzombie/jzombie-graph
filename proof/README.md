@@ -18,39 +18,39 @@ Latest binary releases — each tag links its release page, where the archives a
       <img alt="rust-simd-r-drive v0.18.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-83aa73b0.svg" width="400">
     </picture>
   </a>
-  <a href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-837fa1e9.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-b945470e.svg">
-      <img alt="rust-oxdock v0.62.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-b945470e.svg" width="400">
-    </picture>
-  </a>
-  <a href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-dark-aa313ba7.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-light-b43405b8.svg">
-      <img alt="rust-schema-seal v0.5.0 — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-schema-seal-light-b43405b8.svg" width="400">
-    </picture>
-  </a>
   <a href="https://github.com/jzombie/term-wm/releases/tag/v0.10.28-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-term-wm-dark-47b2fb87.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-term-wm-light-017d1578.svg">
-      <img alt="term-wm v0.10.28-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-term-wm-light-017d1578.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-term-wm-dark-f123dcc7.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-term-wm-light-6bb22782.svg">
+      <img alt="term-wm v0.10.28-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-term-wm-light-6bb22782.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-lab-qemu-portable-dark-44e97aba.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-lab-qemu-portable-light-dcf203c8.svg">
-      <img alt="lab-qemu-portable qemu-v11.2.0 — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-lab-qemu-portable-light-dcf203c8.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-lab-qemu-portable-dark-fb3a8c14.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-lab-qemu-portable-light-ea9da3db.svg">
+      <img alt="lab-qemu-portable qemu-v11.2.0 — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-lab-qemu-portable-light-ea9da3db.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-windows-headless-dark-9a27d47d.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-windows-headless-light-8c9f7a47.svg">
-      <img alt="windows-headless v0.4.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-windows-headless-light-8c9f7a47.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-windows-headless-dark-be53b1ff.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-windows-headless-light-333be663.svg">
+      <img alt="windows-headless v0.4.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-windows-headless-light-333be663.svg" width="400">
+    </picture>
+  </a>
+  <a href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-541cac1d.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-6d2825a5.svg">
+      <img alt="rust-oxdock v0.62.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-6d2825a5.svg" width="400">
+    </picture>
+  </a>
+  <a href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-dark-3782a562.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-light-d91feb3e.svg">
+      <img alt="rust-schema-seal v0.5.0 — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-schema-seal-light-d91feb3e.svg" width="400">
     </picture>
   </a>
 </p>
@@ -60,13 +60,6 @@ Latest binary releases — each tag links its release page, where the archives a
 - **[rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive)**: Zero-copy access, schema-less, append-only, SIMD-optimized binary storage engine for Rust.
   - [v0.18.0-alpha](https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha) · 2026-12-24 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
   - [all releases](https://github.com/jzombie/rust-simd-r-drive/releases) · [atom](https://github.com/jzombie/rust-simd-r-drive/releases.atom)
-- **[rust-oxdock](https://github.com/jzombie/rust-oxdock)**: An experimental DSL used for building embeddable artifacts and orchestrating pipelines.
-  - [v0.62.0-alpha](https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha) · 2026-12-29 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
-  - [all releases](https://github.com/jzombie/rust-oxdock/releases) · [atom](https://github.com/jzombie/rust-oxdock/releases.atom)
-  - also ships: [oxdock-render](https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha)
-- **[rust-schema-seal](https://github.com/jzombie/rust-schema-seal)**: Versioned data schemas with compatibility diffing, JSON validation, and optional signing.
-  - [v0.5.0](https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0) · 2026-12-25 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
-  - [all releases](https://github.com/jzombie/rust-schema-seal/releases) · [atom](https://github.com/jzombie/rust-schema-seal/releases.atom)
 - **[term-wm](https://github.com/jzombie/term-wm)**: Spatial Terminal Desktop Environment for Remote Workspaces
   - [v0.10.28-alpha](https://github.com/jzombie/term-wm/releases/tag/v0.10.28-alpha) · 2026-12-24 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
   - [all releases](https://github.com/jzombie/term-wm/releases) · [atom](https://github.com/jzombie/term-wm/releases.atom)
@@ -77,6 +70,13 @@ Latest binary releases — each tag links its release page, where the archives a
 - **[windows-headless](https://github.com/jzombie/windows-headless)**: A real Windows 11 command line on Apple Silicon or Linux: unattended install from a Windows 11 ISO, then scriptable over SSH.
   - [v0.4.0-alpha](https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha) · 2027-01-01 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
   - [all releases](https://github.com/jzombie/windows-headless/releases) · [atom](https://github.com/jzombie/windows-headless/releases.atom)
+- **[rust-oxdock](https://github.com/jzombie/rust-oxdock)**: An experimental DSL used for building embeddable artifacts and orchestrating pipelines.
+  - [v0.62.0-alpha](https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha) · 2026-12-29 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
+  - [all releases](https://github.com/jzombie/rust-oxdock/releases) · [atom](https://github.com/jzombie/rust-oxdock/releases.atom)
+  - also ships: [oxdock-render](https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha)
+- **[rust-schema-seal](https://github.com/jzombie/rust-schema-seal)**: Versioned data schemas with compatibility diffing, JSON validation, and optional signing.
+  - [v0.5.0](https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0) · 2026-12-25 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
+  - [all releases](https://github.com/jzombie/rust-schema-seal/releases) · [atom](https://github.com/jzombie/rust-schema-seal/releases.atom)
 
 <details>
 <summary><code>rust-simd-r-drive</code> <code>v0.18.0-alpha</code> — install &amp; verify</summary>
@@ -101,6 +101,73 @@ powershell -c "(irm https://github.com/jzombie/rust-simd-r-drive/releases/downlo
 
 ```sh
 cargo install --locked simd-r-drive@0.18.0-alpha
+```
+
+Verify downloads against the checksums file attached to the release.
+
+</details>
+
+<details>
+<summary><code>term-wm</code> <code>v0.10.28-alpha</code> — install &amp; verify</summary>
+
+#### Install term-wm v0.10.28-alpha
+
+Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).
+
+##### Linux and macOS
+
+```sh
+curl -fsSL https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/install.sh | bash
+```
+
+##### Windows
+
+```sh
+powershell -c "(irm https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/install.ps1) | iex"
+```
+
+##### Cargo
+
+```sh
+cargo install --locked term-wm@0.10.28-alpha
+```
+
+Verify downloads against the checksums file attached to the release.
+
+</details>
+
+<details>
+<summary><code>lab-qemu-portable</code> <code>qemu-v11.2.0</code> — install &amp; verify</summary>
+
+No install guide ships with this release — the archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
+
+Verify downloads against the checksums file attached to the release.
+
+</details>
+
+<details>
+<summary><code>windows-headless</code> <code>v0.4.0-alpha</code> — install &amp; verify</summary>
+
+#### Install windows-headless v0.4.0-alpha
+
+Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).
+
+##### Linux and macOS
+
+```sh
+curl -fsSL https://github.com/jzombie/windows-headless/releases/download/v0.4.0-alpha/install.sh | bash
+```
+
+##### Windows
+
+```sh
+powershell -c "(irm https://github.com/jzombie/windows-headless/releases/download/v0.4.0-alpha/install.ps1) | iex"
+```
+
+##### Cargo
+
+```sh
+cargo install --locked windows-headless@0.4.0-alpha
 ```
 
 Verify downloads against the checksums file attached to the release.
@@ -176,73 +243,6 @@ powershell -c "(irm https://github.com/jzombie/rust-schema-seal/releases/downloa
 
 ```sh
 cargo install --locked schema-seal@0.5.0
-```
-
-Verify downloads against the checksums file attached to the release.
-
-</details>
-
-<details>
-<summary><code>term-wm</code> <code>v0.10.28-alpha</code> — install &amp; verify</summary>
-
-#### Install term-wm v0.10.28-alpha
-
-Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).
-
-##### Linux and macOS
-
-```sh
-curl -fsSL https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/install.sh | bash
-```
-
-##### Windows
-
-```sh
-powershell -c "(irm https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/install.ps1) | iex"
-```
-
-##### Cargo
-
-```sh
-cargo install --locked term-wm@0.10.28-alpha
-```
-
-Verify downloads against the checksums file attached to the release.
-
-</details>
-
-<details>
-<summary><code>lab-qemu-portable</code> <code>qemu-v11.2.0</code> — install &amp; verify</summary>
-
-No install guide ships with this release — the archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
-
-Verify downloads against the checksums file attached to the release.
-
-</details>
-
-<details>
-<summary><code>windows-headless</code> <code>v0.4.0-alpha</code> — install &amp; verify</summary>
-
-#### Install windows-headless v0.4.0-alpha
-
-Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).
-
-##### Linux and macOS
-
-```sh
-curl -fsSL https://github.com/jzombie/windows-headless/releases/download/v0.4.0-alpha/install.sh | bash
-```
-
-##### Windows
-
-```sh
-powershell -c "(irm https://github.com/jzombie/windows-headless/releases/download/v0.4.0-alpha/install.ps1) | iex"
-```
-
-##### Cargo
-
-```sh
-cargo install --locked windows-headless@0.4.0-alpha
 ```
 
 Verify downloads against the checksums file attached to the release.

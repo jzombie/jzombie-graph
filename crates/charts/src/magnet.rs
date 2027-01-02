@@ -226,12 +226,13 @@ fn primary_release(node: &Node) -> Option<&RecentRelease> {
         .find(|r| !r.is_draft && r.assets.iter().any(|a| a.platform.is_some()))
 }
 
-/// Flagship rows, ranked purely from the graph: dependence fan-in
-/// (portfolio repos that lean on it) first — load-bearing beats
-/// loud — then release count, then name for determinism. Accents
-/// cycle the shared palette by rank; blurbs are the nodes' own
-/// descriptions. `temp-*` fixtures and repos without a binary
-/// release never qualify.
+/// Flagship rows, ranked purely from the graph: stars descending
+/// first — the cards lead with whichever tools drew the most
+/// outside attention — then dependence fan-in and release count
+/// as tiebreaks, then name for determinism. Accents cycle the
+/// shared palette by rank; blurbs are the nodes' own descriptions.
+/// `temp-*` fixtures and repos without a binary release never
+/// qualify.
 fn flagship_rows(graph: &Graph) -> Vec<FlagshipRow> {
     let fan_in = graph.node_fan_in();
     let mut candidates: Vec<(&Node, &RecentRelease)> = graph
@@ -242,8 +243,9 @@ fn flagship_rows(graph: &Graph) -> Vec<FlagshipRow> {
         .collect();
     candidates.sort_by(|(a, _), (b, _)| {
         let fan = |n: &Node| fan_in.get(n.id.as_str()).copied().unwrap_or(0);
-        fan(b)
-            .cmp(&fan(a))
+        b.stars
+            .cmp(&a.stars)
+            .then_with(|| fan(b).cmp(&fan(a)))
             .then_with(|| b.releases_total.cmp(&a.releases_total))
             .then_with(|| a.name.cmp(&b.name))
     });

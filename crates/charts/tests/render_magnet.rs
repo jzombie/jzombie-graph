@@ -103,8 +103,9 @@ fn release(repo: &str, tag: &str, names: &[&str]) -> RecentRelease {
 }
 
 fn fixture() -> String {
-    // alpha-tool: fan-in 1 (beta -> alpha), 5 releases, full legs.
+    // alpha-tool: fan-in 1 (beta -> alpha), 7 stars, full legs.
     let mut alpha = node("alpha-tool");
+    alpha.stars = 7;
     alpha.license = Some("Apache-2.0".into());
     alpha.releases_total = 5;
     let mut alpha_rel = release(
@@ -156,9 +157,10 @@ fn fixture() -> String {
     );
     alpha.recent_releases = vec![alpha_rel];
 
-    // gamma-app: fan-in 0 but 9 releases — fan-in outranks count.
+    // gamma-app: fan-in 0 but 42 stars — stars outrank fan-in.
     // One leg only, no INSTALL.md, no license.
     let mut gamma = node("gamma-app");
+    gamma.stars = 42;
     gamma.releases_total = 9;
     let gamma_rel = release(
         "gamma-app",
@@ -308,10 +310,11 @@ fn fragment_pairs_cards_with_native_download_plane() {
     assert!(md.contains(
         "[gamma-extra-v2.0](https://example.invalid/gamma-app/releases/gamma-extra-v2.0)"
     ));
-    // Rank: alpha (fan-in 1) before gamma (fan-in 0, more releases).
+    // Rank: gamma (42 stars) before alpha (7 stars), even though
+    // alpha has the fan-in edge.
     let alpha_at = md.find("alpha-tool").expect("alpha row");
     let gamma_at = md.find("gamma-app").expect("gamma row");
-    assert!(alpha_at < gamma_at, "fan-in ranks before release count");
+    assert!(gamma_at < alpha_at, "stars rank before fan-in");
     // Drawers: the release's own INSTALL.md verbatim (headings
     // demoted) — its commands render as copy-paste text like the
     // website, but installers_json commands never do.
