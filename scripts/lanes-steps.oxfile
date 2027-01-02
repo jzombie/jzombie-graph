@@ -13,13 +13,6 @@ WORKSPACE LOCAL
 IMPORT [STD]
 
 CONST $CHARTS: LIST<STRING> = [
-    "share",
-    "focus",
-    "flame",
-    "radar",
-    "selected",
-    "indicators",
-    "data",
     "languages",
     "magnet"
 ]
@@ -28,12 +21,6 @@ CONST $CHARTS: LIST<STRING> = [
 FUNC COLLECT_GRAPH(): VOID {
     ECHO "lanes: collect graph + schema into data/"
     RUN ["cargo", "run", "--release", "--", "--user", "jzombie", "--format", "json"]
-}
-
-# RenderMapFragment: staged JSON to the map fragment.
-FUNC RENDER_MAP_FRAGMENT(): VOID {
-    ECHO "lanes: render proof/dashboard/fragments/portfolio-graph.md"
-    RUN ["cargo", "run", "--release", "-p", "jzombie-graph-cartographer"]
 }
 
 # BuildProofInputs: every proof input rendered, one binary invocation
@@ -84,7 +71,6 @@ FUNC COMMIT_PROOF(): VOID {
 
 EXPORT [
     FUNC COLLECT_GRAPH,
-    FUNC RENDER_MAP_FRAGMENT,
     FUNC BUILD_PROOF_INPUTS,
     FUNC ASSEMBLE_PROOF_PAGE,
     FUNC GATE_PROOF_DRIFT,

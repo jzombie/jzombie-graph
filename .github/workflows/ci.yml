@@ -23,7 +23,7 @@ jobs:
         with:
           product: oxdock
       # Workspace-wide: plain `cargo test`/`clippy` at the root package skip
-      # crates/cartographer's render suite and the snapshot contract.
+      # the charts crate's render suites.
       - shell: oxdock --script {0}
         run: |
           WORKSPACE LOCAL

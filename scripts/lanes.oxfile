@@ -17,14 +17,12 @@ FUNC COLLECT_GRAPH(): VOID {
 # the outer oxdock-render's job — never call STEPS::ASSEMBLE_PROOF_PAGE()
 # here, or the pre-hook re-enters the renderer forever.
 FUNC REFRESH_PROOF_INPUTS(): VOID {
-    STEPS::RENDER_MAP_FRAGMENT()
     STEPS::BUILD_PROOF_INPUTS()
     ECHO "proof complete"
 }
 
 # VerifyProof: tokenless rebuild + drift gate (CI render-check).
 FUNC VERIFY_PROOF(): VOID {
-    STEPS::RENDER_MAP_FRAGMENT()
     STEPS::BUILD_PROOF_INPUTS()
     STEPS::ASSEMBLE_PROOF_PAGE()
     STEPS::GATE_PROOF_DRIFT()
@@ -36,7 +34,6 @@ FUNC NIGHTLY_SWEEP($collect: BOOL): VOID {
     IF $collect {
         STEPS::COLLECT_GRAPH()
     }
-    STEPS::RENDER_MAP_FRAGMENT()
     STEPS::BUILD_PROOF_INPUTS()
     STEPS::ASSEMBLE_PROOF_PAGE()
     STEPS::COMMIT_PROOF()
