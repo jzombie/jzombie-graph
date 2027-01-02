@@ -65,7 +65,7 @@ Same `focus` the dump lane shows — commit heat vs own 30d baseline minus idle 
 oxdock-render
 ```
 
-Assembles the committed `proof/README.md` — map fragment verbatim, all charts embedded, machine-readable commit-data table (role/proof/reuse per repo, layer-labeled, tiny topic search links, top-10 + roll-up). That page is the visual proof; `proof/` is never hand-edited. Inputs refresh via the renderer's pre-hook (`scripts/proof.oxfile`: fragment + chart lanes). All markup emission is [OxDock](https://github.com/jzombie/rust-oxdock)-templated (tables via the shared `MARKDOWN` module); assembly order lives in the template.
+Assembles the committed `proof/README.md` — the magnet download section (release cards + latest releases with install drawers) and the top-languages strip. That page is the visual proof; `proof/` is never hand-edited. Inputs refresh via the renderer's pre-hook (`scripts/proof.oxfile`: fragment + chart lanes). All markup emission is [OxDock](https://github.com/jzombie/rust-oxdock)-templated (tables via the shared `MARKDOWN` module); assembly order lives in the template.
 
 ## Regenerate the schema
 
