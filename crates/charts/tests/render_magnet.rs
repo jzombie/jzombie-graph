@@ -427,7 +427,11 @@ fn fragment_pairs_cards_with_native_download_plane() {
     );
     // Foundation: beta-lib (depended-upon, unshipped), crates.io
     // link from its graph homepage.
-    assert!(md.contains("### Foundation crates"));
+    assert!(md.contains("### Foundation\n"));
+    assert!(
+        md.contains("Repos in this portfolio that other repos depend on"),
+        "foundation is defined in writing, not just headed"
+    );
     assert!(md.contains("[beta-lib](https://github.com/me/beta-lib)"));
     assert!(md.contains("https://crates.io/crates/beta-lib"));
     // Anti-signals and fixtures stay out entirely.

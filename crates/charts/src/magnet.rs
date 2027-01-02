@@ -889,7 +889,10 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
         ));
     }
     if !items.is_empty() {
-        foundation = format!("### Foundation crates\n\n{}\n\n", items.join("\n"));
+        foundation = format!(
+            "### Foundation\n\nRepos in this portfolio that other repos depend on. These are the projects underneath the releases above, linked to crates.io where published there.\n\n{}\n\n",
+            items.join("\n")
+        );
     }
 
     Ok(format!(

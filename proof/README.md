@@ -353,7 +353,9 @@ Each tag links its release page, where the archives and checksums live — and e
 
   </details>
 
-### Foundation crates
+### Foundation
+
+Repos in this portfolio that other repos depend on. These are the projects underneath the releases above, linked to crates.io where published there.
 
 - [rust-line-ending](https://github.com/jzombie/rust-line-ending) — A Rust crate to detect, normalize, and convert line endings across platforms.… ([crates.io](https://crates.io/crates/line-ending))
 - [rust-muxio](https://github.com/jzombie/rust-muxio) — Rust toolkit for layered stream multiplexing and schemaless RPC communication. ([crates.io](https://crates.io/crates/muxio))
