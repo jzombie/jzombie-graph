@@ -940,12 +940,12 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
                 list.push_str(&format!("  {line}\n"));
             }
         }
-        list.push('\n');
         // All-releases/atom feeds centered at the bottom of this
         // bullet, after the installation drawer: a block <sub> div,
         // not a sub-bullet and not right-floated. The repo name
         // labels the group so it reads with this bullet, not the
-        // next one.
+        // next one. No blank line above it: keep it tucked under
+        // the drawer.
         list.push_str(&format!(
             "  <div align=\"center\"><sub>{} · <a href=\"{}/releases\">all releases</a> · <img src=\"{}\" width=\"14\" align=\"absmiddle\" alt=\"\"> <a href=\"{}/releases.atom\">atom</a></sub></div>\n",
             crate::xml_escape(&row.name),

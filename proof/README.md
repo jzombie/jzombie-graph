@@ -95,7 +95,6 @@
   ```
 
   </details>
-
   <div align="center"><sub>rust-oxdock · <a href="https://github.com/jzombie/rust-oxdock/releases">all releases</a> · <img src="dashboard/indicators/atom.svg" width="14" align="absmiddle" alt=""> <a href="https://github.com/jzombie/rust-oxdock/releases.atom">atom</a></sub></div>
 
 - **[lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable)**: Extract-and-run QEMU + wimlib (WHPX/KVM/HVF, no installer, headless-ready) plus virtio-win drivers.
@@ -111,7 +110,6 @@
   No installation instructions ship with this release — the archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
 
   </details>
-
   <div align="center"><sub>lab-qemu-portable · <a href="https://github.com/jzombie/lab-qemu-portable/releases">all releases</a> · <img src="dashboard/indicators/atom.svg" width="14" align="absmiddle" alt=""> <a href="https://github.com/jzombie/lab-qemu-portable/releases.atom">atom</a></sub></div>
 
 - **[windows-headless](https://github.com/jzombie/windows-headless)**: A real Windows 11 command line on Apple Silicon or Linux: unattended install from a Windows 11 ISO, then scriptable over SSH.
@@ -144,7 +142,6 @@
   ```
 
   </details>
-
   <div align="center"><sub>windows-headless · <a href="https://github.com/jzombie/windows-headless/releases">all releases</a> · <img src="dashboard/indicators/atom.svg" width="14" align="absmiddle" alt=""> <a href="https://github.com/jzombie/windows-headless/releases.atom">atom</a></sub></div>
 
 - **[rust-docker-embed](https://github.com/jzombie/rust-docker-embed)**: Embed what Docker builds in your Cargo toolchain: build a Dockerfile at compile time, connect its output to embedded services, and ditch Docker at runtime.
@@ -243,7 +240,6 @@
   ```
 
   </details>
-
   <div align="center"><sub>rust-docker-embed · <a href="https://github.com/jzombie/rust-docker-embed/releases">all releases</a> · <img src="dashboard/indicators/atom.svg" width="14" align="absmiddle" alt=""> <a href="https://github.com/jzombie/rust-docker-embed/releases.atom">atom</a></sub></div>
 
 - **[rust-schema-seal](https://github.com/jzombie/rust-schema-seal)**: Versioned data schemas with compatibility diffing, JSON validation, and optional signing.
@@ -276,7 +272,6 @@
   ```
 
   </details>
-
   <div align="center"><sub>rust-schema-seal · <a href="https://github.com/jzombie/rust-schema-seal/releases">all releases</a> · <img src="dashboard/indicators/atom.svg" width="14" align="absmiddle" alt=""> <a href="https://github.com/jzombie/rust-schema-seal/releases.atom">atom</a></sub></div>
 
 - **[rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive)**: Zero-copy access, schema-less, append-only, SIMD-optimized binary storage engine for Rust.
@@ -309,7 +304,6 @@
   ```
 
   </details>
-
   <div align="center"><sub>rust-simd-r-drive · <a href="https://github.com/jzombie/rust-simd-r-drive/releases">all releases</a> · <img src="dashboard/indicators/atom.svg" width="14" align="absmiddle" alt=""> <a href="https://github.com/jzombie/rust-simd-r-drive/releases.atom">atom</a></sub></div>
 
 - **[term-wm](https://github.com/jzombie/term-wm)**: Spatial Terminal Desktop Environment for Remote Workspaces
@@ -342,7 +336,6 @@
   ```
 
   </details>
-
   <div align="center"><sub>term-wm · <a href="https://github.com/jzombie/term-wm/releases">all releases</a> · <img src="dashboard/indicators/atom.svg" width="14" align="absmiddle" alt=""> <a href="https://github.com/jzombie/term-wm/releases.atom">atom</a></sub></div>
 
 ### Foundation
