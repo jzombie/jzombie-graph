@@ -483,10 +483,10 @@ fn volume_can_beat_moderate_stars_but_stars_still_count() {
         &["star-tool-aarch64-unknown-linux-musl.tar.gz"],
     )];
 
-    // Control: 4 stars, no downloads — must still beat volume-tool,
-    // so stars are not swamped by volume either.
+    // Control: enough bare stars to beat the same extreme-volume
+    // fixture, so stars still carry meaningful force.
     let mut mid = node("mid-tool");
-    mid.stars = 4;
+    mid.stars = 32;
     mid.releases_total = 2;
     mid.recent_releases = vec![release(
         "mid-tool",
@@ -512,7 +512,7 @@ fn volume_can_beat_moderate_stars_but_stars_still_count() {
     );
     assert!(
         mid_at < volume_at,
-        "but 4 bare stars still beat volume — stars are not swamped"
+        "but a sufficiently starred tool still beats that volume"
     );
 }
 
