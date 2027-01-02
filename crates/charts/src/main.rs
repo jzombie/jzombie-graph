@@ -40,6 +40,7 @@ enum Chart {
     Indicators,
     Data,
     Languages,
+    Magnet,
 }
 
 /// One radar SVG per selected repo, then sweep the ones the new
@@ -77,6 +78,36 @@ fn write_radars(text: &str) -> anyhow::Result<()> {
 /// Badge files for the heat bands. Written atomically with the strip
 /// SVG below: table cells embed the badge files, so splitting them
 /// across invocations risks a half-written family.
+/// Magnet cards: hashed dark/light pairs, then sweep orphans —
+/// same write-first contract as radars, so an interrupted run
+/// never leaves the fragment pointing at a deleted file.
+fn write_magnet_cards(text: &str) -> anyhow::Result<()> {
+    let cards = charts::magnet::render_magnet_cards(text)?;
+    let mut keep = std::collections::BTreeSet::new();
+    for card in &cards {
+        let dest = jzombie_graph::paths::card_file(&card.file_name);
+        jzombie_graph::output::write_file(std::path::Path::new(&dest), &card.svg)?;
+        keep.insert(card.file_name.clone());
+    }
+    let dir = std::path::Path::new(jzombie_graph::paths::CARDS_DIR);
+    if let Ok(entries) = std::fs::read_dir(dir) {
+        for entry in entries {
+            let entry = entry?;
+            let name = entry.file_name();
+            let name = name.to_string_lossy();
+            if name.ends_with(".svg") && !keep.contains(name.as_ref()) {
+                std::fs::remove_file(entry.path())?;
+            }
+        }
+    }
+    eprintln!(
+        "magnet cards: {} files in {}",
+        cards.len(),
+        jzombie_graph::paths::CARDS_DIR
+    );
+    Ok(())
+}
+
 fn write_indicator_badges() -> anyhow::Result<()> {
     for name in charts::indicator_names() {
         let svg = charts::render_indicator_svg(&name)?;
@@ -190,6 +221,32 @@ fn main() {
         }
         return;
     }
+    // Magnet writes the card family plus its fragment — hashed
+    // filenames, so the fragment must render from the same sweep
+    // the cards were written from. Fixed layout, like radar.
+    if cli.chart == Chart::Magnet {
+        if cli.stdout || cli.output.is_some() {
+            eprintln!("--chart magnet writes the card family + fragment; no --stdout/--output");
+            std::process::exit(1);
+        }
+        if let Err(e) = write_magnet_cards(&text) {
+            eprintln!("render error: {e:#}");
+            std::process::exit(1);
+        }
+        let md = match charts::magnet::render_magnet_md(&text) {
+            Ok(m) => m,
+            Err(e) => {
+                eprintln!("render error: {e:#}");
+                std::process::exit(1);
+            }
+        };
+        let dest = jzombie_graph::paths::magnet_fragment();
+        if let Err(e) = jzombie_graph::output::write_file(std::path::Path::new(&dest), &md) {
+            eprintln!("writing {dest}: {e:#}");
+            std::process::exit(1);
+        }
+        return;
+    }
     // Indicators also drop one-off badge files beside the proof strip
     // plus the committed render proof (table + badges) — the strip
     // is the look-check, the files are what tables embed.
@@ -209,6 +266,7 @@ fn main() {
         Chart::Indicators => charts::render_indicators_svg(),
         Chart::Data => unreachable!("handled by the early return above"),
         Chart::Languages => charts::render_languages_svg(&text),
+        Chart::Magnet => unreachable!("handled by the early return above"),
     };
     let svg = match svg {
         Ok(s) => s,
@@ -226,6 +284,7 @@ fn main() {
         Chart::Share => jzombie_graph::paths::share_svg(),
         Chart::Data => unreachable!("handled by the early return above"),
         Chart::Languages => jzombie_graph::paths::languages_svg(),
+        Chart::Magnet => unreachable!("handled by the early return above"),
     };
     if cli.stdout {
         print!("{svg}");

@@ -29,6 +29,9 @@ pub const DASHBOARD_DIR: &str = "proof/dashboard";
 pub const CHARTS_DIR: &str = "proof/dashboard/charts";
 pub const FRAGMENTS_DIR: &str = "proof/dashboard/fragments";
 pub const INDICATORS_DIR: &str = "proof/dashboard/indicators";
+/// Magnet release-card family: dark/light SVG pairs, content-hashed
+/// filenames, swept like radars when a release changes the bytes.
+pub const CARDS_DIR: &str = "proof/dashboard/charts/cards";
 
 /// File names (no directories): the only place a file name is spelled out.
 pub const GRAPH_FILE: &str = "portfolio-graph.json";
@@ -46,6 +49,9 @@ pub const FLAME_FRAG_FILE: &str = "heat-flame.md";
 /// Selected-work fragment: the ranked list section, rendered straight to
 /// markdown — no image family, no cache-bust, never hand-edited.
 pub const SELECTED_FRAG_FILE: &str = "selected.md";
+/// Magnet fragment: the card grid + native download table + install
+/// drawers section, rendered above the telemetry on the proof page.
+pub const MAGNET_FRAG_FILE: &str = "magnet.md";
 pub const INDICATORS_FILE: &str = "portfolio-graph-indicators.svg";
 pub const PROOF_README_FILE: &str = "README.md";
 
@@ -230,4 +236,24 @@ pub fn radar_file(stem: &str) -> String {
 pub fn radar_url(stem: &str, bust: &str) -> String {
     let prefix = RADAR_DIR.strip_prefix("proof/").unwrap_or(RADAR_DIR);
     format!("{prefix}/{stem}.svg?v={bust}")
+}
+
+/// Magnet fragment: the download section of the proof page, regenerated
+/// with the other proof inputs — never hand-edited.
+pub fn magnet_fragment() -> String {
+    format!("{FRAGMENTS_DIR}/{MAGNET_FRAG_FILE}")
+}
+
+/// On-disk magnet card file for a full hashed file name (what the lane
+/// writes, e.g. `jzombie-rust-oxdock-dark-a1b2c3d4.svg`).
+pub fn card_file(file_name: &str) -> String {
+    format!("{CARDS_DIR}/{file_name}")
+}
+
+/// Relative magnet-card URL for assembled markdown: same `proof/`-relative
+/// rule as radars, but no `?v=` bust — the filename carries a content
+/// hash, so the URL changes exactly when the SVG bytes change.
+pub fn card_url(file_name: &str) -> String {
+    let prefix = CARDS_DIR.strip_prefix("proof/").unwrap_or(CARDS_DIR);
+    format!("{prefix}/{file_name}")
 }

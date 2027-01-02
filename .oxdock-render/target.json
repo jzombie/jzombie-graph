@@ -16,6 +16,7 @@
           "proof/dashboard/fragments/heat-flame.md"
         ],
         "data": [
+          "proof/dashboard/fragments/magnet.md",
           "proof/dashboard/fragments/commit-data.md",
           "proof/dashboard/fragments/selected.md",
           "proof/dashboard/fragments/footer.md"

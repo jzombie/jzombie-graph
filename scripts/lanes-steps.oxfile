@@ -20,7 +20,8 @@ CONST $CHARTS: LIST<STRING> = [
     "selected",
     "indicators",
     "data",
-    "languages"
+    "languages",
+    "magnet"
 ]
 
 # CollectGraph: live sweep into data/, schema rides along.

@@ -1,0 +1,317 @@
+//! End-to-end: fixture graph in, magnet cards + fragment out.
+//!
+//! The fixture names are invented (`alpha-tool`, `gamma-app`,
+//! `temp-junk`) on purpose: selection, ranking, legs, accents and
+//! blurbs must all derive from the graph, so a renderer secretly
+//! carrying a real repo list fails here.
+
+use jzombie_graph::graph::{Edge, EdgeKind, Graph, Layer, Node, RecentRelease, ReleaseAsset};
+
+#[allow(clippy::too_many_arguments)]
+fn node(name: &str) -> Node {
+    Node {
+        id: format!("me/{name}"),
+        owner: "me".into(),
+        name: name.into(),
+        fork: false,
+        private: false,
+        upstream: None,
+        ahead_by: None,
+        pushed_at: None,
+        description: Some(format!("{name} does a useful thing with systems.")),
+        topics: vec![],
+        language: Some("Rust".into()),
+        languages: Default::default(),
+        language_search_urls: Default::default(),
+        homepage: None,
+        stars: 0,
+        forks_count: 0,
+        open_issues: 0,
+        license: None,
+        archived: false,
+        disabled: false,
+        size_kb: 0,
+        has_readme: true,
+        has_llms_txt: false,
+        has_agents_md: false,
+        has_license_file: false,
+        commits_1d: 0,
+        commits_5d: 0,
+        commits_15d: 0,
+        commits_30d: 5,
+        issues_open_1d: 0,
+        issues_open_5d: 0,
+        issues_open_15d: 0,
+        issues_open_30d: 0,
+        issues_closed_1d: 0,
+        issues_closed_5d: 0,
+        issues_closed_15d: 0,
+        issues_closed_30d: 0,
+        issue_heat: None,
+        issue_comments_1d: 0,
+        issue_comments_5d: 0,
+        issue_comments_15d: 0,
+        issue_comments_30d: 0,
+        issue_labels: Default::default(),
+        issue_label_colors: Default::default(),
+        recent_issues: vec![],
+        commit_heat: None,
+        focus: None,
+        last_commit_at: None,
+        branch_heat: vec![],
+        recent_prs: vec![],
+        visible: true,
+        visible_reason: None,
+        layer: std::collections::BTreeSet::from([Layer::Application]),
+        has_default_binary: true,
+        releases_total: 0,
+        recent_releases: vec![],
+        ci_usage_30d: Default::default(),
+    }
+}
+
+fn asset(repo: &str, name: &str) -> ReleaseAsset {
+    ReleaseAsset {
+        name: name.into(),
+        size: 1,
+        content_type: None,
+        download_url: Some(format!("https://downloads.example/{repo}/{name}")),
+        download_count: 0,
+    }
+}
+
+fn release(repo: &str, tag: &str, names: &[&str]) -> RecentRelease {
+    RecentRelease {
+        tag_name: tag.into(),
+        name: None,
+        description: None,
+        description_sections: vec![],
+        published_at: Some("2026-12-01T00:00:00Z".parse().expect("fixed time")),
+        is_draft: false,
+        is_prerelease: false,
+        url: Some(format!("https://example.invalid/{repo}/releases/{tag}")),
+        assets: names.iter().map(|n| asset(repo, n)).collect(),
+        assets_total: names.len() as u32,
+        upstream_release_notes: None,
+        install_md: None,
+        installers_json: None,
+    }
+}
+
+fn fixture() -> String {
+    // alpha-tool: fan-in 1 (beta -> alpha), 5 releases, full legs.
+    let mut alpha = node("alpha-tool");
+    alpha.license = Some("Apache-2.0".into());
+    alpha.releases_total = 5;
+    let mut alpha_rel = release(
+        "alpha-tool",
+        "v1.2.0",
+        &[
+            "alpha-x86_64-unknown-linux-musl.tar.gz",
+            "alpha-aarch64-unknown-linux-musl.tar.gz",
+            "alpha-aarch64-apple-darwin.tar.gz",
+            "alpha-x86_64-pc-windows-msvc.tar.gz",
+            "alpha-aarch64-pc-windows-msvc.tar.gz",
+            "SHA256SUMS",
+            "install.sh",
+            "installers.json",
+            "INSTALL.md",
+        ],
+    );
+    alpha_rel.installers_json = Some(serde_json::json!({
+        "schema": 1,
+        "product": "alpha-tool",
+        "variant": "generic",
+        "version": "1.2.0",
+        "tag": "v1.2.0",
+        "generator": {"name": "fixture", "version": "0"},
+        "products": ["alpha-tool"],
+        "installers": [],
+        "instructions": "INSTALL.md",
+        "checksums": "SHA256SUMS",
+        "commands": [
+            {
+                "product": "alpha-tool",
+                "family": "unix",
+                "platforms": ["x86_64-unknown-linux-musl"],
+                "shell": "curl -fsSL https://downloads.example/alpha/install.sh | bash",
+                "latest_shell": "curl -fsSL https://downloads.example/alpha/LATEST | bash"
+            },
+            {
+                "product": "alpha-tool",
+                "family": "windows",
+                "platforms": ["x86_64-pc-windows-msvc"],
+                "powershell": "irm https://downloads.example/alpha/install.ps1 | iex",
+                "latest_powershell": "irm https://downloads.example/alpha/LATEST.ps1 | iex"
+            }
+        ]
+    }));
+    alpha_rel.install_md = Some(
+        "## Install alpha-tool v1.2.0\n\nSupported platforms: Linux (x86_64), Linux (ARM64).\n\n### Linux and macOS\n\n```sh\ncurl -fsSL https://downloads.example/alpha-tool/install.sh | bash\n```\n\n### Cargo\n\n```sh\ncargo install --locked alpha-tool@1.2.0\n```\n".into(),
+    );
+    alpha.recent_releases = vec![alpha_rel];
+
+    // gamma-app: fan-in 0 but 9 releases — fan-in outranks count.
+    // One leg only, no INSTALL.md, no license.
+    let mut gamma = node("gamma-app");
+    gamma.releases_total = 9;
+    let gamma_rel = release(
+        "gamma-app",
+        "v0.3.0",
+        &["gamma-aarch64-unknown-linux-musl.tar.gz", "SHA256SUMS.txt"],
+    );
+    gamma.recent_releases = vec![gamma_rel];
+
+    // beta-lib: no releases, depended on by alpha and gamma.
+    let mut beta = node("beta-lib");
+    beta.homepage = Some("https://crates.io/crates/beta-lib".into());
+
+    // temp-junk: fixture repo with everything — must never appear.
+    let mut temp = node("temp-junk");
+    temp.releases_total = 99;
+    temp.recent_releases = vec![release(
+        "temp-junk",
+        "v9.9.9",
+        &["temp-x86_64-unknown-linux-musl.tar.gz", "SHA256SUMS"],
+    )];
+
+    let edge = |source: &str, target: &str| Edge {
+        source: format!("me/{source}"),
+        target: format!("me/{target}"),
+        kind: EdgeKind::Manifest,
+        declaring_branches: vec!["main".into()],
+        recency: None,
+        version: None,
+    };
+    let mut g = Graph::new(
+        vec![alpha, beta, gamma, temp],
+        vec![
+            edge("beta-lib", "alpha-tool"),
+            edge("alpha-tool", "beta-lib"),
+            edge("gamma-app", "beta-lib"),
+        ],
+    );
+    g.generated_at = "2026-12-02T00:00:00Z".parse().expect("fixed time");
+    jzombie_graph::output::render_json(&g).unwrap()
+}
+
+#[test]
+fn cards_are_theme_pairs_derived_from_graph_assets() {
+    let cards = charts::magnet::render_magnet_cards(&fixture()).unwrap();
+    // Two flagships (alpha, gamma) × dark/light. temp-junk excluded.
+    assert_eq!(cards.len(), 4, "{cards:?}");
+    let alpha_dark = cards
+        .iter()
+        .find(|c| c.file_name.contains("alpha-tool-dark"))
+        .expect("alpha dark card");
+    let alpha_light = cards
+        .iter()
+        .find(|c| c.file_name.contains("alpha-tool-light"))
+        .expect("alpha light card");
+    assert!(alpha_dark.svg.contains("#161B22"), "dark surface");
+    assert!(alpha_light.svg.contains("#FFFFFF"), "light surface");
+    for card in [&alpha_dark, &alpha_light] {
+        assert!(card.svg.contains("alpha-tool"), "name from graph");
+        assert!(card.svg.contains("v1.2.0"), "tag from graph");
+        assert!(card.svg.contains("5/5 platforms"), "all derived legs ship");
+        assert!(card.svg.contains("Apache-2.0"), "license pill from graph");
+        assert!(!card.svg.contains("<script"), "no script in static svg");
+        assert!(!card.svg.contains("foreignObject"), "no foreignObject");
+        assert_eq!(
+            card.svg.matches("http").count(),
+            1,
+            "only the xmlns namespace, no external references"
+        );
+    }
+    let gamma = cards
+        .iter()
+        .find(|c| c.file_name.contains("gamma-app-dark"))
+        .expect("gamma card");
+    // Total legs come from the union across flagships (alpha's 5),
+    // not from any declared list.
+    assert!(
+        gamma.svg.contains("1/5 platforms"),
+        "gamma ships one leg: {}",
+        gamma.svg
+    );
+    assert!(!gamma.svg.contains("4/5"), "no invented legs");
+}
+
+#[test]
+fn fragment_pairs_cards_with_native_download_plane() {
+    let json = fixture();
+    let md = charts::magnet::render_magnet_md(&json).unwrap();
+    // Cards: picture pairs with hashed filenames from the same sweep.
+    let cards = charts::magnet::render_magnet_cards(&json).unwrap();
+    for card in &cards {
+        assert!(
+            md.contains(&card.file_name),
+            "fragment references {}",
+            card.file_name
+        );
+        assert!(!card.file_name.contains('?'), "hash replaces query bust");
+    }
+    assert!(md.contains("<picture>"));
+    assert!(md.contains("prefers-color-scheme: dark"));
+    assert!(md.contains("href=\"https://example.invalid/alpha-tool/releases/v1.2.0\""));
+    // Website-style release list (zenosmosis.com): repo, tag, all
+    // releases and atom links; platform legs as text only. No link
+    // anywhere points at a release asset.
+    assert!(md.contains("[v1.2.0](https://example.invalid/alpha-tool/releases/v1.2.0)"));
+    assert!(md.contains("[all releases](https://github.com/me/alpha-tool/releases)"));
+    assert!(md.contains("[atom](https://github.com/me/alpha-tool/releases.atom)"));
+    assert!(md.contains(
+        "platforms: Linux x64 · Linux ARM64 · macOS ARM64 · Windows x64 · Windows ARM64"
+    ));
+    assert!(md.contains("platforms: Linux ARM64"));
+    assert!(md.contains("2026-12-01"));
+    assert!(
+        !md.contains("](https://downloads.example/"),
+        "no direct asset downloads are linked: {md}"
+    );
+    assert!(
+        !md.contains("[SHA256SUMS]("),
+        "checksums reached via release page"
+    );
+    assert!(md.contains("Verify downloads against the checksums file attached to the release."));
+    // Rank: alpha (fan-in 1) before gamma (fan-in 0, more releases).
+    let alpha_at = md.find("alpha-tool").expect("alpha row");
+    let gamma_at = md.find("gamma-app").expect("gamma row");
+    assert!(alpha_at < gamma_at, "fan-in ranks before release count");
+    // Drawers: the release's own INSTALL.md verbatim (headings
+    // demoted) — its commands render as copy-paste text like the
+    // website, but installers_json commands never do.
+    assert!(md.contains("#### Install alpha-tool v1.2.0"));
+    assert!(md.contains("curl -fsSL https://downloads.example/alpha-tool/install.sh | bash"));
+    assert!(md.contains("cargo install --locked alpha-tool@1.2.0"));
+    assert!(
+        !md.contains("LATEST"),
+        "installers_json commands never render"
+    );
+    // No INSTALL.md on gamma: fallback links the tag page instead.
+    assert!(md.contains("No install guide ships with this release")); // (gamma drawer)
+    // Foundation: beta-lib (depended-upon, unshipped), crates.io
+    // link from its graph homepage.
+    assert!(md.contains("### Foundation crates"));
+    assert!(md.contains("[beta-lib](https://github.com/me/beta-lib)"));
+    assert!(md.contains("https://crates.io/crates/beta-lib"));
+    // Anti-signals and fixtures stay out entirely.
+    assert!(!md.contains("temp-junk"));
+    assert!(!md.contains("CI/30d"));
+    assert!(!md.contains("issue heat"));
+    assert!(!md.contains('★'));
+}
+
+#[test]
+fn empty_graph_renders_no_flagships() {
+    let mut g = Graph::new(vec![node("quiet")], vec![]);
+    g.generated_at = "2026-12-02T00:00:00Z".parse().expect("fixed time");
+    let json = jzombie_graph::output::render_json(&g).unwrap();
+    let md = charts::magnet::render_magnet_md(&json).unwrap();
+    assert!(md.contains("No flagship releases"));
+    assert!(
+        charts::magnet::render_magnet_cards(&json)
+            .unwrap()
+            .is_empty()
+    );
+}

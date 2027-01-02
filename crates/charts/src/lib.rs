@@ -13,6 +13,7 @@
 use indoc::formatdoc;
 use oxdock::{Engine, HostModule, OxDockFn, Value, oxdock, oxdock_func, oxdock_parser};
 
+pub mod magnet;
 pub mod palette;
 
 /// Shared `<style>` block, single-sourced from `style.oxfile`.
@@ -156,7 +157,7 @@ fn layout(count: usize) -> Layout {
     }
 }
 
-fn xml_escape(s: &str) -> String {
+pub(crate) fn xml_escape(s: &str) -> String {
     s.replace('&', "&amp;")
         .replace('<', "&lt;")
         .replace('>', "&gt;")
@@ -164,7 +165,7 @@ fn xml_escape(s: &str) -> String {
         .replace('\'', "&apos;")
 }
 
-fn f1(x: f64) -> String {
+pub(crate) fn f1(x: f64) -> String {
     format!("{x:.1}")
 }
 
@@ -1080,7 +1081,7 @@ struct ReleaseLink {
 /// -> `qemu-v`, `drivers-20261207` -> `drivers-`, `v0.49.0-alpha` ->
 /// `v`). Digit-leading tags share the empty key — unprefixed versions
 /// of one product. Newest sample per key wins, sample order kept.
-fn release_series_key(tag: &str) -> &str {
+pub(crate) fn release_series_key(tag: &str) -> &str {
     let idx = tag.find(|c: char| c.is_ascii_digit()).unwrap_or(tag.len());
     &tag[..idx]
 }
