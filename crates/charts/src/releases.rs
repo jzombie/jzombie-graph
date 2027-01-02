@@ -730,6 +730,23 @@ pub fn render_os_badges() -> anyhow::Result<Vec<(String, String)>> {
         .collect())
 }
 
+/// Link badge files (`atom.svg`): the feed mark used beside the
+/// `atom` link, matching the website's stroke icon. Mid-gray reads
+/// on both GitHub themes, like the OS badges.
+pub fn render_link_badges() -> anyhow::Result<Vec<(String, String)>> {
+    Ok(vec![(
+        "atom".to_string(),
+        concat!(
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" role=\"img\">",
+            "<title>Atom</title>",
+            "<path d=\"M4 11a9 9 0 0 1 9 9\" fill=\"none\" stroke=\"#6E7781\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+            "<path d=\"M4 4a16 16 0 0 1 16 16\" fill=\"none\" stroke=\"#6E7781\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+            "<circle cx=\"5\" cy=\"19\" r=\"1.6\" fill=\"#6E7781\"/></svg>",
+        )
+        .to_string(),
+    )])
+}
+
 /// Platform segment for the release list: legs grouped by OS with
 /// the OS logo in front of each group (`[logo] Linux x64/ARM64`).
 /// An OS with no configured icon renders as its graph label text.
@@ -848,8 +865,10 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
     }
 
     // Latest-releases list, website shape: repo link, description,
-    // tag link with date, the legs this release ships (OS logo per
-    // group), all-releases and atom links. Tag pages carry assets.
+    // tag link with date, and the legs this release ships (OS logo
+    // per group). All-releases/atom feeds are centered after the
+    // installation drawer at the bottom of the bullet. Tag pages
+    // carry assets.
     let mut list = String::new();
     for row in &list_rows {
         let legs_text = platforms_text(&row.legs);
@@ -857,16 +876,10 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             Some(date) => format!(" · {date}"),
             None => String::new(),
         };
+        let atom_url = jzombie_graph::paths::indicator_url("atom");
         list.push_str(&format!(
-            "- **[{}]({})**: {}\n  - [{}]({}){date} · platforms: {}\n  - [all releases]({}/releases) · [atom]({}/releases.atom)\n",
-            row.name,
-            row.url,
-            row.blurb,
-            row.tag,
-            row.release_url,
-            legs_text,
-            row.url,
-            row.url,
+            "- **[{}]({})**: {}\n  - [{}]({}){date} · platforms: {}\n",
+            row.name, row.url, row.blurb, row.tag, row.release_url, legs_text,
         ));
         let also_total = row
             .also_ships
@@ -927,6 +940,19 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
                 list.push_str(&format!("  {line}\n"));
             }
         }
+        list.push('\n');
+        // All-releases/atom feeds centered at the bottom of this
+        // bullet, after the installation drawer: a block <sub> div,
+        // not a sub-bullet and not right-floated. The repo name
+        // labels the group so it reads with this bullet, not the
+        // next one.
+        list.push_str(&format!(
+            "  <div align=\"center\"><sub>{} · <a href=\"{}/releases\">all releases</a> · <img src=\"{}\" width=\"14\" align=\"absmiddle\" alt=\"\"> <a href=\"{}/releases.atom\">atom</a></sub></div>\n",
+            crate::xml_escape(&row.name),
+            row.url,
+            atom_url,
+            row.url,
+        ));
         list.push('\n');
     }
 

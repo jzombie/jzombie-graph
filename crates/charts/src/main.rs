@@ -42,12 +42,13 @@ enum Chart {
 /// write first, sweep second, so an interrupted run never leaves
 /// the fragment pointing at a deleted file.
 fn write_releases_cards(text: &str) -> anyhow::Result<()> {
-    let badges = charts::releases::render_os_badges()?;
+    let mut badges = charts::releases::render_os_badges()?;
+    badges.extend(charts::releases::render_link_badges()?);
     for (stem, svg) in &badges {
         let dest = jzombie_graph::paths::indicator_badge(stem);
         jzombie_graph::output::write_file(std::path::Path::new(&dest), svg)?;
     }
-    eprintln!("os badges: {} files", badges.len());
+    eprintln!("indicator badges: {} files", badges.len());
     let cards = charts::releases::render_releases_cards(text)?;
     let mut keep = std::collections::BTreeSet::new();
     for card in &cards {
