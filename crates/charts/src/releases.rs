@@ -959,7 +959,7 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
     }
 
     Ok(format!(
-        "## Download the tools\n\nEach tag links its release page, where the archives and checksums live. Each entry expands its own install guide.\n\n<p align=\"center\">\n{cards}</p>\n\n### Latest releases\n\n{list}{foundation}"
+        "## Download the tools\n\n<p align=\"center\">\n{cards}</p>\n\n### Latest releases\n\n{list}{foundation}"
     ))
 }
 
