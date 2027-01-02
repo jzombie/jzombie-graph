@@ -107,7 +107,7 @@
 
   <p></p>
 
-  No installation instructions ship with this release — the archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
+  No installation instructions ship with this release. The archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
 
   </details>
   <div align="center"><sub>lab-qemu-portable · <a href="https://github.com/jzombie/lab-qemu-portable/releases">all releases</a> · <img src="dashboard/indicators/atom.svg" width="14" align="absmiddle" alt=""> <a href="https://github.com/jzombie/lab-qemu-portable/releases.atom">atom</a></sub></div>
