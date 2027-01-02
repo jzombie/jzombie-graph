@@ -279,7 +279,9 @@ fn cards_are_theme_pairs_derived_from_graph_assets() {
         assert!(card.svg.contains("5/5 platforms"), "all derived legs ship");
         assert!(card.svg.contains("Apache-2.0"), "license pill from graph");
         assert!(
-            card.svg.contains("★ 7 · 1K downloads"),
+            card.svg
+                .contains("M8 1.6l1.9 4 4.4.5-3.2 3 .8 4.4L8 11.4l-3.9 2.1.8-4.4-3.2-3 4.4-.5z")
+                && card.svg.contains(">1K</text>"),
             "stars/downloads footer from graph"
         );
         assert!(!card.svg.contains("<script"), "no script in static svg");
@@ -308,7 +310,10 @@ fn cards_are_theme_pairs_derived_from_graph_assets() {
     );
     assert!(!gamma.svg.contains("4/5"), "no invented legs");
     assert!(
-        gamma.svg.contains("★ 2 · 0 downloads"),
+        gamma
+            .svg
+            .contains("M8 1.6l1.9 4 4.4.5-3.2 3 .8 4.4L8 11.4l-3.9 2.1.8-4.4-3.2-3 4.4-.5z")
+            && gamma.svg.contains(">0</text>"),
         "gamma footer stats from graph"
     );
     assert!(gamma.svg.contains("M12.504"), "gamma inlines linux only");

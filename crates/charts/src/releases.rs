@@ -546,6 +546,9 @@ fn compact_count(count: u64) -> String {
     }
 }
 
+const STAR_PATH: &str = "M8 1.6l1.9 4 4.4.5-3.2 3 .8 4.4L8 11.4l-3.9 2.1.8-4.4-3.2-3 4.4-.5z";
+const DOWNLOAD_PATH: &str = "M7 1v7.3L4.6 6 3.2 7.3 8 12l4.8-4.7L11.4 6 9 8.3V1zM2 13h12v2H2z";
+
 fn render_card(row: &FlagshipRow, theme: &Theme, total_legs: usize, icons: &[OsIcon]) -> String {
     let mut pills = String::new();
     let mut px = 16.0;
@@ -571,17 +574,59 @@ fn render_card(row: &FlagshipRow, theme: &Theme, total_legs: usize, icons: &[OsI
         ));
     }
     let os_logos = os_logo_row(row, theme, icons);
-    let stats = format!(
-        "★ {} · {} downloads",
-        row.stars,
-        compact_count(row.sampled_downloads)
-    );
-    let footer = match &row.published {
-        Some(date) => format!("{} · {} · {}", row.id, date, stats),
-        None => format!("{} · {}", row.id, stats),
+    // Stats are a fixed-width block anchored to the right edge
+    // (icon + number + separator + icon + number). The repo/date
+    // text on the left shares the remaining width and ellipsizes
+    // rather than pushing the stats off the card.
+    let stars_text = row.stars.to_string();
+    let downloads_text = compact_count(row.sampled_downloads);
+    let char_w = 6.6;
+    let icon_w = 10.7;
+    let gap_w = 4.25;
+    let stats_w = icon_w
+        + gap_w
+        + stars_text.chars().count() as f64 * char_w
+        + gap_w
+        + icon_w
+        + gap_w
+        + downloads_text.chars().count() as f64 * char_w;
+    let stats_x = CARD_W - 16.0 - stats_w;
+    let stars_x = stats_x + icon_w + gap_w;
+    let downloads_icon_x = stars_x + stars_text.chars().count() as f64 * char_w + gap_w;
+    let downloads_x = downloads_icon_x + icon_w + gap_w;
+    let footer_text = match &row.published {
+        Some(date) => format!("{} · {}", row.id, date),
+        None => row.id.clone(),
     };
+    let available_w = stats_x - 16.0 - 12.0;
+    let max_footer_chars = (available_w / char_w).max(1.0) as usize;
+    let footer_display = if footer_text.chars().count() > max_footer_chars {
+        let keep = max_footer_chars.saturating_sub(1);
+        let mut cut: String = footer_text.chars().take(keep).collect();
+        cut.push('…');
+        cut
+    } else {
+        footer_text
+    };
+    let stats_svg = format!(
+        "<text x=\"16\" y=\"140\" font-size=\"11\" font-family=\"{CARD_MONO}\" fill=\"{}\">{}</text><g transform=\"translate({} 130) scale(0.6666667)\"><path d=\"{}\" fill=\"{}\"/></g><text x=\"{}\" y=\"140\" font-size=\"11\" font-family=\"{CARD_MONO}\" fill=\"{}\">{}</text><g transform=\"translate({} 130) scale(0.6666667)\"><path d=\"{}\" fill=\"{}\"/></g><text x=\"{}\" y=\"140\" font-size=\"11\" font-family=\"{CARD_MONO}\" fill=\"{}\">{}</text>",
+        theme.muted,
+        crate::xml_escape(&footer_display),
+        crate::f1(stats_x),
+        STAR_PATH,
+        theme.muted,
+        crate::f1(stars_x),
+        theme.muted,
+        row.stars,
+        crate::f1(downloads_icon_x),
+        DOWNLOAD_PATH,
+        theme.muted,
+        crate::f1(downloads_x),
+        theme.muted,
+        downloads_text,
+    );
     format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {CARD_W} {CARD_H}\" width=\"{CARD_W}\" height=\"{CARD_H}\" role=\"img\" font-family=\"{CARD_FONT}\"><title>{} {}</title><clipPath id=\"cardclip\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" rx=\"10\"/></clipPath><g clip-path=\"url(#cardclip)\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" fill=\"{}\"/><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"6\" fill=\"{}\"/></g><rect x=\"0.5\" y=\"0.5\" width=\"{}\" height=\"{}\" rx=\"10\" fill=\"none\" stroke=\"{}\"/><text x=\"16\" y=\"36\" font-size=\"17\" font-weight=\"700\" font-family=\"{CARD_FONT}\" fill=\"{}\">{}</text><g font-family=\"{CARD_MONO}\"><rect x=\"{}\" y=\"16\" width=\"{}\" height=\"22\" rx=\"11\" fill=\"{}\" fill-opacity=\"0.15\" stroke=\"{}\"/><text x=\"{}\" y=\"31.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"{}\">{}</text></g>{blurb_svg}{os_logos}{pills}<text x=\"16\" y=\"140\" font-size=\"11\" font-family=\"{CARD_MONO}\" fill=\"{}\">{}</text></svg>",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {CARD_W} {CARD_H}\" width=\"{CARD_W}\" height=\"{CARD_H}\" role=\"img\" font-family=\"{CARD_FONT}\"><title>{} {}</title><clipPath id=\"cardclip\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" rx=\"10\"/></clipPath><g clip-path=\"url(#cardclip)\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" fill=\"{}\"/><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"6\" fill=\"{}\"/></g><rect x=\"0.5\" y=\"0.5\" width=\"{}\" height=\"{}\" rx=\"10\" fill=\"none\" stroke=\"{}\"/><text x=\"16\" y=\"36\" font-size=\"17\" font-weight=\"700\" font-family=\"{CARD_FONT}\" fill=\"{}\">{}</text><g font-family=\"{CARD_MONO}\"><rect x=\"{}\" y=\"16\" width=\"{}\" height=\"22\" rx=\"11\" fill=\"{}\" fill-opacity=\"0.15\" stroke=\"{}\"/><text x=\"{}\" y=\"31.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"{}\">{}</text></g>{blurb_svg}{os_logos}{pills}{stats_svg}</svg>",
         crate::xml_escape(&row.name),
         crate::xml_escape(&row.tag),
         theme.surface,
@@ -598,8 +643,6 @@ fn render_card(row: &FlagshipRow, theme: &Theme, total_legs: usize, icons: &[OsI
         crate::f1(CARD_W - 16.0 - tag_w / 2.0),
         row.accent,
         crate::xml_escape(&row.tag),
-        theme.muted,
-        crate::xml_escape(&footer),
     )
 }
 
