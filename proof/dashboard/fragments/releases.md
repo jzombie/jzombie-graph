@@ -3,16 +3,16 @@
 <p align="center">
   <a href="https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-dark-38efcedf.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-ecab1e88.svg">
-      <img alt="rust-simd-r-drive v0.18.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-ecab1e88.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-dark-1097a014.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-238568d4.svg">
+      <img alt="rust-simd-r-drive v0.18.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-238568d4.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/term-wm/releases/tag/v0.10.28-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-term-wm-dark-2213f0ae.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-term-wm-light-11169564.svg">
-      <img alt="term-wm v0.10.28-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-term-wm-light-11169564.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-term-wm-dark-a6d82be3.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-term-wm-light-38aaadbd.svg">
+      <img alt="term-wm v0.10.28-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-term-wm-light-38aaadbd.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0">
@@ -24,23 +24,23 @@
   </a>
   <a href="https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-windows-headless-dark-c67c89dd.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-windows-headless-light-e4af1c56.svg">
-      <img alt="windows-headless v0.4.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-windows-headless-light-e4af1c56.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-windows-headless-dark-a5e62d0b.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-windows-headless-light-34e7af49.svg">
+      <img alt="windows-headless v0.4.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-windows-headless-light-34e7af49.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-3bbd832a.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-23825b8d.svg">
-      <img alt="rust-oxdock v0.63.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-23825b8d.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-54900efe.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-ef47f457.svg">
+      <img alt="rust-oxdock v0.63.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-ef47f457.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-dark-3e3e3e4b.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-light-06a568d0.svg">
-      <img alt="rust-schema-seal v0.5.0 — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-schema-seal-light-06a568d0.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-dark-eb707898.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-light-0c6c6a89.svg">
+      <img alt="rust-schema-seal v0.5.0 — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-schema-seal-light-0c6c6a89.svg" width="400">
     </picture>
   </a>
 </p>
