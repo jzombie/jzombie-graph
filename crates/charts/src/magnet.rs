@@ -415,7 +415,49 @@ fn pill(
 /// the canonical repo id footer. Presentation attributes only — no
 /// `<style>`, no script, no external references, so Camo/`resvg`
 /// render it identically.
-fn render_card(row: &FlagshipRow, theme: &Theme, total_legs: usize) -> String {
+/// OS marks for the card's logo row: distinct OSes this release
+/// ships (from its stored platform legs), right-aligned in the
+/// gap between blurb and pills. Inline paths only — an SVG loaded
+/// via `<img>` cannot reference external files, so the vendored
+/// icon geometry rides inside every card. Logos only, no labels.
+fn os_logo_row(row: &FlagshipRow, theme: &Theme, icons: &[OsIcon]) -> String {
+    let mut oses: Vec<&str> = vec![];
+    for leg in &row.legs {
+        let os = leg
+            .label
+            .split_once(' ')
+            .map(|(os, _)| os)
+            .unwrap_or(&leg.label);
+        if !oses.contains(&os) {
+            oses.push(os);
+        }
+    }
+    let marks: Vec<&OsIcon> = oses
+        .iter()
+        .filter_map(|os| icons.iter().find(|icon| icon.name == *os))
+        .collect();
+    if marks.is_empty() {
+        return String::new();
+    }
+    let size = 16.0;
+    let gap = 6.0;
+    let total = marks.len() as f64 * size + (marks.len() - 1) as f64 * gap;
+    let mut x = CARD_W - 16.0 - total;
+    let mut out = String::new();
+    for icon in &marks {
+        out.push_str(&format!(
+            "<g transform=\"translate({} 85) scale({})\"><path d=\"{}\" fill=\"{}\"/></g>",
+            crate::f1(x),
+            crate::f1(size / 24.0),
+            icon.path,
+            theme.muted,
+        ));
+        x += size + gap;
+    }
+    out
+}
+
+fn render_card(row: &FlagshipRow, theme: &Theme, total_legs: usize, icons: &[OsIcon]) -> String {
     let mut pills = String::new();
     let mut px = 16.0;
     let legs_text = format!("{}/{} platforms", leg_count(row), total_legs);
@@ -444,12 +486,13 @@ fn render_card(row: &FlagshipRow, theme: &Theme, total_legs: usize) -> String {
             crate::xml_escape(line),
         ));
     }
+    let os_logos = os_logo_row(row, theme, icons);
     let footer = match &row.published {
         Some(date) => format!("{} · {}", row.id, date),
         None => row.id.clone(),
     };
     format!(
-        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {CARD_W} {CARD_H}\" width=\"{CARD_W}\" height=\"{CARD_H}\" role=\"img\" font-family=\"{CARD_FONT}\"><title>{} {}</title><clipPath id=\"cardclip\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" rx=\"10\"/></clipPath><g clip-path=\"url(#cardclip)\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" fill=\"{}\"/><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"6\" fill=\"{}\"/></g><rect x=\"0.5\" y=\"0.5\" width=\"{}\" height=\"{}\" rx=\"10\" fill=\"none\" stroke=\"{}\"/><text x=\"16\" y=\"36\" font-size=\"17\" font-weight=\"700\" font-family=\"{CARD_FONT}\" fill=\"{}\">{}</text><g font-family=\"{CARD_MONO}\"><rect x=\"{}\" y=\"16\" width=\"{}\" height=\"22\" rx=\"11\" fill=\"{}\" fill-opacity=\"0.15\" stroke=\"{}\"/><text x=\"{}\" y=\"31.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"{}\">{}</text></g>{blurb_svg}{pills}<text x=\"16\" y=\"140\" font-size=\"11\" font-family=\"{CARD_MONO}\" fill=\"{}\">{}</text></svg>",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {CARD_W} {CARD_H}\" width=\"{CARD_W}\" height=\"{CARD_H}\" role=\"img\" font-family=\"{CARD_FONT}\"><title>{} {}</title><clipPath id=\"cardclip\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" rx=\"10\"/></clipPath><g clip-path=\"url(#cardclip)\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" fill=\"{}\"/><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"6\" fill=\"{}\"/></g><rect x=\"0.5\" y=\"0.5\" width=\"{}\" height=\"{}\" rx=\"10\" fill=\"none\" stroke=\"{}\"/><text x=\"16\" y=\"36\" font-size=\"17\" font-weight=\"700\" font-family=\"{CARD_FONT}\" fill=\"{}\">{}</text><g font-family=\"{CARD_MONO}\"><rect x=\"{}\" y=\"16\" width=\"{}\" height=\"22\" rx=\"11\" fill=\"{}\" fill-opacity=\"0.15\" stroke=\"{}\"/><text x=\"{}\" y=\"31.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"{}\">{}</text></g>{blurb_svg}{os_logos}{pills}<text x=\"16\" y=\"140\" font-size=\"11\" font-family=\"{CARD_MONO}\" fill=\"{}\">{}</text></svg>",
         crate::xml_escape(&row.name),
         crate::xml_escape(&row.tag),
         theme.surface,
@@ -484,11 +527,12 @@ pub struct MagnetCardFile {
 }
 
 fn card_files(row: &FlagshipRow, total_legs: usize) -> Vec<MagnetCardFile> {
+    let icons = load_os_icons().expect("os-icons.toml parses");
     let stem = jzombie_graph::paths::radar_stem(&row.id);
     [DARK, LIGHT]
         .iter()
         .map(|theme| {
-            let svg = render_card(row, theme, total_legs);
+            let svg = render_card(row, theme, total_legs, &icons.os);
             MagnetCardFile {
                 file_name: format!("{stem}-{}-{}.svg", theme.file_tag, hash8(&svg)),
                 svg,

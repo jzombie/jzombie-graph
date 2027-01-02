@@ -232,6 +232,11 @@ fn cards_are_theme_pairs_derived_from_graph_assets() {
             1,
             "only the xmlns namespace, no external references"
         );
+        // OS logos inlined (svg-as-image cannot reference files):
+        // alpha ships all three OSes.
+        assert!(card.svg.contains("M12.504"), "linux mark inlined");
+        assert!(card.svg.contains("M12.152"), "apple mark inlined");
+        assert!(card.svg.contains("M3 3h8v8H3z"), "windows panes inlined");
     }
     let gamma = cards
         .iter()
@@ -245,6 +250,15 @@ fn cards_are_theme_pairs_derived_from_graph_assets() {
         gamma.svg
     );
     assert!(!gamma.svg.contains("4/5"), "no invented legs");
+    assert!(gamma.svg.contains("M12.504"), "gamma inlines linux only");
+    assert!(
+        !gamma.svg.contains("M12.152"),
+        "no apple mark for linux-only"
+    );
+    assert!(
+        !gamma.svg.contains("M3 3h8v8H3z"),
+        "no windows panes for linux-only"
+    );
 }
 
 #[test]

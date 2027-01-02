@@ -13,44 +13,44 @@ Latest binary releases — each tag links its release page, where the archives a
 <p align="center">
   <a href="https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-dark-38008329.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-79d3718d.svg">
-      <img alt="rust-simd-r-drive v0.18.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-79d3718d.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-dark-55e98a42.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-83aa73b0.svg">
+      <img alt="rust-simd-r-drive v0.18.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-83aa73b0.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-be315c2b.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-0651caa1.svg">
-      <img alt="rust-oxdock v0.62.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-0651caa1.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-837fa1e9.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-b945470e.svg">
+      <img alt="rust-oxdock v0.62.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-b945470e.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-dark-1ad5cd16.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-light-dcb5c244.svg">
-      <img alt="rust-schema-seal v0.5.0 — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-schema-seal-light-dcb5c244.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-dark-aa313ba7.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-light-b43405b8.svg">
+      <img alt="rust-schema-seal v0.5.0 — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-rust-schema-seal-light-b43405b8.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/term-wm/releases/tag/v0.10.28-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-term-wm-dark-b5ce7625.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-term-wm-light-68118787.svg">
-      <img alt="term-wm v0.10.28-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-term-wm-light-68118787.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-term-wm-dark-47b2fb87.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-term-wm-light-017d1578.svg">
+      <img alt="term-wm v0.10.28-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-term-wm-light-017d1578.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-lab-qemu-portable-dark-8ca64b78.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-lab-qemu-portable-light-b789cbdf.svg">
-      <img alt="lab-qemu-portable qemu-v11.2.0 — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-lab-qemu-portable-light-b789cbdf.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-lab-qemu-portable-dark-44e97aba.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-lab-qemu-portable-light-dcf203c8.svg">
+      <img alt="lab-qemu-portable qemu-v11.2.0 — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-lab-qemu-portable-light-dcf203c8.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-windows-headless-dark-7de6587e.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-windows-headless-light-c82b9e03.svg">
-      <img alt="windows-headless v0.4.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-windows-headless-light-c82b9e03.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-windows-headless-dark-9a27d47d.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-windows-headless-light-8c9f7a47.svg">
+      <img alt="windows-headless v0.4.0-alpha — 5/5 platform legs, SHA256SUMS verified; download from the release" src="dashboard/charts/cards/jzombie-windows-headless-light-8c9f7a47.svg" width="400">
     </picture>
   </a>
 </p>
