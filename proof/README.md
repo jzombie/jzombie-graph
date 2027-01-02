@@ -3,16 +3,16 @@
 <p align="center">
   <a href="https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-dark-313818a6.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-4ccb062a.svg">
-      <img alt="rust-simd-r-drive v0.18.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-4ccb062a.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-dark-38efcedf.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-ecab1e88.svg">
+      <img alt="rust-simd-r-drive v0.18.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-simd-r-drive-light-ecab1e88.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/term-wm/releases/tag/v0.10.28-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-term-wm-dark-212ef0a5.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-term-wm-light-54240727.svg">
-      <img alt="term-wm v0.10.28-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-term-wm-light-54240727.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-term-wm-dark-2213f0ae.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-term-wm-light-11169564.svg">
+      <img alt="term-wm v0.10.28-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-term-wm-light-11169564.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0">
@@ -24,28 +24,77 @@
   </a>
   <a href="https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-windows-headless-dark-522fc12e.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-windows-headless-light-526f0175.svg">
-      <img alt="windows-headless v0.4.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-windows-headless-light-526f0175.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-windows-headless-dark-c67c89dd.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-windows-headless-light-e4af1c56.svg">
+      <img alt="windows-headless v0.4.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-windows-headless-light-e4af1c56.svg" width="400">
     </picture>
   </a>
-  <a href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha">
+  <a href="https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-0d7e00ed.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-2666b72b.svg">
-      <img alt="rust-oxdock v0.62.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-2666b72b.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-dark-3bbd832a.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-oxdock-light-23825b8d.svg">
+      <img alt="rust-oxdock v0.63.0-alpha — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-oxdock-light-23825b8d.svg" width="400">
     </picture>
   </a>
   <a href="https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-dark-76ececf8.svg">
-      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-light-0cee3f0d.svg">
-      <img alt="rust-schema-seal v0.5.0 — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-schema-seal-light-0cee3f0d.svg" width="400">
+      <source media="(prefers-color-scheme: dark)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-dark-3e3e3e4b.svg">
+      <source media="(prefers-color-scheme: light)" srcset="dashboard/charts/cards/jzombie-rust-schema-seal-light-06a568d0.svg">
+      <img alt="rust-schema-seal v0.5.0 — 5/5 platform legs; download from the release" src="dashboard/charts/cards/jzombie-rust-schema-seal-light-06a568d0.svg" width="400">
     </picture>
   </a>
 </p>
 
 ### Latest releases
+
+- **[rust-oxdock](https://github.com/jzombie/rust-oxdock)**: An experimental DSL used for building embeddable artifacts and orchestrating pipelines.
+  - [v0.63.0-alpha](https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha) · 2027-01-02 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
+  - [all releases](https://github.com/jzombie/rust-oxdock/releases) · [atom](https://github.com/jzombie/rust-oxdock/releases.atom)
+  - also ships: [oxdock-render](https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha)
+
+  <details>
+  <summary>Show installation instructions for <code>rust-oxdock</code> <code>v0.63.0-alpha</code></summary>
+
+  #### Install `oxdock` v0.63.0-alpha (`oxdock-render` also available)
+
+  Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).
+
+  ##### Linux and macOS
+
+  `oxdock`:
+
+  ```sh
+  curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash
+  ```
+
+  `oxdock-render`:
+
+  ```sh
+  (export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash)
+  ```
+
+  ##### Windows
+
+  `oxdock`:
+
+  ```sh
+  powershell -c "(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex"
+  ```
+
+  `oxdock-render`:
+
+  ```sh
+  powershell -c "Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex"
+  ```
+
+  ##### Cargo
+
+  ```sh
+  cargo install --locked oxdock@0.63.0-alpha
+  cargo install --locked oxdock-render@0.63.0-alpha
+  ```
+
+  </details>
 
 - **[lab-qemu-portable](https://github.com/jzombie/lab-qemu-portable)**: Extract-and-run QEMU + wimlib (WHPX/KVM/HVF, no installer, headless-ready) plus virtio-win drivers.
   - [qemu-v11.2.0](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0) · 2027-01-01 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
@@ -345,12 +394,12 @@ Repos in this portfolio that other repos depend on. These are the projects under
 - [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) — Zero-copy access, schema-less, append-only, SIMD-optimized binary storage… ([crates.io](https://crates.io/crates/simd-r-drive))
 - [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) — Managed caches, with optional eviction, for Rust project artifacts. ([crates.io](https://crates.io/crates/cache-manager))
 - [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) — Middleware for the Rust `reqwest` crate that provides fast, SIMD-accelerated… ([crates.io](https://crates.io/crates/reqwest-drive))
-- [rust-oxdock](https://github.com/jzombie/rust-oxdock) — An experimental DSL used for building embeddable artifacts and orchestrating… ([crates.io](https://crates.io/crates/oxdock))
 - [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) — Versioned data schemas with compatibility diffing, JSON validation, and… ([crates.io](https://crates.io/crates/schema-seal))
+- [rust-oxdock](https://github.com/jzombie/rust-oxdock) — An experimental DSL used for building embeddable artifacts and orchestrating… ([crates.io](https://crates.io/crates/oxdock))
 
 ## Top languages
 
-[![languages](dashboard/charts/portfolio-graph-languages.svg?v=202701020041)](https://github.com/jzombie?tab=repositories)
+[![languages](dashboard/charts/portfolio-graph-languages.svg?v=202701020215)](https://github.com/jzombie?tab=repositories)
 
 <sub>Share of portfolio repos by detected language; repos without one stay out.</sub>
 
