@@ -151,6 +151,8 @@ struct FlagshipRow {
     /// Platform legs this release's binary assets name, sorted.
     /// Presence only — asset URLs never render (see module docs).
     legs: Vec<Leg>,
+    stars: u32,
+    sampled_downloads: u64,
     /// The release's own `INSTALL.md` text, verbatim from the
     /// graph. `None` when the release ships none — the drawer
     /// then links the tag page instead of inventing a guide.
@@ -367,6 +369,8 @@ fn flagship_rows(graph: &Graph, limit: Option<usize>) -> Vec<FlagshipRow> {
                     .published_at
                     .map(|t| t.format("%Y-%m-%d").to_string()),
                 legs,
+                stars: node.stars,
+                sampled_downloads: downloads.get(node.id.as_str()).copied().unwrap_or(0),
                 install_md: release
                     .install_md
                     .clone()
@@ -530,6 +534,18 @@ fn os_logo_row(row: &FlagshipRow, theme: &Theme, icons: &[OsIcon]) -> String {
     out
 }
 
+fn compact_count(count: u64) -> String {
+    if count >= 1_000_000 {
+        let scaled = format!("{:.1}", count as f64 / 1_000_000.0);
+        format!("{}M", scaled.trim_end_matches(".0"))
+    } else if count >= 1_000 {
+        let scaled = format!("{:.1}", count as f64 / 1_000.0);
+        format!("{}K", scaled.trim_end_matches(".0"))
+    } else {
+        count.to_string()
+    }
+}
+
 fn render_card(row: &FlagshipRow, theme: &Theme, total_legs: usize, icons: &[OsIcon]) -> String {
     let mut pills = String::new();
     let mut px = 16.0;
@@ -555,9 +571,14 @@ fn render_card(row: &FlagshipRow, theme: &Theme, total_legs: usize, icons: &[OsI
         ));
     }
     let os_logos = os_logo_row(row, theme, icons);
+    let stats = format!(
+        "★ {} · {} downloads",
+        row.stars,
+        compact_count(row.sampled_downloads)
+    );
     let footer = match &row.published {
-        Some(date) => format!("{} · {}", row.id, date),
-        None => row.id.clone(),
+        Some(date) => format!("{} · {} · {}", row.id, date, stats),
+        None => format!("{} · {}", row.id, stats),
     };
     format!(
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {CARD_W} {CARD_H}\" width=\"{CARD_W}\" height=\"{CARD_H}\" role=\"img\" font-family=\"{CARD_FONT}\"><title>{} {}</title><clipPath id=\"cardclip\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" rx=\"10\"/></clipPath><g clip-path=\"url(#cardclip)\"><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"{CARD_H}\" fill=\"{}\"/><rect x=\"0\" y=\"0\" width=\"{CARD_W}\" height=\"6\" fill=\"{}\"/></g><rect x=\"0.5\" y=\"0.5\" width=\"{}\" height=\"{}\" rx=\"10\" fill=\"none\" stroke=\"{}\"/><text x=\"16\" y=\"36\" font-size=\"17\" font-weight=\"700\" font-family=\"{CARD_FONT}\" fill=\"{}\">{}</text><g font-family=\"{CARD_MONO}\"><rect x=\"{}\" y=\"16\" width=\"{}\" height=\"22\" rx=\"11\" fill=\"{}\" fill-opacity=\"0.15\" stroke=\"{}\"/><text x=\"{}\" y=\"31.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"{}\">{}</text></g>{blurb_svg}{os_logos}{pills}<text x=\"16\" y=\"140\" font-size=\"11\" font-family=\"{CARD_MONO}\" fill=\"{}\">{}</text></svg>",
@@ -895,6 +916,17 @@ mod tests {
         assert!(is_temp_repo("temp-hello-world-autorelease"));
         assert!(!is_temp_repo("term-wm"));
         assert!(!is_temp_repo("temperature"));
+    }
+
+    #[test]
+    fn compact_counts_abbreviate_thousands_and_millions() {
+        assert_eq!(compact_count(0), "0");
+        assert_eq!(compact_count(999), "999");
+        assert_eq!(compact_count(1000), "1K");
+        assert_eq!(compact_count(1500), "1.5K");
+        assert_eq!(compact_count(34206), "34.2K");
+        assert_eq!(compact_count(1_000_000), "1M");
+        assert_eq!(compact_count(1_500_000), "1.5M");
     }
 
     #[test]
