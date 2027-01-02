@@ -82,6 +82,14 @@ fn write_radars(text: &str) -> anyhow::Result<()> {
 /// same write-first contract as radars, so an interrupted run
 /// never leaves the fragment pointing at a deleted file.
 fn write_magnet_cards(text: &str) -> anyhow::Result<()> {
+    // OS badges the fragment's platform groups embed: same lane,
+    // so the fragment can never point at a file not written.
+    let badges = charts::magnet::render_os_badges()?;
+    for (stem, svg) in &badges {
+        let dest = jzombie_graph::paths::indicator_badge(stem);
+        jzombie_graph::output::write_file(std::path::Path::new(&dest), svg)?;
+    }
+    eprintln!("os badges: {} files", badges.len());
     let cards = charts::magnet::render_magnet_cards(text)?;
     let mut keep = std::collections::BTreeSet::new();
     for card in &cards {

@@ -265,15 +265,17 @@ fn fragment_pairs_cards_with_native_download_plane() {
     assert!(md.contains("prefers-color-scheme: dark"));
     assert!(md.contains("href=\"https://example.invalid/alpha-tool/releases/v1.2.0\""));
     // Website-style release list (zenosmosis.com): repo, tag, all
-    // releases and atom links; platform legs as text only. No link
-    // anywhere points at a release asset.
+    // releases and atom links; platform legs grouped by OS with a
+    // logo badge per group. No link points at a release asset.
     assert!(md.contains("[v1.2.0](https://example.invalid/alpha-tool/releases/v1.2.0)"));
     assert!(md.contains("[all releases](https://github.com/me/alpha-tool/releases)"));
     assert!(md.contains("[atom](https://github.com/me/alpha-tool/releases.atom)"));
     assert!(md.contains(
-        "platforms: Linux x64 · Linux ARM64 · macOS ARM64 · Windows x64 · Windows ARM64"
+        "platforms: <img src=\"dashboard/indicators/os-linux.svg\" width=\"14\" align=\"absmiddle\" alt=\"Linux\"> Linux x64/ARM64 · <img src=\"dashboard/indicators/os-macos.svg\" width=\"14\" align=\"absmiddle\" alt=\"macOS\"> macOS ARM64 · <img src=\"dashboard/indicators/os-windows.svg\" width=\"14\" align=\"absmiddle\" alt=\"Windows\"> Windows x64/ARM64"
     ));
-    assert!(md.contains("platforms: Linux ARM64"));
+    assert!(
+        md.contains("os-linux.svg\" width=\"14\" align=\"absmiddle\" alt=\"Linux\"> Linux ARM64")
+    );
     assert!(md.contains("2026-12-01"));
     assert!(
         !md.contains("](https://downloads.example/"),

@@ -497,6 +497,78 @@ fn card_files(row: &FlagshipRow, total_legs: usize) -> Vec<MagnetCardFile> {
         .collect()
 }
 
+/// OS icon config (`os-icons.toml`): vendored Simple Icons paths
+/// (CC0) plus a drawn Windows mark. Data, not code — same rule as
+/// `radar.toml`.
+#[derive(Debug, Clone, serde::Deserialize)]
+struct OsIcons {
+    os: Vec<OsIcon>,
+}
+
+#[derive(Debug, Clone, serde::Deserialize)]
+struct OsIcon {
+    /// OS word as it appears in graph `asset.platform` labels.
+    name: String,
+    /// Badge file stem suffix (`os-<slug>.svg`).
+    slug: String,
+    /// Single-path icon geometry, viewBox 0 0 24 24.
+    path: String,
+}
+
+fn load_os_icons() -> anyhow::Result<OsIcons> {
+    toml::from_str(include_str!("../os-icons.toml"))
+        .map_err(|e| anyhow::anyhow!("os-icons.toml: {e}"))
+}
+
+/// OS badge files (`os-linux.svg`, …): one monochrome mark per
+/// configured OS, written beside the language pills so the list's
+/// `<img>` logos always ship with the fragment that references
+/// them. Mid-gray reads on both GitHub themes.
+pub fn render_os_badges() -> anyhow::Result<Vec<(String, String)>> {
+    let icons = load_os_icons()?;
+    Ok(icons
+        .os
+        .iter()
+        .map(|icon| {
+            let svg = format!(
+                "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" role=\"img\"><title>{}</title><path d=\"{}\" fill=\"#6E7781\"/></svg>",
+                crate::xml_escape(&icon.name),
+                icon.path,
+            );
+            (format!("os-{}", icon.slug), svg)
+        })
+        .collect())
+}
+
+/// Platform segment for the release list: legs grouped by OS with
+/// the OS logo in front of each group (`[logo] Linux x64/ARM64`).
+/// An OS with no configured icon renders as its graph label text.
+fn platforms_text(legs: &[Leg]) -> String {
+    let icons = load_os_icons().expect("os-icons.toml parses");
+    let mut groups: Vec<(String, Vec<&str>)> = vec![];
+    for leg in legs {
+        let (os, arch) = leg.label.split_once(' ').unwrap_or((&leg.label, ""));
+        match groups.iter_mut().find(|(name, _)| name == os) {
+            Some((_, archs)) => archs.push(arch),
+            None => groups.push((os.to_string(), vec![arch])),
+        }
+    }
+    groups
+        .iter()
+        .map(|(os, archs)| {
+            let label = format!("{os} {}", archs.join("/"));
+            match icons.os.iter().find(|icon| icon.name == *os) {
+                Some(icon) => format!(
+                    "<img src=\"{}\" width=\"14\" align=\"absmiddle\" alt=\"{os}\"> {label}",
+                    jzombie_graph::paths::indicator_url(&format!("os-{}", icon.slug)),
+                ),
+                None => label,
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(" · ")
+}
+
 /// All card files for the graph's flagship releases, in rank order
 /// (dark then light per card). The lane writes these and sweeps
 /// orphans, exactly like the radar family.
@@ -582,11 +654,11 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
     }
 
     // Latest-releases list, website shape: repo link, description,
-    // tag link with date, the legs this release ships (text only),
-    // all-releases and atom links. Tag pages carry the assets.
+    // tag link with date, the legs this release ships (OS logo per
+    // group), all-releases and atom links. Tag pages carry assets.
     let mut list = String::new();
     for row in &rows {
-        let legs_text: Vec<&str> = row.legs.iter().map(|leg| leg.label.as_str()).collect();
+        let legs_text = platforms_text(&row.legs);
         let date = match &row.published {
             Some(date) => format!(" · {date}"),
             None => String::new(),
@@ -598,7 +670,7 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
             row.blurb,
             row.tag,
             row.release_url,
-            legs_text.join(" · "),
+            legs_text,
             row.url,
             row.url,
         ));
@@ -687,6 +759,27 @@ mod tests {
         assert!(is_temp_repo("temp-hello-world-autorelease"));
         assert!(!is_temp_repo("term-wm"));
         assert!(!is_temp_repo("temperature"));
+    }
+
+    #[test]
+    fn os_badges_parse_and_render() {
+        let badges = render_os_badges().expect("os-icons.toml parses");
+        assert_eq!(badges.len(), 3);
+        for (stem, svg) in &badges {
+            assert!(stem.starts_with("os-"), "{stem}");
+            assert!(svg.starts_with("<svg "), "{stem}");
+            assert!(svg.contains("viewBox=\"0 0 24 24\""), "{stem}");
+            assert!(svg.contains("<path d=\""), "{stem}");
+        }
+        let joined = platforms_text(&[
+            Leg::from_platform("Linux x64"),
+            Leg::from_platform("Linux ARM64"),
+            Leg::from_platform("macOS ARM64"),
+        ]);
+        assert!(joined.contains("os-linux.svg"), "{joined}");
+        assert!(joined.contains("Linux x64/ARM64"), "{joined}");
+        assert!(joined.contains("os-macos.svg"), "{joined}");
+        assert!(!joined.contains("os-windows.svg"), "{joined}");
     }
 
     #[test]
