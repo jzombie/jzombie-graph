@@ -153,7 +153,7 @@ fn fixture() -> String {
         ]
     }));
     alpha_rel.install_md = Some(
-        "## Install alpha-tool v1.2.0\n\nSupported platforms: Linux (x86_64), Linux (ARM64).\n\n### Linux and macOS\n\n```sh\ncurl -fsSL https://downloads.example/alpha-tool/install.sh | bash\n```\n\n### Cargo\n\n```sh\ncargo install --locked alpha-tool@1.2.0\n```\n".into(),
+        "## Install alpha-tool v1.2.0 (2 other binaries also available)\n\nSupported platforms: Linux (x86_64), Linux (ARM64).\n\n### Linux and macOS\n\n```sh\ncurl -fsSL https://downloads.example/alpha-tool/install.sh | bash\n```\n\n### Cargo\n\n```sh\ncargo install --locked alpha-tool@1.2.0\n```\n".into(),
     );
     alpha.recent_releases = vec![alpha_rel];
 
@@ -165,7 +165,14 @@ fn fixture() -> String {
     let mut gamma_rel = release(
         "gamma-app",
         "v0.3.0",
-        &["gamma-aarch64-unknown-linux-musl.tar.gz", "SHA256SUMS.txt"],
+        &[
+            "gamma-aarch64-unknown-linux-musl.tar.gz",
+            "gamma-b-aarch64-unknown-linux-musl.tar.gz",
+            "gamma-c-aarch64-unknown-linux-musl.tar.gz",
+            "gamma-d-aarch64-unknown-linux-musl.tar.gz",
+            "gamma-e-aarch64-unknown-linux-musl.tar.gz",
+            "SHA256SUMS.txt",
+        ],
     );
     gamma_rel.published_at = Some("2026-12-20T00:00:00Z".parse().expect("fixed time"));
     let gamma_extra = release(
@@ -344,8 +351,17 @@ fn fragment_pairs_cards_with_native_download_plane() {
     // Centralized also-ships: alpha's second in-release product and
     // gamma's second tag series render through the same line.
     assert!(md.contains(
-        "also ships: [alpha-tool-render](https://example.invalid/alpha-tool/releases/v1.2.0)"
+        "also ships: [alpha-tool-render](https://example.invalid/alpha-tool/releases/v1.2.0) · + 1 more"
     ));
+    // Gamma has five also entries (one tag series + four products):
+    // three shown, the rest collapse to "+ 2 more".
+    assert!(md.contains("· + 2 more"), "overflow renders +n more: {md}");
+    // The suffix is always "+ n more" — never a generated
+    // "1 other binaries" style phrase (fixture heading says 2).
+    assert!(
+        !md.contains("1 other"),
+        "no generated 1-other phrasing: {md}"
+    );
     assert!(md.contains(
         "[gamma-extra-v2.0](https://example.invalid/gamma-app/releases/gamma-extra-v2.0)"
     ));

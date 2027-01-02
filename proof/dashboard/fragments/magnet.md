@@ -99,7 +99,7 @@ Each tag links its release page, where the archives and checksums live — and e
 - **[rust-docker-embed](https://github.com/jzombie/rust-docker-embed)**: Embed what Docker builds in your Cargo toolchain: build a Dockerfile at compile time, connect its output to embedded services, and ditch Docker at runtime.
   - [v0.2.1-alpha](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · 2026-12-29 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
   - [all releases](https://github.com/jzombie/rust-docker-embed/releases) · [atom](https://github.com/jzombie/rust-docker-embed/releases.atom)
-  - also ships: [docker-embed-chat-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-minimal-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-python-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha)
+  - also ships: [docker-embed-chat-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-minimal-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-python-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · + 1 more
 
   <details>
   <summary><code>rust-docker-embed</code> <code>v0.2.1-alpha</code> — install &amp; verify</summary>

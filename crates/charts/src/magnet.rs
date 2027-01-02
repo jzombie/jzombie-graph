@@ -85,6 +85,11 @@ fn global_legs(rows: &[FlagshipRow]) -> Vec<&Leg> {
 /// Latest releases list below the cards is uncapped: every ranked
 /// candidate carries there even when it misses the grid.
 const MAGNET_TOPN: usize = 6;
+/// Entries shown on a bullet's "also ships" line before the rest
+/// collapse to a plain `+ n more` text suffix. The count includes
+/// products the install guide declares but the sampled assets
+/// missed (see `install_md_other_count`).
+const ALSO_SHIPS_MAX: usize = 3;
 /// Foundation rows under the drawers, same rule.
 const FOUNDATION_TOPN: usize = 7;
 
@@ -216,6 +221,26 @@ fn also_ships(node: &Node, release: &RecentRelease, release_url: &str) -> Vec<Al
         }
     }
     out
+}
+
+/// Count in an install guide's "(N other binaries also
+/// available)" heading, when it has one. The guide is producer
+/// generated; this reads only the count, never its commands.
+fn install_md_other_count(md: &str) -> usize {
+    let Some(at) = md.find(" other binaries also available") else {
+        return 0;
+    };
+    let digits: String = md[..at]
+        .chars()
+        .rev()
+        .take_while(|c| c.is_ascii_digit())
+        .collect();
+    digits
+        .chars()
+        .rev()
+        .collect::<String>()
+        .parse()
+        .unwrap_or(0)
 }
 
 /// The release a flagship card leads with: newest sampled non-draft
@@ -724,13 +749,28 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
             row.url,
             row.url,
         ));
-        if !row.also_ships.is_empty() {
-            let links: Vec<String> = row
+        let also_total = row
+            .also_ships
+            .len()
+            .max(row.install_md.as_deref().map_or(0, install_md_other_count));
+        if also_total > 0 {
+            let shown = row.also_ships.len().min(ALSO_SHIPS_MAX);
+            let mut text = row
                 .also_ships
                 .iter()
+                .take(shown)
                 .map(|entry| format!("[{}]({})", entry.label, entry.url))
-                .collect();
-            list.push_str(&format!("  - also ships: {}\n", links.join(" · ")));
+                .collect::<Vec<_>>()
+                .join(" · ");
+            if also_total > shown {
+                let more = format!("+ {} more", also_total - shown);
+                text = if text.is_empty() {
+                    more
+                } else {
+                    format!("{text} · {more}")
+                };
+            }
+            list.push_str(&format!("  - also ships: {text}\n"));
         }
         let mut drawer = format!(
             "<details>\n<summary><code>{}</code> <code>{}</code> — install &amp; verify</summary>\n\n",
@@ -836,6 +876,23 @@ mod tests {
         assert!(joined.contains("Linux x64/ARM64"), "{joined}");
         assert!(joined.contains("os-macos.svg"), "{joined}");
         assert!(!joined.contains("os-windows.svg"), "{joined}");
+    }
+
+    #[test]
+    fn install_md_other_count_reads_the_declared_total() {
+        assert_eq!(
+            install_md_other_count("## Install x v1 (4 other binaries also available)\n"),
+            4
+        );
+        assert_eq!(
+            install_md_other_count("## Install x v1 (2 other binaries also available)\n"),
+            2
+        );
+        assert_eq!(
+            install_md_other_count("## Install x v1\n\nno others here\n"),
+            0
+        );
+        assert_eq!(install_md_other_count(""), 0);
     }
 
     #[test]
