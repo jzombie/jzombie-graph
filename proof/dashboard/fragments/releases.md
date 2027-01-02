@@ -1,6 +1,6 @@
 ## Download the tools
 
-Each tag links its release page, where the archives and checksums live — and each entry expands its own install guide.
+Each tag links its release page, where the archives and checksums live. Each entry expands its own install guide.
 
 <p align="center">
   <a href="https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha">
