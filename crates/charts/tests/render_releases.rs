@@ -358,11 +358,15 @@ fn fragment_pairs_cards_with_native_download_plane() {
         "<div align=\"center\"><sub>alpha-tool · <a href=\"https://github.com/me/alpha-tool/releases\">all releases</a>"
     ));
     assert!(md.contains(
-        "<img src=\"dashboard/indicators/atom.svg\" width=\"14\" align=\"absmiddle\" alt=\"\"> <a href=\"https://github.com/me/alpha-tool/releases.atom\">atom</a></sub></div>"
+        "<img src=\"dashboard/indicators/atom.svg\" width=\"14\" align=\"absmiddle\" alt=\"\"> <a href=\"https://github.com/me/alpha-tool/releases.atom\">atom</a>"
     ));
     assert!(md.contains(
-        "platforms: <img src=\"dashboard/indicators/os-linux.svg\" width=\"14\" align=\"absmiddle\" alt=\"Linux\"> Linux x64/ARM64 · <img src=\"dashboard/indicators/os-macos.svg\" width=\"14\" align=\"absmiddle\" alt=\"macOS\"> macOS ARM64 · <img src=\"dashboard/indicators/os-windows.svg\" width=\"14\" align=\"absmiddle\" alt=\"Windows\"> Windows x64/ARM64"
+        "atom</a> · <img src=\"dashboard/indicators/os-linux.svg\" width=\"14\" align=\"absmiddle\" alt=\"Linux\"> Linux x64/ARM64 · <img src=\"dashboard/indicators/os-macos.svg\" width=\"14\" align=\"absmiddle\" alt=\"macOS\"> macOS ARM64 · <img src=\"dashboard/indicators/os-windows.svg\" width=\"14\" align=\"absmiddle\" alt=\"Windows\"> Windows x64/ARM64</sub></div>"
     ));
+    assert!(
+        !md.contains("platforms: <img"),
+        "platforms move off the tag line: {md}"
+    );
     assert!(
         md.contains("os-linux.svg\" width=\"14\" align=\"absmiddle\" alt=\"Linux\"> Linux ARM64")
     );

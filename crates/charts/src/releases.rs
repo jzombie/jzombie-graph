@@ -837,10 +837,10 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
     }
 
     // Latest-releases list, website shape: repo link, description,
-    // tag link with date, and the legs this release ships (OS logo
-    // per group). All-releases/atom feeds are centered after the
-    // installation line at the bottom of the bullet. Tag pages
-    // carry assets.
+    // and tag link with date. All-releases/atom feeds are centered
+    // after the installation line at the bottom of the bullet, with
+    // the platform legs (OS logo per group) in a <sub> line below
+    // them. Tag pages carry assets.
     let mut list = String::new();
     for row in &list_rows {
         let legs_text = platforms_text(&row.legs);
@@ -850,8 +850,8 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
         };
         let atom_url = jzombie_graph::paths::indicator_url("atom");
         list.push_str(&format!(
-            "- **[{}]({})**: {}\n  - [{}]({}){date} · platforms: {}\n",
-            row.name, row.url, row.blurb, row.tag, row.release_url, legs_text,
+            "- **[{}]({})**: {}\n  - [{}]({}){date}\n",
+            row.name, row.url, row.blurb, row.tag, row.release_url,
         ));
         let also_total = row
             .also_ships
@@ -900,14 +900,17 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             )
         };
         list.push_str(&format!("  - {sentence}\n"));
-        // All-releases/atom feeds centered at the bottom of the
-        // installation bullet, after its text: a block <sub> div
-        // indented into that bullet (not a sub-bullet and not
-        // right-floated), tucked directly under it with the blank
-        // line below separating the next item. The repo name labels
-        // the group so it reads with this bullet, not the next one.
+        // All-releases/atom feeds and platform legs centered at
+        // the bottom of the installation bullet, after its text:
+        // one block <sub> div indented into that bullet (not a
+        // sub-bullet and not right-floated), tucked directly under
+        // it with the blank line below separating the next item.
+        // One div for both groups: separate block divs would each
+        // get their own full line box and a line-height gap
+        // between the subs. The repo name labels the group so it
+        // reads with this bullet, not the next one.
         list.push_str(&format!(
-            "    <div align=\"center\"><sub>{} · <a href=\"{}/releases\">all releases</a> · <img src=\"{}\" width=\"14\" align=\"absmiddle\" alt=\"\"> <a href=\"{}/releases.atom\">atom</a></sub></div>\n",
+            "    <div align=\"center\"><sub>{} · <a href=\"{}/releases\">all releases</a> · <img src=\"{}\" width=\"14\" align=\"absmiddle\" alt=\"\"> <a href=\"{}/releases.atom\">atom</a> · {legs_text}</sub></div>\n",
             crate::xml_escape(&row.name),
             row.url,
             atom_url,
