@@ -1,7 +1,7 @@
 # Card ranking score weights.
 #
 # This file is data, not code — edit it and re-run `oxdock-render`.
-# The ranking in `magnet.rs` (`flagship_rows`) combines stored
+# The ranking in `releases.rs` (`flagship_rows`) combines stored
 # graph fields per node:
 #
 #   score = w_stars * stars

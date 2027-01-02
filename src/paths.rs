@@ -29,7 +29,7 @@ pub const DASHBOARD_DIR: &str = "proof/dashboard";
 pub const CHARTS_DIR: &str = "proof/dashboard/charts";
 pub const FRAGMENTS_DIR: &str = "proof/dashboard/fragments";
 pub const INDICATORS_DIR: &str = "proof/dashboard/indicators";
-/// Magnet release-card family: dark/light SVG pairs, content-hashed
+/// Release-card family: dark/light SVG pairs, content-hashed
 /// filenames, swept like radars when a release changes the bytes.
 pub const CARDS_DIR: &str = "proof/dashboard/charts/cards";
 
@@ -38,9 +38,9 @@ pub const GRAPH_FILE: &str = "portfolio-graph.json";
 pub const FOOTER_FRAG_FILE: &str = "footer.md";
 pub const LANGUAGES_FILE: &str = "portfolio-graph-languages.svg";
 pub const LANGUAGES_FRAG_FILE: &str = "languages.md";
-/// Magnet fragment: the card grid + native download table + install
+/// Releases fragment: the card grid + native download table + install
 /// drawers section, rendered above the telemetry on the proof page.
-pub const MAGNET_FRAG_FILE: &str = "magnet.md";
+pub const RELEASES_FRAG_FILE: &str = "releases.md";
 pub const PROOF_README_FILE: &str = "README.md";
 
 /// Collector output: node/edge JSON. Committed — the nightly sweep
@@ -111,24 +111,24 @@ pub fn indicator_url(name: &str) -> String {
 
 /// File stem for a repo id: `jzombie/term-wm` -> `jzombie-term-wm`.
 /// The owner rides along so two orgs can never collide on a repo name.
-/// (Magnet card filenames build on this stem.)
+/// (Release card filenames build on this stem.)
 pub fn radar_stem(id: &str) -> String {
     id.replace('/', "-")
 }
 
-/// Magnet fragment: the download section of the proof page, regenerated
+/// Releases fragment: the download section of the proof page, regenerated
 /// with the other proof inputs — never hand-edited.
-pub fn magnet_fragment() -> String {
-    format!("{FRAGMENTS_DIR}/{MAGNET_FRAG_FILE}")
+pub fn releases_fragment() -> String {
+    format!("{FRAGMENTS_DIR}/{RELEASES_FRAG_FILE}")
 }
 
-/// On-disk magnet card file for a full hashed file name (what the lane
+/// On-disk releases card file for a full hashed file name (what the lane
 /// writes, e.g. `jzombie-rust-oxdock-dark-a1b2c3d4.svg`).
 pub fn card_file(file_name: &str) -> String {
     format!("{CARDS_DIR}/{file_name}")
 }
 
-/// Relative magnet-card URL for assembled markdown: same `proof/`-relative
+/// Relative releases-card URL for assembled markdown: same `proof/`-relative
 /// rule as radars, but no `?v=` bust — the filename carries a content
 /// hash, so the URL changes exactly when the SVG bytes change.
 pub fn card_url(file_name: &str) -> String {

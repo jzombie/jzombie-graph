@@ -1,4 +1,4 @@
-//! End-to-end: fixture graph in, magnet cards + fragment out.
+//! End-to-end: fixture graph in, releases cards + fragment out.
 //!
 //! The fixture names are invented (`alpha-tool`, `gamma-app`,
 //! `temp-junk`) on purpose: selection, ranking, legs, accents and
@@ -254,7 +254,7 @@ fn fixture() -> String {
 
 #[test]
 fn cards_are_theme_pairs_derived_from_graph_assets() {
-    let cards = charts::magnet::render_magnet_cards(&fixture()).unwrap();
+    let cards = charts::releases::render_releases_cards(&fixture()).unwrap();
     // Six card slots (gamma, alpha, four fillers) × dark/light.
     // delta-tool ranks 7th: carried in the list, never a card.
     // temp-junk excluded everywhere.
@@ -317,9 +317,9 @@ fn cards_are_theme_pairs_derived_from_graph_assets() {
 #[test]
 fn fragment_pairs_cards_with_native_download_plane() {
     let json = fixture();
-    let md = charts::magnet::render_magnet_md(&json).unwrap();
+    let md = charts::releases::render_releases_md(&json).unwrap();
     // Cards: picture pairs with hashed filenames from the same sweep.
-    let cards = charts::magnet::render_magnet_cards(&json).unwrap();
+    let cards = charts::releases::render_releases_cards(&json).unwrap();
     for card in &cards {
         assert!(
             md.contains(&card.file_name),
@@ -480,7 +480,7 @@ fn volume_can_beat_moderate_stars_but_stars_still_count() {
 
     let g = Graph::new(vec![volume, star, mid], vec![]);
     let json = jzombie_graph::output::render_json(&g).unwrap();
-    let md = charts::magnet::render_magnet_md(&json).unwrap();
+    let md = charts::releases::render_releases_md(&json).unwrap();
     let card_at = |name: &str| {
         md.find(&format!("href=\"https://example.invalid/{name}/releases/"))
             .expect("card link")
@@ -505,10 +505,10 @@ fn empty_graph_renders_no_flagships() {
     let mut g = Graph::new(vec![node("quiet")], vec![]);
     g.generated_at = "2026-12-02T00:00:00Z".parse().expect("fixed time");
     let json = jzombie_graph::output::render_json(&g).unwrap();
-    let md = charts::magnet::render_magnet_md(&json).unwrap();
+    let md = charts::releases::render_releases_md(&json).unwrap();
     assert!(md.contains("No flagship releases"));
     assert!(
-        charts::magnet::render_magnet_cards(&json)
+        charts::releases::render_releases_cards(&json)
             .unwrap()
             .is_empty()
     );

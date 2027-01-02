@@ -14,7 +14,7 @@ IMPORT [STD]
 
 CONST $CHARTS: LIST<STRING> = [
     "languages",
-    "magnet"
+    "releases"
 ]
 
 # CollectGraph: live sweep into data/, schema rides along.

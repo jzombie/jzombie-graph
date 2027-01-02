@@ -17,7 +17,7 @@ Own repo, personal scope. `publish = false` — internal tool, never published t
 ```bash
 export JZOMBIE_GRAPH_TOKEN=ghp_...
 cargo run -- --user jzombie                              # sweep: data/portfolio-graph.json + schema
-cargo run -p jzombie-graph-charts -- --chart languages   # top-languages strip; --chart magnet for release cards
+cargo run -p jzombie-graph-charts -- --chart languages   # top-languages strip; --chart releases for release cards
 cargo run -- --format focus                              # offline focus ranking, no API calls
 oxdock scripts/proof.oxfile                              # proof inputs; oxdock-render assembles proof/README.md
 ```
@@ -35,10 +35,10 @@ Defaults to `--format json` into `data/portfolio-graph.json` (see `src/paths.rs`
 
 ```bash
 cargo run -p jzombie-graph-charts -- --chart languages
-cargo run -p jzombie-graph-charts -- --chart magnet
+cargo run -p jzombie-graph-charts -- --chart releases
 ```
 
-Local only, no API calls. Each `--chart` selection writes its fixed artifact path(s) under `proof/` (`languages` strip + fragment; `magnet` release cards, OS badges, and download fragment). The `BUILD_PROOF_INPUTS` lane runs every selection in the exported `$CHARTS` const in `scripts/lanes-steps.oxfile`. Accent colors come from the shared `charts::palette` module (values live once as `CONST`s in `crates/charts/style.oxfile`); rendering is covered by unit + integration tests.
+Local only, no API calls. Each `--chart` selection writes its fixed artifact path(s) under `proof/` (`languages` strip + fragment; `releases` cards, OS badges, and download fragment). The `BUILD_PROOF_INPUTS` lane runs every selection in the exported `$CHARTS` const in `scripts/lanes-steps.oxfile`. Accent colors come from the shared `charts::palette` module (values live once as `CONST`s in `crates/charts/style.oxfile`); rendering is covered by unit + integration tests.
 
 ## Developer focus (offline, no API calls)
 
@@ -54,7 +54,7 @@ Same `focus` the dump lane shows — commit heat vs own 30d baseline minus idle 
 oxdock-render
 ```
 
-Assembles the committed `proof/README.md` — the magnet download section (release cards + latest releases with install drawers) and the top-languages strip. That page is the visual proof; `proof/` is never hand-edited. Inputs refresh via the renderer's pre-hook (`scripts/proof.oxfile`: fragment + chart lanes). All markup emission is [OxDock](https://github.com/jzombie/rust-oxdock)-templated (tables via the shared `MARKDOWN` module); assembly order lives in the template.
+Assembles the committed `proof/README.md` — the download section (release cards + latest releases with install drawers) and the top-languages strip. That page is the visual proof; `proof/` is never hand-edited. Inputs refresh via the renderer's pre-hook (`scripts/proof.oxfile`: fragment + chart lanes). All markup emission is [OxDock](https://github.com/jzombie/rust-oxdock)-templated (tables via the shared `MARKDOWN` module); assembly order lives in the template.
 
 ## Regenerate the schema
 

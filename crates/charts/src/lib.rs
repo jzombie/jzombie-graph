@@ -1,15 +1,15 @@
 //! Chart renderers for jzombie-graph JSON.
 //!
 //! Kept surface: the top-languages strip (pure-Rust SVG, like the
-//! magnet cards), section fragments, and the footer line. The
-//! magnet release cards live in [`magnet`]; everything renders via
+//! releases cards), section fragments, and the footer line. The
+//! releases cards live in [`releases`]; everything renders via
 //! Rust string building — no templating engine round-trip.
 //! Path knowledge lives once, in `paths::` constants.
 
 use indoc::formatdoc;
 
-pub mod magnet;
 pub mod palette;
+pub mod releases;
 
 pub(crate) fn xml_escape(s: &str) -> String {
     s.replace('&', "&amp;")

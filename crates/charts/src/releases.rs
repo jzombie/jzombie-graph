@@ -1,4 +1,4 @@
-//! Magnet section: release cards + native download plane.
+//! Releases section: release cards + native download plane.
 //!
 //! Two-plane split, deliberately:
 //! - Visual plane: pure-SVG cards (dark/light pairs, content-hashed
@@ -598,19 +598,19 @@ fn hash8(s: &str) -> String {
 
 /// One generated card file: hashed on-disk name + SVG bytes.
 #[derive(Debug, Clone)]
-pub struct MagnetCardFile {
+pub struct ReleaseCardFile {
     pub file_name: String,
     pub svg: String,
 }
 
-fn card_files(row: &FlagshipRow, total_legs: usize) -> Vec<MagnetCardFile> {
+fn card_files(row: &FlagshipRow, total_legs: usize) -> Vec<ReleaseCardFile> {
     let icons = load_os_icons().expect("os-icons.toml parses");
     let stem = jzombie_graph::paths::radar_stem(&row.id);
     [DARK, LIGHT]
         .iter()
         .map(|theme| {
             let svg = render_card(row, theme, total_legs, &icons.os);
-            MagnetCardFile {
+            ReleaseCardFile {
                 file_name: format!("{stem}-{}-{}.svg", theme.file_tag, hash8(&svg)),
                 svg,
             }
@@ -693,7 +693,7 @@ fn platforms_text(legs: &[Leg]) -> String {
 /// All card files for the graph's flagship releases, in rank order
 /// (dark then light per card). The lane writes these and sweeps
 /// orphans, exactly like the radar family.
-pub fn render_magnet_cards(graph_json: &str) -> anyhow::Result<Vec<MagnetCardFile>> {
+pub fn render_releases_cards(graph_json: &str) -> anyhow::Result<Vec<ReleaseCardFile>> {
     let graph = Graph::from_json(graph_json)?;
     let rows = flagship_rows(&graph, Some(MAGNET_TOPN));
     let total_legs = global_legs(&rows).len();
@@ -732,15 +732,15 @@ fn demote_headings(md: &str) -> String {
     out
 }
 
-/// Render the magnet fragment: card grid over the native download
+/// Render the releases fragment: card grid over the native download
 /// plane (website-style release list + install drawers + foundation
 /// crates). No link in this fragment points at a release asset —
 /// repo, tag, `all releases`, and atom pages only, exactly like
 /// zenosmosis.com's Latest binary releases.
-pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
+pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
     let graph = Graph::from_json(graph_json)?;
     // Uncapped for the list/drawers; the card grid takes only the
-    // top `MAGNET_TOPN` (same rows `render_magnet_cards` writes).
+    // top `MAGNET_TOPN` (same rows `render_releases_cards` writes).
     let rows = flagship_rows(&graph, None);
     if rows.is_empty() {
         return Ok(

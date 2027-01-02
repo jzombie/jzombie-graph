@@ -1,8 +1,8 @@
-//! `charts` binary: languages strip + magnet cards out.
+//! `charts` binary: languages strip + releases cards out.
 //!
 //! One artifact family per invocation — no bundles, no sequencing.
 //! The lanes own order (`BUILD_PROOF_INPUTS` runs languages, then
-//! magnet); this binary only computes. Input is always the
+//! releases); this binary only computes. Input is always the
 //! `paths::graph_json` working copy (single source, never a
 //! duplicated path).
 
@@ -20,13 +20,13 @@ struct Cli {
     #[arg(long)]
     input: Option<PathBuf>,
 
-    /// Write to file instead of stdout (languages only; magnet
+    /// Write to file instead of stdout (languages only; releases
     /// writes its fixed family + fragment paths).
     #[arg(long)]
     output: Option<PathBuf>,
 
     /// Print to stdout even though the lane has a default file path
-    /// (languages only; magnet has no stdout mode).
+    /// (languages only; releases has no stdout mode).
     #[arg(long, default_value_t = false)]
     stdout: bool,
 }
@@ -34,21 +34,21 @@ struct Cli {
 #[derive(Debug, Clone, Copy, PartialEq, clap::ValueEnum)]
 enum Chart {
     Languages,
-    Magnet,
+    Releases,
 }
 
-/// Magnet cards + OS badges: badges first (the fragment embeds
+/// Release cards + OS badges: badges first (the fragment embeds
 /// them), then hashed card pairs, sweeping orphaned hashes —
 /// write first, sweep second, so an interrupted run never leaves
 /// the fragment pointing at a deleted file.
-fn write_magnet_cards(text: &str) -> anyhow::Result<()> {
-    let badges = charts::magnet::render_os_badges()?;
+fn write_releases_cards(text: &str) -> anyhow::Result<()> {
+    let badges = charts::releases::render_os_badges()?;
     for (stem, svg) in &badges {
         let dest = jzombie_graph::paths::indicator_badge(stem);
         jzombie_graph::output::write_file(std::path::Path::new(&dest), svg)?;
     }
     eprintln!("os badges: {} files", badges.len());
-    let cards = charts::magnet::render_magnet_cards(text)?;
+    let cards = charts::releases::render_releases_cards(text)?;
     let mut keep = std::collections::BTreeSet::new();
     for card in &cards {
         let dest = jzombie_graph::paths::card_file(&card.file_name);
@@ -67,7 +67,7 @@ fn write_magnet_cards(text: &str) -> anyhow::Result<()> {
         }
     }
     eprintln!(
-        "magnet cards: {} files in {}",
+        "releases cards: {} files in {}",
         cards.len(),
         jzombie_graph::paths::CARDS_DIR
     );
@@ -88,26 +88,26 @@ fn main() {
         }
     };
 
-    // Magnet writes the card family plus its fragment — hashed
+    // Releases writes the card family plus its fragment — hashed
     // filenames, so the fragment must render from the same sweep
     // the cards were written from. Fixed layout.
-    if cli.chart == Chart::Magnet {
+    if cli.chart == Chart::Releases {
         if cli.stdout || cli.output.is_some() {
-            eprintln!("--chart magnet writes the card family + fragment; no --stdout/--output");
+            eprintln!("--chart releases writes the card family + fragment; no --stdout/--output");
             std::process::exit(1);
         }
-        if let Err(e) = write_magnet_cards(&text) {
+        if let Err(e) = write_releases_cards(&text) {
             eprintln!("render error: {e:#}");
             std::process::exit(1);
         }
-        let md = match charts::magnet::render_magnet_md(&text) {
+        let md = match charts::releases::render_releases_md(&text) {
             Ok(m) => m,
             Err(e) => {
                 eprintln!("render error: {e:#}");
                 std::process::exit(1);
             }
         };
-        let dest = jzombie_graph::paths::magnet_fragment();
+        let dest = jzombie_graph::paths::releases_fragment();
         if let Err(e) = jzombie_graph::output::write_file(std::path::Path::new(&dest), &md) {
             eprintln!("writing {dest}: {e:#}");
             std::process::exit(1);
