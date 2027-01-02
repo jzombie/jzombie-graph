@@ -382,11 +382,14 @@ fn fragment_pairs_cards_with_native_download_plane() {
     // Centralized also-ships: alpha's second in-release product and
     // gamma's second tag series render through the same line.
     assert!(md.contains(
-        "also ships: [alpha-tool-render](https://example.invalid/alpha-tool/releases/v1.2.0) · + 1 more"
+        "also ships: [alpha-tool-render](https://example.invalid/alpha-tool/releases/v1.2.0) · [+ 1 more](https://github.com/me/alpha-tool/releases)"
     ));
     // Gamma has five also entries (one tag series + four products):
-    // three shown, the rest collapse to "+ 2 more".
-    assert!(md.contains("· + 2 more"), "overflow renders +n more: {md}");
+    // three shown, the rest collapse to a linked "+ 2 more".
+    assert!(
+        md.contains("· [+ 2 more](https://github.com/me/gamma-app/releases)"),
+        "overflow renders linked +n more: {md}"
+    );
     // The suffix is always "+ n more" — never a generated
     // "1 other binaries" style phrase (fixture heading says 2).
     assert!(
@@ -413,48 +416,55 @@ fn fragment_pairs_cards_with_native_download_plane() {
         "list is date-desc: delta@{delta_i} gamma@{gamma_i} alpha@{alpha_i}"
     );
     assert!(list.contains("2026-12-25"), "delta date carries in list");
-    // Installation drawers: the release's own INSTALL.md verbatim
-    // (headings demoted) — its commands render as copy-paste text
-    // like the website, but installers_json commands never do.
+    // No installation drawers anywhere: every bullet links to its
+    // release page(s) instead of embedding INSTALL.md, and
+    // installers_json commands never render.
+    assert!(!md.contains("<details>"));
+    assert!(!md.contains("<summary>Show installation instructions"));
     assert!(md.contains(
-        "<summary>Show installation instructions for <code>alpha-tool</code> <code>v1.2.0</code></summary>"
+        "Installation instructions are on the [release page](https://example.invalid/alpha-tool/releases/v1.2.0)."
     ));
-    assert!(md.contains("#### Install alpha-tool v1.2.0"));
-    assert!(md.contains("curl -fsSL https://downloads.example/alpha-tool/install.sh | bash"));
-    assert!(md.contains("cargo install --locked alpha-tool@1.2.0"));
+    assert!(!md.contains("#### Install alpha-tool v1.2.0"));
+    assert!(!md.contains("curl -fsSL https://downloads.example/alpha-tool/install.sh | bash"));
+    assert!(!md.contains("cargo install --locked alpha-tool@1.2.0"));
     assert!(
         !md.contains("LATEST"),
         "installers_json commands never render"
     );
-    // No INSTALL.md on gamma: fallback links the tag page instead.
-    assert!(md.contains("No installation instructions ship with this release")); // (gamma drawer)
+    // No INSTALL.md on gamma: no empty drawer, just a plain
+    // release-page link in its place.
+    assert!(md.contains(
+        "Installation instructions are on the release pages: [v0.3.0](https://example.invalid/gamma-app/releases/v0.3.0) · [gamma-extra-v2.0](https://example.invalid/gamma-app/releases/gamma-extra-v2.0)."
+    ));
+    assert!(!md.contains("No installation instructions ship with this release"));
+    assert!(!md.contains("<summary>Show installation instructions for <code>gamma-app</code>"));
     // Delta-tool ranks past the card cap but is carried in the
-    // Latest releases list and drawers, with no card.
+    // Latest releases list (no INSTALL.md there either: release-page
+    // link, no drawer), with no card.
     assert!(md.contains("[delta-tool](https://github.com/me/delta-tool)"));
     assert!(md.contains("[v0.1.0](https://example.invalid/delta-tool/releases/v0.1.0)"));
     assert!(
-        md.contains("<summary>Show installation instructions for <code>delta-tool</code>"),
-        "delta drawer renders: {md}"
+        !md.contains("<summary>Show installation instructions for <code>delta-tool</code>"),
+        "delta has no installer drawer: {md}"
     );
     assert!(
         !md.contains("charts/cards/me-delta-tool"),
         "no delta card referenced anywhere"
     );
-    // Each drawer is nested under its own bullet, not a trailing
-    // separate list: delta's summary sits between delta's bullet
-    // and the next bullet (gamma's), indented into the list item.
-    let delta_summary = list
-        .find("<summary>Show installation instructions for <code>delta-tool</code>")
-        .expect("delta drawer");
+    // Each drawer or release-page link is nested under its own
+    // bullet, not a trailing separate list: delta's link sits
+    // between delta's bullet and the next bullet (gamma's),
+    // indented into the list item.
+    let delta_link = list
+        .find("Installation instructions are on the [release page](https://example.invalid/delta-tool/releases/v0.1.0).")
+        .expect("delta release page sentence");
     assert!(
-        delta_i < delta_summary && delta_summary < gamma_i,
-        "drawer nests under delta bullet"
+        delta_i < delta_link && delta_link < gamma_i,
+        "link nests under delta bullet"
     );
     assert!(
-        list.contains(
-            "\n  <details>\n  <summary>Show installation instructions for <code>delta-tool</code>"
-        ),
-        "drawer indented into item"
+        list.contains("\n  - Installation instructions are on the [release page](https://example.invalid/delta-tool/releases/v0.1.0)."),
+        "link indented into item"
     );
     // Foundation: beta-lib (depended-upon, unshipped), crates.io
     // link from its graph homepage.
