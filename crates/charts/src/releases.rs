@@ -156,6 +156,10 @@ struct FlagshipRow {
     /// Presence only — asset URLs never render (see module docs).
     legs: Vec<Leg>,
     stars: u32,
+    /// Binary-asset downloads across the graph's sampled recent
+    /// releases: assets with a platform leg only, so installer
+    /// scripts, checksums, and docs (platform `None`) don't count
+    /// one install once per accompanying file.
     sampled_downloads: u64,
     /// The release's own `INSTALL.md` text, verbatim from the
     /// graph. `None` when the release ships none — the drawer
@@ -286,7 +290,7 @@ fn load_score_weights() -> anyhow::Result<ScoreWeights> {
 
 /// Flagship rows, ranked from stored graph fields (weights in
 /// `score.toml`):
-/// - terms: stars, sampled downloads, releases_total
+/// - terms: stars, sampled binary downloads, releases_total
 /// - transforms: stars linear; downloads and releases log1p
 /// - combination: weighted sum; ties by downloads, stars, name
 ///
@@ -295,7 +299,11 @@ fn load_score_weights() -> anyhow::Result<ScoreWeights> {
 /// a binary release never qualify.
 fn flagship_rows(graph: &Graph, limit: Option<usize>) -> Vec<FlagshipRow> {
     let weights = load_score_weights().expect("score.toml parses; weights finite and >= 0");
-    // Per-node sampled download totals, keyed by node id.
+    // Per-node sampled download totals, keyed by node id. Binary
+    // legs only (`platform.is_some()`): summing every asset would
+    // count one install once for the binary plus once each for its
+    // installer script, checksums, and docs, inflating the card
+    // count far past the API's per-binary numbers.
     let downloads: BTreeMap<String, u64> = graph
         .nodes
         .iter()
@@ -304,6 +312,7 @@ fn flagship_rows(graph: &Graph, limit: Option<usize>) -> Vec<FlagshipRow> {
                 .recent_releases
                 .iter()
                 .flat_map(|r| &r.assets)
+                .filter(|a| a.platform.is_some())
                 .map(|a| u64::from(a.download_count))
                 .sum();
             (nd.id.clone(), total)
