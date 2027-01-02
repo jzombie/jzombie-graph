@@ -1,6 +1,6 @@
 {
   "schema_version": 19,
-  "generated_at": "2027-01-02T00:41:45.335007874Z",
+  "generated_at": "2027-01-02T02:15:20.004596737Z",
   "velocity_scope": "all",
   "velocity_owner": "jzombie",
   "nodes": [
@@ -195,7 +195,7 @@
       "issue_labels": {},
       "issue_label_colors": {},
       "commit_heat": 2.6666667,
-      "focus": 2.6000001,
+      "focus": 2.5666668,
       "last_commit_at": "2026-12-30T01:41:11Z",
       "branch_heat": [
         {
@@ -237,8 +237,8 @@
       "layer": [
         "isolated"
       ],
-      "visible": true,
-      "visible_reason": "fork: diverged (ahead of upstream), has portfolio edge"
+      "visible": false,
+      "visible_reason": "tier3: isolated, no portfolio edge"
     },
     {
       "id": "jzombie/VboxInsideDocker",
@@ -437,7 +437,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -68.13333,
+      "focus": -68.166664,
       "last_commit_at": "2021-05-28T00:44:18Z",
       "branch_heat": [
         {
@@ -953,7 +953,7 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 2,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 803,
       "has_readme": true,
       "has_agents_md": true,
@@ -976,7 +976,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -15.033334,
+      "focus": -15.066667,
       "last_commit_at": "2025-10-07T01:07:53Z",
       "branch_heat": [
         {
@@ -1716,7 +1716,7 @@
         "bug": "d73a4a",
         "enhancement": "a2eeef"
       },
-      "focus": -1.7,
+      "focus": -1.7333333,
       "last_commit_at": "2026-11-11T01:48:58Z",
       "branch_heat": [
         {
@@ -2410,7 +2410,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -36.533333,
+      "focus": -36.566666,
       "last_commit_at": "2024-01-01T01:13:12Z",
       "branch_heat": [
         {
@@ -2500,7 +2500,7 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "focus": -29.866667,
+      "focus": -29.9,
       "last_commit_at": "2024-07-19T01:31:34Z",
       "branch_heat": [
         {
@@ -2682,7 +2682,7 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -84.4,
+      "focus": -84.433334,
       "last_commit_at": "2020-01-26T01:21:27Z",
       "branch_heat": [
         {
@@ -2718,7 +2718,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2027-01-01T22:39:27Z",
+      "pushed_at": "2027-01-02T02:06:27Z",
       "topics": [],
       "language": "Go Template",
       "languages": {
@@ -2732,10 +2732,10 @@
       "open_issues": 2,
       "size_kb": 625,
       "has_readme": true,
-      "commits_1d": 0,
-      "commits_5d": 0,
-      "commits_15d": 0,
-      "commits_30d": 0,
+      "commits_1d": 2,
+      "commits_5d": 2,
+      "commits_15d": 2,
+      "commits_30d": 2,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
@@ -2750,16 +2750,25 @@
       "issue_comments_30d": 0,
       "issue_labels": {},
       "issue_label_colors": {},
-      "focus": -1.2666667,
-      "last_commit_at": "2026-11-24T16:52:28Z",
+      "commit_heat": 12.666667,
+      "focus": 12.666667,
+      "last_commit_at": "2027-01-02T02:06:27Z",
       "branch_heat": [
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 0,
-          "commits_30d": 0
+          "commits_1d": 2,
+          "commits_5d": 2,
+          "commits_15d": 2,
+          "commits_30d": 2
+        },
+        {
+          "branch": "compose-readme",
+          "is_default": false,
+          "commits_1d": 1,
+          "commits_5d": 1,
+          "commits_15d": 1,
+          "commits_30d": 1
         },
         {
           "branch": "voice-refinement",
@@ -2771,6 +2780,12 @@
         }
       ],
       "recent_prs": [
+        {
+          "title": "Update sync workflow to compose profile from sections",
+          "branch": "compose-readme",
+          "base": "main",
+          "state": "MERGED"
+        },
         {
           "title": "Vendored proof dashboard from jzombie-graph",
           "branch": "vendored-proof-dashboard",
@@ -2784,7 +2799,7 @@
         "runs_sampled": 10,
         "jobs": 10,
         "minutes_by_label": {
-          "ubuntu-latest": 4.0
+          "ubuntu-latest": 4.2
         }
       },
       "recent_issues": [
@@ -2818,7 +2833,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2027-01-02T00:31:34Z",
+      "pushed_at": "2027-01-02T02:03:52Z",
       "description": "Nightly map of my GitHub portfolio: real dependency edges plus a self-normalized Developer Focus gauge ranking where attention is going.",
       "topics": [
         "automation",
@@ -2843,15 +2858,15 @@
       },
       "stars": 0,
       "forks_count": 0,
-      "open_issues": 6,
-      "license": "Apache-2.0",
-      "size_kb": 2873,
+      "open_issues": 4,
+      "license": "MIT OR Apache-2.0",
+      "size_kb": 1565,
       "has_readme": true,
       "has_license_file": true,
-      "commits_1d": 2,
-      "commits_5d": 2,
-      "commits_15d": 4,
-      "commits_30d": 11,
+      "commits_1d": 1,
+      "commits_5d": 1,
+      "commits_15d": 3,
+      "commits_30d": 10,
       "issues_open_1d": 0,
       "issues_open_5d": 0,
       "issues_open_15d": 0,
@@ -2870,33 +2885,17 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "commit_heat": 2.4242423,
-      "focus": 2.4242423,
-      "last_commit_at": "2027-01-02T00:31:30Z",
+      "commit_heat": 1.4,
+      "focus": 1.4,
+      "last_commit_at": "2027-01-02T02:03:48Z",
       "branch_heat": [
-        {
-          "branch": "magnet-iterate",
-          "is_default": false,
-          "commits_1d": 2,
-          "commits_5d": 2,
-          "commits_15d": 4,
-          "commits_30d": 11
-        },
-        {
-          "branch": "dependabot/cargo/indoc-2.0.9",
-          "is_default": false,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 2,
-          "commits_30d": 9
-        },
         {
           "branch": "main",
           "is_default": true,
-          "commits_1d": 0,
-          "commits_5d": 0,
-          "commits_15d": 2,
-          "commits_30d": 9
+          "commits_1d": 1,
+          "commits_5d": 1,
+          "commits_15d": 3,
+          "commits_30d": 10
         }
       ],
       "recent_prs": [
@@ -2904,13 +2903,13 @@
           "title": "Magnet iterate",
           "branch": "magnet-iterate",
           "base": "main",
-          "state": "OPEN"
+          "state": "MERGED"
         },
         {
           "title": "Bump indoc from 2.0.8 to 2.0.9",
           "branch": "dependabot/cargo/indoc-2.0.9",
-          "base": "main",
-          "state": "OPEN"
+          "base": "magnet-iterate",
+          "state": "MERGED"
         },
         {
           "title": "Migrate validation to schema-seal, add release description sections",
@@ -3025,9 +3024,9 @@
       "recent_releases": [],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 15,
+        "jobs": 20,
         "minutes_by_label": {
-          "ubuntu-latest": 73.0
+          "ubuntu-latest": 38.9
         }
       },
       "recent_issues": [
@@ -3471,7 +3470,7 @@
               "size": 173373299,
               "content_type": "application/zip",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/qemu-portable-win-x64-UCRT64-11.2.0.zip",
-              "download_count": 98,
+              "download_count": 99,
               "product": "qemu-portable",
               "platform": "Windows x64"
             },
@@ -3480,7 +3479,7 @@
               "size": 14557,
               "content_type": "text/markdown",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/qemu-v11.2.0/upstream-release-notes.md",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "BUILD-INFO-linux-arm64.txt",
@@ -3536,7 +3535,7 @@
               "size": 616,
               "content_type": "text/markdown",
               "download_url": "https://github.com/jzombie/lab-qemu-portable/releases/download/wimlib-v1.14.5-67/upstream-release-notes.md",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "wimlib-portable-linux-aarch64-1.14.5.tar.xz",
@@ -4385,7 +4384,7 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 953,
       "has_license_file": true,
       "commits_1d": 0,
@@ -5662,7 +5661,7 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 0,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 243,
       "has_readme": true,
       "has_license_file": true,
@@ -5844,7 +5843,7 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 11,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 543,
       "has_readme": true,
       "has_agents_md": true,
@@ -6207,7 +6206,7 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 3,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 74,
       "has_readme": true,
       "has_license_file": true,
@@ -6594,12 +6593,12 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 2,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 1007,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
-      "commits_1d": 9,
+      "commits_1d": 4,
       "commits_5d": 18,
       "commits_15d": 109,
       "commits_30d": 109,
@@ -6621,14 +6620,14 @@
       "issue_label_colors": {
         "enhancement": "a2eeef"
       },
-      "commit_heat": 1.8226299,
-      "focus": 1.8226299,
+      "commit_heat": 1.3639144,
+      "focus": 1.3639144,
       "last_commit_at": "2027-01-01T05:53:27Z",
       "branch_heat": [
         {
           "branch": "python-prune",
           "is_default": false,
-          "commits_1d": 9,
+          "commits_1d": 4,
           "commits_5d": 18,
           "commits_15d": 100,
           "commits_30d": 100
@@ -6756,7 +6755,7 @@
               "size": 2555,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-docker-embed/releases/download/v0.2.1-alpha/INSTALL.md",
-              "download_count": 5
+              "download_count": 6
             },
             {
               "name": "docker-embed-chat-example-aarch64-apple-darwin.tar.gz",
@@ -7164,7 +7163,7 @@
       "stars": 5,
       "forks_count": 1,
       "open_issues": 1,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 44,
       "has_readme": true,
       "has_license_file": true,
@@ -8037,7 +8036,7 @@
       "private": false,
       "upstream": null,
       "ahead_by": null,
-      "pushed_at": "2027-01-02T00:10:55Z",
+      "pushed_at": "2027-01-02T00:43:59Z",
       "description": "An experimental DSL used for building embeddable artifacts and orchestrating pipelines.",
       "topics": [
         "build-tools",
@@ -8072,13 +8071,13 @@
       "forks_count": 0,
       "open_issues": 104,
       "license": "Apache-2.0",
-      "size_kb": 11644,
+      "size_kb": 11647,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
       "commits_1d": 5,
       "commits_5d": 29,
-      "commits_15d": 82,
+      "commits_15d": 79,
       "commits_30d": 97,
       "issues_open_1d": 2,
       "issues_open_5d": 15,
@@ -8105,8 +8104,8 @@
         "needs research": "fbca04"
       },
       "issue_heat": 2.6666667,
-      "commit_heat": 1.6769758,
-      "focus": 2.1718214,
+      "commit_heat": 1.6563574,
+      "focus": 2.1615121,
       "last_commit_at": "2027-01-02T00:10:48Z",
       "branch_heat": [
         {
@@ -8114,7 +8113,7 @@
           "is_default": false,
           "commits_1d": 3,
           "commits_5d": 23,
-          "commits_15d": 73,
+          "commits_15d": 70,
           "commits_30d": 83
         },
         {
@@ -8122,7 +8121,7 @@
           "is_default": false,
           "commits_1d": 3,
           "commits_5d": 14,
-          "commits_15d": 64,
+          "commits_15d": 61,
           "commits_30d": 74
         },
         {
@@ -8130,7 +8129,7 @@
           "is_default": true,
           "commits_1d": 0,
           "commits_5d": 10,
-          "commits_15d": 60,
+          "commits_15d": 57,
           "commits_30d": 70
         },
         {
@@ -8272,8 +8271,264 @@
           "state": "MERGED"
         }
       ],
-      "releases_total": 53,
+      "releases_total": 54,
       "recent_releases": [
+        {
+          "tag_name": "v0.63.0-alpha",
+          "name": "0.63.0-alpha",
+          "description": "## Install `oxdock` v0.63.0-alpha (`oxdock-render` also available)\n\nSupported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).\n\n### Linux and macOS\n\n`oxdock`:\n\n```sh\ncurl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash\n```\n\n`oxdock-render`:\n\n```sh\n(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash)\n```\n\n### Windows\n\n`oxdock`:\n\n```sh\npowershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex\"\n```\n\n`oxdock-render`:\n\n```sh\npowershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex\"\n```\n\n### Cargo\n\n```sh\ncargo install --locked oxdock@0.63.0-alpha\ncargo install --locked oxdock-render@0.63.0-alpha\n```\n\n## Usage\n\n<sub>Captured on Linux (X64) by the release resolve job. Platform-specific wording or wrapping may differ on other operating systems.</sub>\n\n### oxdock\n\n```text\noxdock 0.63.0-alpha — CLI tooling for executing OxDock's Dockerfile-inspired DSL on native platforms.\n\nUsage: oxdock [OPTIONS] [--] [SCRIPT] [-- script-args...]\n  SCRIPT             script file path (same as `--script <file>`); `-` reads stdin\n  --script <file|->  script file (relative resolves under the OxDock workspace root), or `-` for stdin\n  --shell            run the script, then drop into an interactive shell (requires a TTY)\n  --dry-run          print the transitive import closure (file:line CMD) instead of running\n  --call <FUNC>      run top-level setup once, then invoke one EXPORTed FUNC (fails when missing or not EXPORTed)\n  --mcp              serve EXPORTed FUNCs as MCP tools over stdio (requires the `mcp` feature)\n  --listen <addr>    expose a logical service port ([host:]port, repeatable)\n  -p <[host:]outer:inner>  map outer port to an inner service port or name (repeatable; outer 0 is ephemeral; bare outer binds loopback, prefix 0.0.0.0: for all interfaces)\n  --offline          open no sockets (conflicts with --listen/-p)\n  --remote TARGET=CMD    bind a REMOTE target to a stdio transport command (repeatable)\n  --help, -h         print this help and exit\n  --version, -V, -v   print the version and exit\n\nWith no script given, reads the script from stdin (must be piped unless `--shell`).\nEverything after SCRIPT is a verbatim script arg (read via `STD::ARGV()`); one leading `--` there is a separator and dropped, so `--dry-run` after the script stays data.\nScripts declare logical endpoints (a port like 2251); the flags above map them to interfaces.\n```\n\n### oxdock-render\n\n```text\noxdock-render 0.63.0-alpha: Generate text files from templates and data: READMEs, installers, and other release artifacts, rendered deterministically from a single pipeline config.\n\nUsage: oxdock-render [OPTIONS]\n\nOptions:\n  --root <path>     workspace root (default: discovered)\n  --config <path>   pipeline config (default: .oxdock-render.json)\n  --print-child     print the generated script, skip the run\n  --interpret       read a script from stdin and run it (pipe stage mode)\n  --init            write a template .oxdock-render.json, then stop\n  --help, -h        print this help and exit\n  --version, -V, -v print the version and exit\n```\n\n## [0.63.0-alpha] - 2027-01-01\n\n### Added\n\n- `STD::MAP_GET($map, $key, $default)` accepts a `LIST<STRING>` key (#480): a `STRING` key reads one level (a dot inside it stays one key), while a `LIST<STRING>` key walks one `MAP` level per segment, returning `$default` when a segment is absent at any depth, so a deeply nested optional read costs one line instead of a `HAS_KEY` cascade per level. A present-but-non-`MAP` intermediate fails naming the consumed path prefix instead of silently returning the default, and an empty list returns the input map itself. The found value returns verbatim, so typed bindings still runtime-check it. Maps only: a found list binds first, then ordinary index syntax does the indexing.\n- `STD::TO_JSON($value, {pretty: true})` (#339): the trailing options MAP opts into two-space indented JSON with sorted keys, so DSL pipelines write canonical human-readable artifacts directly. Omitted options and `pretty: false` keep the compact one-line form, and unknown options plus non-BOOL `pretty` values fail closed naming the option.\n- Record field spellings in type position accept mixed-case names: `MAP<schemaVersion: INT>` now parses (the field prefix still starts lowercase and still requires `:` or `?:`), so externally camelCase JSON keys such as the shields badge `schemaVersion` keep precise record types instead of forcing `MAP<ANY>`. Previously such a spelling failed to parse naming the lowercase start.\n- `oxdock_core::value_to_json_string(&Value, pretty)`: Rust-facing JSON text encoder shared with `STD::TO_JSON`. It borrows the value, returns `DiagnosticResult<String>` with no trailing newline, and selects the compact or two-space indented sorted-key form via `pretty`.\n- `FUNC_DESCRIBE_INFO`: seeded `STD` record schema for `STD::FUNC_DESCRIBE` results, so scripts bind the bundle by name (`LET $info: FUNC_DESCRIBE_INFO = FUNC_DESCRIBE(\"STD::INT\")`) instead of restating its closed shape inline. The schema shares its field table with the declared return tag and resolves through `TYPE_DESCRIBE(\"FUNC_DESCRIBE_INFO\")`.\n- `TYPE_DESCRIBE_INFO`: seeded `STD` record schema for `STD::TYPE_DESCRIBE` results, so scripts bind the result by name (`LET $info: TYPE_DESCRIBE_INFO = TYPE_DESCRIBE(\"STRING\")`) instead of restating its shape inline. The schema shares its field table with the declared return tag.\n- `SSH_EXEC_INFO`: `SSH` record schema for `SSH::SSH_EXEC` results, so scripts bind the exec result by name (`LET $res: SSH_EXEC_INFO = SSH_EXEC(...)`) instead of restating its closed shape inline. The schema shares its field table with the declared return tag.\n\n### Changed\n\n- [breaking] `STD::GET` is renamed to `STD::MAP_GET` (#480), so the map accessor family reads `HAS_KEY`, `MAP_GET`, `MAP_SET` with no short-name outlier, and one name covers every lookup depth. There is no alias: `GET(...)` now fails closed as an unknown function. Migrate call sites to `MAP_GET` (a `STRING` key for one level, a `LIST<STRING>` key for a nested path).\n- [breaking] `STD::DESCRIBE` is renamed to `STD::FUNC_DESCRIBE`, mirroring `STD::TYPE_DESCRIBE`: the pair now reads describe-function vs describe-type instead of one name for two registries (the same string, such as `STD::INT`, names both a function and a type). There is no alias: `DESCRIBE(...)` now fails closed as an unknown function. Migrate call sites to `FUNC_DESCRIBE(...)`.\n- [breaking] `STD::TO_JSON` no longer appends a trailing newline: the output is exactly the compact or pretty JSON text. Scripts that wrote `TO_JSON` output to files and relied on the final newline must append `\\n` at the write site, for example `WRITE \"file.json\" \"{{ STD::TO_JSON($v, {pretty: true}) }}\\n\"`. The `oxdock-render` staging files and per-member values files keep their trailing newline at their write boundaries.\n- `oxdock-render` output is now pretty-printed JSON: `RUST::PACKAGE_VALUES_JSON` writes two-space indented, sorted-key (`description` before `name`) values files instead of the previous single-line form, and the staging files `_globals.json`, `_workspace.json`, and `<target>.source.json` switch to `TO_JSON(..., {pretty: true})`. The next render rewrites committed `.oxdock/template/values.json` files in downstream repositories to the new layout; field values are unchanged.\n- [breaking] `RUN $list` now runs the program directly, with no shell in between (#481). Each list element is passed as exactly one argument. If your script relied on shell features inside a list (pipes, redirects), it will break: keep that text in a `STRING` variable instead, which still runs through the shell. A list inside a larger command, such as `RUN echo $list`, now fails with an error instead of joining elements with spaces. Use `LIST_APPEND` to grow the list, pass it in an exec-form list, or join it into shell text with `STD::SHELL_JOIN_ARGS($list)`. Empty lists and non-text elements also fail before anything runs. `CARGO_BUILD` and the `PUBLISH_WORKSPACE` dry-run probe now use direct argv too.\n- `MAP<ANY>` narrows into declared records at `LET`/`CONST` bindings and call arguments: `LET $m: MAP<version: STRING, ...> = LOAD_TOML(\"Cargo.toml\")` binds directly, the runtime shape check decides field by field, and a mistyped pinned field fails naming its path (for example `$.version: expected STRING, got INT`). Only the explicit unknown element defers to the runtime walk: a homogeneous map such as `MAP<STRING>` into a record, a `LIST<MAP<STRING>>` into `LIST<MAP<version: INT>>`, or either shape inside an untaken branch fails statically naming both shapes. `LIST<MAP<ANY>>` and `MAP<MAP<ANY>>` narrow into list and map elements the same way, while `RETURN` keeps its zero-conversion rejection of unproven shapes.\n- `STD::FUNC_DESCRIBE` and `SSH::SSH_EXEC` declare precise record return shapes. `FUNC_DESCRIBE` parameter entries are now records (`name`, `param_type`, `allowed`, `docs`, `optional`, `options`, with each option an entry record) and `SSH_EXEC` returns its closed result record (`exit`, `stdout`, `stderr`, `truncated`, `timed_out`). Runtime values are unchanged; scripts that bound these results through loose map shapes now bind against the declared records and get static field checking.\n\n<sub>Release notes assembled by <a href=\"https://github.com/jzombie/rust-oxdock\">OxDock</a> v0.63.0-alpha.</sub>\n",
+          "description_sections": [
+            {
+              "heading": "Install oxdock v0.63.0-alpha (oxdock-render also available)",
+              "body": "Supported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).\n\n### Linux and macOS\n\n`oxdock`:\n\n```sh\ncurl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash\n```\n\n`oxdock-render`:\n\n```sh\n(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash)\n```\n\n### Windows\n\n`oxdock`:\n\n```sh\npowershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex\"\n```\n\n`oxdock-render`:\n\n```sh\npowershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex\"\n```\n\n### Cargo\n\n```sh\ncargo install --locked oxdock@0.63.0-alpha\ncargo install --locked oxdock-render@0.63.0-alpha\n```"
+            },
+            {
+              "heading": "Usage",
+              "body": "<sub>Captured on Linux (X64) by the release resolve job. Platform-specific wording or wrapping may differ on other operating systems.</sub>\n\n### oxdock\n\n```text\noxdock 0.63.0-alpha — CLI tooling for executing OxDock's Dockerfile-inspired DSL on native platforms.\n\nUsage: oxdock [OPTIONS] [--] [SCRIPT] [-- script-args...]\n  SCRIPT             script file path (same as `--script <file>`); `-` reads stdin\n  --script <file|->  script file (relative resolves under the OxDock workspace root), or `-` for stdin\n  --shell            run the script, then drop into an interactive shell (requires a TTY)\n  --dry-run          print the transitive import closure (file:line CMD) instead of running\n  --call <FUNC>      run top-level setup once, then invoke one EXPORTed FUNC (fails when missing or not EXPORTed)\n  --mcp              serve EXPORTed FUNCs as MCP tools over stdio (requires the `mcp` feature)\n  --listen <addr>    expose a logical service port ([host:]port, repeatable)\n  -p <[host:]outer:inner>  map outer port to an inner service port or name (repeatable; outer 0 is ephemeral; bare outer binds loopback, prefix 0.0.0.0: for all interfaces)\n  --offline          open no sockets (conflicts with --listen/-p)\n  --remote TARGET=CMD    bind a REMOTE target to a stdio transport command (repeatable)\n  --help, -h         print this help and exit\n  --version, -V, -v   print the version and exit\n\nWith no script given, reads the script from stdin (must be piped unless `--shell`).\nEverything after SCRIPT is a verbatim script arg (read via `STD::ARGV()`); one leading `--` there is a separator and dropped, so `--dry-run` after the script stays data.\nScripts declare logical endpoints (a port like 2251); the flags above map them to interfaces.\n```\n\n### oxdock-render\n\n```text\noxdock-render 0.63.0-alpha: Generate text files from templates and data: READMEs, installers, and other release artifacts, rendered deterministically from a single pipeline config.\n\nUsage: oxdock-render [OPTIONS]\n\nOptions:\n  --root <path>     workspace root (default: discovered)\n  --config <path>   pipeline config (default: .oxdock-render.json)\n  --print-child     print the generated script, skip the run\n  --interpret       read a script from stdin and run it (pipe stage mode)\n  --init            write a template .oxdock-render.json, then stop\n  --help, -h        print this help and exit\n  --version, -V, -v print the version and exit\n```"
+            },
+            {
+              "heading": "[0.63.0-alpha] - 2027-01-01",
+              "body": "### Added\n\n- `STD::MAP_GET($map, $key, $default)` accepts a `LIST<STRING>` key (#480): a `STRING` key reads one level (a dot inside it stays one key), while a `LIST<STRING>` key walks one `MAP` level per segment, returning `$default` when a segment is absent at any depth, so a deeply nested optional read costs one line instead of a `HAS_KEY` cascade per level. A present-but-non-`MAP` intermediate fails naming the consumed path prefix instead of silently returning the default, and an empty list returns the input map itself. The found value returns verbatim, so typed bindings still runtime-check it. Maps only: a found list binds first, then ordinary index syntax does the indexing.\n- `STD::TO_JSON($value, {pretty: true})` (#339): the trailing options MAP opts into two-space indented JSON with sorted keys, so DSL pipelines write canonical human-readable artifacts directly. Omitted options and `pretty: false` keep the compact one-line form, and unknown options plus non-BOOL `pretty` values fail closed naming the option.\n- Record field spellings in type position accept mixed-case names: `MAP<schemaVersion: INT>` now parses (the field prefix still starts lowercase and still requires `:` or `?:`), so externally camelCase JSON keys such as the shields badge `schemaVersion` keep precise record types instead of forcing `MAP<ANY>`. Previously such a spelling failed to parse naming the lowercase start.\n- `oxdock_core::value_to_json_string(&Value, pretty)`: Rust-facing JSON text encoder shared with `STD::TO_JSON`. It borrows the value, returns `DiagnosticResult<String>` with no trailing newline, and selects the compact or two-space indented sorted-key form via `pretty`.\n- `FUNC_DESCRIBE_INFO`: seeded `STD` record schema for `STD::FUNC_DESCRIBE` results, so scripts bind the bundle by name (`LET $info: FUNC_DESCRIBE_INFO = FUNC_DESCRIBE(\"STD::INT\")`) instead of restating its closed shape inline. The schema shares its field table with the declared return tag and resolves through `TYPE_DESCRIBE(\"FUNC_DESCRIBE_INFO\")`.\n- `TYPE_DESCRIBE_INFO`: seeded `STD` record schema for `STD::TYPE_DESCRIBE` results, so scripts bind the result by name (`LET $info: TYPE_DESCRIBE_INFO = TYPE_DESCRIBE(\"STRING\")`) instead of restating its shape inline. The schema shares its field table with the declared return tag.\n- `SSH_EXEC_INFO`: `SSH` record schema for `SSH::SSH_EXEC` results, so scripts bind the exec result by name (`LET $res: SSH_EXEC_INFO = SSH_EXEC(...)`) instead of restating its closed shape inline. The schema shares its field table with the declared return tag.\n\n### Changed\n\n- [breaking] `STD::GET` is renamed to `STD::MAP_GET` (#480), so the map accessor family reads `HAS_KEY`, `MAP_GET`, `MAP_SET` with no short-name outlier, and one name covers every lookup depth. There is no alias: `GET(...)` now fails closed as an unknown function. Migrate call sites to `MAP_GET` (a `STRING` key for one level, a `LIST<STRING>` key for a nested path).\n- [breaking] `STD::DESCRIBE` is renamed to `STD::FUNC_DESCRIBE`, mirroring `STD::TYPE_DESCRIBE`: the pair now reads describe-function vs describe-type instead of one name for two registries (the same string, such as `STD::INT`, names both a function and a type). There is no alias: `DESCRIBE(...)` now fails closed as an unknown function. Migrate call sites to `FUNC_DESCRIBE(...)`.\n- [breaking] `STD::TO_JSON` no longer appends a trailing newline: the output is exactly the compact or pretty JSON text. Scripts that wrote `TO_JSON` output to files and relied on the final newline must append `\\n` at the write site, for example `WRITE \"file.json\" \"{{ STD::TO_JSON($v, {pretty: true}) }}\\n\"`. The `oxdock-render` staging files and per-member values files keep their trailing newline at their write boundaries.\n- `oxdock-render` output is now pretty-printed JSON: `RUST::PACKAGE_VALUES_JSON` writes two-space indented, sorted-key (`description` before `name`) values files instead of the previous single-line form, and the staging files `_globals.json`, `_workspace.json`, and `<target>.source.json` switch to `TO_JSON(..., {pretty: true})`. The next render rewrites committed `.oxdock/template/values.json` files in downstream repositories to the new layout; field values are unchanged.\n- [breaking] `RUN $list` now runs the program directly, with no shell in between (#481). Each list element is passed as exactly one argument. If your script relied on shell features inside a list (pipes, redirects), it will break: keep that text in a `STRING` variable instead, which still runs through the shell. A list inside a larger command, such as `RUN echo $list`, now fails with an error instead of joining elements with spaces. Use `LIST_APPEND` to grow the list, pass it in an exec-form list, or join it into shell text with `STD::SHELL_JOIN_ARGS($list)`. Empty lists and non-text elements also fail before anything runs. `CARGO_BUILD` and the `PUBLISH_WORKSPACE` dry-run probe now use direct argv too.\n- `MAP<ANY>` narrows into declared records at `LET`/`CONST` bindings and call arguments: `LET $m: MAP<version: STRING, ...> = LOAD_TOML(\"Cargo.toml\")` binds directly, the runtime shape check decides field by field, and a mistyped pinned field fails naming its path (for example `$.version: expected STRING, got INT`). Only the explicit unknown element defers to the runtime walk: a homogeneous map such as `MAP<STRING>` into a record, a `LIST<MAP<STRING>>` into `LIST<MAP<version: INT>>`, or either shape inside an untaken branch fails statically naming both shapes. `LIST<MAP<ANY>>` and `MAP<MAP<ANY>>` narrow into list and map elements the same way, while `RETURN` keeps its zero-conversion rejection of unproven shapes.\n- `STD::FUNC_DESCRIBE` and `SSH::SSH_EXEC` declare precise record return shapes. `FUNC_DESCRIBE` parameter entries are now records (`name`, `param_type`, `allowed`, `docs`, `optional`, `options`, with each option an entry record) and `SSH_EXEC` returns its closed result record (`exit`, `stdout`, `stderr`, `truncated`, `timed_out`). Runtime values are unchanged; scripts that bound these results through loose map shapes now bind against the declared records and get static field checking.\n\n<sub>Release notes assembled by <a href=\"https://github.com/jzombie/rust-oxdock\">OxDock</a> v0.63.0-alpha.</sub>"
+            }
+          ],
+          "published_at": "2027-01-02T00:44:13Z",
+          "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.63.0-alpha",
+          "assets": [
+            {
+              "name": "INSTALL.md",
+              "size": 929,
+              "content_type": "text/markdown; charset=utf-8",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/INSTALL.md",
+              "download_count": 1
+            },
+            {
+              "name": "SHA256SUMS",
+              "size": 1472,
+              "content_type": "application/octet-stream",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/SHA256SUMS",
+              "download_count": 82
+            },
+            {
+              "name": "install.oxfile",
+              "size": 10889,
+              "content_type": "application/octet-stream",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.oxfile",
+              "download_count": 81
+            },
+            {
+              "name": "install.ps1",
+              "size": 31924,
+              "content_type": "application/x-powershell",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1",
+              "download_count": 82
+            },
+            {
+              "name": "install.sh",
+              "size": 26568,
+              "content_type": "application/x-shellscript",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh",
+              "download_count": 163
+            },
+            {
+              "name": "oxdock-aarch64-apple-darwin.tar.gz",
+              "size": 4136944,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-aarch64-apple-darwin.tar.gz",
+              "download_count": 1,
+              "product": "oxdock",
+              "platform": "macOS ARM64"
+            },
+            {
+              "name": "installers.json",
+              "size": 3433,
+              "content_type": "application/json",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/installers.json",
+              "download_count": 1
+            },
+            {
+              "name": "oxdock-aarch64-pc-windows-msvc.tar.gz",
+              "size": 4410798,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-aarch64-pc-windows-msvc.tar.gz",
+              "download_count": 1,
+              "product": "oxdock",
+              "platform": "Windows ARM64"
+            },
+            {
+              "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
+              "size": 4482873,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-aarch64-unknown-linux-musl.tar.gz",
+              "download_count": 1,
+              "product": "oxdock",
+              "platform": "Linux ARM64"
+            },
+            {
+              "name": "oxdock-render-aarch64-apple-darwin.tar.gz",
+              "size": 3574154,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-render-aarch64-apple-darwin.tar.gz",
+              "download_count": 1,
+              "product": "oxdock-render",
+              "platform": "macOS ARM64"
+            },
+            {
+              "name": "oxdock-render-aarch64-pc-windows-msvc.tar.gz",
+              "size": 3779658,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-render-aarch64-pc-windows-msvc.tar.gz",
+              "download_count": 1,
+              "product": "oxdock-render",
+              "platform": "Windows ARM64"
+            },
+            {
+              "name": "oxdock-render-x86_64-pc-windows-msvc.tar.gz",
+              "size": 4026889,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-render-x86_64-pc-windows-msvc.tar.gz",
+              "download_count": 1,
+              "product": "oxdock-render",
+              "platform": "Windows x64"
+            },
+            {
+              "name": "oxdock-render-aarch64-unknown-linux-musl.tar.gz",
+              "size": 3879048,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-render-aarch64-unknown-linux-musl.tar.gz",
+              "download_count": 1,
+              "product": "oxdock-render",
+              "platform": "Linux ARM64"
+            },
+            {
+              "name": "oxdock-render-x86_64-unknown-linux-musl.tar.gz",
+              "size": 4252984,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
+              "download_count": 28,
+              "product": "oxdock-render",
+              "platform": "Linux x64"
+            },
+            {
+              "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
+              "size": 4671557,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-x86_64-pc-windows-msvc.tar.gz",
+              "download_count": 1,
+              "product": "oxdock",
+              "platform": "Windows x64"
+            },
+            {
+              "name": "oxdock-x86_64-unknown-linux-musl.tar.gz",
+              "size": 4868849,
+              "content_type": "application/x-gtar",
+              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
+              "download_count": 82,
+              "product": "oxdock",
+              "platform": "Linux x64"
+            }
+          ],
+          "assets_total": 16,
+          "install_md": "## Install `oxdock` v0.63.0-alpha (`oxdock-render` also available)\n\nSupported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).\n\n### Linux and macOS\n\n`oxdock`:\n\n```sh\ncurl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash\n```\n\n`oxdock-render`:\n\n```sh\n(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash)\n```\n\n### Windows\n\n`oxdock`:\n\n```sh\npowershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex\"\n```\n\n`oxdock-render`:\n\n```sh\npowershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex\"\n```\n\n### Cargo\n\n```sh\ncargo install --locked oxdock@0.63.0-alpha\ncargo install --locked oxdock-render@0.63.0-alpha\n```\n",
+          "installers_json": {
+            "checksums": "SHA256SUMS",
+            "commands": [
+              {
+                "family": "unix",
+                "latest_shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash",
+                "platforms": [
+                  "x86_64-unknown-linux-musl",
+                  "aarch64-unknown-linux-musl",
+                  "aarch64-apple-darwin"
+                ],
+                "product": "oxdock",
+                "shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash"
+              },
+              {
+                "family": "windows",
+                "latest_powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\"",
+                "platforms": [
+                  "x86_64-pc-windows-msvc",
+                  "aarch64-pc-windows-msvc"
+                ],
+                "powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex\"",
+                "product": "oxdock"
+              },
+              {
+                "family": "unix",
+                "latest_shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash)",
+                "platforms": [
+                  "x86_64-unknown-linux-musl",
+                  "aarch64-unknown-linux-musl",
+                  "aarch64-apple-darwin"
+                ],
+                "product": "oxdock-render",
+                "shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh | bash)"
+              },
+              {
+                "family": "windows",
+                "latest_powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\"",
+                "platforms": [
+                  "x86_64-pc-windows-msvc",
+                  "aarch64-pc-windows-msvc"
+                ],
+                "powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1) | iex\"",
+                "product": "oxdock-render"
+              }
+            ],
+            "generator": {
+              "name": "OxDock",
+              "version": "0.63.0-alpha"
+            },
+            "installers": [
+              {
+                "file": "install.sh",
+                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh",
+                "platforms": [
+                  "x86_64-unknown-linux-musl",
+                  "aarch64-unknown-linux-musl",
+                  "aarch64-apple-darwin"
+                ],
+                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.sh"
+              },
+              {
+                "file": "install.ps1",
+                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1",
+                "platforms": [
+                  "x86_64-pc-windows-msvc",
+                  "aarch64-pc-windows-msvc"
+                ],
+                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.ps1"
+              },
+              {
+                "file": "install.oxfile",
+                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.oxfile",
+                "platforms": [
+                  "x86_64-unknown-linux-musl",
+                  "aarch64-unknown-linux-musl",
+                  "aarch64-apple-darwin",
+                  "x86_64-pc-windows-msvc",
+                  "aarch64-pc-windows-msvc"
+                ],
+                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.63.0-alpha/install.oxfile"
+              }
+            ],
+            "instructions": "INSTALL.md",
+            "product": "oxdock",
+            "products": [
+              "oxdock",
+              "oxdock-render"
+            ],
+            "schema": 1,
+            "tag": "v0.63.0-alpha",
+            "variant": "oxdock",
+            "version": "0.63.0-alpha"
+          },
+          "products": [
+            "oxdock",
+            "oxdock-render"
+          ],
+          "primary_product": "oxdock"
+        },
         {
           "tag_name": "v0.62.0-alpha",
           "name": "0.62.0-alpha",
@@ -8300,49 +8555,49 @@
               "size": 31924,
               "content_type": "application/x-powershell",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/install.ps1",
-              "download_count": 1168
+              "download_count": 1185
             },
             {
               "name": "install.sh",
               "size": 26568,
               "content_type": "application/x-shellscript",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/install.sh",
-              "download_count": 1740
+              "download_count": 1768
             },
             {
               "name": "install.oxfile",
               "size": 10889,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/install.oxfile",
-              "download_count": 1013
+              "download_count": 1028
             },
             {
               "name": "SHA256SUMS",
               "size": 1472,
               "content_type": "application/octet-stream",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/SHA256SUMS",
-              "download_count": 1172
+              "download_count": 1192
             },
             {
               "name": "INSTALL.md",
               "size": 929,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/INSTALL.md",
-              "download_count": 5
+              "download_count": 6
             },
             {
               "name": "installers.json",
               "size": 3433,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/installers.json",
-              "download_count": 5
+              "download_count": 6
             },
             {
               "name": "oxdock-aarch64-apple-darwin.tar.gz",
               "size": 4112719,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-aarch64-apple-darwin.tar.gz",
-              "download_count": 139,
+              "download_count": 140,
               "product": "oxdock",
               "platform": "macOS ARM64"
             },
@@ -8351,7 +8606,7 @@
               "size": 4383156,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 105,
+              "download_count": 106,
               "product": "oxdock",
               "platform": "Windows ARM64"
             },
@@ -8360,7 +8615,7 @@
               "size": 4456449,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 116,
+              "download_count": 117,
               "product": "oxdock",
               "platform": "Linux ARM64"
             },
@@ -8405,7 +8660,7 @@
               "size": 4233808,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 74,
+              "download_count": 77,
               "product": "oxdock-render",
               "platform": "Linux x64"
             },
@@ -8414,7 +8669,7 @@
               "size": 4655361,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 139,
+              "download_count": 140,
               "product": "oxdock",
               "platform": "Windows x64"
             },
@@ -8423,7 +8678,7 @@
               "size": 4847901,
               "content_type": "application/x-gtar",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.62.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 552,
+              "download_count": 563,
               "product": "oxdock",
               "platform": "Linux x64"
             }
@@ -8577,7 +8832,7 @@
               "size": 912,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/INSTALL.md",
-              "download_count": 6
+              "download_count": 7
             },
             {
               "name": "SHA256SUMS",
@@ -8600,7 +8855,7 @@
               "size": 3433,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/installers.json",
-              "download_count": 6
+              "download_count": 7
             },
             {
               "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
@@ -8685,101 +8940,6 @@
             }
           ],
           "assets_total": 16,
-          "install_md": "## Install oxdock and oxdock-render v0.61.0-alpha\n\nSupported platforms: Linux (x86_64), Linux (ARM64), macOS (ARM64), Windows (x86_64), and Windows (ARM64).\n\n### Linux and macOS\n\n`oxdock`:\n\n```sh\ncurl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash\n```\n\n`oxdock-render`:\n\n```sh\n(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash)\n```\n\n### Windows\n\n`oxdock`:\n\n```sh\npowershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"\n```\n\n`oxdock-render`:\n\n```sh\npowershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"\n```\n\n### Cargo\n\n```sh\ncargo install --locked oxdock@0.61.0-alpha\ncargo install --locked oxdock-render@0.61.0-alpha\n```\n",
-          "installers_json": {
-            "checksums": "SHA256SUMS",
-            "commands": [
-              {
-                "family": "unix",
-                "latest_shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash",
-                "platforms": [
-                  "x86_64-unknown-linux-musl",
-                  "aarch64-unknown-linux-musl",
-                  "aarch64-apple-darwin"
-                ],
-                "product": "oxdock",
-                "shell": "curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash"
-              },
-              {
-                "family": "windows",
-                "latest_powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\"",
-                "platforms": [
-                  "x86_64-pc-windows-msvc",
-                  "aarch64-pc-windows-msvc"
-                ],
-                "powershell": "powershell -c \"(irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"",
-                "product": "oxdock"
-              },
-              {
-                "family": "unix",
-                "latest_shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh | bash)",
-                "platforms": [
-                  "x86_64-unknown-linux-musl",
-                  "aarch64-unknown-linux-musl",
-                  "aarch64-apple-darwin"
-                ],
-                "product": "oxdock-render",
-                "shell": "(export OXDOCK_PRODUCT=oxdock-render; curl -fsSL https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh | bash)"
-              },
-              {
-                "family": "windows",
-                "latest_powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1) | iex\"",
-                "platforms": [
-                  "x86_64-pc-windows-msvc",
-                  "aarch64-pc-windows-msvc"
-                ],
-                "powershell": "powershell -c \"Set-Item Env:OXDOCK_PRODUCT oxdock-render; (irm https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1) | iex\"",
-                "product": "oxdock-render"
-              }
-            ],
-            "generator": {
-              "name": "OxDock",
-              "version": "0.61.0-alpha"
-            },
-            "installers": [
-              {
-                "file": "install.sh",
-                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.sh",
-                "platforms": [
-                  "x86_64-unknown-linux-musl",
-                  "aarch64-unknown-linux-musl",
-                  "aarch64-apple-darwin"
-                ],
-                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.sh"
-              },
-              {
-                "file": "install.ps1",
-                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.ps1",
-                "platforms": [
-                  "x86_64-pc-windows-msvc",
-                  "aarch64-pc-windows-msvc"
-                ],
-                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.ps1"
-              },
-              {
-                "file": "install.oxfile",
-                "latest_url": "https://github.com/jzombie/rust-oxdock/releases/latest/download/install.oxfile",
-                "platforms": [
-                  "x86_64-unknown-linux-musl",
-                  "aarch64-unknown-linux-musl",
-                  "aarch64-apple-darwin",
-                  "x86_64-pc-windows-msvc",
-                  "aarch64-pc-windows-msvc"
-                ],
-                "url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.61.0-alpha/install.oxfile"
-              }
-            ],
-            "instructions": "INSTALL.md",
-            "product": "oxdock",
-            "products": [
-              "oxdock",
-              "oxdock-render"
-            ],
-            "schema": 1,
-            "tag": "v0.61.0-alpha",
-            "variant": "oxdock",
-            "version": "0.61.0-alpha"
-          },
           "products": [
             "oxdock",
             "oxdock-render"
@@ -9842,156 +10002,17 @@
             "oxdock-render"
           ],
           "primary_product": "oxdock"
-        },
-        {
-          "tag_name": "v0.54.0-alpha",
-          "name": "0.54.0-alpha",
-          "description": "## [0.54.0-alpha] - 2026-12-17\n\n### Added\n\n- Reusable promotion gate (`.github/workflows/generic-promotion-gate.yml`): downstream repos certify a merge to `main` by proving the PR merge tree is bit-identical to the staging branch tip and that the tip already carries successful push runs for every check declared in `[workspace.metadata.promotion_gate]` (`staging_branch`, `target_branch`, `required_checks`; single-crate repos declare the same keys under `[package.metadata.promotion_gate]`). Policy is read from the base commit object, never the checkout tree, and every guard fails closed.\n- `null` literal and `NULL` type across the DSL: `null` is a first-class value in expressions (`LET`, `RETURN`, call arguments, list and map literals, comparisons) and in type declarations (records, `T|NULL` unions), equal only to itself. Typed records can declare `NULL` fields (or `T|NULL` unions), and binding null to any concrete non-null type, or interpolating it into text or paths, fails closed instead of rendering as empty text. Bareword `null` in command-argument position stays the word `null`, exactly like `true`/`false`.\n\n### Changed\n\n- [breaking] `PARSE_JSON` and `LOAD_JSON` preserve JSON `null` as the `NULL` word instead of coercing it to `\"\"`, so `TO_JSON(PARSE_JSON(s))` round-trips `null` exactly. Scripts that relied on null fields reading as empty strings must now compare against `null` explicitly.\n- [breaking] Release configuration now lives in `[workspace.metadata.release]` in the root `Cargo.toml` (previously `[workspace.metadata.oxdock]`): keys are unchanged, so downstream repos rename only the table header. The promotion gate table `[workspace.metadata.promotion_gate]` is new; there is no predecessor table to migrate from.\n- [breaking] Downstream reusable surfaces moved: `.github/workflows/prepare-release.yml` is now `.github/workflows/generic-prepare-release.yml`, `.github/workflows/docs.yml` is now `.github/workflows/generic-docs.yml`, `.github/actions/finalize-release` is now `.github/actions/generic-finalize-release`, and `.github/scripts/release/release-custom-template.oxfile` is now `.github/scripts/release/generic-release-template.oxfile`. Update `uses:` pins and copied template paths; pipeline-internal scripts moved under `.github/scripts/internal/` and no caller invokes them directly.\n- [breaking] `pipeline_ref` is now optional in `generic-prepare-release.yml`: on GitHub.com prepare derives its pin from the called workflow's own `job.workflow_ref`/`job.workflow_sha` as invoked, so the `uses:` ref is the single source of truth and callers can delete any `pipeline_ref:` line (a supplied value must agree with the derived pin). Runners without called-workflow identity (GitHub Enterprise Server, old self-hosted runners) still pass `pipeline_ref` matching the `uses:` pin, and the pin step fails closed when both identity and input are empty.\n",
-          "description_sections": [
-            {
-              "heading": "[0.54.0-alpha] - 2026-12-17",
-              "body": "### Added\n\n- Reusable promotion gate (`.github/workflows/generic-promotion-gate.yml`): downstream repos certify a merge to `main` by proving the PR merge tree is bit-identical to the staging branch tip and that the tip already carries successful push runs for every check declared in `[workspace.metadata.promotion_gate]` (`staging_branch`, `target_branch`, `required_checks`; single-crate repos declare the same keys under `[package.metadata.promotion_gate]`). Policy is read from the base commit object, never the checkout tree, and every guard fails closed.\n- `null` literal and `NULL` type across the DSL: `null` is a first-class value in expressions (`LET`, `RETURN`, call arguments, list and map literals, comparisons) and in type declarations (records, `T|NULL` unions), equal only to itself. Typed records can declare `NULL` fields (or `T|NULL` unions), and binding null to any concrete non-null type, or interpolating it into text or paths, fails closed instead of rendering as empty text. Bareword `null` in command-argument position stays the word `null`, exactly like `true`/`false`.\n\n### Changed\n\n- [breaking] `PARSE_JSON` and `LOAD_JSON` preserve JSON `null` as the `NULL` word instead of coercing it to `\"\"`, so `TO_JSON(PARSE_JSON(s))` round-trips `null` exactly. Scripts that relied on null fields reading as empty strings must now compare against `null` explicitly.\n- [breaking] Release configuration now lives in `[workspace.metadata.release]` in the root `Cargo.toml` (previously `[workspace.metadata.oxdock]`): keys are unchanged, so downstream repos rename only the table header. The promotion gate table `[workspace.metadata.promotion_gate]` is new; there is no predecessor table to migrate from.\n- [breaking] Downstream reusable surfaces moved: `.github/workflows/prepare-release.yml` is now `.github/workflows/generic-prepare-release.yml`, `.github/workflows/docs.yml` is now `.github/workflows/generic-docs.yml`, `.github/actions/finalize-release` is now `.github/actions/generic-finalize-release`, and `.github/scripts/release/release-custom-template.oxfile` is now `.github/scripts/release/generic-release-template.oxfile`. Update `uses:` pins and copied template paths; pipeline-internal scripts moved under `.github/scripts/internal/` and no caller invokes them directly.\n- [breaking] `pipeline_ref` is now optional in `generic-prepare-release.yml`: on GitHub.com prepare derives its pin from the called workflow's own `job.workflow_ref`/`job.workflow_sha` as invoked, so the `uses:` ref is the single source of truth and callers can delete any `pipeline_ref:` line (a supplied value must agree with the derived pin). Runners without called-workflow identity (GitHub Enterprise Server, old self-hosted runners) still pass `pipeline_ref` matching the `uses:` pin, and the pin step fails closed when both identity and input are empty."
-            }
-          ],
-          "published_at": "2026-12-18T16:49:58Z",
-          "url": "https://github.com/jzombie/rust-oxdock/releases/tag/v0.54.0-alpha",
-          "assets": [
-            {
-              "name": "install.oxfile",
-              "size": 10287,
-              "content_type": "application/octet-stream",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/install.oxfile",
-              "download_count": 295
-            },
-            {
-              "name": "install.ps1",
-              "size": 19372,
-              "content_type": "application/x-powershell",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/install.ps1",
-              "download_count": 332
-            },
-            {
-              "name": "install.sh",
-              "size": 18157,
-              "content_type": "application/x-shellscript",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/install.sh",
-              "download_count": 415
-            },
-            {
-              "name": "oxdock-aarch64-apple-darwin.tar.gz",
-              "size": 3984742,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-aarch64-apple-darwin.tar.gz",
-              "download_count": 46,
-              "product": "oxdock",
-              "platform": "macOS ARM64"
-            },
-            {
-              "name": "SHA256SUMS",
-              "size": 1313,
-              "content_type": "application/octet-stream",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/SHA256SUMS",
-              "download_count": 297
-            },
-            {
-              "name": "oxdock-aarch64-unknown-linux-musl.tar.gz",
-              "size": 4320954,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 50,
-              "product": "oxdock",
-              "platform": "Linux ARM64"
-            },
-            {
-              "name": "oxdock-aarch64-pc-windows-msvc.tar.gz",
-              "size": 4158915,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 54,
-              "product": "oxdock",
-              "platform": "Windows ARM64"
-            },
-            {
-              "name": "oxdock-render-aarch64-apple-darwin.tar.gz",
-              "size": 3424026,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-render-aarch64-apple-darwin.tar.gz",
-              "download_count": 15,
-              "product": "oxdock-render",
-              "platform": "macOS ARM64"
-            },
-            {
-              "name": "oxdock-render-aarch64-pc-windows-msvc.tar.gz",
-              "size": 3535546,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-render-aarch64-pc-windows-msvc.tar.gz",
-              "download_count": 20,
-              "product": "oxdock-render",
-              "platform": "Windows ARM64"
-            },
-            {
-              "name": "oxdock-render-aarch64-unknown-linux-musl.tar.gz",
-              "size": 3728359,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-render-aarch64-unknown-linux-musl.tar.gz",
-              "download_count": 16,
-              "product": "oxdock-render",
-              "platform": "Linux ARM64"
-            },
-            {
-              "name": "oxdock-render-x86_64-pc-windows-msvc.tar.gz",
-              "size": 3763159,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-render-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 17,
-              "product": "oxdock-render",
-              "platform": "Windows x64"
-            },
-            {
-              "name": "oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "size": 4088260,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-render-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 20,
-              "product": "oxdock-render",
-              "platform": "Linux x64"
-            },
-            {
-              "name": "oxdock-x86_64-pc-windows-msvc.tar.gz",
-              "size": 4401718,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-x86_64-pc-windows-msvc.tar.gz",
-              "download_count": 68,
-              "product": "oxdock",
-              "platform": "Windows x64"
-            },
-            {
-              "name": "oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "size": 4709251,
-              "content_type": "application/x-gtar",
-              "download_url": "https://github.com/jzombie/rust-oxdock/releases/download/v0.54.0-alpha/oxdock-x86_64-unknown-linux-musl.tar.gz",
-              "download_count": 96,
-              "product": "oxdock",
-              "platform": "Linux x64"
-            }
-          ],
-          "assets_total": 14,
-          "products": [
-            "oxdock",
-            "oxdock-render"
-          ],
-          "primary_product": "oxdock"
         }
       ],
       "ci_usage_30d": {
         "runs_sampled": 10,
-        "jobs": 277,
+        "jobs": 276,
         "minutes_by_label": {
-          "macos-latest": 292.8,
-          "ubuntu-26.04-arm": 172.9,
-          "ubuntu-latest": 359.7,
-          "windows-11-arm": 181.2,
-          "windows-latest": 419.8
+          "macos-latest": 283.3,
+          "ubuntu-26.04-arm": 160.2,
+          "ubuntu-latest": 333.6,
+          "windows-11-arm": 205.6,
+          "windows-latest": 391.4
         }
       },
       "recent_issues": [
@@ -10144,7 +10165,7 @@
       "stars": 3,
       "forks_count": 1,
       "open_issues": 2,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 103,
       "has_readme": true,
       "has_license_file": true,
@@ -10379,7 +10400,7 @@
       "stars": 0,
       "forks_count": 0,
       "open_issues": 7,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 238,
       "has_readme": true,
       "has_agents_md": true,
@@ -10565,7 +10586,7 @@
               "size": 463,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.5.0/INSTALL.md",
-              "download_count": 11
+              "download_count": 12
             },
             {
               "name": "SHA256SUMS",
@@ -10579,7 +10600,7 @@
               "size": 1929,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.5.0/installers.json",
-              "download_count": 11
+              "download_count": 12
             },
             {
               "name": "install.ps1",
@@ -10727,7 +10748,7 @@
               "size": 1929,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.4.1/installers.json",
-              "download_count": 12
+              "download_count": 13
             },
             {
               "name": "install.sh",
@@ -10748,7 +10769,7 @@
               "size": 463,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-schema-seal/releases/download/v0.4.1/INSTALL.md",
-              "download_count": 12
+              "download_count": 13
             },
             {
               "name": "install.ps1",
@@ -11584,7 +11605,7 @@
               "size": 1983,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/installers.json",
-              "download_count": 13
+              "download_count": 14
             },
             {
               "name": "SHA256SUMS",
@@ -11612,7 +11633,7 @@
               "size": 495,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/rust-simd-r-drive/releases/download/v0.18.0-alpha/INSTALL.md",
-              "download_count": 13
+              "download_count": 14
             },
             {
               "name": "simd-r-drive-aarch64-unknown-linux-musl.tar.gz",
@@ -12473,7 +12494,7 @@
       "stars": 1,
       "forks_count": 0,
       "open_issues": 25,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 1941,
       "has_readme": true,
       "has_agents_md": true,
@@ -12503,7 +12524,7 @@
         "enhancement": "a2eeef",
         "needs research": "fbca04"
       },
-      "focus": -1.0666667,
+      "focus": -1.1,
       "last_commit_at": "2026-11-30T01:15:19Z",
       "branch_heat": [
         {
@@ -13868,7 +13889,7 @@
               "size": 442,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.12/INSTALL.md",
-              "download_count": 13
+              "download_count": 14
             },
             {
               "name": "hello-world-aarch64-pc-windows-msvc.tar.gz",
@@ -13943,7 +13964,7 @@
               "size": 2093,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.12/installers.json",
-              "download_count": 13
+              "download_count": 14
             }
           ],
           "assets_total": 11,
@@ -14046,7 +14067,7 @@
               "size": 442,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.10/INSTALL.md",
-              "download_count": 18
+              "download_count": 19
             },
             {
               "name": "SHA256SUMS",
@@ -14119,7 +14140,7 @@
               "size": 2093,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/temp-hello-world-autorelease/releases/download/v0.1.10/installers.json",
-              "download_count": 18
+              "download_count": 19
             }
           ],
           "assets_total": 11,
@@ -15079,18 +15100,18 @@
       "stars": 8,
       "forks_count": 2,
       "open_issues": 82,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 6298,
       "has_readme": true,
       "has_agents_md": true,
       "has_license_file": true,
       "commits_1d": 0,
       "commits_5d": 0,
-      "commits_15d": 27,
+      "commits_15d": 26,
       "commits_30d": 31,
       "issues_open_1d": 2,
       "issues_open_5d": 2,
-      "issues_open_15d": 14,
+      "issues_open_15d": 13,
       "issues_open_30d": 17,
       "issues_closed_1d": 0,
       "issues_closed_5d": 0,
@@ -15113,8 +15134,8 @@
         "needs research": "fbca04"
       },
       "issue_heat": 4.095238,
-      "commit_heat": 0.58064514,
-      "focus": 2.071275,
+      "commit_heat": 0.5591398,
+      "focus": 2.0605223,
       "last_commit_at": "2026-12-24T03:08:05Z",
       "branch_heat": [
         {
@@ -15122,7 +15143,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 25,
+          "commits_15d": 24,
           "commits_30d": 27
         },
         {
@@ -15130,7 +15151,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 25,
+          "commits_15d": 24,
           "commits_30d": 27
         },
         {
@@ -15138,7 +15159,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 25,
+          "commits_15d": 24,
           "commits_30d": 27
         },
         {
@@ -15146,7 +15167,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 25,
+          "commits_15d": 24,
           "commits_30d": 27
         },
         {
@@ -15154,7 +15175,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 25,
+          "commits_15d": 24,
           "commits_30d": 27
         },
         {
@@ -15162,7 +15183,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 25,
+          "commits_15d": 24,
           "commits_30d": 27
         },
         {
@@ -15170,7 +15191,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 25,
+          "commits_15d": 24,
           "commits_30d": 27
         },
         {
@@ -15178,7 +15199,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 25,
+          "commits_15d": 24,
           "commits_30d": 27
         },
         {
@@ -15186,7 +15207,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 20,
+          "commits_15d": 19,
           "commits_30d": 22
         },
         {
@@ -15194,7 +15215,7 @@
           "is_default": false,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 20,
+          "commits_15d": 19,
           "commits_30d": 22
         },
         {
@@ -15202,7 +15223,7 @@
           "is_default": true,
           "commits_1d": 0,
           "commits_5d": 0,
-          "commits_15d": 10,
+          "commits_15d": 9,
           "commits_30d": 12
         },
         {
@@ -15360,14 +15381,14 @@
               "size": 469,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/INSTALL.md",
-              "download_count": 16
+              "download_count": 17
             },
             {
               "name": "installers.json",
               "size": 1889,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/term-wm/releases/download/v0.10.28-alpha/installers.json",
-              "download_count": 15
+              "download_count": 16
             },
             {
               "name": "SHA256SUMS",
@@ -16068,8 +16089,8 @@
         "runs_sampled": 10,
         "jobs": 30,
         "minutes_by_label": {
-          "macos-latest": 26.7,
-          "ubuntu-latest": 54.5,
+          "macos-latest": 28.7,
+          "ubuntu-latest": 55.4,
           "windows-latest": 29.9
         }
       },
@@ -16801,7 +16822,7 @@
       "stars": 3,
       "forks_count": 0,
       "open_issues": 5,
-      "license": "Apache-2.0",
+      "license": "MIT OR Apache-2.0",
       "size_kb": 5787,
       "has_readme": true,
       "has_license_file": true,
@@ -17009,7 +17030,7 @@
               "size": 1985,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/windows-headless/releases/download/v0.4.0-alpha/installers.json",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "install.sh",
@@ -17030,7 +17051,7 @@
               "size": 497,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/windows-headless/releases/download/v0.4.0-alpha/INSTALL.md",
-              "download_count": 2
+              "download_count": 3
             },
             {
               "name": "windows-headless-aarch64-apple-darwin.tar.gz",
@@ -17185,14 +17206,14 @@
               "size": 1991,
               "content_type": "application/json",
               "download_url": "https://github.com/jzombie/windows-headless/releases/download/v0.3.10-alpha/installers.json",
-              "download_count": 10
+              "download_count": 11
             },
             {
               "name": "INSTALL.md",
               "size": 501,
               "content_type": "text/markdown; charset=utf-8",
               "download_url": "https://github.com/jzombie/windows-headless/releases/download/v0.3.10-alpha/INSTALL.md",
-              "download_count": 10
+              "download_count": 11
             },
             {
               "name": "install.ps1",
@@ -17671,8 +17692,8 @@
       "layer": [
         "isolated"
       ],
-      "visible": true,
-      "visible_reason": "tier3: >=1 portfolio edge"
+      "visible": false,
+      "visible_reason": "tier3: isolated, no portfolio edge"
     },
     {
       "id": "jzombie/zenosmosis-website",
@@ -17982,26 +18003,6 @@
     },
     {
       "source": "jzombie/jzombie",
-      "target": "jzombie/StoreString",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
-      "target": "jzombie/docker-mqtt-mosquitto-cloudflare-tunnel",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
       "target": "jzombie/jzombie-graph",
       "kind": "docs",
       "declaring_branches": [
@@ -18013,26 +18014,6 @@
     {
       "source": "jzombie/jzombie",
       "target": "jzombie/lab-qemu-portable",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
-      "target": "jzombie/reqwest-middleware",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
-      "target": "jzombie/rust-argtuner",
       "kind": "docs",
       "declaring_branches": [
         "main"
@@ -18063,16 +18044,6 @@
     {
       "source": "jzombie/jzombie",
       "target": "jzombie/rust-line-ending",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
-      "target": "jzombie/rust-llkv",
       "kind": "docs",
       "declaring_branches": [
         "main"
@@ -18132,37 +18103,7 @@
     },
     {
       "source": "jzombie/jzombie",
-      "target": "jzombie/rust-sec-fetcher",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
       "target": "jzombie/rust-simd-r-drive",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
-      "target": "jzombie/rust-triplets",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
-      "target": "jzombie/temp-hello-world-autorelease",
       "kind": "docs",
       "declaring_branches": [
         "main"
@@ -18182,37 +18123,7 @@
     },
     {
       "source": "jzombie/jzombie",
-      "target": "jzombie/term-wm-vt100",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
       "target": "jzombie/windows-headless",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
-      "target": "jzombie/zenosmosis-blog",
-      "kind": "docs",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": null,
-      "version": null
-    },
-    {
-      "source": "jzombie/jzombie",
-      "target": "jzombie/zenosmosis-website",
       "kind": "docs",
       "declaring_branches": [
         "main"
@@ -18227,18 +18138,8 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2027-01-02T00:31:34Z",
+      "recency": "2027-01-02T02:03:52Z",
       "version": "0.5.2"
-    },
-    {
-      "source": "jzombie/jzombie-graph",
-      "target": "jzombie/rust-oxdock",
-      "kind": "manifest",
-      "declaring_branches": [
-        "main"
-      ],
-      "recency": "2027-01-02T00:31:34Z",
-      "version": "0.58.0-alpha"
     },
     {
       "source": "jzombie/jzombie-graph",
@@ -18267,7 +18168,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2027-01-02T00:31:34Z",
+      "recency": "2027-01-02T02:03:52Z",
       "version": "0.13.5-alpha.3"
     },
     {
@@ -18277,7 +18178,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2027-01-02T00:31:34Z",
+      "recency": "2027-01-02T02:03:52Z",
       "version": "0.5.0"
     },
     {
@@ -18417,7 +18318,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2027-01-02T00:10:55Z",
+      "recency": "2027-01-02T00:43:59Z",
       "version": "0.6.0"
     },
     {
@@ -18427,7 +18328,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2027-01-02T00:10:55Z",
+      "recency": "2027-01-02T00:43:59Z",
       "version": "1.6.0"
     },
     {
@@ -18437,7 +18338,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2027-01-02T00:10:55Z",
+      "recency": "2027-01-02T00:43:59Z",
       "version": "0.18.0-alpha"
     },
     {
@@ -18447,7 +18348,7 @@
       "declaring_branches": [
         "main"
       ],
-      "recency": "2027-01-02T00:10:55Z",
+      "recency": "2027-01-02T00:43:59Z",
       "version": "0.5.0"
     },
     {
