@@ -106,6 +106,8 @@
   <details>
   <summary>Show installation instructions for <code>lab-qemu-portable</code> <code>qemu-v11.2.0</code></summary>
 
+  <p></p>
+
   No installation instructions ship with this release — the archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
 
   </details>

@@ -905,6 +905,10 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
                 drawer.push('\n');
             }
             None => {
+                // Zero-height spacer so the fallback text gets the
+                // same small gap below the summary that headings
+                // get in real install guides.
+                drawer.push_str("<p></p>\n\n");
                 drawer.push_str(&format!(
                     "No installation instructions ship with this release — the archives are on its [release page]({}).\n\n",
                     row.release_url,
