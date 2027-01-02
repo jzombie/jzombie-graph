@@ -55,9 +55,9 @@ Each tag links its release page, where the archives and checksums live — and e
   - also ships: [wimlib-v1.14.5-67](https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67) · [drivers-20261228](https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228)
 
   <details>
-  <summary><code>lab-qemu-portable</code> <code>qemu-v11.2.0</code> — install notes</summary>
+  <summary>Show installation instructions for <code>lab-qemu-portable</code> <code>qemu-v11.2.0</code></summary>
 
-  No install notes ship with this release — the archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
+  No installation instructions ship with this release — the archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
 
   </details>
 
@@ -66,7 +66,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - [all releases](https://github.com/jzombie/windows-headless/releases) · [atom](https://github.com/jzombie/windows-headless/releases.atom)
 
   <details>
-  <summary><code>windows-headless</code> <code>v0.4.0-alpha</code> — install notes</summary>
+  <summary>Show installation instructions for <code>windows-headless</code> <code>v0.4.0-alpha</code></summary>
 
   #### Install windows-headless v0.4.0-alpha
 
@@ -98,7 +98,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - also ships: [docker-embed-chat-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-minimal-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-python-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · + 1 more
 
   <details>
-  <summary><code>rust-docker-embed</code> <code>v0.2.1-alpha</code> — install notes</summary>
+  <summary>Show installation instructions for <code>rust-docker-embed</code> <code>v0.2.1-alpha</code></summary>
 
   #### Install `docker-embed` v0.2.1-alpha (4 other binaries also available)
 
@@ -195,7 +195,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - also ships: [oxdock-render](https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha)
 
   <details>
-  <summary><code>rust-oxdock</code> <code>v0.62.0-alpha</code> — install notes</summary>
+  <summary>Show installation instructions for <code>rust-oxdock</code> <code>v0.62.0-alpha</code></summary>
 
   #### Install `oxdock` v0.62.0-alpha (`oxdock-render` also available)
 
@@ -243,7 +243,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - [all releases](https://github.com/jzombie/rust-schema-seal/releases) · [atom](https://github.com/jzombie/rust-schema-seal/releases.atom)
 
   <details>
-  <summary><code>rust-schema-seal</code> <code>v0.5.0</code> — install notes</summary>
+  <summary>Show installation instructions for <code>rust-schema-seal</code> <code>v0.5.0</code></summary>
 
   #### Install schema-seal v0.5.0
 
@@ -274,7 +274,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - [all releases](https://github.com/jzombie/rust-simd-r-drive/releases) · [atom](https://github.com/jzombie/rust-simd-r-drive/releases.atom)
 
   <details>
-  <summary><code>rust-simd-r-drive</code> <code>v0.18.0-alpha</code> — install notes</summary>
+  <summary>Show installation instructions for <code>rust-simd-r-drive</code> <code>v0.18.0-alpha</code></summary>
 
   #### Install simd-r-drive v0.18.0-alpha
 
@@ -305,7 +305,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - [all releases](https://github.com/jzombie/term-wm/releases) · [atom](https://github.com/jzombie/term-wm/releases.atom)
 
   <details>
-  <summary><code>term-wm</code> <code>v0.10.28-alpha</code> — install notes</summary>
+  <summary>Show installation instructions for <code>term-wm</code> <code>v0.10.28-alpha</code></summary>
 
   #### Install term-wm v0.10.28-alpha
 

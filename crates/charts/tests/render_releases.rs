@@ -390,11 +390,11 @@ fn fragment_pairs_cards_with_native_download_plane() {
         "list is date-desc: delta@{delta_i} gamma@{gamma_i} alpha@{alpha_i}"
     );
     assert!(list.contains("2026-12-25"), "delta date carries in list");
-    // Install-notes drawers: the release's own INSTALL.md verbatim
+    // Installation drawers: the release's own INSTALL.md verbatim
     // (headings demoted) — its commands render as copy-paste text
     // like the website, but installers_json commands never do.
     assert!(md.contains(
-        "<summary><code>alpha-tool</code> <code>v1.2.0</code> — install notes</summary>"
+        "<summary>Show installation instructions for <code>alpha-tool</code> <code>v1.2.0</code></summary>"
     ));
     assert!(md.contains("#### Install alpha-tool v1.2.0"));
     assert!(md.contains("curl -fsSL https://downloads.example/alpha-tool/install.sh | bash"));
@@ -404,13 +404,13 @@ fn fragment_pairs_cards_with_native_download_plane() {
         "installers_json commands never render"
     );
     // No INSTALL.md on gamma: fallback links the tag page instead.
-    assert!(md.contains("No install notes ship with this release")); // (gamma drawer)
+    assert!(md.contains("No installation instructions ship with this release")); // (gamma drawer)
     // Delta-tool ranks past the card cap but is carried in the
     // Latest releases list and drawers, with no card.
     assert!(md.contains("[delta-tool](https://github.com/me/delta-tool)"));
     assert!(md.contains("[v0.1.0](https://example.invalid/delta-tool/releases/v0.1.0)"));
     assert!(
-        md.contains("<summary><code>delta-tool</code>"),
+        md.contains("<summary>Show installation instructions for <code>delta-tool</code>"),
         "delta drawer renders: {md}"
     );
     assert!(
@@ -421,14 +421,16 @@ fn fragment_pairs_cards_with_native_download_plane() {
     // separate list: delta's summary sits between delta's bullet
     // and the next bullet (gamma's), indented into the list item.
     let delta_summary = list
-        .find("<summary><code>delta-tool</code>")
+        .find("<summary>Show installation instructions for <code>delta-tool</code>")
         .expect("delta drawer");
     assert!(
         delta_i < delta_summary && delta_summary < gamma_i,
         "drawer nests under delta bullet"
     );
     assert!(
-        list.contains("\n  <details>\n  <summary><code>delta-tool</code>"),
+        list.contains(
+            "\n  <details>\n  <summary>Show installation instructions for <code>delta-tool</code>"
+        ),
         "drawer indented into item"
     );
     // Foundation: beta-lib (depended-upon, unshipped), crates.io

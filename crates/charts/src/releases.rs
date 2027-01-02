@@ -815,7 +815,7 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             list.push_str(&format!("  - also ships: {text}\n"));
         }
         let mut drawer = format!(
-            "<details>\n<summary><code>{}</code> <code>{}</code> — install notes</summary>\n\n",
+            "<details>\n<summary>Show installation instructions for <code>{}</code> <code>{}</code></summary>\n\n",
             row.name, row.tag,
         );
         match &row.install_md {
@@ -825,7 +825,7 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             }
             None => {
                 drawer.push_str(&format!(
-                    "No install notes ship with this release — the archives are on its [release page]({}).\n\n",
+                    "No installation instructions ship with this release — the archives are on its [release page]({}).\n\n",
                     row.release_url,
                 ));
             }
