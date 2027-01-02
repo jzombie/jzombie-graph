@@ -287,7 +287,7 @@ fn cards_are_theme_pairs_derived_from_graph_assets() {
         assert!(
             card.svg
                 .contains("M8 1.6l1.9 4 4.4.5-3.2 3 .8 4.4L8 11.4l-3.9 2.1.8-4.4-3.2-3 4.4-.5z")
-                && card.svg.contains(">1K</text>"),
+                && card.svg.contains(">600</text>"),
             "stars/downloads footer from graph"
         );
         assert!(!card.svg.contains("<script"), "no script in static svg");
