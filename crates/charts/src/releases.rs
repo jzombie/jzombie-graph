@@ -900,15 +900,14 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             )
         };
         list.push_str(&format!("  - {sentence}\n"));
-        list.push('\n');
-        // All-releases/atom feeds centered at the bottom of this
-        // bullet, after the installation line: a block <sub> div,
-        // not a sub-bullet and not right-floated. The repo name
-        // labels the group so it reads with this bullet, not the
-        // next one. No blank line above it: keep it tucked under
-        // the line above.
+        // All-releases/atom feeds centered at the bottom of the
+        // installation bullet, after its text: a block <sub> div
+        // indented into that bullet (not a sub-bullet and not
+        // right-floated), tucked directly under it with the blank
+        // line below separating the next item. The repo name labels
+        // the group so it reads with this bullet, not the next one.
         list.push_str(&format!(
-            "  <div align=\"center\"><sub>{} · <a href=\"{}/releases\">all releases</a> · <img src=\"{}\" width=\"14\" align=\"absmiddle\" alt=\"\"> <a href=\"{}/releases.atom\">atom</a></sub></div>\n",
+            "    <div align=\"center\"><sub>{} · <a href=\"{}/releases\">all releases</a> · <img src=\"{}\" width=\"14\" align=\"absmiddle\" alt=\"\"> <a href=\"{}/releases.atom\">atom</a></sub></div>\n",
             crate::xml_escape(&row.name),
             row.url,
             atom_url,
