@@ -55,11 +55,9 @@ Each tag links its release page, where the archives and checksums live — and e
   - also ships: [wimlib-v1.14.5-67](https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67) · [drivers-20261228](https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228)
 
   <details>
-  <summary><code>lab-qemu-portable</code> <code>qemu-v11.2.0</code> — install &amp; verify</summary>
+  <summary><code>lab-qemu-portable</code> <code>qemu-v11.2.0</code> — install notes</summary>
 
-  No install guide ships with this release — the archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
-
-  Verify downloads against the checksums file attached to the release.
+  No install notes ship with this release — the archives are on its [release page](https://github.com/jzombie/lab-qemu-portable/releases/tag/qemu-v11.2.0).
 
   </details>
 
@@ -68,7 +66,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - [all releases](https://github.com/jzombie/windows-headless/releases) · [atom](https://github.com/jzombie/windows-headless/releases.atom)
 
   <details>
-  <summary><code>windows-headless</code> <code>v0.4.0-alpha</code> — install &amp; verify</summary>
+  <summary><code>windows-headless</code> <code>v0.4.0-alpha</code> — install notes</summary>
 
   #### Install windows-headless v0.4.0-alpha
 
@@ -92,8 +90,6 @@ Each tag links its release page, where the archives and checksums live — and e
   cargo install --locked windows-headless@0.4.0-alpha
   ```
 
-  Verify downloads against the checksums file attached to the release.
-
   </details>
 
 - **[rust-docker-embed](https://github.com/jzombie/rust-docker-embed)**: Embed what Docker builds in your Cargo toolchain: build a Dockerfile at compile time, connect its output to embedded services, and ditch Docker at runtime.
@@ -102,7 +98,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - also ships: [docker-embed-chat-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-minimal-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-python-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · + 1 more
 
   <details>
-  <summary><code>rust-docker-embed</code> <code>v0.2.1-alpha</code> — install &amp; verify</summary>
+  <summary><code>rust-docker-embed</code> <code>v0.2.1-alpha</code> — install notes</summary>
 
   #### Install `docker-embed` v0.2.1-alpha (4 other binaries also available)
 
@@ -191,8 +187,6 @@ Each tag links its release page, where the archives and checksums live — and e
   cargo install --locked docker-embed-vite-react-example@0.2.1-alpha
   ```
 
-  Verify downloads against the checksums file attached to the release.
-
   </details>
 
 - **[rust-oxdock](https://github.com/jzombie/rust-oxdock)**: An experimental DSL used for building embeddable artifacts and orchestrating pipelines.
@@ -201,7 +195,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - also ships: [oxdock-render](https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha)
 
   <details>
-  <summary><code>rust-oxdock</code> <code>v0.62.0-alpha</code> — install &amp; verify</summary>
+  <summary><code>rust-oxdock</code> <code>v0.62.0-alpha</code> — install notes</summary>
 
   #### Install `oxdock` v0.62.0-alpha (`oxdock-render` also available)
 
@@ -242,8 +236,6 @@ Each tag links its release page, where the archives and checksums live — and e
   cargo install --locked oxdock-render@0.62.0-alpha
   ```
 
-  Verify downloads against the checksums file attached to the release.
-
   </details>
 
 - **[rust-schema-seal](https://github.com/jzombie/rust-schema-seal)**: Versioned data schemas with compatibility diffing, JSON validation, and optional signing.
@@ -251,7 +243,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - [all releases](https://github.com/jzombie/rust-schema-seal/releases) · [atom](https://github.com/jzombie/rust-schema-seal/releases.atom)
 
   <details>
-  <summary><code>rust-schema-seal</code> <code>v0.5.0</code> — install &amp; verify</summary>
+  <summary><code>rust-schema-seal</code> <code>v0.5.0</code> — install notes</summary>
 
   #### Install schema-seal v0.5.0
 
@@ -275,8 +267,6 @@ Each tag links its release page, where the archives and checksums live — and e
   cargo install --locked schema-seal@0.5.0
   ```
 
-  Verify downloads against the checksums file attached to the release.
-
   </details>
 
 - **[rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive)**: Zero-copy access, schema-less, append-only, SIMD-optimized binary storage engine for Rust.
@@ -284,7 +274,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - [all releases](https://github.com/jzombie/rust-simd-r-drive/releases) · [atom](https://github.com/jzombie/rust-simd-r-drive/releases.atom)
 
   <details>
-  <summary><code>rust-simd-r-drive</code> <code>v0.18.0-alpha</code> — install &amp; verify</summary>
+  <summary><code>rust-simd-r-drive</code> <code>v0.18.0-alpha</code> — install notes</summary>
 
   #### Install simd-r-drive v0.18.0-alpha
 
@@ -308,8 +298,6 @@ Each tag links its release page, where the archives and checksums live — and e
   cargo install --locked simd-r-drive@0.18.0-alpha
   ```
 
-  Verify downloads against the checksums file attached to the release.
-
   </details>
 
 - **[term-wm](https://github.com/jzombie/term-wm)**: Spatial Terminal Desktop Environment for Remote Workspaces
@@ -317,7 +305,7 @@ Each tag links its release page, where the archives and checksums live — and e
   - [all releases](https://github.com/jzombie/term-wm/releases) · [atom](https://github.com/jzombie/term-wm/releases.atom)
 
   <details>
-  <summary><code>term-wm</code> <code>v0.10.28-alpha</code> — install &amp; verify</summary>
+  <summary><code>term-wm</code> <code>v0.10.28-alpha</code> — install notes</summary>
 
   #### Install term-wm v0.10.28-alpha
 
@@ -340,8 +328,6 @@ Each tag links its release page, where the archives and checksums live — and e
   ```sh
   cargo install --locked term-wm@0.10.28-alpha
   ```
-
-  Verify downloads against the checksums file attached to the release.
 
   </details>
 

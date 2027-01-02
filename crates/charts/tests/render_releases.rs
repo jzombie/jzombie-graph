@@ -352,7 +352,10 @@ fn fragment_pairs_cards_with_native_download_plane() {
         !md.contains("[SHA256SUMS]("),
         "checksums reached via release page"
     );
-    assert!(md.contains("Verify downloads against the checksums file attached to the release."));
+    assert!(
+        !md.contains("Verify downloads"),
+        "no boilerplate verify line: the guides carry no checksum text"
+    );
     // Centralized also-ships: alpha's second in-release product and
     // gamma's second tag series render through the same line.
     assert!(md.contains(
@@ -387,9 +390,12 @@ fn fragment_pairs_cards_with_native_download_plane() {
         "list is date-desc: delta@{delta_i} gamma@{gamma_i} alpha@{alpha_i}"
     );
     assert!(list.contains("2026-12-25"), "delta date carries in list");
-    // Drawers: the release's own INSTALL.md verbatim (headings
-    // demoted) — its commands render as copy-paste text like the
-    // website, but installers_json commands never do.
+    // Install-notes drawers: the release's own INSTALL.md verbatim
+    // (headings demoted) — its commands render as copy-paste text
+    // like the website, but installers_json commands never do.
+    assert!(md.contains(
+        "<summary><code>alpha-tool</code> <code>v1.2.0</code> — install notes</summary>"
+    ));
     assert!(md.contains("#### Install alpha-tool v1.2.0"));
     assert!(md.contains("curl -fsSL https://downloads.example/alpha-tool/install.sh | bash"));
     assert!(md.contains("cargo install --locked alpha-tool@1.2.0"));
@@ -398,7 +404,7 @@ fn fragment_pairs_cards_with_native_download_plane() {
         "installers_json commands never render"
     );
     // No INSTALL.md on gamma: fallback links the tag page instead.
-    assert!(md.contains("No install guide ships with this release")); // (gamma drawer)
+    assert!(md.contains("No install notes ship with this release")); // (gamma drawer)
     // Delta-tool ranks past the card cap but is carried in the
     // Latest releases list and drawers, with no card.
     assert!(md.contains("[delta-tool](https://github.com/me/delta-tool)"));

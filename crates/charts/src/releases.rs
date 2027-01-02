@@ -151,10 +151,6 @@ struct FlagshipRow {
     /// Platform legs this release's binary assets name, sorted.
     /// Presence only — asset URLs never render (see module docs).
     legs: Vec<Leg>,
-    /// A `SHA256SUMS*` asset rides this release (drawer verify
-    /// line only — no pill: GitHub's release page already lists
-    /// the file, and every flagship has one).
-    has_checksums: bool,
     /// The release's own `INSTALL.md` text, verbatim from the
     /// graph. `None` when the release ships none — the drawer
     /// then links the tag page instead of inventing a guide.
@@ -345,10 +341,6 @@ fn flagship_rows(graph: &Graph, limit: Option<usize>) -> Vec<FlagshipRow> {
                 }
             }
             legs.sort();
-            let has_checksums = release
-                .assets
-                .iter()
-                .any(|a| a.name.to_lowercase().starts_with("sha256sums"));
             let release_url = release.url.clone().unwrap_or_else(|| {
                 format!(
                     "https://github.com/{}/releases/tag/{}",
@@ -375,7 +367,6 @@ fn flagship_rows(graph: &Graph, limit: Option<usize>) -> Vec<FlagshipRow> {
                     .published_at
                     .map(|t| t.format("%Y-%m-%d").to_string()),
                 legs,
-                has_checksums,
                 install_md: release
                     .install_md
                     .clone()
@@ -824,7 +815,7 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             list.push_str(&format!("  - also ships: {text}\n"));
         }
         let mut drawer = format!(
-            "<details>\n<summary><code>{}</code> <code>{}</code> — install &amp; verify</summary>\n\n",
+            "<details>\n<summary><code>{}</code> <code>{}</code> — install notes</summary>\n\n",
             row.name, row.tag,
         );
         match &row.install_md {
@@ -834,15 +825,10 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             }
             None => {
                 drawer.push_str(&format!(
-                    "No install guide ships with this release — the archives are on its [release page]({}).\n\n",
+                    "No install notes ship with this release — the archives are on its [release page]({}).\n\n",
                     row.release_url,
                 ));
             }
-        }
-        if row.has_checksums {
-            drawer.push_str(
-                "Verify downloads against the checksums file attached to the release.\n\n",
-            );
         }
         drawer.push_str("</details>\n");
         // Indented into this bullet's list item, blank line first
