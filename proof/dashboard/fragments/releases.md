@@ -52,6 +52,7 @@
   - [all releases](https://github.com/jzombie/lab-qemu-portable/releases) · [atom](https://github.com/jzombie/lab-qemu-portable/releases.atom)
   - also ships: [wimlib-v1.14.5-67](https://github.com/jzombie/lab-qemu-portable/releases/tag/wimlib-v1.14.5-67) · [drivers-20261228](https://github.com/jzombie/lab-qemu-portable/releases/tag/drivers-20261228)
 
+  <br>
   <details>
   <summary>Show installation instructions for <code>lab-qemu-portable</code> <code>qemu-v11.2.0</code></summary>
 
@@ -63,6 +64,7 @@
   - [v0.4.0-alpha](https://github.com/jzombie/windows-headless/releases/tag/v0.4.0-alpha) · 2027-01-01 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
   - [all releases](https://github.com/jzombie/windows-headless/releases) · [atom](https://github.com/jzombie/windows-headless/releases.atom)
 
+  <br>
   <details>
   <summary>Show installation instructions for <code>windows-headless</code> <code>v0.4.0-alpha</code></summary>
 
@@ -95,6 +97,7 @@
   - [all releases](https://github.com/jzombie/rust-docker-embed/releases) · [atom](https://github.com/jzombie/rust-docker-embed/releases.atom)
   - also ships: [docker-embed-chat-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-minimal-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · [docker-embed-python-example](https://github.com/jzombie/rust-docker-embed/releases/tag/v0.2.1-alpha) · + 1 more
 
+  <br>
   <details>
   <summary>Show installation instructions for <code>rust-docker-embed</code> <code>v0.2.1-alpha</code></summary>
 
@@ -192,6 +195,7 @@
   - [all releases](https://github.com/jzombie/rust-oxdock/releases) · [atom](https://github.com/jzombie/rust-oxdock/releases.atom)
   - also ships: [oxdock-render](https://github.com/jzombie/rust-oxdock/releases/tag/v0.62.0-alpha)
 
+  <br>
   <details>
   <summary>Show installation instructions for <code>rust-oxdock</code> <code>v0.62.0-alpha</code></summary>
 
@@ -240,6 +244,7 @@
   - [v0.5.0](https://github.com/jzombie/rust-schema-seal/releases/tag/v0.5.0) · 2026-12-25 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
   - [all releases](https://github.com/jzombie/rust-schema-seal/releases) · [atom](https://github.com/jzombie/rust-schema-seal/releases.atom)
 
+  <br>
   <details>
   <summary>Show installation instructions for <code>rust-schema-seal</code> <code>v0.5.0</code></summary>
 
@@ -271,6 +276,7 @@
   - [v0.18.0-alpha](https://github.com/jzombie/rust-simd-r-drive/releases/tag/v0.18.0-alpha) · 2026-12-24 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
   - [all releases](https://github.com/jzombie/rust-simd-r-drive/releases) · [atom](https://github.com/jzombie/rust-simd-r-drive/releases.atom)
 
+  <br>
   <details>
   <summary>Show installation instructions for <code>rust-simd-r-drive</code> <code>v0.18.0-alpha</code></summary>
 
@@ -302,6 +308,7 @@
   - [v0.10.28-alpha](https://github.com/jzombie/term-wm/releases/tag/v0.10.28-alpha) · 2026-12-24 · platforms: <img src="dashboard/indicators/os-linux.svg" width="14" align="absmiddle" alt="Linux"> Linux x64/ARM64 · <img src="dashboard/indicators/os-macos.svg" width="14" align="absmiddle" alt="macOS"> macOS ARM64 · <img src="dashboard/indicators/os-windows.svg" width="14" align="absmiddle" alt="Windows"> Windows x64/ARM64
   - [all releases](https://github.com/jzombie/term-wm/releases) · [atom](https://github.com/jzombie/term-wm/releases.atom)
 
+  <br>
   <details>
   <summary>Show installation instructions for <code>term-wm</code> <code>v0.10.28-alpha</code></summary>
 
