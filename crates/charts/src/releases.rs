@@ -730,6 +730,23 @@ pub fn render_os_badges() -> anyhow::Result<Vec<(String, String)>> {
         .collect())
 }
 
+/// Link badge files (`atom.svg`): the feed mark used beside the
+/// `atom` link, matching the website's stroke icon. Mid-gray reads
+/// on both GitHub themes, like the OS badges.
+pub fn render_link_badges() -> anyhow::Result<Vec<(String, String)>> {
+    Ok(vec![(
+        "atom".to_string(),
+        concat!(
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" role=\"img\">",
+            "<title>Atom</title>",
+            "<path d=\"M4 11a9 9 0 0 1 9 9\" fill=\"none\" stroke=\"#6E7781\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+            "<path d=\"M4 4a16 16 0 0 1 16 16\" fill=\"none\" stroke=\"#6E7781\" stroke-width=\"2\" stroke-linecap=\"round\"/>",
+            "<circle cx=\"5\" cy=\"19\" r=\"1.6\" fill=\"#6E7781\"/></svg>",
+        )
+        .to_string(),
+    )])
+}
+
 /// Platform segment for the release list: legs grouped by OS with
 /// the OS logo in front of each group (`[logo] Linux x64/ARM64`).
 /// An OS with no configured icon renders as its graph label text.
@@ -773,39 +790,11 @@ pub fn render_releases_cards(graph_json: &str) -> anyhow::Result<Vec<ReleaseCard
     Ok(out)
 }
 
-/// Demote a release's `INSTALL.md` headings two levels so it nests
-/// under the fragment's own `###` drawer heading. Fence contents are
-/// untouched — this shifts heading markers only, extracts nothing.
-fn demote_headings(md: &str) -> String {
-    let mut in_fence = false;
-    let mut out = String::new();
-    for line in md.lines() {
-        let trimmed = line.trim_start();
-        if trimmed.starts_with("```") {
-            in_fence = !in_fence;
-            out.push_str(line);
-        } else if !in_fence && trimmed.starts_with('#') {
-            let level = trimmed.chars().take_while(|c| *c == '#').count();
-            let rest = &trimmed[level..];
-            if rest.starts_with(' ') && level <= 4 {
-                out.push_str(&"#".repeat(level + 2));
-                out.push_str(rest);
-            } else {
-                out.push_str(line);
-            }
-        } else {
-            out.push_str(line);
-        }
-        out.push('\n');
-    }
-    out
-}
-
 /// Render the releases fragment: card grid over the native download
-/// plane (website-style release list + install drawers + foundation
-/// crates). No link in this fragment points at a release asset —
-/// repo, tag, `all releases`, and atom pages only, exactly like
-/// zenosmosis.com's Latest binary releases.
+/// plane (website-style release list + installation links +
+/// foundation crates). No link in this fragment points at a release
+/// asset — repo, tag, `all releases`, and atom pages only, exactly
+/// like zenosmosis.com's Latest binary releases.
 pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
     let graph = Graph::from_json(graph_json)?;
     // Uncapped for the list/drawers; the card grid takes only the
@@ -848,8 +837,10 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
     }
 
     // Latest-releases list, website shape: repo link, description,
-    // tag link with date, the legs this release ships (OS logo per
-    // group), all-releases and atom links. Tag pages carry assets.
+    // and tag link with date. All-releases/atom feeds are centered
+    // after the installation line at the bottom of the bullet, with
+    // the platform legs (OS logo per group) in a <sub> line below
+    // them. Tag pages carry assets.
     let mut list = String::new();
     for row in &list_rows {
         let legs_text = platforms_text(&row.legs);
@@ -857,16 +848,10 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             Some(date) => format!(" · {date}"),
             None => String::new(),
         };
+        let atom_url = jzombie_graph::paths::indicator_url("atom");
         list.push_str(&format!(
-            "- **[{}]({})**: {}\n  - [{}]({}){date} · platforms: {}\n  - [all releases]({}/releases) · [atom]({}/releases.atom)\n",
-            row.name,
-            row.url,
-            row.blurb,
-            row.tag,
-            row.release_url,
-            legs_text,
-            row.url,
-            row.url,
+            "- **[{}]({})**: {}\n  - [{}]({}){date}\n",
+            row.name, row.url, row.blurb, row.tag, row.release_url,
         ));
         let also_total = row
             .also_ships
@@ -882,7 +867,7 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
                 .collect::<Vec<_>>()
                 .join(" · ");
             if also_total > shown {
-                let more = format!("+ {} more", also_total - shown);
+                let more = format!("[+ {} more]({}/releases)", also_total - shown, row.url);
                 text = if text.is_empty() {
                     more
                 } else {
@@ -891,38 +876,46 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             }
             list.push_str(&format!("  - also ships: {text}\n"));
         }
-        // GitHub strips inline styles, so use a zero-height empty
-        // paragraph as the spacer: Primer's block margin gives a
-        // small top gap above the drawer summary (a <br> line is a
-        // full line-height taller).
-        let mut drawer = format!(
-            "<p></p>\n<details>\n<summary>Show installation instructions for <code>{}</code> <code>{}</code></summary>\n\n",
-            row.name, row.tag,
-        );
-        match &row.install_md {
-            Some(md) => {
-                drawer.push_str(&demote_headings(md));
-                drawer.push('\n');
-            }
-            None => {
-                drawer.push_str(&format!(
-                    "No installation instructions ship with this release — the archives are on its [release page]({}).\n\n",
-                    row.release_url,
-                ));
+        // One consistent installation line for every bullet: link
+        // to the release page(s) instead of embedding guides in
+        // drawers. Every release stream counts (primary first, then
+        // the other series in `also_ships`), not just the primary
+        // stream's tag page.
+        let mut seen_urls = std::collections::BTreeSet::from([row.release_url.clone()]);
+        let mut pages = vec![format!("[{}]({})", row.tag, row.release_url)];
+        for ship in &row.also_ships {
+            if seen_urls.insert(ship.url.clone()) {
+                pages.push(format!("[{}]({})", ship.label, ship.url));
             }
         }
-        drawer.push_str("</details>\n");
-        // Indented into this bullet's list item, blank line and
-        // empty-paragraph spacer first so GitHub renders the drawer
-        // as part of the item with a little top margin.
-        list.push('\n');
-        for line in drawer.lines() {
-            if line.is_empty() {
-                list.push('\n');
-            } else {
-                list.push_str(&format!("  {line}\n"));
-            }
-        }
+        let sentence = if pages.len() == 1 {
+            format!(
+                "Installation instructions are on the [release page]({}).",
+                row.release_url
+            )
+        } else {
+            format!(
+                "Installation instructions are on the release pages: {}.",
+                pages.join(" · ")
+            )
+        };
+        list.push_str(&format!("  - {sentence}\n"));
+        // All-releases/atom feeds and platform legs centered at
+        // the bottom of the installation bullet, after its text:
+        // one block <sub> div indented into that bullet (not a
+        // sub-bullet and not right-floated), tucked directly under
+        // it with the blank line below separating the next item.
+        // One div for both groups: separate block divs would each
+        // get their own full line box and a line-height gap
+        // between the subs. The repo name labels the group so it
+        // reads with this bullet, not the next one.
+        list.push_str(&format!(
+            "    <div align=\"center\"><sub>{} · <a href=\"{}/releases\">all releases</a> · <img src=\"{}\" width=\"14\" align=\"absmiddle\" alt=\"\"> <a href=\"{}/releases.atom\">atom</a> · {legs_text}</sub></div>\n",
+            crate::xml_escape(&row.name),
+            row.url,
+            atom_url,
+            row.url,
+        ));
         list.push('\n');
     }
 
