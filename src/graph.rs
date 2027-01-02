@@ -878,6 +878,28 @@ pub fn release_asset_product(name: &str) -> Option<String> {
     Some(name[..cut].to_string())
 }
 
+/// License as an SPDX expression: GitHub's API names a single
+/// license, but repos shipping both `LICENSE-MIT` and
+/// `LICENSE-APACHE` are dual-licensed — the tree filenames (seen
+/// at ingestion) carry that fact, so the stored `license` becomes
+/// `MIT OR Apache-2.0`. Single-license repos keep the API value.
+pub fn license_expression(
+    api_license: Option<&str>,
+    license_file_names: &[String],
+) -> Option<String> {
+    let has = |want: &str| {
+        license_file_names
+            .iter()
+            .any(|name| name.eq_ignore_ascii_case(want))
+    };
+    if has("LICENSE-MIT") && has("LICENSE-APACHE") {
+        return Some("MIT OR Apache-2.0".to_string());
+    }
+    api_license
+        .map(str::to_string)
+        .filter(|s| !s.is_empty() && s != "NOASSERTION")
+}
+
 /// Fill per-asset product/platform facts and per-release
 /// `products` / `primary_product` wherever missing. Same
 /// backfill-on-read rule as the language links and release
@@ -2285,6 +2307,32 @@ mod tests {
             products: vec![],
             primary_product: None,
         }
+    }
+
+    #[test]
+    fn license_expression_dual_only_with_both_files() {
+        let dual = ["LICENSE-MIT".to_string(), "LICENSE-APACHE".to_string()];
+        assert_eq!(
+            license_expression(Some("Apache-2.0"), &dual).as_deref(),
+            Some("MIT OR Apache-2.0")
+        );
+        // Both files win even when the API detected neither.
+        assert_eq!(
+            license_expression(None, &dual).as_deref(),
+            Some("MIT OR Apache-2.0")
+        );
+        // Single LICENSE file (simd/oxdock shape): API value stands.
+        assert_eq!(
+            license_expression(Some("Apache-2.0"), &["LICENSE".to_string()]).as_deref(),
+            Some("Apache-2.0")
+        );
+        // One of the pair alone is not dual.
+        assert_eq!(
+            license_expression(Some("MIT"), &["LICENSE-MIT".to_string()]).as_deref(),
+            Some("MIT")
+        );
+        assert_eq!(license_expression(Some("NOASSERTION"), &[]), None);
+        assert_eq!(license_expression(None, &[]), None);
     }
 
     #[test]

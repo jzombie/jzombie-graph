@@ -793,6 +793,7 @@ pub async fn collect_live(
         let mut has_llms_txt = false;
         let mut has_agents_md = false;
         let mut has_license_file = false;
+        let mut license_files: Vec<String> = vec![];
 
         // Phase-2 is pure: all bodies already fetched in Phase-1 `blob_batch`.
         // Strict gating: empty tree => empty everything, zero blind 404 probes.
@@ -828,6 +829,11 @@ pub async fn collect_live(
                         || p.starts_with("LICENSE.")
                         || p.eq_ignore_ascii_case("licence")
                 });
+                license_files = set
+                    .iter()
+                    .filter(|p| p.starts_with("LICENSE"))
+                    .cloned()
+                    .collect();
             }
 
             // Manifests, registry-driven: one loop over MANIFEST_KINDS.
@@ -1233,7 +1239,9 @@ pub async fn collect_live(
             stars: repo.stars,
             forks_count: repo.forks_count,
             open_issues: repo.open_issues,
-            license: repo.license.clone(),
+            // Dual-licensed when both LICENSE-MIT and
+            // LICENSE-APACHE ride the tree (see license_expression).
+            license: crate::graph::license_expression(repo.license.as_deref(), &license_files),
             archived: repo.archived,
             disabled: repo.disabled,
             size_kb: repo.size_kb,

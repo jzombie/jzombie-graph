@@ -81,7 +81,9 @@ fn global_legs(rows: &[FlagshipRow]) -> Vec<&Leg> {
 }
 
 /// Cards on the grid: a layout cap like every other `*_TOPN` here,
-/// not a repo list — the graph picks which repos fill it.
+/// not a repo list — the graph picks which repos fill it. The
+/// Latest releases list below the cards is uncapped: every ranked
+/// candidate carries there even when it misses the grid.
 const MAGNET_TOPN: usize = 6;
 /// Foundation rows under the drawers, same rule.
 const FOUNDATION_TOPN: usize = 7;
@@ -144,9 +146,9 @@ struct FlagshipRow {
     /// Platform legs this release's binary assets name, sorted.
     /// Presence only — asset URLs never render (see module docs).
     legs: Vec<Leg>,
-    /// A `SHA256SUMS*` asset rides this release (card pill only;
-    /// the file itself is reached from the release page, like the
-    /// website does).
+    /// A `SHA256SUMS*` asset rides this release (drawer verify
+    /// line only — no pill: GitHub's release page already lists
+    /// the file, and every flagship has one).
     has_checksums: bool,
     /// The release's own `INSTALL.md` text, verbatim from the
     /// graph. `None` when the release ships none — the drawer
@@ -233,7 +235,7 @@ fn primary_release(node: &Node) -> Option<&RecentRelease> {
 /// shared palette by rank; blurbs are the nodes' own descriptions.
 /// `temp-*` fixtures and repos without a binary release never
 /// qualify.
-fn flagship_rows(graph: &Graph) -> Vec<FlagshipRow> {
+fn flagship_rows(graph: &Graph, limit: Option<usize>) -> Vec<FlagshipRow> {
     let fan_in = graph.node_fan_in();
     let mut candidates: Vec<(&Node, &RecentRelease)> = graph
         .nodes
@@ -249,7 +251,9 @@ fn flagship_rows(graph: &Graph) -> Vec<FlagshipRow> {
             .then_with(|| b.releases_total.cmp(&a.releases_total))
             .then_with(|| a.name.cmp(&b.name))
     });
-    candidates.truncate(MAGNET_TOPN);
+    if let Some(limit) = limit {
+        candidates.truncate(limit);
+    }
 
     candidates
         .iter()
@@ -466,11 +470,6 @@ fn render_card(row: &FlagshipRow, theme: &Theme, total_legs: usize, icons: &[OsI
     let (svg, w) = pill(px, 102.0, &legs_text, theme, &row.accent, 11.0, false);
     pills.push_str(&svg);
     px += w + 8.0;
-    if row.has_checksums {
-        let (svg, w) = pill(px, 102.0, "SHA256SUMS", theme, &row.accent, 11.0, false);
-        pills.push_str(&svg);
-        px += w + 8.0;
-    }
     if let Some(license) = &row.license {
         let (svg, w) = pill(px, 102.0, license, theme, &row.accent, 11.0, false);
         pills.push_str(&svg);
@@ -620,7 +619,7 @@ fn platforms_text(legs: &[Leg]) -> String {
 /// orphans, exactly like the radar family.
 pub fn render_magnet_cards(graph_json: &str) -> anyhow::Result<Vec<MagnetCardFile>> {
     let graph = Graph::from_json(graph_json)?;
-    let rows = flagship_rows(&graph);
+    let rows = flagship_rows(&graph, Some(MAGNET_TOPN));
     let total_legs = global_legs(&rows).len();
     let mut out = vec![];
     for row in &rows {
@@ -664,29 +663,35 @@ fn demote_headings(md: &str) -> String {
 /// zenosmosis.com's Latest binary releases.
 pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
     let graph = Graph::from_json(graph_json)?;
-    let rows = flagship_rows(&graph);
+    // Uncapped for the list/drawers; the card grid takes only the
+    // top `MAGNET_TOPN` (same rows `render_magnet_cards` writes).
+    let rows = flagship_rows(&graph, None);
     if rows.is_empty() {
         return Ok(
             "## Download the tools\n\n*No flagship releases in the current sweep.*\n".to_string(),
         );
     }
     let flagship_ids: BTreeSet<String> = rows.iter().map(|r| r.id.clone()).collect();
-    let legs_union = global_legs(&rows);
-    let total_legs = legs_union.len();
+    // Cards keep the stars ranking above; the Latest releases list
+    // and its drawers re-sort by primary release date, newest
+    // first (undated last, name as tiebreak).
+    let card_rows = &rows[..rows.len().min(MAGNET_TOPN)];
+    let total_legs = global_legs(card_rows).len();
+    let mut list_rows = rows.clone();
+    list_rows.sort_by(|a, b| {
+        b.published
+            .cmp(&a.published)
+            .then_with(|| a.name.cmp(&b.name))
+    });
 
     let mut cards = String::new();
-    for row in &rows {
+    for row in card_rows {
         let files = card_files(row, total_legs);
         let (dark, light) = (&files[0], &files[1]);
         let dark_url = jzombie_graph::paths::card_url(&dark.file_name);
         let light_url = jzombie_graph::paths::card_url(&light.file_name);
-        let verified = if row.has_checksums {
-            ", SHA256SUMS verified"
-        } else {
-            ""
-        };
         cards.push_str(&format!(
-            "  <a href=\"{}\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"{}\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"{}\">\n      <img alt=\"{} {} — {}/{} platform legs{}; download from the release\" src=\"{}\" width=\"400\">\n    </picture>\n  </a>\n",
+            "  <a href=\"{}\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"{}\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"{}\">\n      <img alt=\"{} {} — {}/{} platform legs; download from the release\" src=\"{}\" width=\"400\">\n    </picture>\n  </a>\n",
             row.release_url,
             dark_url,
             light_url,
@@ -694,7 +699,6 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
             crate::xml_escape(&row.tag),
             leg_count(row),
             total_legs,
-            verified,
             light_url,
         ));
     }
@@ -703,7 +707,7 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
     // tag link with date, the legs this release ships (OS logo per
     // group), all-releases and atom links. Tag pages carry assets.
     let mut list = String::new();
-    for row in &rows {
+    for row in &list_rows {
         let legs_text = platforms_text(&row.legs);
         let date = match &row.published {
             Some(date) => format!(" · {date}"),
@@ -728,33 +732,39 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
                 .collect();
             list.push_str(&format!("  - also ships: {}\n", links.join(" · ")));
         }
-    }
-    list.push('\n');
-
-    let mut drawers = String::new();
-    for row in &rows {
-        drawers.push_str(&format!(
+        let mut drawer = format!(
             "<details>\n<summary><code>{}</code> <code>{}</code> — install &amp; verify</summary>\n\n",
             row.name, row.tag,
-        ));
+        );
         match &row.install_md {
             Some(md) => {
-                drawers.push_str(&demote_headings(md));
-                drawers.push('\n');
+                drawer.push_str(&demote_headings(md));
+                drawer.push('\n');
             }
             None => {
-                drawers.push_str(&format!(
+                drawer.push_str(&format!(
                     "No install guide ships with this release — the archives are on its [release page]({}).\n\n",
                     row.release_url,
                 ));
             }
         }
         if row.has_checksums {
-            drawers.push_str(
+            drawer.push_str(
                 "Verify downloads against the checksums file attached to the release.\n\n",
             );
         }
-        drawers.push_str("</details>\n\n");
+        drawer.push_str("</details>\n");
+        // Indented into this bullet's list item, blank line first
+        // so GitHub renders the drawer as part of the item.
+        list.push('\n');
+        for line in drawer.lines() {
+            if line.is_empty() {
+                list.push('\n');
+            } else {
+                list.push_str(&format!("  {line}\n"));
+            }
+        }
+        list.push('\n');
     }
 
     let mut foundation = String::new();
@@ -792,7 +802,7 @@ pub fn render_magnet_md(graph_json: &str) -> anyhow::Result<String> {
     }
 
     Ok(format!(
-        "## Download the tools\n\nLatest binary releases — each tag links its release page, where the archives and checksums live; install guides expand below.\n\n<p align=\"center\">\n{cards}</p>\n\n### Latest releases\n\n{list}{drawers}{foundation}"
+        "## Download the tools\n\nEach tag links its release page, where the archives and checksums live — and each entry expands its own install guide.\n\n<p align=\"center\">\n{cards}</p>\n\n### Latest releases\n\n{list}{foundation}"
     ))
 }
 

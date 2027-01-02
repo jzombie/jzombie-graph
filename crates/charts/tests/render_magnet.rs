@@ -162,11 +162,12 @@ fn fixture() -> String {
     let mut gamma = node("gamma-app");
     gamma.stars = 42;
     gamma.releases_total = 9;
-    let gamma_rel = release(
+    let mut gamma_rel = release(
         "gamma-app",
         "v0.3.0",
         &["gamma-aarch64-unknown-linux-musl.tar.gz", "SHA256SUMS.txt"],
     );
+    gamma_rel.published_at = Some("2026-12-20T00:00:00Z".parse().expect("fixed time"));
     let gamma_extra = release(
         "gamma-app",
         "gamma-extra-v2.0",
@@ -195,8 +196,40 @@ fn fixture() -> String {
         recency: None,
         version: None,
     };
+    // Fillers occupy card ranks 3-6 by stars; delta-tool (0 stars)
+    // ranks 7th — past the card cap, but still carried in the
+    // Latest releases list. temp-junk outranks all on releases
+    // alone and must never appear anywhere.
+    let mut nodes = vec![alpha, beta, gamma, temp];
+    for (name, stars) in [
+        ("filler-one", 6),
+        ("filler-two", 5),
+        ("filler-three", 4),
+        ("filler-four", 3),
+    ] {
+        let mut filler = node(name);
+        filler.stars = stars;
+        filler.releases_total = 1;
+        filler.recent_releases = vec![release(
+            name,
+            "v0.1.0",
+            &["filler-aarch64-unknown-linux-musl.tar.gz"],
+        )];
+        nodes.push(filler);
+    }
+    let mut delta = node("delta-tool");
+    delta.releases_total = 1;
+    let mut delta_rel = release(
+        "delta-tool",
+        "v0.1.0",
+        &["delta-aarch64-unknown-linux-musl.tar.gz", "SHA256SUMS"],
+    );
+    delta_rel.published_at = Some("2026-12-25T00:00:00Z".parse().expect("fixed time"));
+    delta.recent_releases = vec![delta_rel];
+    nodes.push(delta);
+
     let mut g = Graph::new(
-        vec![alpha, beta, gamma, temp],
+        nodes,
         vec![
             edge("beta-lib", "alpha-tool"),
             edge("alpha-tool", "beta-lib"),
@@ -210,8 +243,14 @@ fn fixture() -> String {
 #[test]
 fn cards_are_theme_pairs_derived_from_graph_assets() {
     let cards = charts::magnet::render_magnet_cards(&fixture()).unwrap();
-    // Two flagships (alpha, gamma) × dark/light. temp-junk excluded.
-    assert_eq!(cards.len(), 4, "{cards:?}");
+    // Six card slots (gamma, alpha, four fillers) × dark/light.
+    // delta-tool ranks 7th: carried in the list, never a card.
+    // temp-junk excluded everywhere.
+    assert_eq!(cards.len(), 12, "{cards:?}");
+    assert!(
+        !cards.iter().any(|c| c.file_name.contains("delta-tool")),
+        "delta ranks past the card cap"
+    );
     let alpha_dark = cards
         .iter()
         .find(|c| c.file_name.contains("alpha-tool-dark"))
@@ -315,6 +354,19 @@ fn fragment_pairs_cards_with_native_download_plane() {
     let alpha_at = md.find("alpha-tool").expect("alpha row");
     let gamma_at = md.find("gamma-app").expect("gamma row");
     assert!(gamma_at < alpha_at, "stars rank before fan-in");
+    // ...but the Latest releases list re-sorts by release date:
+    // delta (Dec 25) before gamma (Dec 20) before alpha (Dec 1),
+    // while the cards above keep the stars order.
+    let list_at = md.find("### Latest releases").expect("list heading");
+    let list = &md[list_at..];
+    let delta_i = list.find("delta-tool").expect("delta in list");
+    let gamma_i = list.find("gamma-app").expect("gamma in list");
+    let alpha_i = list.find("alpha-tool").expect("alpha in list");
+    assert!(
+        delta_i < gamma_i && gamma_i < alpha_i,
+        "list is date-desc: delta@{delta_i} gamma@{gamma_i} alpha@{alpha_i}"
+    );
+    assert!(list.contains("2026-12-25"), "delta date carries in list");
     // Drawers: the release's own INSTALL.md verbatim (headings
     // demoted) — its commands render as copy-paste text like the
     // website, but installers_json commands never do.
@@ -327,6 +379,32 @@ fn fragment_pairs_cards_with_native_download_plane() {
     );
     // No INSTALL.md on gamma: fallback links the tag page instead.
     assert!(md.contains("No install guide ships with this release")); // (gamma drawer)
+    // Delta-tool ranks past the card cap but is carried in the
+    // Latest releases list and drawers, with no card.
+    assert!(md.contains("[delta-tool](https://github.com/me/delta-tool)"));
+    assert!(md.contains("[v0.1.0](https://example.invalid/delta-tool/releases/v0.1.0)"));
+    assert!(
+        md.contains("<summary><code>delta-tool</code>"),
+        "delta drawer renders: {md}"
+    );
+    assert!(
+        !md.contains("charts/cards/me-delta-tool"),
+        "no delta card referenced anywhere"
+    );
+    // Each drawer is nested under its own bullet, not a trailing
+    // separate list: delta's summary sits between delta's bullet
+    // and the next bullet (gamma's), indented into the list item.
+    let delta_summary = list
+        .find("<summary><code>delta-tool</code>")
+        .expect("delta drawer");
+    assert!(
+        delta_i < delta_summary && delta_summary < gamma_i,
+        "drawer nests under delta bullet"
+    );
+    assert!(
+        list.contains("\n  <details>\n  <summary><code>delta-tool</code>"),
+        "drawer indented into item"
+    );
     // Foundation: beta-lib (depended-upon, unshipped), crates.io
     // link from its graph homepage.
     assert!(md.contains("### Foundation crates"));
