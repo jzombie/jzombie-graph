@@ -92,6 +92,10 @@ const MAGNET_TOPN: usize = 6;
 const ALSO_SHIPS_MAX: usize = 3;
 /// Foundation rows under the drawers, same rule.
 const FOUNDATION_TOPN: usize = 7;
+/// A foundation repo must be depended on by at least this many
+/// distinct portfolio repos; a lone manifest edge does not make
+/// a project foundational.
+const FOUNDATION_MIN_FAN_IN: u32 = 2;
 
 const CARD_W: f64 = 400.0;
 const CARD_H: f64 = 150.0;
@@ -381,12 +385,23 @@ fn flagship_rows(graph: &Graph, limit: Option<usize>) -> Vec<FlagshipRow> {
         .collect()
 }
 
-/// Foundation rows: depended-upon portfolio repos that did not make
-/// the flagship cut — fan-in first, stars only as a tiebreak, name
-/// last. No counts print; the rows are just links with the node's
-/// own description and homepage when the graph carries one.
-fn foundation_rows<'g>(graph: &'g Graph, flagship_ids: &BTreeSet<String>) -> Vec<&'g Node> {
-    let fan_in = graph.node_fan_in();
+/// Foundation rows: portfolio repos depended on by at least
+/// `FOUNDATION_MIN_FAN_IN` distinct repos — most-used first,
+/// stars only as a tiebreak, name last. Flagship status does not
+/// exclude a repo: a widely used release tool can also be
+/// foundational. No counts print; the rows are just links with
+/// the node's own description and homepage when the graph
+/// carries one.
+fn foundation_rows(graph: &Graph) -> Vec<&Node> {
+    // Distinct dependents: repeated edges from the same source
+    // still count as one use.
+    let mut fan_in: BTreeMap<String, u32> = BTreeMap::new();
+    let mut seen: BTreeSet<(&str, &str)> = BTreeSet::new();
+    for e in &graph.edges {
+        if e.kind.is_dependence() && seen.insert((e.source.as_str(), e.target.as_str())) {
+            *fan_in.entry(e.target.clone()).or_insert(0) += 1;
+        }
+    }
     let mut rows: Vec<&Node> = graph
         .nodes
         .iter()
@@ -394,8 +409,7 @@ fn foundation_rows<'g>(graph: &'g Graph, flagship_ids: &BTreeSet<String>) -> Vec
             !nd.private
                 && !nd.fork
                 && !is_temp_repo(&nd.name)
-                && !flagship_ids.contains(nd.id.as_str())
-                && fan_in.get(nd.id.as_str()).copied().unwrap_or(0) > 0
+                && fan_in.get(nd.id.as_str()).copied().unwrap_or(0) >= FOUNDATION_MIN_FAN_IN
         })
         .collect();
     rows.sort_by(|a, b| {
@@ -802,7 +816,6 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
             "## Download the tools\n\n*No flagship releases in the current sweep.*\n".to_string(),
         );
     }
-    let flagship_ids: BTreeSet<String> = rows.iter().map(|r| r.id.clone()).collect();
     // Cards keep the ranking above; the Latest releases list
     // and its drawers re-sort by primary release date, newest
     // first (undated last, name as tiebreak).
@@ -910,7 +923,7 @@ pub fn render_releases_md(graph_json: &str) -> anyhow::Result<String> {
 
     let mut foundation = String::new();
     let mut items = vec![];
-    for node in foundation_rows(&graph, &flagship_ids) {
+    for node in foundation_rows(&graph) {
         let desc = node
             .description
             .as_deref()

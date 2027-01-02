@@ -191,6 +191,11 @@ fn fixture() -> String {
     let mut beta = node("beta-lib");
     beta.homepage = Some("https://crates.io/crates/beta-lib".into());
 
+    // solo-lib: depended on by gamma alone. One dependent is not
+    // foundation breadth, even though the edge is real.
+    let mut solo = node("solo-lib");
+    solo.homepage = Some("https://crates.io/crates/solo-lib".into());
+
     // temp-junk: fixture repo with everything — must never appear.
     let mut temp = node("temp-junk");
     temp.releases_total = 99;
@@ -212,7 +217,7 @@ fn fixture() -> String {
     // ranks 7th — past the card cap, but still carried in the
     // Latest releases list. temp-junk outranks all on releases
     // alone and must never appear anywhere.
-    let mut nodes = vec![alpha, beta, gamma, temp];
+    let mut nodes = vec![alpha, beta, solo, gamma, temp];
     for (name, stars) in [
         ("filler-one", 6),
         ("filler-two", 5),
@@ -246,6 +251,7 @@ fn fixture() -> String {
             edge("beta-lib", "alpha-tool"),
             edge("alpha-tool", "beta-lib"),
             edge("gamma-app", "beta-lib"),
+            edge("gamma-app", "solo-lib"),
         ],
     );
     g.generated_at = "2026-12-02T00:00:00Z".parse().expect("fixed time");
@@ -455,6 +461,10 @@ fn fragment_pairs_cards_with_native_download_plane() {
     );
     assert!(md.contains("[beta-lib](https://github.com/me/beta-lib)"));
     assert!(md.contains("https://crates.io/crates/beta-lib"));
+    assert!(
+        !md.contains("[solo-lib](https://github.com/me/solo-lib)"),
+        "a single dependent is not foundation breadth"
+    );
     // Anti-signals and fixtures stay out entirely.
     assert!(!md.contains("temp-junk"));
     assert!(!md.contains("CI/30d"));

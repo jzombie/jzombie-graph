@@ -337,8 +337,9 @@ Repos in this portfolio that other repos depend on. These are the projects under
 
 - [rust-line-ending](https://github.com/jzombie/rust-line-ending) — A Rust crate to detect, normalize, and convert line endings across platforms.… ([crates.io](https://crates.io/crates/line-ending))
 - [rust-muxio](https://github.com/jzombie/rust-muxio) — Rust toolkit for layered stream multiplexing and schemaless RPC communication. ([crates.io](https://crates.io/crates/muxio))
+- [rust-simd-r-drive](https://github.com/jzombie/rust-simd-r-drive) — Zero-copy access, schema-less, append-only, SIMD-optimized binary storage… ([crates.io](https://crates.io/crates/simd-r-drive))
 - [rust-cache-manager](https://github.com/jzombie/rust-cache-manager) — Managed caches, with optional eviction, for Rust project artifacts. ([crates.io](https://crates.io/crates/cache-manager))
 - [rust-reqwest-drive](https://github.com/jzombie/rust-reqwest-drive) — Middleware for the Rust `reqwest` crate that provides fast, SIMD-accelerated… ([crates.io](https://crates.io/crates/reqwest-drive))
-- [rust-embed-bytes](https://github.com/jzombie/rust-embed-bytes) ([crates.io](https://crates.io/crates/embed-bytes))
-- [rust-string-auto-indent](https://github.com/jzombie/rust-string-auto-indent) — A Rust utility for automatically normalizing multi-line string indentation… ([crates.io](https://crates.io/crates/string-auto-indent))
+- [rust-oxdock](https://github.com/jzombie/rust-oxdock) — An experimental DSL used for building embeddable artifacts and orchestrating… ([crates.io](https://crates.io/crates/oxdock))
+- [rust-schema-seal](https://github.com/jzombie/rust-schema-seal) — Versioned data schemas with compatibility diffing, JSON validation, and… ([crates.io](https://crates.io/crates/schema-seal))
 
